@@ -196,7 +196,17 @@ export function wikiDirForMatter(matter: string, title = ""): string {
   if (/clamp|tow(ed)?\b/.test(t)) {
     return "Areas/Driving and Parking/Parking and PCNs";
   }
-  if (/energy|ombudsman|debt collector|credit card|bill in the wrong name|gas meter/.test(t)) {
+  // More specific than the holiday / credit card catch-alls below.
+  if (/flexible working/.test(t)) {
+    return "Areas/Work and Employment/Your Rights at Work";
+  }
+  if (/\bdamp\b|\bmould\b/.test(t)) {
+    return "Areas/Home and Housing/Repairs and Safety";
+  }
+  if (/credit card/.test(t)) {
+    return "Areas/Money, Benefits and Debt/Debt Solutions";
+  }
+  if (/energy|ombudsman|debt collector|bill in the wrong name|gas meter/.test(t)) {
     return "Areas/Money, Benefits and Debt/Tax and Bills";
   }
   if (/holiday|flight|festival|travel|jet2|airline|train refund|hotel/.test(t)) {

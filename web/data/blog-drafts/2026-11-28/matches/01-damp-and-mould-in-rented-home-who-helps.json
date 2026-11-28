@@ -1,0 +1,108 @@
+{
+  "query": "My landlord will not fix damp and black mould in my rented flat in England. I have reported the disrepair in writing. Who helps, including Shelter and the council.",
+  "title": "Damp and mould in my rented home: who helps",
+  "matter": "housing",
+  "matterType": "housing",
+  "freeHelp": [
+    {
+      "id": "fs-shelter",
+      "title": "Shelter Housing Advice",
+      "type": "Free advice · charity",
+      "blurb": "Free national helpline for housing, eviction, homelessness and disrepair.",
+      "phone": "0808 800 4444",
+      "url": "https://england.shelter.org.uk/get_help",
+      "score": 100,
+      "topicKeys": [
+        "area-housing-landlord-tenant",
+        "area-leasehold-service-charge"
+      ]
+    },
+    {
+      "id": "fs-cla",
+      "title": "Civil Legal Advice (legal aid gateway)",
+      "type": "Free advice · charity",
+      "blurb": "Check legal aid eligibility and speak to an adviser for housing, debt, family and other civil matters.",
+      "phone": "0345 345 4345",
+      "url": "https://www.gov.uk/civil-legal-advice",
+      "score": 99,
+      "topicKeys": [
+        "area-debt-bailiffs-finance",
+        "area-family-children-divorce",
+        "area-housing-landlord-tenant",
+        "area-immigration-visas"
+      ]
+    },
+    {
+      "id": "signpost-justicefortenants-org-justice-for-tenants",
+      "title": "Justice for Tenants",
+      "type": "Free advice · charity",
+      "blurb": "free Advice, Support and Representation for tenants with all kinds of issues",
+      "phone": "020 3476 5548",
+      "url": "https://www.justicefortenants.org/",
+      "score": 16,
+      "topicKeys": [
+        "area-housing-landlord-tenant",
+        "area-leasehold-service-charge"
+      ]
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 33,
+      "topicKeys": [
+        "area-consumer-goods-traders",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant",
+        "area-employment-workplace",
+        "area-motoring-parking-rta",
+        "area-insurance-financial-ombudsman"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-cla",
+      "title": "Civil Legal Advice (legal aid gateway)",
+      "kind": "law_centre",
+      "blurb": "Check legal aid eligibility and speak to an adviser for housing, debt, family and other civil matters.",
+      "url": "https://www.gov.uk/civil-legal-advice",
+      "phone": "0345 345 4345",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "cab",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-shelter",
+      "title": "Shelter Housing Advice",
+      "kind": "specialist",
+      "blurb": "Free national helpline for housing, eviction, homelessness and disrepair.",
+      "url": "https://england.shelter.org.uk/get_help",
+      "phone": "0808 800 4444",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "signpost-justicefortenants-org-justice-for-tenants",
+      "title": "Justice for Tenants",
+      "kind": "specialist",
+      "blurb": "free Advice, Support and Representation for tenants with all kinds of issues",
+      "url": "https://www.justicefortenants.org/",
+      "phone": "020 3476 5548",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "4 free doors (3 non-CAB)",
+  "generatedAt": "2026-11-28T17:05:57.232Z"
+}

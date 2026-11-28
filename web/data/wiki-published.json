@@ -482,5 +482,33 @@
   "Areas/Consumer Rights/Faulty Goods and Services/Extended warranty refused on a faulty appliance: who helps": {
     "publishedAt": "2026-11-25T22:33:51Z",
     "updatedAt": "2026-11-25T22:33:51Z"
+  },
+  "Areas/Home and Housing/Repairs and Safety/Damp and mould in my rented home: who helps": {
+    "publishedAt": "2026-11-28T17:31:08.243Z",
+    "updatedAt": "2026-11-28T17:31:08.243Z"
+  },
+  "Areas/Family and Relationships/Children/Child arrangements over Christmas: who helps": {
+    "publishedAt": "2026-11-28T17:31:19.054Z",
+    "updatedAt": "2026-11-28T17:34:12.208Z"
+  },
+  "Areas/Family and Relationships/Divorce and Separation/Starting a divorce in January: who helps": {
+    "publishedAt": "2026-11-28T17:31:32.801Z",
+    "updatedAt": "2026-11-28T17:31:32.801Z"
+  },
+  "Areas/Money, Benefits and Debt/Debt Solutions/I cannot pay my credit card bill after Christmas: who helps": {
+    "publishedAt": "2026-11-28T17:31:45.494Z",
+    "updatedAt": "2026-11-28T17:34:22.594Z"
+  },
+  "Areas/Work and Employment/Redundancy and Dismissal/Employer has not paid my statutory redundancy pay: who helps": {
+    "publishedAt": "2026-11-28T17:31:58.241Z",
+    "updatedAt": "2026-11-28T17:34:31.968Z"
+  },
+  "Areas/Consumer Rights/Faulty Goods and Services/Insurer refused my burst pipe claim in winter: who helps": {
+    "publishedAt": "2026-11-28T17:32:10.187Z",
+    "updatedAt": "2026-11-28T17:32:10.187Z"
+  },
+  "Areas/Work and Employment/Your Rights at Work/Flexible working request refused over the school holidays: who helps": {
+    "publishedAt": "2026-11-28T17:32:21.563Z",
+    "updatedAt": "2026-11-28T17:32:21.563Z"
   }
 }

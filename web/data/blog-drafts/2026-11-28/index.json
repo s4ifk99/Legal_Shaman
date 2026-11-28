@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-28",
+  "status": "Ready for review",
+  "source": "Local blog batch 28 Nov: Reddit RSS blocked (r/LegalAdviceUK hot 404, others 429) so thin day; 7 seasonal December and January who helps drafts, chosen for strong matcher doors and to avoid weak Citizens Advice only topics.",
+  "note": "Approve or Kill on /dev/blog-review. Free doors from match_free_help after blog:match-free --seed.",
+  "drafts": [
+    {
+      "file": "01-damp-and-mould-in-rented-home-who-helps.md",
+      "title": "Damp and mould in my rented home: who helps?",
+      "demandRef": "seasonal-2026-12-damp-mould",
+      "matter": "housing",
+      "why": "Seasonal winter hook. Sibling to the damp or mould rented home guide and Awaab's Law. Strong housing doors (Shelter, Civil Legal Advice, Justice for Tenants).",
+      "matchFile": "matches/01-damp-and-mould-in-rented-home-who-helps.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-child-arrangements-over-christmas-who-helps.md",
+      "title": "Child arrangements over Christmas: who helps?",
+      "demandRef": "seasonal-2026-12-christmas-child-arrangements",
+      "matter": "family",
+      "why": "Seasonal Christmas contact hook. Sibling to child arrangements guides and to the sole and joint custody who helps pages, not a clone.",
+      "matchFile": "matches/02-child-arrangements-over-christmas-who-helps.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-starting-a-divorce-in-january-who-helps.md",
+      "title": "Starting a divorce in January: who helps?",
+      "demandRef": "seasonal-2027-01-divorce",
+      "matter": "family",
+      "why": "Seasonal January hook. Sibling to the getting started divorce guides. No existing who helps page for starting a divorce.",
+      "matchFile": "matches/03-starting-a-divorce-in-january-who-helps.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-cannot-pay-credit-card-bill-after-christmas-who-helps.md",
+      "title": "I cannot pay my credit card bill after Christmas: who helps?",
+      "demandRef": "seasonal-2026-12-christmas-credit-card-debt",
+      "matter": "debt",
+      "why": "Seasonal Christmas spending hook. Strong debt doors (StepChange, National Debtline, MoneyHelper). Distinct from the family spend on a credit card page.",
+      "matchFile": "matches/04-cannot-pay-credit-card-bill-after-christmas-who-helps.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-employer-not-paid-statutory-redundancy-pay-who-helps.md",
+      "title": "Employer has not paid my statutory redundancy pay: who helps?",
+      "demandRef": "seasonal-2026-12-redundancy-pay",
+      "matter": "employment",
+      "why": "Seasonal end of year redundancy hook. Sibling to the redundancy guides, distinct from the MS diagnosis who helps page.",
+      "matchFile": "matches/05-employer-not-paid-statutory-redundancy-pay-who-helps.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-insurer-refused-burst-pipe-claim-winter-who-helps.md",
+      "title": "Insurer refused my burst pipe claim in winter: who helps?",
+      "demandRef": "seasonal-2026-12-burst-pipe-insurance",
+      "matter": "consumer",
+      "why": "Seasonal winter hook. Relevant Financial Ombudsman and MoneyHelper doors. Distinct from the water company sewer flooding page.",
+      "matchFile": "matches/06-insurer-refused-burst-pipe-claim-winter-who-helps.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-flexible-working-request-refused-school-holidays-who-helps.md",
+      "title": "Flexible working request refused over the school holidays: who helps?",
+      "demandRef": "seasonal-2026-12-flexible-working-holidays",
+      "matter": "employment",
+      "why": "Seasonal school holiday and Christmas childcare hook. Sibling to the flexible working guides, with Working Families in the matcher.",
+      "matchFile": "matches/07-flexible-working-request-refused-school-holidays-who-helps.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

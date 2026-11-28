@@ -125,6 +125,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Family and Relationships/Children/Applying for joint custody in the UK: who helps",
   "Areas/Driving and Parking/Parking and PCNs/My car was clamped or towed from private land: who helps",
   "Areas/Consumer Rights/Faulty Goods and Services/Extended warranty refused on a faulty appliance: who helps",
+  "Areas/Home and Housing/Repairs and Safety/Damp and mould in my rented home: who helps",
+  "Areas/Family and Relationships/Children/Child arrangements over Christmas: who helps",
+  "Areas/Family and Relationships/Divorce and Separation/Starting a divorce in January: who helps",
+  "Areas/Money, Benefits and Debt/Debt Solutions/I cannot pay my credit card bill after Christmas: who helps",
+  "Areas/Work and Employment/Redundancy and Dismissal/Employer has not paid my statutory redundancy pay: who helps",
+  "Areas/Consumer Rights/Faulty Goods and Services/Insurer refused my burst pipe claim in winter: who helps",
+  "Areas/Work and Employment/Your Rights at Work/Flexible working request refused over the school holidays: who helps",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

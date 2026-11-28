@@ -1,0 +1,60 @@
+{
+  "queryKeys": [
+    "Insurer refused my burst pipe claim in winter: who helps",
+    "Insurer refused my burst pipe claim in winter: who helps?",
+    "A burst pipe flooded my home in England this winter and my home insurer refused the claim. Who helps, including the Financial Ombudsman Service and MoneyHelper.",
+    "A burst pipe flooded my home in England this winter and my home insurer refused the claim. Who helps, including the Financial Ombudsman Service and MoneyHelper."
+  ],
+  "title": "Insurer refused my burst pipe claim in winter: who helps",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/Insurer refused my burst pipe claim in winter: who helps",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/Insurer%20refused%20my%20burst%20pipe%20claim%20in%20winter%3A%20who%20helps",
+  "freeHelp": [
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Ombudsman / appeals",
+      "blurb": "Free complaints service if an insurer or other financial firm will not settle a dispute — including motor claims.",
+      "phone": "0800 023 4567",
+      "url": "https://www.financial-ombudsman.org.uk/",
+      "score": 100,
+      "topicKeys": [
+        "area-benefits-council-tax",
+        "area-debt-bailiffs-finance",
+        "area-insurance-financial-ombudsman"
+      ]
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper (MaPS)",
+      "type": "Free advice · charity",
+      "blurb": "Government-backed money and pensions guidance — debt, benefits and consumer finance.",
+      "phone": "0800 011 3797",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "score": 98,
+      "topicKeys": [
+        "area-benefits-council-tax",
+        "area-debt-bailiffs-finance",
+        "area-insurance-financial-ombudsman"
+      ]
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 99,
+      "topicKeys": [
+        "area-consumer-goods-traders",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant",
+        "area-employment-workplace",
+        "area-motoring-parking-rta",
+        "area-insurance-financial-ombudsman"
+      ]
+    }
+  ],
+  "publishedAt": "2026-11-28T17:32:10.494Z",
+  "stage": "published"
+}

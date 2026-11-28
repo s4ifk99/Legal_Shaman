@@ -1,0 +1,171 @@
+{
+  "query": "I want to start a no fault divorce in England and Wales in January. We need family mediation and help to apply on GOV.UK. Who helps, including Resolution and Civil Legal Advice.",
+  "title": "Starting a divorce in January: who helps",
+  "matter": "family",
+  "matterType": "family",
+  "freeHelp": [
+    {
+      "id": "fs-cla",
+      "title": "Civil Legal Advice (legal aid gateway)",
+      "type": "Free advice · charity",
+      "blurb": "Check legal aid eligibility and speak to an adviser for housing, debt, family and other civil matters.",
+      "phone": "0345 345 4345",
+      "url": "https://www.gov.uk/civil-legal-advice",
+      "score": 100,
+      "topicKeys": [
+        "area-debt-bailiffs-finance",
+        "area-family-children-divorce",
+        "area-housing-landlord-tenant",
+        "area-immigration-visas"
+      ]
+    },
+    {
+      "id": "fs-rights-of-women",
+      "title": "Rights of Women",
+      "type": "Free advice · charity",
+      "blurb": "Free legal advice for women on family, criminal and immigration law.",
+      "phone": "020 7251 6577",
+      "url": "https://rightsofwomen.org.uk/",
+      "score": 35,
+      "topicKeys": [
+        "area-crime-police-harassment",
+        "area-family-children-divorce",
+        "area-immigration-visas"
+      ]
+    },
+    {
+      "id": "signpost-fnf-org-uk-families-need-fathers",
+      "title": "Families Need Fathers",
+      "type": "Free advice · charity",
+      "blurb": "Info advice and support to both parents to help them maintain their relationship with their children",
+      "phone": "0300 0300 363",
+      "url": "https://fnf.org.uk/",
+      "score": 33,
+      "topicKeys": [
+        "area-family-children-divorce"
+      ]
+    },
+    {
+      "id": "signpost-grandparentslegalcentre-com-grandparents-legal-centre",
+      "title": "Grandparents Legal Centre",
+      "type": "Law centre",
+      "blurb": "specialists in advising about the steps grandparents need to take to try and resolve certain difficult issues",
+      "phone": "0843 289 7130",
+      "url": "https://www.grandparentslegalcentre.com/",
+      "score": 28,
+      "topicKeys": [
+        "area-family-children-divorce"
+      ]
+    },
+    {
+      "id": "signpost-resolution-org-uk-resolution",
+      "title": "Resolution",
+      "type": "Free advice · charity",
+      "blurb": "Resolution is a community of family justice professionals who work with families and individuals to resolve issues in a constructive way",
+      "phone": "020 3841 0300",
+      "url": "https://resolution.org.uk/",
+      "score": 28,
+      "topicKeys": [
+        "area-family-children-divorce"
+      ]
+    },
+    {
+      "id": "exa-adviceni-net-welcome-to-advice-ni-advice-ni",
+      "title": "Welcome to Advice NI | Advice NI",
+      "type": "Free advice · charity",
+      "blurb": "Advice NI offers freephone and local face-to-face advice across Northern Ireland, including help with benefits, money and debt, cost of living, and family entitlements. They provide a freephone helpline (0800 915 4604) and email support, plus a network of local Advice NI member agencies for in-person assistance. Note: EU Settlement Scheme service is closed. For legal-specific questions, they direc",
+      "phone": "0800 915 4604",
+      "url": "https://www.adviceni.net/",
+      "score": 28,
+      "topicKeys": [
+        "area-devolved-scotland-ni-wales"
+      ]
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 29,
+      "topicKeys": [
+        "area-consumer-goods-traders",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant",
+        "area-employment-workplace",
+        "area-motoring-parking-rta",
+        "area-insurance-financial-ombudsman"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-cla",
+      "title": "Civil Legal Advice (legal aid gateway)",
+      "kind": "law_centre",
+      "blurb": "Check legal aid eligibility and speak to an adviser for housing, debt, family and other civil matters.",
+      "url": "https://www.gov.uk/civil-legal-advice",
+      "phone": "0345 345 4345",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "signpost-grandparentslegalcentre-com-grandparents-legal-centre",
+      "title": "Grandparents Legal Centre",
+      "kind": "law_centre",
+      "blurb": "specialists in advising about the steps grandparents need to take to try and resolve certain difficult issues",
+      "url": "https://www.grandparentslegalcentre.com/",
+      "phone": "0843 289 7130",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "cab",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-rights-of-women",
+      "title": "Rights of Women",
+      "kind": "specialist",
+      "blurb": "Free legal advice for women on family, criminal and immigration law.",
+      "url": "https://rightsofwomen.org.uk/",
+      "phone": "020 7251 6577",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "signpost-fnf-org-uk-families-need-fathers",
+      "title": "Families Need Fathers",
+      "kind": "specialist",
+      "blurb": "Info advice and support to both parents to help them maintain their relationship with their children",
+      "url": "https://fnf.org.uk/",
+      "phone": "0300 0300 363",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "signpost-resolution-org-uk-resolution",
+      "title": "Resolution",
+      "kind": "specialist",
+      "blurb": "Resolution is a community of family justice professionals who work with families and individuals to resolve issues in a constructive way",
+      "url": "https://resolution.org.uk/",
+      "phone": "020 3841 0300",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "exa-adviceni-net-welcome-to-advice-ni-advice-ni",
+      "title": "Welcome to Advice NI | Advice NI",
+      "kind": "specialist",
+      "blurb": "Advice NI offers freephone and local face-to-face advice across Northern Ireland, including help with benefits, money and debt, cost of living, and family entitlements. They provide a freephone helpline (0800 915 4604) and email support, plus a network of local Advice NI member agencies for in-person assistance. Note: EU Settlement Scheme service is closed. For legal-specific questions, they direc",
+      "url": "https://www.adviceni.net/",
+      "phone": "0800 915 4604",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "7 free doors (6 non-CAB)",
+  "generatedAt": "2026-11-28T17:05:57.269Z"
+}
