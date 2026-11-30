@@ -132,6 +132,8 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Work and Employment/Redundancy and Dismissal/Employer has not paid my statutory redundancy pay: who helps",
   "Areas/Consumer Rights/Faulty Goods and Services/Insurer refused my burst pipe claim in winter: who helps",
   "Areas/Work and Employment/Your Rights at Work/Flexible working request refused over the school holidays: who helps",
+  "Areas/Family and Relationships/Children/Do you need a solicitor for child maintenance? Free help and when to pay for advice",
+  "Areas/Family and Relationships/Children/How to apply for sole custody in the UK",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

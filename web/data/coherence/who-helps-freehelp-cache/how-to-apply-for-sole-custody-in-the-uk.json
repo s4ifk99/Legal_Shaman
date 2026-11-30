@@ -1,0 +1,120 @@
+{
+  "queryKeys": [
+    "How to apply for sole custody in the UK",
+    "How to apply for sole custody in the UK",
+    "I want to apply for sole custody in England and Wales. I need a child arrangements order about who my child lives with, and advice about child contact. I need to know about a MIAM, form C100, the court fee and Cafcass in the family court. Who helps.",
+    "I want to apply for sole custody in England and Wales. I need a child arrangements order about who my child lives with, and advice about child contact. I need to know about a MIAM, form C100, the court fee and Cafcass in the family court. Who helps."
+  ],
+  "title": "How to apply for sole custody in the UK",
+  "wikiId": "Areas/Family and Relationships/Children/How to apply for sole custody in the UK",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Family%20and%20Relationships/Children/How%20to%20apply%20for%20sole%20custody%20in%20the%20UK",
+  "freeHelp": [
+    {
+      "id": "fs-cla",
+      "title": "Civil Legal Advice (legal aid gateway)",
+      "type": "Free advice · charity",
+      "blurb": "Check legal aid eligibility and speak to an adviser for housing, debt, family and other civil matters.",
+      "phone": "0345 345 4345",
+      "url": "https://www.gov.uk/civil-legal-advice",
+      "score": 100,
+      "topicKeys": [
+        "area-debt-bailiffs-finance",
+        "area-family-children-divorce",
+        "area-housing-landlord-tenant",
+        "area-immigration-visas"
+      ]
+    },
+    {
+      "id": "signpost-childlawadvice-org-uk-coram-children-s-legal-centre-s-c",
+      "title": "Coram Children's Legal Centre's Child Law Advice Service",
+      "type": "Law centre",
+      "blurb": "provides advice on parental disputes about child arrangements, child protection and attending court.",
+      "phone": "020 7520 0300",
+      "url": "https://www.childlawadvice.org.uk/",
+      "score": 40,
+      "topicKeys": [
+        "area-family-children-divorce",
+        "area-immigration-visas"
+      ]
+    },
+    {
+      "id": "signpost-fnf-org-uk-families-need-fathers",
+      "title": "Families Need Fathers",
+      "type": "Free advice · charity",
+      "blurb": "Info advice and support to both parents to help them maintain their relationship with their children",
+      "phone": "0300 0300 363",
+      "url": "https://fnf.org.uk/",
+      "score": 37,
+      "topicKeys": [
+        "area-family-children-divorce"
+      ]
+    },
+    {
+      "id": "signpost-grandparentslegalcentre-com-grandparents-legal-centre",
+      "title": "Grandparents Legal Centre",
+      "type": "Law centre",
+      "blurb": "specialists in advising about the steps grandparents need to take to try and resolve certain difficult issues",
+      "phone": "0843 289 7130",
+      "url": "https://www.grandparentslegalcentre.com/",
+      "score": 30,
+      "topicKeys": [
+        "area-family-children-divorce"
+      ]
+    },
+    {
+      "id": "exa-advicefinder-turn2us-org-uk-turn2us-advice-finder-ipsea-inde",
+      "title": "Turn2Us - Advice Finder - IPSEA - Independent Parental Special Education Advice -",
+      "type": "Free advice · charity",
+      "blurb": "IPSEA offers free, independent, legally based information and advice for parents and carers of children with SEN and disabilities in England and Wales. Key contact: IPSEA Advice Line (phone and online guidance) for issues like LA duties to assess/provide, exclusions, and discrimination.  \n- Phone: 0300 222 5899  \n- Website: ipsea.org.uk/contact (book an appointment; up to 30 minutes per session)  ",
+      "phone": "0300 222 5899",
+      "url": "https://advicefinder.turn2us.org.uk/Home/Details/3665",
+      "score": 28,
+      "topicKeys": [
+        "area-education-students"
+      ]
+    },
+    {
+      "id": "fs-frg",
+      "title": "Family Rights Group",
+      "type": "Free advice · charity",
+      "blurb": "Advice for parents and kinship carers involved with children's services.",
+      "phone": "0808 801 0366",
+      "url": "https://frg.org.uk/",
+      "score": 27,
+      "topicKeys": [
+        "area-family-children-divorce"
+      ]
+    },
+    {
+      "id": "signpost-resolution-org-uk-resolution",
+      "title": "Resolution",
+      "type": "Free advice · charity",
+      "blurb": "Resolution is a community of family justice professionals who work with families and individuals to resolve issues in a constructive way",
+      "phone": "020 3841 0300",
+      "url": "https://resolution.org.uk/",
+      "score": 24,
+      "topicKeys": [
+        "area-family-children-divorce"
+      ]
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 25,
+      "topicKeys": [
+        "area-consumer-goods-traders",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant",
+        "area-employment-workplace",
+        "area-motoring-parking-rta",
+        "area-insurance-financial-ombudsman"
+      ]
+    }
+  ],
+  "publishedAt": "2026-11-30T17:06:38.808Z",
+  "stage": "published"
+}

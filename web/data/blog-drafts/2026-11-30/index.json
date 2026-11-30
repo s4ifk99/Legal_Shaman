@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-30",
+  "status": "Ready for review",
+  "source": "Two approved titles on 30 Nov 2026: a child maintenance solicitor decision guide, and a sole custody how to guide for England and Wales only.",
+  "note": "Approve or Kill on /dev/blog-review. Free doors from match_free_help after blog:match-free --seed. Do not publish until Approved.",
+  "drafts": [
+    {
+      "file": "01-do-you-need-a-solicitor-for-child-maintenance.md",
+      "title": "Do you need a solicitor for child maintenance? Free help and when to pay for advice",
+      "demandRef": "child-maintenance-solicitors-legal-advice",
+      "matter": "family",
+      "why": "Approved title. Sibling to Paying child maintenance and to the existing child maintenance solicitors who helps page, not a rewrite of either.",
+      "matchFile": "matches/01-do-you-need-a-solicitor-for-child-maintenance.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-how-to-apply-for-sole-custody-in-the-uk.md",
+      "title": "How to apply for sole custody in the UK",
+      "demandRef": "how-to-apply-for-sole-custody-uk",
+      "matter": "family",
+      "why": "Approved title, England and Wales only. Sibling to the sole custody who helps page and the child arrangements order how to guide, not a rewrite.",
+      "matchFile": "matches/02-how-to-apply-for-sole-custody-in-the-uk.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}
