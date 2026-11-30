@@ -8,6 +8,7 @@ import {
   isAdminMisconfiguredProduction,
 } from "@/lib/admin/auth";
 import { isMaintenanceMode, MAINTENANCE_MESSAGE } from "@/lib/maintenance";
+import { resolveWikiSlugRedirect } from "@/lib/wiki/slug-redirects";
 
 function isMaintenanceExempt(pathname: string): boolean {
   return (
@@ -82,15 +83,19 @@ function publicOrigin(request: NextRequest): string {
   return request.nextUrl.origin;
 }
 
-/** Legacy wiki links used encodeURIComponent(fullId), so slashes became %2F. */
-function redirectEncodedWikiSlash(request: NextRequest): NextResponse | null {
+/**
+ * Legacy wiki links used encodeURIComponent(fullId), so slashes became %2F.
+ * Also 308 renamed slugs (literal "u2019" in the id) to the clean slug,
+ * including when the old form is still %2F encoded, in one hop.
+ */
+function redirectWikiPath(request: NextRequest): NextResponse | null {
   const marker = "/ask-the-shaman/wiki/";
   const raw = request.url;
   const at = raw.indexOf(marker);
   if (at < 0) return null;
 
   const rest = raw.slice(at + marker.length).split(/[?#]/)[0] ?? "";
-  if (!/%2[fF]/.test(rest)) return null;
+  if (!rest) return null;
 
   let id = "";
   try {
@@ -98,15 +103,22 @@ function redirectEncodedWikiSlash(request: NextRequest): NextResponse | null {
   } catch {
     return null;
   }
-  if (!id.includes("/")) return null;
+
+  const mapped = resolveWikiSlugRedirect(id);
+  const hadEncodedSlash = /%2[fF]/.test(rest);
+  if (!mapped && !hadEncodedSlash) return null;
+  const destId = mapped ?? id;
+  if (!mapped && !destId.includes("/")) return null;
 
   const destPath =
     marker +
-    id
+    destId
       .split("/")
       .filter(Boolean)
       .map((segment) => encodeURIComponent(segment))
       .join("/");
+
+  if (request.nextUrl.pathname === destPath) return null;
 
   const dest = new URL(destPath, publicOrigin(request));
   dest.search = request.nextUrl.search;
@@ -124,7 +136,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/", publicOrigin(request)));
   }
 
-  const wikiSlashRedirect = redirectEncodedWikiSlash(request);
+  const wikiSlashRedirect = redirectWikiPath(request);
   if (wikiSlashRedirect) return wikiSlashRedirect;
 
   if (pathname === "/embed/signpost") {

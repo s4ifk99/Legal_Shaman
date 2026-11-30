@@ -8,6 +8,7 @@ import { getWikiHub, listGuideHubIds } from "@/lib/wiki/hubs";
 import { latestGuideChange, listGuidesNewestFirst } from "@/lib/wiki/published";
 import { wikiPagePublicPath } from "@/lib/wiki/public-url";
 import { getWikiPageById } from "@/lib/wiki/search";
+import { resolveWikiSlugRedirect } from "@/lib/wiki/slug-redirects";
 
 export const SITE = "https://www.legalshaman.com";
 
@@ -121,7 +122,8 @@ function legacyEntries(): SitemapEntry[] {
     legacyCache = urls.filter((url) => {
       if (!url.startsWith(marker) || !/%2F/i.test(url)) return false;
       try {
-        return Boolean(getWikiPageById(decodeURIComponent(url.slice(marker.length))));
+        const id = decodeURIComponent(url.slice(marker.length));
+        return Boolean(getWikiPageById(id) || resolveWikiSlugRedirect(id));
       } catch {
         return false;
       }

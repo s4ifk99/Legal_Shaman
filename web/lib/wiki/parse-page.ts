@@ -97,6 +97,16 @@ function sectionLinks(sections: Map<string, string>, name: SectionName): string[
   return [];
 }
 
+
+function sectionByHeading(sections: Map<string, string>, heading: string): string {
+  for (const [key, body] of sections) {
+    if (key.trim().toLowerCase() === heading.toLowerCase()) {
+      return body.replace(/\n+/g, " ").trim();
+    }
+  }
+  return "";
+}
+
 export function parseWikiPage(
   absolutePath: string,
   wikiPagesDir: string,
@@ -113,12 +123,15 @@ export function parseWikiPage(
   const title = extractTitle(content, fileName);
   const id = relativePath.replace(/\.md$/i, "");
 
+  const metaDescription = sectionByHeading(sections, "Meta description");
+
   return {
     id,
     title,
     filePath: absolutePath,
     relativePath,
     category,
+    ...(metaDescription ? { metaDescription } : {}),
     summary: sectionText(sections, "Summary"),
     keyInformation: sectionBullets(sections, "Key Information"),
     practicalGuidance: sectionBullets(sections, "Practical Guidance"),

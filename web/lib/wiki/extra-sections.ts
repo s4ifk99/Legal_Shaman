@@ -19,6 +19,24 @@ export const WIKI_EXTRA_HEADINGS = {
   disclaimer: "Disclaimer",
 } as const;
 
+/**
+ * Optional H2s rendered between Key information and Practical guidance,
+ * in the order they appear in the markdown. "Meta description" is never rendered.
+ */
+export const WIKI_MID_HEADINGS = [
+  WIKI_EXTRA_HEADINGS.law,
+  WIKI_EXTRA_HEADINGS.howWeHelp,
+  "Shared driveway rules",
+  "Who pays for repairs",
+  "Comprehensive versus third party, fire and theft",
+  "FAQ",
+] as const;
+
+export type WikiMidSection = {
+  title: string;
+  section: WikiExtraSection;
+};
+
 function sectionBody(content: string, heading: string): string | null {
   const chunks = content.split(/^##\s+/m);
   for (const part of chunks.slice(1)) {
@@ -57,3 +75,24 @@ export function extractWikiExtraSections(content: string | undefined | null): Wi
     disclaimer: disclaimer ? disclaimer.replace(/\s+/g, " ").trim() : null,
   };
 }
+
+function headingIndex(content: string, heading: string): number {
+  const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`^##\\s+${escaped}\\s*$`, "im");
+  const m = content.match(re);
+  return m?.index ?? -1;
+}
+
+export function extractWikiMidSections(content: string | undefined | null): WikiMidSection[] {
+  const md = content ?? "";
+  const rows: Array<WikiMidSection & { index: number }> = [];
+  for (const title of WIKI_MID_HEADINGS) {
+    const section = toSection(sectionBody(md, title));
+    if (!section) continue;
+    const index = headingIndex(md, title);
+    rows.push({ title, section, index: index < 0 ? 9999 : index });
+  }
+  rows.sort((a, b) => a.index - b.index);
+  return rows.map(({ title, section }) => ({ title, section }));
+}
+

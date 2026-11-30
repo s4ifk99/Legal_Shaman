@@ -9,7 +9,9 @@ import { getWikiPageById, listSiblingWikiPages, resolveWikiConcept } from "@/lib
 import { renderWikiInline } from "@/lib/wiki/render-inline";
 import { wikiPagePublicPath } from "@/lib/wiki/public-url";
 import { stripRawSourcePath } from "@/lib/wiki/source-line";
-import { extractWikiExtraSections, WIKI_EXTRA_HEADINGS, type WikiExtraSection } from "@/lib/wiki/extra-sections";
+import { extractWikiExtraSections, extractWikiMidSections, WIKI_EXTRA_HEADINGS, type WikiExtraSection } from "@/lib/wiki/extra-sections";
+import { wikiMetaDescription } from "@/lib/wiki/meta-description";
+import { resolveWikiSlugRedirect } from "@/lib/wiki/slug-redirects";
 import { getWikiHub, wikiBreadcrumbs, WIKI_HUB_ROOT } from "@/lib/wiki/hubs";
 import { WikiBreadcrumbs } from "@/components/wiki/wiki-breadcrumbs";
 import { WikiHubView } from "@/components/wiki/wiki-hub-view";
@@ -59,8 +61,11 @@ function redirectEncodedSlashForm(slug: string[] | undefined, id: string, exists
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const id = wikiIdFromSlugParam(slug);
-  if (!id) permanentRedirect(wikiPagePublicPath(WIKI_HUB_ROOT));
+  const rawId = wikiIdFromSlugParam(slug);
+  if (!rawId) permanentRedirect(wikiPagePublicPath(WIKI_HUB_ROOT));
+  const remapped = resolveWikiSlugRedirect(rawId);
+  if (remapped && remapped !== rawId) permanentRedirect(wikiPagePublicPath(remapped));
+  const id = rawId;
   const page = id ? getWikiPageById(id) : null;
   const hub = !page && id ? getWikiHub(id) : null;
   redirectEncodedSlashForm(slug, id, Boolean(page || hub));
@@ -78,9 +83,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
   return {
     title: page?.title ?? "Wiki article",
-    description: page?.summary
-      ? page.summary.replace(/\*\*/g, "").replace(/\s+/g, " ").trim()
-      : undefined,
+    description: wikiMetaDescription(page),
     alternates: canonical ? { canonical } : undefined,
     robots: page ? { index: true, follow: true } : { index: false, follow: false },
   };
@@ -88,8 +91,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function WikiArticlePage({ params }: PageProps) {
   const { slug } = await params;
-  const id = wikiIdFromSlugParam(slug);
-  if (!id) permanentRedirect(wikiPagePublicPath(WIKI_HUB_ROOT));
+  const rawId = wikiIdFromSlugParam(slug);
+  if (!rawId) permanentRedirect(wikiPagePublicPath(WIKI_HUB_ROOT));
+  const remapped = resolveWikiSlugRedirect(rawId);
+  if (remapped && remapped !== rawId) permanentRedirect(wikiPagePublicPath(remapped));
+  const id = rawId;
   const page = id ? getWikiPageById(id) : null;
   const hub = !page && id ? getWikiHub(id) : null;
   redirectEncodedSlashForm(slug, id, Boolean(page || hub));
@@ -105,6 +111,7 @@ export default async function WikiArticlePage({ params }: PageProps) {
   );
   const siblings = listSiblingWikiPages(page.id, 8).filter((item) => !linkedIds.has(item.id)).slice(0, 5);
   const extra = extractWikiExtraSections(page.content);
+  const mid = extractWikiMidSections(page.content);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -152,8 +159,9 @@ export default async function WikiArticlePage({ params }: PageProps) {
             </section>
           ) : null}
 
-          <ExtraSection title={WIKI_EXTRA_HEADINGS.law} section={extra.law} />
-          <ExtraSection title={WIKI_EXTRA_HEADINGS.howWeHelp} section={extra.howWeHelp} />
+          {mid.map(({ title, section }) => (
+            <ExtraSection key={title} title={title} section={section} />
+          ))}
 
           {page.practicalGuidance.length ? (
             <section>

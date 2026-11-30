@@ -11,6 +11,8 @@ export type WikiPageIndex = {
   filePath: string;
   relativePath: string;
   category: string;
+  /** Optional short search result description. Not the full summary. */
+  metaDescription?: string;
   summary: string;
   keyInformation: string[];
   practicalGuidance: string[];
