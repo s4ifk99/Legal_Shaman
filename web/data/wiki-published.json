@@ -1,17 +1,17 @@
 {
-  "Areas/Consumer Rights/Faulty Goods and Services/Courier left my parcel outside and it went missing — can I use Section 75": {
+  "Areas/Consumer Rights/Faulty Goods and Services/Courier left my parcel outside and it went missing \u2014 can I use Section 75": {
     "publishedAt": "2026-09-21T11:22:42+01:00",
     "updatedAt": "2026-09-21T11:22:42+01:00"
   },
-  "Areas/Consumer Rights/Faulty Goods and Services/A company called my private number with my name and job title — what can I do": {
+  "Areas/Consumer Rights/Faulty Goods and Services/A company called my private number with my name and job title \u2014 what can I do": {
     "publishedAt": "2026-09-21T13:17:45+01:00",
     "updatedAt": "2026-09-21T13:17:45+01:00"
   },
-  "Areas/Home and Housing/Buying and Selling/Ground rent reviewed every 10 years by RPI — what should a buyer check": {
+  "Areas/Home and Housing/Buying and Selling/Ground rent reviewed every 10 years by RPI \u2014 what should a buyer check": {
     "publishedAt": "2026-09-21T11:22:42+01:00",
     "updatedAt": "2026-09-21T11:22:42+01:00"
   },
-  "Areas/Money, Benefits and Debt/Debt Solutions/Family spent on my credit card and won’t repay: who helps": {
+  "Areas/Money, Benefits and Debt/Debt Solutions/Family spent on my credit card and won\u2019t repay: who helps": {
     "publishedAt": "2026-09-21T13:46:04+01:00",
     "updatedAt": "2026-09-21T13:46:04+01:00"
   },
@@ -335,7 +335,7 @@
     "publishedAt": "2026-11-05T17:45:20Z",
     "updatedAt": "2026-11-05T17:45:20Z"
   },
-  "Areas/Money, Benefits and Debt/Debt Solutions/Debt collector text about an ex partner’s contract: who helps": {
+  "Areas/Money, Benefits and Debt/Debt Solutions/Debt collector text about an ex partner\u2019s contract: who helps": {
     "publishedAt": "2026-11-05T17:45:20Z",
     "updatedAt": "2026-11-05T17:45:20Z"
   },
@@ -423,10 +423,6 @@
     "publishedAt": "2026-11-23T18:32:27Z",
     "updatedAt": "2026-11-23T18:32:27Z"
   },
-  "Areas/Consumer Rights/Faulty Goods and Services/Does car insurance cover a stolen car? Who helps if the insurer refuses": {
-    "publishedAt": "2026-11-23T18:32:27Z",
-    "updatedAt": "2026-11-23T18:32:27Z"
-  },
   "Areas/Work and Employment/Your Rights at Work/Maternity discrimination solicitors and free legal advice: who helps": {
     "publishedAt": "2026-11-23T18:32:27Z",
     "updatedAt": "2026-11-23T18:32:27Z"
@@ -511,12 +507,16 @@
     "publishedAt": "2026-11-28T17:32:21.563Z",
     "updatedAt": "2026-11-28T17:32:21.563Z"
   },
-  "Areas/Family and Relationships/Children/Do you need a solicitor for child maintenance? Free help and when to pay for advice": {
-    "publishedAt": "2026-11-30T17:06:33.110Z",
-    "updatedAt": "2026-11-30T17:06:33.110Z"
-  },
   "Areas/Family and Relationships/Children/How to apply for sole custody in the UK": {
     "publishedAt": "2026-11-30T17:06:38.694Z",
     "updatedAt": "2026-11-30T17:06:38.694Z"
+  },
+  "Areas/Family and Relationships/Children/Do you need a solicitor for child maintenance Free help and when to pay for advice": {
+    "publishedAt": "2026-11-30T17:06:33.110Z",
+    "updatedAt": "2026-11-30T17:28:20.393Z"
+  },
+  "Areas/Consumer Rights/Faulty Goods and Services/Does car insurance cover a stolen car Who helps if the insurer refuses": {
+    "publishedAt": "2026-11-23T18:32:27Z",
+    "updatedAt": "2026-11-30T17:28:20.393Z"
   }
 }

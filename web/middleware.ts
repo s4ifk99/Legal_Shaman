@@ -122,6 +122,26 @@ function redirectWikiPath(request: NextRequest): NextResponse | null {
 
   const dest = new URL(destPath, publicOrigin(request));
   dest.search = request.nextUrl.search;
+  // If a "?" in an old slug was treated as the query string (Search Console
+  // does this), drop that leftover instead of forwarding it as a query.
+  if (request.nextUrl.search) {
+    const leftover = request.nextUrl.search.replace(/^\?/, "");
+    let leftoverDecoded = leftover;
+    try {
+      leftoverDecoded = decodeURIComponent(leftover.replace(/\+/g, " "));
+    } catch {
+      leftoverDecoded = leftover.replace(/\+/g, " ");
+    }
+    const trimmed = leftoverDecoded.replace(/^\s+/, "").replace(/=$/, "").trim();
+    const candidates = [
+      `${id}?${leftoverDecoded}`,
+      `${id}?${trimmed}`,
+      `${id}? ${trimmed}`,
+    ];
+    if (candidates.some((candidate) => resolveWikiSlugRedirect(candidate))) {
+      dest.search = "";
+    }
+  }
   return NextResponse.redirect(dest, 308);
 }
 

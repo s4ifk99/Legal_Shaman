@@ -110,7 +110,7 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Consumer Rights/Faulty Goods and Services/Subscription charged after I cancelled: who helps",
   "Areas/Work and Employment/Your Rights at Work/Zero hours shifts cancelled last minute with no pay: who helps",
   "Areas/Family and Relationships/Children/Applying for sole custody in the UK: who helps",
-  "Areas/Consumer Rights/Faulty Goods and Services/Does car insurance cover a stolen car? Who helps if the insurer refuses",
+  "Areas/Consumer Rights/Faulty Goods and Services/Does car insurance cover a stolen car Who helps if the insurer refuses",
   "Areas/Work and Employment/Your Rights at Work/Maternity discrimination solicitors and free legal advice: who helps",
   "Areas/Driving and Parking/Parking and PCNs/Parking charge when the pay machine was broken: who helps",
   "Areas/Work and Employment/Your Rights at Work/Employer withheld my final pay after I resigned: who helps",
@@ -132,7 +132,7 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Work and Employment/Redundancy and Dismissal/Employer has not paid my statutory redundancy pay: who helps",
   "Areas/Consumer Rights/Faulty Goods and Services/Insurer refused my burst pipe claim in winter: who helps",
   "Areas/Work and Employment/Your Rights at Work/Flexible working request refused over the school holidays: who helps",
-  "Areas/Family and Relationships/Children/Do you need a solicitor for child maintenance? Free help and when to pay for advice",
+  "Areas/Family and Relationships/Children/Do you need a solicitor for child maintenance Free help and when to pay for advice",
   "Areas/Family and Relationships/Children/How to apply for sole custody in the UK",
 ] as const;
 
