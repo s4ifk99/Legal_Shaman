@@ -7,6 +7,7 @@ import { useBookmarks } from "@/components/bookmarks/bookmarks-provider";
 import { ThirdEyeInput } from "@/components/v3/third-eye-input";
 import { ActionPlanView } from "@/components/v3/action-plan-view";
 import { RothkoField } from "@/components/v3/rothko-field";
+import { CaseFactsPanel } from "@/components/v3/case-facts-panel";
 import {
   advanceFlow,
   applyDocumentBrief,
@@ -18,6 +19,12 @@ import {
   type FlowMessage,
   type FlowState,
 } from "@/lib/cases/flow";
+import {
+  advocateModeEnabled,
+  createAdvocateWelcome,
+  advanceAdvocateFlow,
+  extractFactsFromState,
+} from "@/lib/cases/advocate-flow";
 import type { CaseRecord } from "@/lib/cases/types";
 import type { DocumentBrief } from "@/lib/cases/document-brief";
 import { freeServicesForKind } from "@/lib/cases/free-services";
@@ -310,7 +317,8 @@ async function enrichPlanServices(state: FlowState): Promise<FlowState> {
 export function ThirdEyeShell() {
   const router = useRouter();
   const { user, loading, openAuth } = useBookmarks();
-  const [flow, setFlow] = useState<FlowState>(() => createInitialFlow(true));
+  const advocateMode = advocateModeEnabled();
+  const [flow, setFlow] = useState<FlowState>(() => createInitialFlow(true, advocateMode));
   const [caseId, setCaseId] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [uploadNote, setUploadNote] = useState<string | null>(null);
@@ -364,12 +372,12 @@ export function ThirdEyeShell() {
         caseIdRef.current = resumed.caseId;
       }
     } else {
-      const fresh = createInitialFlow(true);
+      const fresh = createInitialFlow(true, advocateMode);
       setFlow(fresh);
       flowRef.current = fresh;
     }
     setHydrated(true);
-  }, []);
+  }, [advocateMode]);
 
   // After login: keep chat, sync to server, honour “open results” intent.
   useEffect(() => {
@@ -506,7 +514,7 @@ export function ThirdEyeShell() {
     } catch {
       /* ignore */
     }
-    const fresh = createInitialFlow(true);
+    const fresh = createInitialFlow(true, advocateMode);
     flowRef.current = fresh;
     lastTrackedPhase.current = null;
     caseIdRef.current = null;
@@ -517,7 +525,7 @@ export function ThirdEyeShell() {
     setTyping(false);
     setResearching(false);
     setRothkoPulse((n) => n + 1);
-  }, []);
+  }, [advocateMode]);
 
   const canRestart =
     flow.messages.some((m) => m.role === "you") ||
@@ -544,9 +552,16 @@ export function ThirdEyeShell() {
         dispute_kind: flowRef.current.disputeKind || flowRef.current.answers.disputeKind || null,
         message_len: trimmed.length,
         signed_in: signedIn,
+        advocate_mode: advocateMode,
       });
-      const result = advanceFlow(flowRef.current, trimmed);
+      
+      // Use advocate flow when enabled, otherwise legacy flow
+      const resultPromise = advocateMode
+        ? advanceAdvocateFlow(flowRef.current, trimmed)
+        : Promise.resolve(advanceFlow(flowRef.current, trimmed));
+      
       void (async () => {
+        const result = await resultPromise;
         try {
           let revealed = await revealBurst(result.state, result.shamanBurst);
           let id = caseIdRef.current;
@@ -604,7 +619,7 @@ export function ThirdEyeShell() {
         }
       })();
     },
-    [signedIn, runExplain, revealBurst],
+    [signedIn, runExplain, revealBurst, advocateMode],
   );
 
   // A reload during research restores `await_explain`, but only onSubmit starts runExplain.
@@ -827,6 +842,9 @@ export function ThirdEyeShell() {
                   </div>
                 </div>
               ) : null}
+              {advocateMode && flow.answers.caseFacts ? (
+                <CaseFactsPanel facts={extractFactsFromState(flow)} />
+              ) : null}
               {flow.actionPlan ? (
                 <div className="rounded-2xl border border-white/35 bg-background/70 p-2 shadow-sm backdrop-blur-sm">
                   <ActionPlanView
@@ -902,6 +920,7 @@ export function ThirdEyeShell() {
               onSubmit={onSubmit}
               onUpload={(f) => onUpload(f)}
               allowUpload
+              useAdvocateMode={advocateMode}
               placeholder={shamanPromptForPhase(flow)}
             />
             {status ? (
