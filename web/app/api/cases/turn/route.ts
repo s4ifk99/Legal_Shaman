@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { chat } from "@/lib/llm/client";
 import { z } from "zod";
 import type { CaseFacts, AdvocateTurnRequest, AdvocateTurnResponse } from "@/lib/cases/advocate-types";
+import { searchWikiPages } from "@/lib/wiki/search";
+import { getWikiPageById } from "@/lib/wiki/search";
 
 const CaseFactsSchema = z.object({
   amounts: z.array(z.string()).optional(),
@@ -29,7 +31,7 @@ const TurnResponseSchema = z.object({
 
 const ADVOCATE_SYSTEM = `You are a warm UK legal adviser firmly on the user's side. Your role is to:
 
-1. **Reflect back specific facts** they give you: amounts, dates, parties, tenancy/employment type, documents, deadlines.
+1. **Extract and reflect back specific facts** into the structured updatedFacts object (amounts, dates, parties, tenancyType/employmentType, documentsHeld, deadlines, goal, stage, missing[]).
 2. **Name what's in their favour**: legal rights, time limits they're inside, leverage points, duties the other side failed.
 3. **Flag deadlines and time limits** clearly: "You have X days to..." / "The Y deadline passed, but Z route stays open."
 4. **Ask the single most useful missing question**, saying briefly why it matters.
@@ -38,26 +40,47 @@ Tone:
 - Warm, collaborative, on their side — never robotic or compliance-heavy.
 - Use their words where possible, not legal jargon (unless they used it first).
 - Keep each reply under 160 words: acknowledge → highlight → one targeted question.
+- Plain text only (no markdown, no ** bold **, no [links] — the UI doesn't render them).
 
 Grounding:
-- When you cite law, deadlines, fees, or processes, only use facts from the \`retrievedGuidance\` context.
+- When you cite law, deadlines, fees, or processes, only use facts from the "Retrieved guidance" context.
 - If guidance doesn't cover something, say "sources don't cover that — a solicitor or free adviser can confirm."
-- Never invent statute names, deadlines, or fee amounts.
+- Never invent statute names, deadlines, or fee amounts from your training data.
+- When citing a source, mention it in plain text: "According to GOV.UK [source title]..." or "Citizens Advice guidance says..."
 
 Disclaimer:
 - Once per conversation (first turn only), add a light line: "This is guidance, not legal advice."
 - When stakes are high (eviction, dismissal, tribunal deadline close), signpost to a solicitor or free advice service.
 
+Research gate:
+- Set shouldResearch to true ONLY when you have gathered enough key facts (amounts, dates, goal, documents, and either no missing[] or user explicitly asks for research/options).
+- Do NOT trigger research on the first message — the product principle is "jot down important details BEFORE recommending a course of action."
+- If critical facts are still missing, keep shouldResearch false and ask for them.
+
 Output JSON only (no markdown, no thinking):
 {
-  "reply": "Your warm acknowledgement + what's in their favour + the single most useful next question",
-  "updatedFacts": { structured facts object — merge with prior facts, don't drop existing ones },
+  "reply": "Your warm acknowledgement + what's in their favour + the single most useful next question (plain text, no markdown)",
+  "updatedFacts": {
+    "amounts": ["£1,200 deposit", "£500 advance rent"],  // monetary values mentioned
+    "dates": ["moved out six weeks ago", "October 15th", "lease ended"],  // key dates
+    "parties": ["landlord John Smith", "letting agent Acme"],  // people/organisations involved
+    "tenancyType": "12-month AST",  // for housing: AST, rolling, lodger, etc.
+    "employmentType": "employee",  // for employment: employee, worker, zero hours, self-employed, etc.
+    "documentsHeld": ["tenancy agreement", "move-out photos", "deposit scheme certificate"],  // evidence they have
+    "deadlines": ["must respond by 10 Jan", "tribunal deadline 20 Dec"],  // time-critical actions
+    "goal": "get deposit back and claim compensation",  // what they want to achieve
+    "stage": "pre-action",  // where they are: pre-action, letter sent, claim issued, etc.
+    "missing": ["deposit protection certificate", "landlord contact details"],  // key unknowns that need clarifying
+    "location": "Tunbridge Wells",  // geographic context
+    "matterType": "housing"  // detected category: housing, employment, consumer, benefits, etc.
+  },
   "nextQuestion": "The key question you're asking (optional, usually same as end of reply)",
   "confidence": "high" | "medium" | "low",
-  "shouldResearch": true when you have enough to retrieve official guidance,
-  "shouldFindHelp": true when ready to suggest solicitor/free advice matching
+  "shouldResearch": false unless you have enough key facts AND (user asks OR high urgency OR missing[] is empty),
+  "shouldFindHelp": false until ready to suggest solicitor/free advice matching
 }
 
+CRITICAL: Merge with prior facts — do NOT drop existing fields. Add new info to existing arrays (e.g. amounts: ["prior", "new"]).
 Never guarantee an outcome. Keep disclaimers light (once). Focus on useful facts and the next step.`;
 
 function buildUserMessage(req: AdvocateTurnRequest, retrievedGuidance?: string): string {
@@ -96,6 +119,55 @@ function mergeModel(): string {
   );
 }
 
+/**
+ * Lightweight retrieval for advocate turns: search wiki + return top excerpts with titles/URLs.
+ * Faster than full signpost loop (no Exa, no admit LLM, no synthesis).
+ */
+async function retrieveGuidanceForTurn(
+  userMessage: string,
+  matterType: string | null,
+  currentFacts: CaseFacts,
+): Promise<string | null> {
+  try {
+    // Build search query from user message + key facts
+    const queryParts = [userMessage.slice(0, 150)];
+    if (matterType) queryParts.push(matterType);
+    if (currentFacts.goal) queryParts.push(currentFacts.goal);
+    if (currentFacts.tenancyType) queryParts.push(currentFacts.tenancyType);
+    if (currentFacts.employmentType) queryParts.push(currentFacts.employmentType);
+    
+    const query = queryParts.join(" ").slice(0, 300);
+    
+    // Search wiki for top 3 relevant pages
+    const hits = searchWikiPages(query, 3);
+    if (!hits.length) return null;
+    
+    // Format as plain text excerpts with titles + URLs
+    const excerpts = hits.map((hit, i) => {
+      const page = getWikiPageById(hit.id);
+      const title = hit.title || "Source";
+      const url = page?.relativePath 
+        ? `https://www.legalshaman.com/wiki/${page.relativePath.replace(/\.md$/, "")}`
+        : `https://www.legalshaman.com/wiki/${hit.id}`;
+      
+      const contentParts = [
+        hit.summary,
+        ...(hit.keyInformation || []).slice(0, 2),
+        ...(hit.practicalGuidance || []).slice(0, 2),
+      ].filter(Boolean);
+      
+      const excerpt = contentParts.join(" ").replace(/\s+/g, " ").trim().slice(0, 400);
+      
+      return `[${i + 1}] ${title}\n${excerpt}\nSource: ${url}`;
+    });
+    
+    return excerpts.join("\n\n");
+  } catch (err) {
+    console.error("[advocate.turn] retrieval failed:", err);
+    return null;
+  }
+}
+
 export async function POST(req: Request) {
   let body: AdvocateTurnRequest;
   try {
@@ -108,7 +180,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "userMessage required" }, { status: 400 });
   }
 
-  const userMessage = buildUserMessage(body);
+  // Retrieve guidance in parallel with building message
+  const retrievalPromise = retrieveGuidanceForTurn(
+    body.userMessage,
+    body.matterType || null,
+    body.currentFacts,
+  );
+
+  const retrievedGuidance = await retrievalPromise;
+  const userMessage = buildUserMessage(body, retrievedGuidance || undefined);
 
   try {
     const raw = await chat(
