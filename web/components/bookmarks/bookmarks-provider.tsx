@@ -198,8 +198,8 @@ export function BookmarksProvider({ children }: { children: ReactNode }) {
   const handleAuthSuccess = useCallback(
     async (nextUser: PublicUser) => {
       setUser(nextUser);
-      pendingCancelRef.current = null;
       setAuthOpen(false);
+      pendingCancelRef.current = null;
       if (pendingBookmark) {
         await addBookmark(pendingBookmark);
         setPendingBookmark(null);
