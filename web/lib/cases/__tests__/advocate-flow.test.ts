@@ -1,11 +1,15 @@
 /**
  * Tests for advocate mode conversation flow and fact extraction
+ * Run with: npm test or tsx --test lib/cases/__tests__/advocate-flow.test.ts
  */
 
-import { describe, test, expect } from "@jest/globals";
 import type { CaseFacts } from "../advocate-types";
 import { extractFactsFromState } from "../advocate-flow";
 import type { FlowState } from "../flow";
+
+// Node.js built-in test runner (no @jest/globals needed)
+import { describe, test } from "node:test";
+import assert from "node:assert";
 
 describe("advocate-flow", () => {
   describe("extractFactsFromState", () => {
@@ -29,7 +33,7 @@ describe("advocate-flow", () => {
       };
 
       const facts = extractFactsFromState(state);
-      expect(facts.matterType).toBe("housing");
+      assert.strictEqual(facts.matterType, "housing");
     });
 
     test("extracts location from solicitorLocation", () => {
@@ -54,7 +58,7 @@ describe("advocate-flow", () => {
       };
 
       const facts = extractFactsFromState(state);
-      expect(facts.location).toBe("Tunbridge Wells");
+      assert.strictEqual(facts.location, "Tunbridge Wells");
     });
 
     test("preserves existing caseFacts", () => {
@@ -86,10 +90,10 @@ describe("advocate-flow", () => {
       };
 
       const facts = extractFactsFromState(state);
-      expect(facts.amounts).toEqual(["£1,200 deposit"]);
-      expect(facts.dates).toEqual(["moved out six weeks ago"]);
-      expect(facts.documentsHeld).toEqual(["tenancy agreement"]);
-      expect(facts.missing).toEqual(["deposit protection certificate"]);
+      assert.deepStrictEqual(facts.amounts, ["£1,200 deposit"]);
+      assert.deepStrictEqual(facts.dates, ["moved out six weeks ago"]);
+      assert.deepStrictEqual(facts.documentsHeld, ["tenancy agreement"]);
+      assert.deepStrictEqual(facts.missing, ["deposit protection certificate"]);
     });
 
     test("extracts goal from story when present", () => {
@@ -114,7 +118,7 @@ describe("advocate-flow", () => {
       };
 
       const facts = extractFactsFromState(state);
-      expect(facts.goal).toContain("get it back");
+      assert.ok(facts.goal?.includes("get it back"));
     });
   });
 
@@ -131,10 +135,10 @@ describe("advocate-flow", () => {
         location: "Tunbridge Wells",
       };
 
-      expect(updated.amounts).toEqual(["£1,200"]);
-      expect(updated.matterType).toBe("housing");
-      expect(updated.dates).toEqual(["moved out 6 weeks ago"]);
-      expect(updated.location).toBe("Tunbridge Wells");
+      assert.deepStrictEqual(updated.amounts, ["£1,200"]);
+      assert.strictEqual(updated.matterType, "housing");
+      assert.deepStrictEqual(updated.dates, ["moved out 6 weeks ago"]);
+      assert.strictEqual(updated.location, "Tunbridge Wells");
     });
 
     test("new facts override existing ones", () => {
@@ -149,8 +153,8 @@ describe("advocate-flow", () => {
         amounts: ["£1,200 deposit", "£500 advance rent"],
       };
 
-      expect(updated.goal).toBe("get deposit back and claim compensation");
-      expect(updated.amounts).toEqual(["£1,200 deposit", "£500 advance rent"]);
+      assert.strictEqual(updated.goal, "get deposit back and claim compensation");
+      assert.deepStrictEqual(updated.amounts, ["£1,200 deposit", "£500 advance rent"]);
     });
   });
 });
