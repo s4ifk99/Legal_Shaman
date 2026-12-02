@@ -5,6 +5,7 @@ import type {
   FundingPreference,
 } from "@/lib/cases/types";
 import type { CaseFacts } from "@/lib/cases/advocate-types";
+import { createAdvocateWelcome } from "@/lib/cases/advocate-flow";
 import { buildActionPlan } from "@/lib/cases/build-action-plan";
 import {
   deepenStoryPrompt,
@@ -121,7 +122,15 @@ function emptyAnswersBase(): Pick<
   };
 }
 
-export function createInitialFlow(_signedIn = true): FlowState {
+export function createInitialFlow(_signedIn = true, advocateMode = false): FlowState {
+  if (advocateMode) {
+    return {
+      phase: "collect_story",
+      messages: createAdvocateWelcome(),
+      ...emptyAnswersBase(),
+      inputHint: "Tell me what happened",
+    };
+  }
   // Chat runs free for guests; account is only required to open / save full results.
   return {
     phase: "collect_story",
