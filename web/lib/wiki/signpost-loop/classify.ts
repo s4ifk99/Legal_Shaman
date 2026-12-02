@@ -20,8 +20,7 @@ localBody = named council/authority if the user named one.
 boundary = if they ask how to commit an offence: one line on the lawful route and consequence only.
 scope "allowlist" for national law/regulators; "open" only when a named local body must be found.
 volatile=true for proscription lists, fine levels, deadlines, commencement.
-Do not invent a matter slug or statutes.
-When the user asks about a political poster (e.g. Palestine), include separate facets for place/permission, local council enforcement if a place is named, and wording/proscription.`;
+Do not invent a matter slug or statutes.`;
 
 function smallModel(): string | undefined {
   return (

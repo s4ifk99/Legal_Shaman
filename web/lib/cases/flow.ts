@@ -4,6 +4,7 @@ import type {
   FundingKnowledge,
   FundingPreference,
 } from "@/lib/cases/types";
+import type { CaseFacts } from "@/lib/cases/advocate-types";
 import { buildActionPlan } from "@/lib/cases/build-action-plan";
 import {
   deepenStoryPrompt,

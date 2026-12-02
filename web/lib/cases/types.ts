@@ -228,6 +228,8 @@ export type CaseProfileAnswers = {
   storyDeepenCount?: number;
   /** Answers keyed by dispute question id */
   disputeAnswers?: Record<string, string>;
+  /** Advocate mode: structured case facts extracted from conversation */
+  caseFacts?: import("@/lib/cases/advocate-types").CaseFacts;
   processAwareness?: string;
   /**
    * After the story: researching the law vs finding someone local to speak to.

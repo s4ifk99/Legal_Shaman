@@ -10,6 +10,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { useDictation } from "@/lib/coherence/hooks/useDictation";
+import { useDictationV2 } from "@/lib/coherence/hooks/useDictationV2";
 
 type Props = {
   onSubmit: (value: string) => void;
@@ -17,6 +18,7 @@ type Props = {
   disabled?: boolean;
   placeholder?: string;
   allowUpload?: boolean;
+  useAdvocateMode?: boolean; // Use improved mic with fallback
 };
 
 export function ThirdEyeInput({
@@ -25,6 +27,7 @@ export function ThirdEyeInput({
   disabled,
   placeholder,
   allowUpload,
+  useAdvocateMode,
 }: Props) {
   const [value, setValue] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -56,10 +59,20 @@ export function ThirdEyeInput({
     setValue(next);
   }, []);
 
-  const { listening, supported, errorMessage, toggle, stop, status } = useDictation({
+  // Use V2 (with MediaRecorder fallback) when advocate mode is on, otherwise legacy
+  const dictationV2 = useDictationV2({
     lang: "en-GB",
     onTranscript: handleTranscript,
   });
+
+  const dictationV1 = useDictation({
+    lang: "en-GB",
+    onTranscript: handleTranscript,
+  });
+
+  const { listening, supported, errorMessage, toggle, stop, status, method } = useAdvocateMode
+    ? dictationV2
+    : { ...dictationV1, method: null };
 
   function submit() {
     const trimmed = value.trim();
@@ -176,17 +189,19 @@ export function ThirdEyeInput({
         </p>
       ) : listening ? (
         <p className="mt-2 text-center text-xs text-foreground/80" role="status">
-          Listening — your words appear above. Tap Mic again to stop.
+          {method === "media-recorder"
+            ? "Recording — tap Mic again when done, then we'll transcribe."
+            : "Listening — your words appear above. Tap Mic again to stop."}
         </p>
       ) : status === "unsupported" ? (
         <p className="mt-2 text-center text-xs text-muted-foreground" role="status">
-          Mic needs Chrome/Edge on https:// or localhost. You can still type or Upload.
+          Mic isn't available in this browser. You can still type or Upload.
         </p>
-      ) : (
+      ) : supported ? (
         <p className="mt-2 text-center text-xs text-muted-foreground">
           Prefer speaking? Use Mic. Have a letter or photo? Use Upload.
         </p>
-      )}
+      ) : null}
     </form>
   );
 }
