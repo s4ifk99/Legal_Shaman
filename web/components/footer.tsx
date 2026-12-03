@@ -108,15 +108,20 @@ export function Footer() {
             This site does not provide legal advice. Always consult with a qualified solicitor for legal matters. 
             For urgent legal issues, contact Citizens Advice on 0800 144 8848.
           </p>
-          <p className="text-center text-sm text-primary-foreground/80">
-            Questions?{" "}
-            <a
-              href={mailtoQuestions()}
-              className="font-medium text-gold underline underline-offset-2 hover:text-gold/90"
-            >
-              {QUESTIONS_EMAIL}
-            </a>
-          </p>
+          <div className="mx-auto max-w-2xl space-y-2">
+            <p className="text-center text-sm text-primary-foreground/80">
+              Questions?{" "}
+              <a
+                href={mailtoQuestions()}
+                className="font-medium text-gold underline underline-offset-2 hover:text-gold/90"
+              >
+                {QUESTIONS_EMAIL}
+              </a>
+            </p>
+            <p className="text-center text-xs leading-relaxed text-primary-foreground/70">
+              If you have any comments about our WEB page, you can write us at the address shown above. However, due to the limited number of personnel in our corporate office, we are unable to provide a direct response.
+            </p>
+          </div>
           <p className="text-center text-sm font-medium text-gold pt-2">Follow us</p>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <a
