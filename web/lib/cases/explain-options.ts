@@ -202,7 +202,7 @@ async function exaFillGaps(
   try {
     const live = await searchExaForPenumbra(query, {
       numResults: solicitor ? 8 : 6,
-      scope: solicitor ? "open" : "allowlist",
+      scope: "allowlist", // solicitor complaints now use allowlist (official domains only)
     });
     if (live.hits.length) {
       await putPenumbraExaHitsCache({
