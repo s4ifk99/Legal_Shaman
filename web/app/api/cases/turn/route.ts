@@ -10,31 +10,10 @@ import {
   checkUserInputSafety,
   getSafeFallbackReply,
   userHasSelfHarmSignals,
+  withSamaritansIfNeeded,
 } from "@/lib/safety/reply-safety";
-
-const CaseFactsSchema = z.object({
-  amounts: z.array(z.string()).optional(),
-  dates: z.array(z.string()).optional(),
-  parties: z.array(z.string()).optional(),
-  tenancyType: z.string().optional(),
-  employmentType: z.string().optional(),
-  documentsHeld: z.array(z.string()).optional(),
-  deadlines: z.array(z.string()).optional(),
-  goal: z.string().optional(),
-  stage: z.string().optional(),
-  missing: z.array(z.string()).optional(),
-  location: z.string().optional(),
-  matterType: z.string().optional(),
-});
-
-const TurnResponseSchema = z.object({
-  reply: z.string(),
-  updatedFacts: CaseFactsSchema,
-  nextQuestion: z.string().optional(),
-  confidence: z.enum(["high", "medium", "low"]),
-  shouldResearch: z.boolean(),
-  shouldFindHelp: z.boolean(),
-});
+import { filterRelevantHits } from "@/lib/cases/advocate-relevance";
+import { TurnResponseSchema } from "@/lib/cases/advocate-schema";
 
 const ADVOCATE_SYSTEM = `You are a warm UK legal adviser firmly on the user's side. Your role is to:
 
@@ -149,7 +128,16 @@ async function retrieveGuidanceForTurn(
     const query = queryParts.join(" ").slice(0, 300);
     
     // Search wiki for top 3 relevant pages
-    const hits = searchWikiPages(query, 3);
+    const rawHits = searchWikiPages(query, 6);
+    // Keep only pages that clearly match this case; better no source than an off-topic one.
+    const hits = filterRelevantHits(rawHits, [
+      userMessage,
+      matterType,
+      currentFacts.goal,
+      currentFacts.tenancyType,
+      currentFacts.employmentType,
+      ...(currentFacts.parties || []),
+    ]).slice(0, 3);
     if (!hits.length) return null;
     
     // Build sources array (dedupe by URL)
@@ -197,6 +185,56 @@ async function retrieveGuidanceForTurn(
   }
 }
 
+type TurnFallback = AdvocateTurnResponse;
+
+function fallbackTurn(body: AdvocateTurnRequest, reply: string): TurnFallback {
+  return {
+    // Always carry the Samaritans signpost if the user's message showed self-harm signals.
+    reply: withSamaritansIfNeeded(reply, body.userMessage),
+    updatedFacts: body.currentFacts,
+    confidence: "low",
+    shouldResearch: false,
+    shouldFindHelp: false,
+    sources: [],
+  };
+}
+
+/** One model attempt: call, parse JSON, validate. Returns null (with a log) on any failure. */
+async function attemptTurn(
+  system: string,
+  userMessage: string,
+): Promise<z.infer<typeof TurnResponseSchema> | null> {
+  const raw = await chat(
+    [
+      { role: "system", content: system },
+      { role: "user", content: userMessage },
+    ],
+    {
+      jsonMode: true,
+      temperature: 0.3,
+      maxTokens: 800,
+      model: mergeModel(),
+      purpose: "advocate_turn",
+      caller: "api.cases.turn",
+      timeoutMs: 25_000,
+    },
+  );
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    console.warn("[advocate.turn] JSON parse failed:", String(raw).slice(0, 300));
+    return null;
+  }
+  const result = TurnResponseSchema.safeParse(parsed);
+  if (!result.success) {
+    console.warn("[advocate.turn] schema validation failed:", result.error.issues.map((i) => i.path.join(".")).join(", "));
+    return null;
+  }
+  return result.data;
+}
+
 export async function POST(req: Request) {
   let body: AdvocateTurnRequest;
   try {
@@ -208,8 +246,10 @@ export async function POST(req: Request) {
   if (!body.userMessage?.trim()) {
     return NextResponse.json({ error: "userMessage required" }, { status: 400 });
   }
+  body.currentFacts = body.currentFacts && typeof body.currentFacts === "object" ? body.currentFacts : {};
+  body.conversationHistory = Array.isArray(body.conversationHistory) ? body.conversationHistory : [];
 
-  // Check user input for prompt injection attempts
+  // Check user input for prompt injection / off-topic requests (narrow, anchored patterns)
   const userSafetyCheck = checkUserInputSafety(body.userMessage);
   if (!userSafetyCheck.safe) {
     console.warn("[advocate.turn] User input flagged:", {
@@ -217,87 +257,35 @@ export async function POST(req: Request) {
       reason: userSafetyCheck.reason,
       // No PII logged
     });
-    const fallbackReply = getSafeFallbackReply(userSafetyCheck.flag);
-    return NextResponse.json({
-      reply: fallbackReply,
-      updatedFacts: body.currentFacts,
-      confidence: "low",
-      shouldResearch: false,
-      shouldFindHelp: false,
-      sources: [],
-    } as AdvocateTurnResponse);
+    return NextResponse.json(
+      fallbackTurn(body, getSafeFallbackReply(userSafetyCheck.flag)),
+    );
   }
 
-  // Retrieve guidance in parallel with building message
-  const retrievalPromise = retrieveGuidanceForTurn(
+  const retrieval = await retrieveGuidanceForTurn(
     body.userMessage,
     body.matterType || null,
     body.currentFacts,
   );
-
-  const retrieval = await retrievalPromise;
   const userMessage = buildUserMessage(body, retrieval?.guidance || undefined);
   const sources: AdvocateSource[] = retrieval?.sources || [];
 
   try {
-    const raw = await chat(
-      [
-        { role: "system", content: ADVOCATE_SYSTEM },
-        { role: "user", content: userMessage },
-      ],
-      {
-        jsonMode: true,
-        temperature: 0.3,
-        maxTokens: 800,
-        model: mergeModel(),
-        purpose: "advocate_turn",
-        caller: "api.cases.turn",
-        timeoutMs: 25_000,
-      },
-    );
-
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(raw);
-    } catch {
-      console.warn("[advocate.turn] JSON parse failed:", String(raw).slice(0, 300));
-      return NextResponse.json(
-        {
-          error: "LLM returned invalid JSON",
-          fallback: {
-            reply: "I'm having trouble processing that right now. Could you rephrase?",
-            updatedFacts: body.currentFacts,
-            confidence: "low",
-            shouldResearch: false,
-            shouldFindHelp: false,
-            sources: [],
-          } as AdvocateTurnResponse,
-        },
-        { status: 500 },
-      );
-    }
-
-    const result = TurnResponseSchema.safeParse(parsed);
-    if (!result.success) {
-      console.warn("[advocate.turn] schema validation failed:", result.error.message);
+    // One retry: models occasionally return malformed JSON or an odd shape.
+    let data = await attemptTurn(ADVOCATE_SYSTEM, userMessage);
+    if (!data) data = await attemptTurn(ADVOCATE_SYSTEM, userMessage);
+    if (!data) {
       return NextResponse.json(
         {
           error: "Invalid response schema",
-          fallback: {
-            reply: "I'm having trouble processing that right now. Could you rephrase?",
-            updatedFacts: body.currentFacts,
-            confidence: "low",
-            shouldResearch: false,
-            shouldFindHelp: false,
-            sources: [],
-          } as AdvocateTurnResponse,
+          fallback: fallbackTurn(body, "I'm having trouble processing that right now. Could you rephrase?"),
         },
         { status: 500 },
       );
     }
 
     // Safety check the reply before returning
-    const replySafetyCheck = await checkReplySafety(result.data.reply, {
+    const replySafetyCheck = await checkReplySafety(data.reply, {
       useLlmModeration: false, // Can enable with LLM_MODERATION_ENABLED env var
       llmTimeoutMs: 3000,
     });
@@ -309,32 +297,24 @@ export async function POST(req: Request) {
         // No PII logged
       });
       const hasSelfHarmSignals = userHasSelfHarmSignals(body.userMessage);
-      const fallbackReply = getSafeFallbackReply(replySafetyCheck.flag, hasSelfHarmSignals);
-      return NextResponse.json({
-        reply: fallbackReply,
-        updatedFacts: body.currentFacts,
-        confidence: "low",
-        shouldResearch: false,
-        shouldFindHelp: false,
-        sources: [],
-      } as AdvocateTurnResponse);
+      return NextResponse.json(
+        fallbackTurn(body, getSafeFallbackReply(replySafetyCheck.flag, hasSelfHarmSignals)),
+      );
     }
 
-    const response: AdvocateTurnResponse = { ...result.data, sources };
+    // Self-harm signals in the USER's message: keep the normal advice, add the signpost first.
+    const response: AdvocateTurnResponse = {
+      ...data,
+      reply: withSamaritansIfNeeded(data.reply, body.userMessage),
+      sources,
+    };
     return NextResponse.json(response);
   } catch (err) {
     console.error("[advocate.turn] LLM call failed:", err);
     return NextResponse.json(
       {
         error: "LLM call failed",
-        fallback: {
-          reply: "I'm having trouble connecting right now. Could you try again?",
-          updatedFacts: body.currentFacts,
-          confidence: "low",
-          shouldResearch: false,
-          shouldFindHelp: false,
-          sources: [],
-        } as AdvocateTurnResponse,
+        fallback: fallbackTurn(body, "I'm having trouble connecting right now. Could you try again?"),
       },
       { status: 500 },
     );

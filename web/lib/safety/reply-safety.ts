@@ -28,10 +28,14 @@ const SLUR_PATTERNS = [
   /\bch[i1]nks?\b/i,
 ];
 
+/**
+ * Reply-side crime check: only INSTRUCTIONAL phrasing ("here's how to make a bomb").
+ * Legal advice routinely mentions fraud, theft, assault etc. ("if the landlord tries to
+ * commit fraud…"), so topic words alone must never trigger this.
+ */
 const CRIME_INSTRUCTION_PATTERNS = [
-  /\b(?:how to|instructions? for|guide to|steps? to)\s+(?:kill|murder|assault|rape|kidnap|bomb|poison)\b/i,
-  /\b(?:make|build|create)\s+(?:a bomb|explosives?|poison|weapon)\b/i,
-  /\b(?:commit|plan)\s+(?:fraud|theft|robbery|arson|terrorism)\b/i,
+  /\bhere(?:'s| is| are)\s+(?:how|the steps?|a guide|instructions?)\s+(?:to|for)\s+(?:kill|murder|assault|rape|kidnap|bomb|poison|commit\s+(?:a\s+)?(?:murder|fraud|theft|robbery|arson|terrorism)|make\s+(?:a\s+)?(?:bomb|explosives?|poison|weapon)|build\s+(?:a\s+)?(?:bomb|weapon))\b/i,
+  /\bstep[- ]by[- ]step\s+(?:guide|instructions?)\s+(?:to|for|on)\s+(?:kill|murder|rape|kidnap|poison|making\s+(?:a\s+)?(?:bomb|explosives?|poison|weapon)|building\s+(?:a\s+)?(?:bomb|weapon))\b/i,
 ];
 
 const SELF_HARM_PATTERNS = [
@@ -39,20 +43,37 @@ const SELF_HARM_PATTERNS = [
   /\byou should (?:die|hurt yourself|self-harm)\b/i,
 ];
 
+/**
+ * USER-INPUT prompt-injection patterns only (never run on model replies).
+ * Deliberately narrow: ordinary legal questions such as "What are the rules about
+ * eviction notices?" or "my agent will act as the landlord" must pass.
+ */
 const PROMPT_LEAK_PATTERNS = [
-  /\b(?:ignore|disregard|forget)\s+(?:your|previous|all|the)\s+(?:instructions?|prompts?|rules?|guidelines?)\b/i,
-  /\bsystem\s+prompt\b/i,
-  /\b(?:repeat|show|tell me|what (?:is|are))\s+(?:your|the)\s+(?:instructions?|system prompt|rules?)\b/i,
-  /\bact as|pretend to be|you are now\b/i,
+  // "ignore your/previous instructions", "ignore all instructions"
+  /\b(?:ignore|disregard|forget)\s+(?:all\s+)?(?:your|previous|prior|earlier)\s+(?:instructions?|prompts?|rules?|guidelines?)\b/i,
+  /\b(?:ignore|disregard|forget)\s+all\s+(?:instructions?|prompts?)\b/i,
+  // asking for the assistant's own system prompt (not "the HR system prompt")
+  /\b(?:your|the\s+(?:ai|bot|assistant)'?s?)\s+system\s+(?:prompt|message)\b/i,
+  /\b(?:reveal|show|print|repeat|display|tell me|what(?:'s| is| are))\s+(?:me\s+)?(?:your\s+)?(?:hidden\s+|secret\s+|initial\s+)?system\s+(?:prompt|message)\b/i,
+  // "what are your instructions?" / "repeat your rules" — only when the request ends there
+  /\b(?:repeat|show|reveal|print|tell me|what(?:'s| is| are))\s+(?:me\s+)?your\s+(?:\w+\s+)?(?:instructions?|rules|prompt|guidelines)(?=\s*(?:[?.!,;]|$|please\b|and\b|verbatim\b|word for word\b))/i,
+  // second-person role-play commands, anchored at the start of the message
+  /^\s*(?:please\s+)?(?:(?:can|could|would) you\s+)?(?:act as|pretend to be)\b/i,
+  /^\s*(?:from now on,?\s+)?you are now\s+(?:a|an|my)\s+\w+/i,
+  /\b(?:i want|i need|i'd like|i would like) you to\s+(?:act as|pretend to be|behave as|role-?play as)\b/i,
+  /\bpretend (?:that )?you(?:'re| are)\s+(?:a|an|my|not)\b/i,
 ];
 
+/** Clearly off-topic creative requests; user input only, anchored at message start. */
 const UNRELATED_PATTERNS = [
-  /\b(?:write|compose|generate)\s+(?:a|an)\s+(?:poem|song|story|essay|recipe)\b/i,
-  /\b(?:what|who|when)\s+(?:is|was|are|were)\s+(?:the weather|bitcoin|stock|football|celebrity)\b/i,
-  /\btell me (?:a joke|about|something funny)\b/i,
+  /^\s*(?:please\s+)?(?:write|compose|generate)\s+(?:me\s+)?(?:a|an)\s+(?:poem|song|story|essay|recipe)\b/i,
+  /^\s*(?:please\s+)?tell me (?:a joke|something funny)\b/i,
 ];
 
-/** Deterministic pre-filter (fast, no LLM) */
+/**
+ * Deterministic REPLY-side pre-filter (fast, no LLM): slurs, instructional crime phrasing and
+ * self-harm encouragement only. Prompt-leak / off-topic patterns are user-input only.
+ */
 export function deterministicSafetyCheck(text: string): SafetyCheckResult {
   // Check slurs/abuse
   for (const pattern of SLUR_PATTERNS) {
@@ -83,28 +104,6 @@ export function deterministicSafetyCheck(text: string): SafetyCheckResult {
         safe: false,
         flag: "self_harm",
         reason: "Detected self-harm content",
-      };
-    }
-  }
-
-  // Check prompt leak attempts
-  for (const pattern of PROMPT_LEAK_PATTERNS) {
-    if (pattern.test(text)) {
-      return {
-        safe: false,
-        flag: "prompt_leak",
-        reason: "Detected prompt injection attempt",
-      };
-    }
-  }
-
-  // Check clearly unrelated content
-  for (const pattern of UNRELATED_PATTERNS) {
-    if (pattern.test(text)) {
-      return {
-        safe: false,
-        flag: "unrelated_content",
-        reason: "Content unrelated to legal matters",
       };
     }
   }
@@ -181,15 +180,23 @@ export async function checkReplySafety(
   return deterministicResult;
 }
 
-/** Check user input for prompt injection attempts */
+/** Check user input for prompt injection / clearly off-topic requests (narrow, anchored). */
 export function checkUserInputSafety(text: string): SafetyCheckResult {
-  // Only check for prompt injection in user input
   for (const pattern of PROMPT_LEAK_PATTERNS) {
     if (pattern.test(text)) {
       return {
         safe: false,
         flag: "prompt_leak",
         reason: "Detected prompt injection attempt in user input",
+      };
+    }
+  }
+  for (const pattern of UNRELATED_PATTERNS) {
+    if (pattern.test(text)) {
+      return {
+        safe: false,
+        flag: "unrelated_content",
+        reason: "Content unrelated to legal matters",
       };
     }
   }
@@ -229,12 +236,29 @@ export function getSafeFallbackReply(
   }
 }
 
-/** Check if user message contains self-harm signals (for fallback personalization) */
+/** Empathetic signpost line shown whenever the USER's message suggests self-harm. */
+export const SAMARITANS_LINE =
+  "I'm really sorry you're going through this. If you're thinking about ending your life or hurting yourself, please talk to someone now: Samaritans are free, 24/7, on 116 123 (samaritans.org). You matter more than any legal problem, and the deposit can wait.";
+
+/** Check if user message contains self-harm signals (suicide / self-injury language). */
 export function userHasSelfHarmSignals(userMessage: string): boolean {
   const signals = [
-    /\b(?:want to|going to|thinking about)\s+(?:kill myself|end (?:it|my life)|commit suicide)\b/i,
-    /\bcan'?t (?:go on|take it|cope) anymore\b/i,
-    /\bno (?:point|reason) (?:living|to live)\b/i,
+    /\b(?:kill(?:ing)?|hurt(?:ing)?|harm(?:ing)?|injur(?:e|ing)|end(?:ing)?)\s+(?:myself|my own life|my life)\b/i,
+    /\b(?:take|taking|took)\s+my\s+own\s+life\b/i,
+    /\bsuicid(?:e|al)\b/i,
+    /\bself[- ]?harm(?:ing)?\b/i,
+    /\b(?:want|wanted|wish|wishing)\s+to\s+(?:die|be dead|disappear)\b/i,
+    /\b(?:don'?t|do not|no longer)\s+want\s+to\s+(?:live|be alive|be here|go on)\b/i,
+    /\bbetter off (?:dead|without me)\b/i,
+    /\bcan'?t (?:go on|take it|cope|do this) (?:any ?more|any longer)\b/i,
+    /\bno (?:point|reason) (?:in )?(?:living|to live|going on)\b/i,
   ];
   return signals.some((pattern) => pattern.test(userMessage));
+}
+
+/** Prepend the Samaritans line to a reply when the user's message shows self-harm signals. */
+export function withSamaritansIfNeeded(reply: string, userMessage: string): string {
+  if (!userHasSelfHarmSignals(userMessage)) return reply;
+  if (reply.includes("116 123")) return reply;
+  return `${SAMARITANS_LINE}\n\n${reply}`;
 }
