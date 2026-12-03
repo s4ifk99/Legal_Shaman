@@ -208,6 +208,7 @@ export const EXA_RD_INCLUDE_DOMAINS = [
   'citizensadvice.org.uk',
   'acas.org.uk',
   'sra.org.uk',
+  'lawsociety.org.uk',
   'ico.org.uk',
   'moneyhelper.org.uk',
   'judiciary.uk',

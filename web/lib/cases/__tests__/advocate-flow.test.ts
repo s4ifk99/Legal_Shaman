@@ -3,9 +3,9 @@
  * Run with: npm test or tsx --test lib/cases/__tests__/advocate-flow.test.ts
  */
 
-import type { CaseFacts } from "../advocate-types";
+import type { CaseFacts, AdvocateSource } from "../advocate-types";
 import { extractFactsFromState } from "../advocate-flow";
-import type { FlowState } from "../flow";
+import type { FlowState, FlowMessage } from "../flow";
 
 // Node.js built-in test runner (no @jest/globals needed)
 import { describe, test } from "node:test";
@@ -155,6 +155,47 @@ describe("advocate-flow", () => {
 
       assert.strictEqual(updated.goal, "get deposit back and claim compensation");
       assert.deepStrictEqual(updated.amounts, ["£1,200 deposit", "£500 advance rent"]);
+    });
+  });
+
+  describe("sources in flow messages", () => {
+    test("message can include sources array", () => {
+      const sources: AdvocateSource[] = [
+        { title: "Deposit Protection Guide", url: "https://legalshaman.com/ask-the-shaman/wiki/deposit-protection" },
+        { title: "Getting Your Deposit Back", url: "https://legalshaman.com/ask-the-shaman/wiki/getting-deposit-back" },
+      ];
+
+      const message: FlowMessage = {
+        id: "test-msg-1",
+        role: "shaman",
+        text: "According to the deposit protection guidance, landlords must protect AST deposits within 30 days.",
+        sources,
+      };
+
+      assert.strictEqual(message.sources?.length, 2);
+      assert.strictEqual(message.sources?.[0]?.title, "Deposit Protection Guide");
+      assert.ok(message.sources?.[0]?.url.includes("/ask-the-shaman/wiki/"));
+    });
+
+    test("message can omit sources when none available", () => {
+      const message: FlowMessage = {
+        id: "test-msg-2",
+        role: "shaman",
+        text: "Could you tell me more about that?",
+      };
+
+      assert.strictEqual(message.sources, undefined);
+    });
+
+    test("user messages do not include sources", () => {
+      const message: FlowMessage = {
+        id: "test-msg-3",
+        role: "you",
+        text: "My landlord kept my deposit.",
+      };
+
+      assert.strictEqual(message.role, "you");
+      assert.strictEqual(message.sources, undefined);
     });
   });
 });

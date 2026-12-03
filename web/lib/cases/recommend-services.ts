@@ -188,7 +188,7 @@ export async function recommendServicesForMatter(input: {
     try {
       const live = await searchExaForPenumbra(query, {
         numResults: 8,
-        scope: isSolicitorComplaintStory(story) ? "open" : "allowlist",
+        scope: "allowlist", // solicitor complaints now use allowlist (official domains only)
         timeoutMs: 20_000,
       });
       liveHits = live.hits;

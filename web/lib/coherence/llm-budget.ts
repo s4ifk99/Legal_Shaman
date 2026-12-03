@@ -27,7 +27,8 @@ export type LlmCallReason =
   | "legacy_other"
   | "compile_wiki"
   | "penumbra_research"
-  | "advocate_turn";
+  | "advocate_turn"
+  | "content_moderation";
 
 export type LlmBudgetPolicy = {
   normalMax: number;

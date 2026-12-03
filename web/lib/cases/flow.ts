@@ -4,7 +4,7 @@ import type {
   FundingKnowledge,
   FundingPreference,
 } from "@/lib/cases/types";
-import type { CaseFacts } from "@/lib/cases/advocate-types";
+import type { CaseFacts, AdvocateSource } from "@/lib/cases/advocate-types";
 import { createAdvocateWelcome } from "@/lib/cases/advocate-flow";
 import { buildActionPlan } from "@/lib/cases/build-action-plan";
 import {
@@ -63,6 +63,7 @@ export type FlowMessage = {
   id: string;
   role: "shaman" | "you";
   text: string;
+  sources?: AdvocateSource[]; // advocate mode: wiki pages used in this reply
 };
 
 export type FlowState = {

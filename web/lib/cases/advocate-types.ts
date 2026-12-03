@@ -24,6 +24,11 @@ export type AdvocateTurnRequest = {
   matterType?: string | null;
 };
 
+export type AdvocateSource = {
+  title: string;
+  url: string;
+};
+
 export type AdvocateTurnResponse = {
   reply: string;
   updatedFacts: CaseFacts;
@@ -31,4 +36,5 @@ export type AdvocateTurnResponse = {
   confidence: "high" | "medium" | "low";
   shouldResearch: boolean; // true when enough facts to retrieve guidance
   shouldFindHelp: boolean; // true when ready to suggest solicitor/free advice
+  sources: AdvocateSource[]; // wiki pages retrieved and passed to model (max 3, deduped)
 };
