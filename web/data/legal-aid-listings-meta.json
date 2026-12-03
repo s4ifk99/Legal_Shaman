@@ -1,8 +1,8 @@
 {
   "source_page": "https://www.gov.uk/government/publications/directory-of-legal-aid-providers",
-  "source_xlsx_url": "https://assets.publishing.service.gov.uk/media/6aaa934644ec1aa417346b5a/260915_Directory_of_provider_GOV.UK_v3.xlsx",
-  "pulled_at_utc": "2026-11-02T14:35:55+00:00",
-  "total_listings": 4832,
+  "source_xlsx_url": "https://assets.publishing.service.gov.uk/media/6aeb56fe9f13f2dd4931654e/261104_Directory_of_provider_GOV.UK_v3.xlsx",
+  "pulled_at_utc": "2026-12-03T06:05:02+00:00",
+  "total_listings": 4706,
   "total_sheets": 9,
   "sheet_stats": [
     {
@@ -11,54 +11,54 @@
     },
     {
       "sheet": "Summary",
-      "rows": 3351
+      "rows": 3343
     },
     {
       "sheet": "2024 Civil authorisations",
-      "rows": 3613
+      "rows": 3491
     },
     {
       "sheet": "Modern Slavery",
-      "rows": 518
+      "rows": 523
     },
     {
       "sheet": "Housing Loss Prevention Advice",
-      "rows": 112
+      "rows": 82
     },
     {
       "sheet": "2024 Civil PT & O Presence",
-      "rows": 250
+      "rows": 148
     },
     {
       "sheet": "2024 Mediation Outreach",
-      "rows": 1260
+      "rows": 1285
     },
     {
       "sheet": "2025 Crime Providers",
-      "rows": 1608
+      "rows": 1609
     },
     {
       "sheet": "2025 Crime provider DSCC scheme",
-      "rows": 3670
+      "rows": 3687
     }
   ],
   "mapping_checks": [
     {
       "govNeedle": "Crime",
       "expectedSubcategorySlug": "criminal-defence",
-      "matchingListings": 1604,
+      "matchingListings": 1605,
       "passed": true
     },
     {
       "govNeedle": "Housing",
       "expectedSubcategorySlug": "housing-homelessness",
-      "matchingListings": 526,
+      "matchingListings": 467,
       "passed": true
     },
     {
       "govNeedle": "Debt",
       "expectedSubcategorySlug": "debt-management",
-      "matchingListings": 408,
+      "matchingListings": 388,
       "passed": true
     },
     {
@@ -70,7 +70,7 @@
     {
       "govNeedle": "Mental Health",
       "expectedSubcategorySlug": "mental-health-law",
-      "matchingListings": 169,
+      "matchingListings": 147,
       "passed": true
     }
   ]
