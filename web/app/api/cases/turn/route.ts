@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { chat } from "@/lib/llm/client";
 import { z } from "zod";
-import type { CaseFacts, AdvocateTurnRequest, AdvocateTurnResponse } from "@/lib/cases/advocate-types";
+import type { CaseFacts, AdvocateTurnRequest, AdvocateTurnResponse, AdvocateSource } from "@/lib/cases/advocate-types";
 import { searchWikiPages } from "@/lib/wiki/search";
 import { getWikiPageById } from "@/lib/wiki/search";
+import { wikiPagePublicUrl } from "@/lib/wiki/public-url";
 
 const CaseFactsSchema = z.object({
   amounts: z.array(z.string()).optional(),
@@ -122,12 +123,13 @@ function mergeModel(): string {
 /**
  * Lightweight retrieval for advocate turns: search wiki + return top excerpts with titles/URLs.
  * Faster than full signpost loop (no Exa, no admit LLM, no synthesis).
+ * Returns both the formatted guidance text and structured sources array.
  */
 async function retrieveGuidanceForTurn(
   userMessage: string,
   matterType: string | null,
   currentFacts: CaseFacts,
-): Promise<string | null> {
+): Promise<{ guidance: string; sources: AdvocateSource[] } | null> {
   try {
     // Build search query from user message + key facts
     const queryParts = [userMessage.slice(0, 150)];
@@ -142,13 +144,29 @@ async function retrieveGuidanceForTurn(
     const hits = searchWikiPages(query, 3);
     if (!hits.length) return null;
     
-    // Format as plain text excerpts with titles + URLs
+    // Build sources array (dedupe by URL)
+    const seenUrls = new Set<string>();
+    const sources: AdvocateSource[] = [];
+    
+    // Format excerpts and collect sources
     const excerpts = hits.map((hit, i) => {
       const page = getWikiPageById(hit.id);
       const title = hit.title || "Source";
-      const url = page?.relativePath 
-        ? `https://www.legalshaman.com/wiki/${page.relativePath.replace(/\.md$/, "")}`
-        : `https://www.legalshaman.com/wiki/${hit.id}`;
+      
+      // Build canonical public URL using wikiPagePublicUrl helper
+      let slug: string;
+      if (page?.relativePath) {
+        slug = page.relativePath.replace(/\.md$/i, "");
+      } else {
+        slug = hit.id;
+      }
+      const url = wikiPagePublicUrl(slug);
+      
+      // Add to sources array (deduped by URL)
+      if (!seenUrls.has(url)) {
+        seenUrls.add(url);
+        sources.push({ title, url });
+      }
       
       const contentParts = [
         hit.summary,
@@ -161,7 +179,10 @@ async function retrieveGuidanceForTurn(
       return `[${i + 1}] ${title}\n${excerpt}\nSource: ${url}`;
     });
     
-    return excerpts.join("\n\n");
+    return {
+      guidance: excerpts.join("\n\n"),
+      sources: sources.slice(0, 3), // Max 3 sources
+    };
   } catch (err) {
     console.error("[advocate.turn] retrieval failed:", err);
     return null;
@@ -187,8 +208,9 @@ export async function POST(req: Request) {
     body.currentFacts,
   );
 
-  const retrievedGuidance = await retrievalPromise;
-  const userMessage = buildUserMessage(body, retrievedGuidance || undefined);
+  const retrieval = await retrievalPromise;
+  const userMessage = buildUserMessage(body, retrieval?.guidance || undefined);
+  const sources: AdvocateSource[] = retrieval?.sources || [];
 
   try {
     const raw = await chat(
@@ -221,6 +243,7 @@ export async function POST(req: Request) {
             confidence: "low",
             shouldResearch: false,
             shouldFindHelp: false,
+            sources: [],
           } as AdvocateTurnResponse,
         },
         { status: 500 },
@@ -239,13 +262,14 @@ export async function POST(req: Request) {
             confidence: "low",
             shouldResearch: false,
             shouldFindHelp: false,
+            sources: [],
           } as AdvocateTurnResponse,
         },
         { status: 500 },
       );
     }
 
-    const response: AdvocateTurnResponse = result.data;
+    const response: AdvocateTurnResponse = { ...result.data, sources };
     return NextResponse.json(response);
   } catch (err) {
     console.error("[advocate.turn] LLM call failed:", err);
@@ -258,6 +282,7 @@ export async function POST(req: Request) {
           confidence: "low",
           shouldResearch: false,
           shouldFindHelp: false,
+          sources: [],
         } as AdvocateTurnResponse,
       },
       { status: 500 },

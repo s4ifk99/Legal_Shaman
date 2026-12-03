@@ -183,11 +183,12 @@ export async function advanceAdvocateFlow(
     caseFacts: turnResponse.updatedFacts,
   };
 
-  // Add advocate reply to messages
+  // Add advocate reply to messages (with sources if any)
   const advocateMsg: FlowMessage = {
     id: mid(),
     role: "shaman",
     text: turnResponse.reply,
+    sources: turnResponse.sources.length > 0 ? turnResponse.sources : undefined,
   };
 
   next.messages = [...next.messages, advocateMsg];

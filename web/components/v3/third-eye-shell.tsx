@@ -791,14 +791,34 @@ export function ThirdEyeShell() {
                   key={m.id}
                   className={`flex ${m.role === "you" ? "justify-end" : "justify-start"}`}
                 >
-                  <div
-                    className={`max-w-[92%] min-w-0 overflow-hidden break-words whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm [overflow-wrap:anywhere] md:text-base ${
-                      m.role === "you"
-                        ? "bg-primary/95 text-primary-foreground"
-                        : "border border-white/40 bg-background/55 text-foreground backdrop-blur-sm"
-                    }`}
-                  >
-                    <ChatText text={m.text} isYou={m.role === "you"} />
+                  <div className="flex max-w-[92%] min-w-0 flex-col gap-1.5">
+                    <div
+                      className={`overflow-hidden break-words whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm [overflow-wrap:anywhere] md:text-base ${
+                        m.role === "you"
+                          ? "bg-primary/95 text-primary-foreground"
+                          : "border border-white/40 bg-background/55 text-foreground backdrop-blur-sm"
+                      }`}
+                    >
+                      <ChatText text={m.text} isYou={m.role === "you"} />
+                    </div>
+                    {m.role === "shaman" && m.sources && m.sources.length > 0 && (
+                      <div className="px-2 text-xs text-muted-foreground">
+                        <span className="font-medium">Sources: </span>
+                        {m.sources.map((source, i) => (
+                          <span key={i}>
+                            {i > 0 && ", "}
+                            <a
+                              href={source.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline hover:text-foreground"
+                            >
+                              {source.title}
+                            </a>
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
