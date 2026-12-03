@@ -50,6 +50,22 @@ describe("advocate source relevance", () => {
     assert.deepStrictEqual(filterRelevantHits([hit("Anything", "x", 99)], ["help me please", "general"]), []);
   });
 
+  test("matches on word starts, not substrings (firm vs confirm, complaints vs completed)", () => {
+    const h = hit("Confirm your completed purchase", "You can confirm that the sale is complete", 90);
+    assert.deepStrictEqual(
+      filterRelevantHits([h], ["my solicitor firm overcharged me and ignored my complaints"]),
+      [],
+    );
+  });
+
+  test("requires a case term in the page title, not only the summary", () => {
+    const h = hit("Energy debt for an address I never lived at", "Invoice dispute with a solicitor over overcharged fees", 90);
+    assert.deepStrictEqual(
+      filterRelevantHits([h], ["my solicitor overcharged me, invoice attached"]),
+      [],
+    );
+  });
+
   test("generic words are not anchors", () => {
     const stems = caseAnchorStems(["I want my money back, refund please"]);
     assert.deepStrictEqual(stems, []);

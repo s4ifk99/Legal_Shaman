@@ -25,10 +25,13 @@ const GENERIC_TERMS = new Set([
   "were", "what", "when", "which", "while", "will", "with", "without", "would", "year", "years",
   "your", "mine", "work", "worked", "agreed", "extra", "first", "last", "three", "twice",
   "email", "emailed", "reply", "respond", "response", "house", "home",
+  "general", "firm", "firms", "plus", "quote", "quoted", "resolve", "resolved", "resolution",
+  "final", "original", "financial", "purchase", "purchased", "completed", "complete", "difference", "apology", "different",
 ]);
 
+/** 6-char stem so "complaints" (compla) does not collide with "completed" (comple). */
 function stem(term: string): string {
-  return term.length > 5 ? term.slice(0, 5) : term;
+  return term.length > 6 ? term.slice(0, 6) : term;
 }
 
 /** Distinctive lowercase stems from the user's message and noted facts. */
@@ -46,10 +49,24 @@ export function caseAnchorStems(parts: Array<string | undefined | null>): string
 }
 
 /** How many distinct case anchors appear in the hit's title + summary + category. */
+function wordsOf(text: string): string[] {
+  return text.toLowerCase().split(/[^a-z']+/).filter(Boolean);
+}
+
+/** True when at least one case anchor starts a word in the page TITLE. */
+export function titleHasAnchor(hit: RelevanceHit, anchors: string[]): boolean {
+  const words = wordsOf(hit.title);
+  return anchors.some((a) => words.some((w) => w.startsWith(a)));
+}
+
 export function anchorOverlap(hit: RelevanceHit, anchors: string[]): number {
-  const hay = `${hit.title} ${hit.summary || ""} ${hit.category || ""}`.toLowerCase();
+  // Match on WORD STARTS only, so "firm" does not match "confirm" and "compl" does not match "complete".
+  const words = `${hit.title} ${hit.summary || ""} ${hit.category || ""}`
+    .toLowerCase()
+    .split(/[^a-z']+/)
+    .filter(Boolean);
   let n = 0;
-  for (const a of anchors) if (hay.includes(a)) n += 1;
+  for (const a of anchors) if (words.some((w) => w.startsWith(a))) n += 1;
   return n;
 }
 
@@ -70,6 +87,7 @@ export function filterRelevantHits<T extends RelevanceHit>(
     (h) =>
       h.score >= MIN_ABS_SCORE &&
       h.score >= top * MIN_SCORE_RATIO &&
-      anchorOverlap(h, anchors) >= MIN_ANCHOR_OVERLAP,
+      anchorOverlap(h, anchors) >= MIN_ANCHOR_OVERLAP &&
+      titleHasAnchor(h, anchors),
   );
 }
