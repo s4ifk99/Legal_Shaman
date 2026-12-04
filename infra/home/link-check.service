@@ -1,0 +1,11 @@
+[Unit]
+Description=Check Legal Shaman outbound resource links
+Documentation=file://%h/Projects/Legal Shaman/Signpost/web/scripts/check-resource-links.ts
+
+[Service]
+Type=oneshot
+# Adjust WorkingDirectory if this unit is installed next to a different worktree.
+WorkingDirectory=%h/Projects/Legal Shaman/Signpost/web
+ExecStart=/usr/bin/npx --yes tsx scripts/check-resource-links.ts --out %h/.local/share/legal-shaman/link-check-latest.json
+# Nice/IOScheduling is optional; the job is a modest set of GETs once a week.
+Nice=10

@@ -41,7 +41,7 @@ What they will **not** do: Will not rewrite your broadband contract or decide yo
 - Write to the **broadband provider** complaints team asking to leave without an unfair exit fee or to reverse the rise.
 - Keep proof of sending and the complaint reference.
 - **Financial Ombudsman Service**: [Open](https://www.financial-ombudsman.org.uk/).
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **Ofcom**: [Open](https://www.ofcom.org.uk/about-ofcom/what-we-do/contact-us).
 
 ## Services
@@ -49,7 +49,7 @@ What they will **not** do: Will not rewrite your broadband contract or decide yo
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
 | **Financial Ombudsman Service** | Look at whether a bank, insurer, or other financial firm handled a complaint fairly | Will not take a case until you complained to the firm, and will not cover every non financial dispute | [Open](https://www.financial-ombudsman.org.uk/) · 0800 023 4567 |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **Ofcom** | Explain how telecoms complaints and ADR work after you complain to the provider | Will not rewrite your broadband contract or decide your exit fee for you | [Open](https://www.ofcom.org.uk/about-ofcom/what-we-do/contact-us) · 0300 123 3333 |
 
 ## FAQ

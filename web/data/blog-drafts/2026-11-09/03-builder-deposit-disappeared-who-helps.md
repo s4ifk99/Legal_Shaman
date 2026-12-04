@@ -32,13 +32,13 @@ What they will **not** do: Will not chase the other party or represent you in co
 - Send a dated letter before claim style complaint to the **builder** or company at the registered address.
 - Open a **card issuer** Section 75 or chargeback path if you paid by card.
 - Report facts to **Trading Standards** via the Citizens Advice consumer route when you have the pack ready.
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 
 ## Services
 
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 
 ## FAQ
 

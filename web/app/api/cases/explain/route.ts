@@ -19,6 +19,8 @@ export async function POST(req: Request) {
     kind?: string;
     story?: string;
     disputeAnswers?: Record<string, string>;
+    nation?: string;
+    location?: string;
   };
   try {
     body = (await req.json()) as typeof body;
@@ -38,6 +40,8 @@ export async function POST(req: Request) {
     kind,
     story,
     disputeAnswers: body.disputeAnswers,
+    nation: body.nation,
+    location: typeof body.location === "string" ? body.location : null,
   });
 
   return NextResponse.json(result);

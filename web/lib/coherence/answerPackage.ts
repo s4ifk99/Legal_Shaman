@@ -193,7 +193,7 @@ export function enrichAnswerPackageWithOslaw(
     pushBullet({
       text: 'Start with Citizens Advice free guidance for your nation, then compare a second official source before you act.',
       sourceTitle: 'Citizens Advice — get advice',
-      sourceUrl: 'https://www.citizensadvice.org.uk/get-advice/',
+      sourceUrl: 'https://www.citizensadvice.org.uk/about-us/contact-us/',
       tier: 'getting-help',
     })
   }
@@ -669,7 +669,7 @@ export function buildAnswerPackage(
       freeHelp: [
         {
           title: 'Citizens Advice',
-          url: 'https://www.citizensadvice.org.uk/get-advice/',
+          url: 'https://www.citizensadvice.org.uk/about-us/contact-us/',
           blurb: 'Free guidance and local referral pathways.',
         },
         ...officialHits.slice(0, 3).map((h) => ({

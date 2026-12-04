@@ -8,11 +8,18 @@ export function wikiPageSlugFromRelativePath(relativePath: string): string {
  * Encode each segment only. Slashes stay slashes so the URL is not a second
  * copy with %2F in place of the folder path.
  */
+/** encodeURIComponent leaves ()!'* unescaped; those break markdown links. */
+export function encodeWikiPathSegment(segment: string): string {
+  return encodeURIComponent(segment).replace(/[!'()*]/g, (char) => {
+    return `%${char.charCodeAt(0).toString(16).toUpperCase()}`;
+  });
+}
+
 export function wikiPagePublicPath(slug: string): string {
   const id = slug.replace(/^\/+/, "").replace(/\/+$/, "");
   const encoded = id
     .split("/")
-    .map((segment) => encodeURIComponent(segment))
+    .map((segment) => encodeWikiPathSegment(segment))
     .join("/");
   return `/ask-the-shaman/wiki/${encoded}`;
 }
@@ -34,15 +41,26 @@ const WIKI_HREF =
  */
 export function normalizeWikiHref(href: string): string {
   const m = href.match(WIKI_HREF);
-  if (!m || !/%2F/i.test(m[2] ?? "")) return href;
+  if (!m) return href;
   let id: string;
   try {
     id = decodeURIComponent(m[2]!);
   } catch {
     return href;
   }
+  // Links written with encodeURI leave "(" unescaped, so markdown cuts the
+  // href at the first ")". Re-attach a missing closer when the last segment
+  // has an unmatched "(".
+  const leaf = id.split("/").pop() ?? "";
+  const opens = (leaf.match(/\(/g) ?? []).length;
+  const closes = (leaf.match(/\)/g) ?? []).length;
+  if (opens > closes) id = `${id})`;
   const origin = m[1] ? "https://www.legalshaman.com" : "";
-  return `${origin}${wikiPagePublicPath(id)}${m[3] ?? ""}`;
+  const next = `${origin}${wikiPagePublicPath(id)}${m[3] ?? ""}`;
+  const hadEncodedSlash = /%2F/i.test(m[2] ?? "");
+  const alreadyCanonical = next === href;
+  if (alreadyCanonical && !hadEncodedSlash) return href;
+  return next;
 }
 
 /** Replace every %2F wiki link inside a block of markdown or text. */

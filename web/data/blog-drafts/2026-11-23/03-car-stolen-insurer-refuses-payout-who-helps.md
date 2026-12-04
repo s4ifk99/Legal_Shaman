@@ -50,7 +50,7 @@ This section explains the general law. It is not advice on your situation.
 - Send a formal **complaint to the insurer** with your evidence (keys, photos, crime number, receipts).
 - If there is no fix within eight weeks, or you get a final response you disagree with, go to the **Financial Ombudsman Service**.
 - **Financial Ombudsman Service**: [Open](https://www.financial-ombudsman.org.uk/).
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **MoneyHelper (MaPS)**: [Open](https://www.moneyhelper.org.uk/en/contact-us).
 
 ## Services
@@ -58,7 +58,7 @@ This section explains the general law. It is not advice on your situation.
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
 | **Financial Ombudsman Service** | Look at whether a bank, insurer, or other financial firm handled a complaint fairly | Will not take a case until you complained to the firm, and will not cover every non financial dispute | [Open](https://www.financial-ombudsman.org.uk/) · 0800 023 4567 |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **MoneyHelper (MaPS)** | Give free money guidance on debt, bills, and consumer finance choices | Will not give paid casework or act as your solicitor | [Open](https://www.moneyhelper.org.uk/en/contact-us) · 0800 011 3797 |
 
 ## FAQ

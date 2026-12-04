@@ -50,6 +50,8 @@ export type ActionPlanFreeService = {
   blurb: string;
   url?: string;
   phone?: string;
+  /** Nations this service covers (lib/cases/nation.ts). Omitted = UK-wide unless a rule says otherwise. */
+  nations?: import("@/lib/cases/nation").NationCoverage;
 };
 
 /** Published or indexed fee info for the matter the client is exploring. */
@@ -182,6 +184,8 @@ export type ActionPlan = {
   steps: ActionPlanStep[];
   /** Dated “this week / before deadline / later” strip */
   timeline?: ActionPlanTimelineItem[];
+  /** The user's UK nation the plan was built for (null = not known yet). */
+  nation?: import("@/lib/cases/nation").Nation | null;
   /** Relevant free doors for this dispute type */
   freeServices?: ActionPlanFreeService[];
   /** Matched SRA firms when the client asked for a solicitor */
@@ -196,7 +200,7 @@ export type ActionPlan = {
   universalCreditMap?: ActionPlanUcMap | null;
   /** Pro Bono Week guide attribution for free-advice doors */
   freeAdviceGuide?: {
-    nation: "england" | "wales" | "scotland" | "unknown";
+    nation: import("@/lib/cases/nation").Nation | "unknown";
     nationLabel: string;
     hubUrl: string;
     pdfUrl: string;
@@ -265,8 +269,15 @@ export type CaseProfileAnswers = {
   freeAdviceFirst?: string;
   openToPaying?: string;
   insuranceCover?: string;
-  /** England / Wales / Scotland for free-advice guide selection */
-  ukNation?: "england" | "wales" | "scotland" | "unknown";
+  /**
+   * The user's UK nation, stored on the case (see lib/cases/nation.ts).
+   * Derived from a postcode / place names / the story, or asked once.
+   */
+  nation?: import("@/lib/cases/nation").Nation;
+  /** How `nation` was decided: explicit answer, postcode, place name, or the story. */
+  nationSource?: import("@/lib/cases/nation").NationSource;
+  /** @deprecated legacy mirror of `nation` (older saved cases); read via nationFromAnswers(). */
+  ukNation?: import("@/lib/cases/nation").Nation | "unknown";
 };
 
 export type CaseRecord = {
@@ -277,6 +288,8 @@ export type CaseRecord = {
   matterType: string | null;
   jurisdiction: string | null;
   locationHint: string | null;
+  /** UK nation of the user, read from profileAnswers (no DB column). See lib/cases/nation.ts. */
+  nation: import("@/lib/cases/nation").Nation | null;
   status: CaseStatus;
   fundingKnowledge: FundingKnowledge | null;
   fundingPreference: FundingPreference | null;

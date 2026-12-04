@@ -49,3 +49,10 @@ echo ""
 echo "Run ensure now:"
 "$DIR/ensure-hybrid.sh"
 "$DIR/health-check.sh"
+
+# Optional (not enabled by this script): weekly outbound link checker.
+#   cp "$DIR/link-check.service" "$DIR/link-check.timer" "$UNIT_DIR/"
+#   # Edit WorkingDirectory in link-check.service if the app does not live
+#   # under ~/Projects/Legal Shaman/Signpost/web
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now link-check.timer

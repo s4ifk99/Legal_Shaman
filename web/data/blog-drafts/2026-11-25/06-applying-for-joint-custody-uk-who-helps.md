@@ -58,7 +58,7 @@ This section explains the general law. It is not advice on your situation.
 - **Civil Legal Advice (legal aid gateway)**: [Open](https://www.gov.uk/civil-legal-advice).
 - **Coram Children's Legal Centre's Child Law Advice Service**: [Open](https://www.childlawadvice.org.uk/).
 - **Grandparents Legal Centre**: [Open](https://www.grandparentslegalcentre.com/).
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **Families Need Fathers**: [Open](https://fnf.org.uk/).
 - **Family Rights Group**: [Open](https://frg.org.uk/).
 
@@ -69,7 +69,7 @@ This section explains the general law. It is not advice on your situation.
 | **Civil Legal Advice (legal aid gateway)** | Check legal aid eligibility and speak to an adviser for housing, debt, family and other civil matters. | Will not give paid casework or act as your solicitor | [Open](https://www.gov.uk/civil-legal-advice) · 0345 345 4345 |
 | **Coram Children's Legal Centre's Child Law Advice Service** | Provides advice on parental disputes about child arrangements, child protection and attending court. | Will not give paid casework or act as your solicitor | [Open](https://www.childlawadvice.org.uk/) · 020 7520 0300 |
 | **Grandparents Legal Centre** | Specialists in advising about the steps grandparents need to take to try and resolve certain difficult issues | Will not give paid casework or act as your solicitor | [Open](https://www.grandparentslegalcentre.com/) · 0843 289 7130 |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **Families Need Fathers** | Info advice and support to both parents to help them maintain their relationship with their children | Will not give paid casework or act as your solicitor | [Open](https://fnf.org.uk/) · 0300 0300 363 |
 | **Family Rights Group** | Advice for parents and kinship carers involved with children's services. | Will not give paid casework or act as your solicitor | [Open](https://frg.org.uk/) · 0808 801 0366 |
 

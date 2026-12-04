@@ -56,7 +56,7 @@ This section explains the general law. It is not advice on your situation.
 - Raise a written **grievance** with your employer, naming **paternity discrimination** or detriment for taking paternity leave.
 - Contact **ACAS early conciliation** before the time limit, even if the grievance is still open.
 - If you are in a union, contact your rep at the same time.
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **Working Families**: [Open](https://workingfamilies.org.uk/).
 - **YESS Law**: [Open](https://yesslaw.org.uk/).
 - **BPP Law School Employment Law Telephone Advice Line (ELTAL)**: [Open](https://www.bpp.com/).
@@ -66,7 +66,7 @@ This section explains the general law. It is not advice on your situation.
 
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **Working Families** | For parents and carers needing advice on maternity and paternity leave and discrimination. They also provide basic benefits advice | Will not give paid casework or act as your solicitor | [Open](https://workingfamilies.org.uk/) · 0300 012 0312 |
 | **YESS Law** | Offer low cost employment advice aimed at resolving workplace problems early | Will not give paid casework or act as your solicitor | [Open](https://yesslaw.org.uk/) · 020 3701 7530 |
 | **BPP Law School Employment Law Telephone Advice Line (ELTAL)** | Offer an initial employment law call back from a supervised student advice line | Will not give paid casework or act as your solicitor | [Open](https://www.bpp.com/) · 0207 633 4534 |
@@ -88,7 +88,7 @@ Not to start. The free doors can explain your rights. A solicitor is worth it fo
 
 ## Sources
 
-- [ACAS: paternity leave](https://www.acas.org.uk/paternity-leave)
+- [ACAS: paternity leave](https://www.acas.org.uk/paternity)
 - [Paternity pay and leave (GOV.UK)](https://www.gov.uk/paternity-pay-leave)
 - [ACAS: discrimination](https://www.acas.org.uk/discrimination-and-the-law)
 - [Equality Act 2010](https://www.legislation.gov.uk/ukpga/2010/15/contents)

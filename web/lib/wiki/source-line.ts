@@ -1,3 +1,4 @@
+import { rewriteResourceUrl } from "@/lib/resources/url-rewrites";
 /**
  * Wiki `sources` lines look like
  *   **Lawhive** — [Illegal Evictions Guide](https://lawhive.co.uk/…) — `raw/lawhive/….md`
@@ -38,5 +39,5 @@ export function parseSourceLine(raw: string): SourceLine {
     .replace(/\s+/g, " ")
     .replace(/^\s*[—–:-]\s*|\s*[—–:-]\s*$/g, "")
     .trim();
-  return { title, url };
+  return { title, url: url ? rewriteResourceUrl(url) : url };
 }

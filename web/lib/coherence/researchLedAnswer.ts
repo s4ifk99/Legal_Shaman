@@ -222,7 +222,7 @@ function buildFreeHelp(session: SessionState, bundle: ResearchBundle) {
   if (freeHelp.length === 0) {
     push(
       'Citizens Advice — get advice',
-      'https://www.citizensadvice.org.uk/get-advice/',
+      'https://www.citizensadvice.org.uk/about-us/contact-us/',
       'Free guidance and local referral pathways.',
     )
   }

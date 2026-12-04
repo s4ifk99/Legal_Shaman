@@ -22,6 +22,14 @@ import {
   sraRequiresPublishedPrices,
 } from "@/lib/cases/solicitor-costs";
 import { resolveApiUrl } from "@/lib/site/api-url";
+import { NationNotice } from "@/components/v3/nation-notice";
+import {
+  directoriesCoverNation,
+  filterByNation,
+  normalizeNation,
+  orderForNation,
+  type Nation,
+} from "@/lib/cases/nation";
 
 function ucLikelihoodLabel(v: ActionPlanUcMap["entitlementLikelihood"]) {
   switch (v) {
@@ -426,44 +434,20 @@ function downloadBriefPdf(brief: LawyerBriefInput) {
   URL.revokeObjectURL(url);
 }
 
-function filterFreeServicesForNation(
-  services: ActionPlanFreeService[],
-  nation?: "england" | "wales" | "scotland" | "unknown" | null,
-): ActionPlanFreeService[] {
-  if (!nation || nation === "unknown") return services;
-  return services.filter((s) => {
-    const id = s.id.toLowerCase();
-    const name = s.name.toLowerCase();
-    if (
-      nation === "england" &&
-      (id.includes("cymru") || id.includes("wales") || /\bwales\b/.test(name))
-    ) {
-      return false;
-    }
-    if (nation === "wales" && (id.includes("scotland") || /\bscotland\b/.test(name))) {
-      return false;
-    }
-    if (
-      nation === "scotland" &&
-      (id.includes("cymru") || id.includes("england") || /england\s*&\s*wales/.test(name))
-    ) {
-      return false;
-    }
-    return true;
-  });
-}
-
 function FreeServicesPanel({
   services,
   guide,
+  nation,
   defaultOpen,
 }: {
   services: ActionPlanFreeService[];
   guide?: ActionPlan["freeAdviceGuide"];
+  nation?: Nation | null;
   defaultOpen?: boolean;
 }) {
   const [open, setOpen] = useState(Boolean(defaultOpen));
-  const visible = filterFreeServicesForNation(services, guide?.nation);
+  // Hide services that don't cover the user's nation; nation-specific ones first.
+  const visible = orderForNation(filterByNation(services, nation), nation);
   if (!visible.length) return null;
 
   return (
@@ -773,6 +757,7 @@ function SolicitorSearchPanel({
           mode: opts.mode || "unsure",
           locationHint: opts.locationHint || "",
           legalAidOnly: opts.legalAidOnly,
+          nation: normalizeNation(plan?.nation) ?? undefined,
         }),
       });
       if (!res.ok) {
@@ -781,8 +766,16 @@ function SolicitorSearchPanel({
       }
       const data = (await res.json()) as {
         solicitors?: ActionPlanSolicitor[];
+        notice?: { heading: string; body: string } | null;
         locationNotice?: string;
       };
+      if (data.notice) {
+        // The place they typed is in Scotland / Northern Ireland: say so instead of "no matches".
+        setSolicitors([]);
+        setLocationNotice(null);
+        setError(`${data.notice.heading}. ${data.notice.body}`);
+        return;
+      }
       const next = data.solicitors || [];
       setSolicitors(next);
       setLocationNotice(data.locationNotice || null);
@@ -1078,6 +1071,8 @@ export function ActionPlanView({
   onPlanPatch?: (patch: Partial<ActionPlan>) => void;
 }) {
   const freeServices = plan.freeServices || [];
+  const nation: Nation | null = normalizeNation(plan.nation) ?? normalizeNation(plan.freeAdviceGuide?.nation);
+  const directoriesApply = directoriesCoverNation(nation);
   const matchedSolicitors = plan.matchedSolicitors || [];
   const financingMap = plan.financingMap || null;
   const legalAidMap = plan.legalAidMap || null;
@@ -1155,20 +1150,25 @@ export function ActionPlanView({
       <FreeServicesPanel
         services={freeServices}
         guide={plan.freeAdviceGuide}
+        nation={nation}
         defaultOpen={preferFreeOpen}
       />
 
-      <SolicitorSearchPanel
-        initialSolicitors={matchedSolicitors}
-        initialMode={plan.solicitorMatchMode}
-        initialLocation={plan.solicitorLocation}
-        kind={kind}
-        story={story}
-        title={title}
-        plan={plan}
-        brief={costBrief}
-        onPlanPatch={onPlanPatch}
-      />
+      {directoriesApply ? (
+        <SolicitorSearchPanel
+          initialSolicitors={matchedSolicitors}
+          initialMode={plan.solicitorMatchMode}
+          initialLocation={plan.solicitorLocation}
+          kind={kind}
+          story={story}
+          title={title}
+          plan={plan}
+          brief={costBrief}
+          onPlanPatch={onPlanPatch}
+        />
+      ) : (
+        <NationNotice nation={nation} />
+      )}
 
       <ol className="mt-8 space-y-6 border-t border-gold/20 pt-6">
         {plan.steps
@@ -1217,7 +1217,7 @@ export function ActionPlanView({
           ))}
       </ol>
       {ucMap ? <UcMapSection map={ucMap} /> : null}
-      {legalAidMap ? <LegalAidMapSection map={legalAidMap} /> : null}
+      {legalAidMap && directoriesApply ? <LegalAidMapSection map={legalAidMap} /> : null}
       {financingMap ? <FinancingMapSection map={financingMap} /> : null}
     </section>
   );

@@ -74,7 +74,7 @@
       "title": "Citizens Advice",
       "type": "info / clinic",
       "blurb": "Free, confidential guidance and local referral pathways.",
-      "url": "https://www.citizensadvice.org.uk/get-advice/",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
       "matterTypes": [
         "immigration",
         "housing",
@@ -93,7 +93,7 @@
       "title": "LawWorks — Free legal help",
       "type": "pro bono",
       "blurb": "Charity connecting people with free legal advice clinics. Availability varies by area.",
-      "url": "https://www.lawworks.org.uk/our-services/",
+      "url": "https://www.lawworks.org.uk/find-legal-advice/individuals/find-legal-advice-clinic",
       "matterTypes": [
         "immigration",
         "housing",
@@ -110,7 +110,7 @@
       "title": "Advocate — Pro bono barristers",
       "type": "pro bono",
       "blurb": "Charity helping find pro bono barrister representation, subject to eligibility and capacity.",
-      "url": "https://www.weareadvocate.org.uk/get-legal-help",
+      "url": "https://weareadvocate.org.uk/apply-for-help/how-our-service-works.html",
       "matterTypes": [
         "immigration",
         "housing",

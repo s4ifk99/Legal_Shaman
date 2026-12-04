@@ -142,8 +142,11 @@
     "wiki:promote-approved": "tsx scripts/wiki-promote-approved.ts",
     "wiki:promote-local-approved": "tsx scripts/wiki-promote-local-approved.ts",
     "auth:cleanup:legacy-users": "tsx scripts/auth-cleanup-legacy-users.ts",
+    "test:nation": "tsx --test lib/cases/__tests__/nation.test.ts && tsx --conditions=react-server --test lib/cases/__tests__/nation-routes.test.ts",
     "test:signpost-loop": "tsx --test lib/wiki/signpost-loop/admit.test.ts",
-    "test:signpost-loop-acceptance": "tsx scripts/signpost-loop-acceptance.ts"
+    "test:signpost-loop-acceptance": "tsx scripts/signpost-loop-acceptance.ts",
+    "check:resource-links": "tsx scripts/check-resource-links.ts",
+    "test:resource-urls": "tsx --test lib/resources/url-rewrites.test.ts lib/wiki/public-url.test.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
