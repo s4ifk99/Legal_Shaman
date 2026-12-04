@@ -85,6 +85,10 @@ export type ActionPlanSolicitor = {
   matchReason?: string;
   legalAid?: boolean;
   website?: string;
+  /** `mediator` for family mediation providers (mediator mode); absent means a solicitor. */
+  providerType?: "solicitor" | "mediator";
+  /** Where a mediator listing came from. */
+  listingSource?: "legal_aid_directory" | "sra_register";
   /** Straight-line miles from the user's location (only set when a location was searched). */
   distanceMiles?: number;
   /** True only when the firm is within the "local" radius of the user's location. */

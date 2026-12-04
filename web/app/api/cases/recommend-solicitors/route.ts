@@ -28,6 +28,10 @@ export async function POST(req: Request) {
     locationHint?: string;
     legalAidOnly?: boolean;
     nation?: string;
+    /** "solicitor" (default) or "mediator" — mediators are only ever returned in mediator mode. */
+    providerType?: string;
+    /** Optional explicit area of law, e.g. "immigration", "police", "discrimination". */
+    area?: string;
   };
   try {
     body = (await req.json()) as typeof body;
@@ -40,6 +44,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Story required" }, { status: 400 });
   }
 
+  const providerType = body.providerType === "mediator" ? "mediator" : "solicitor";
   const kind = (KINDS.includes(body.kind as DisputeKind)
     ? body.kind
     : "general") as DisputeKind;
@@ -55,10 +60,19 @@ export async function POST(req: Request) {
     story,
   }).nation;
   if (!directoriesCoverNation(nation)) {
-    return NextResponse.json({ solicitors: [], nation, notice: nationNotice(nation) });
+    return NextResponse.json({
+      solicitors: [],
+      ...(providerType === "mediator" ? { mediators: [] } : {}),
+      providerType,
+      nation,
+      notice: nationNotice(nation),
+    });
   }
 
   const result = await matchSolicitorsForCase({
+    providerType,
+    area: typeof body.area === "string" ? body.area : null,
+    nation,
     kind,
     story,
     mode,

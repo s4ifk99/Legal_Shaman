@@ -51,6 +51,12 @@ export type NearbySearchFn = (args: {
   practiceAreas: string[];
   legalAidOnly: boolean;
   perPage: number;
+  /** Directory category slugs to require (any of), e.g. `immigration-asylum`. Legal-aid rows only. */
+  categories?: string[];
+  /** Category slugs to leave out, e.g. `family-mediation` for solicitor results. */
+  excludeCategories?: string[];
+  /** Match this word in the firm name (prefix, no typos) instead of `*`. Used for mediators. */
+  titleQuery?: string;
 }) => Promise<RawDoc[]>;
 
 function tick(v: string): string {
@@ -64,6 +70,8 @@ export function buildNearbyFilter(args: {
   radiusMiles: number;
   practiceAreas: string[];
   legalAidOnly: boolean;
+  categories?: string[];
+  excludeCategories?: string[];
 }): string {
   const parts = [
     args.legalAidOnly
@@ -73,6 +81,12 @@ export function buildNearbyFilter(args: {
   ];
   if (args.practiceAreas.length) {
     parts.push(`practiceAreas:=[${args.practiceAreas.map(tick).join(",")}]`);
+  }
+  if (args.categories?.length) {
+    parts.push(`categories:=[${args.categories.map(tick).join(",")}]`);
+  }
+  if (args.excludeCategories?.length) {
+    parts.push(`categories:!=[${args.excludeCategories.map(tick).join(",")}]`);
   }
   return parts.join(" && ");
 }
@@ -192,6 +206,11 @@ export async function findNearbyFirms(args: {
   offset?: number;
   search: NearbySearchFn;
   ladder?: readonly number[];
+  categories?: string[];
+  excludeCategories?: string[];
+  titleQuery?: string;
+  /** Extra per-firm gate applied after de-duplication (e.g. "is a mediation service"). */
+  accept?: (f: NearbyFirm) => boolean;
 }): Promise<NearbyResult> {
   const ladder = args.ladder ?? RADIUS_LADDER_MILES;
   const want = (args.offset ?? 0) + args.limit;
@@ -206,8 +225,12 @@ export async function findNearbyFirms(args: {
       practiceAreas: args.practiceAreas,
       legalAidOnly: args.legalAidOnly,
       perPage: 100,
+      categories: args.categories,
+      excludeCategories: args.excludeCategories,
+      titleQuery: args.titleQuery,
     });
     refined = refineCandidates(docs, args.origin, args.legalAidOnly);
+    if (args.accept) refined = refined.filter(args.accept);
     if (refined.length >= want) break;
   }
   const firms = refined.slice(args.offset ?? 0, want);

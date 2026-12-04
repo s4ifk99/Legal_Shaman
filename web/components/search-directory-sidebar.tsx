@@ -57,7 +57,13 @@ export function SearchDirectorySidebar(props: Props) {
           href={href(props, { source: "legal_aid" })}
           className={`block ${source === "legal_aid" ? "font-medium text-primary" : "text-muted-foreground hover:underline"}`}
         >
-          Legal aid listings
+          Legal aid solicitors
+        </Link>
+        <Link
+          href={href(props, { source: "mediator" })}
+          className={`block ${source === "mediator" ? "font-medium text-primary" : "text-muted-foreground hover:underline"}`}
+        >
+          Family mediators
         </Link>
         <Link
           href={href(props, { source: "sra" })}

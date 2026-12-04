@@ -14,6 +14,7 @@ const INCLUDE_FIELDS = [
   "exactSraId",
   "searchText",
   "practiceAreas",
+  "categories",
   "city",
   "postcode",
   "exactPostcode",
@@ -47,8 +48,9 @@ export const typesenseNearbySearch: NearbySearchFn = async (args) => {
       .collections(LEGAL_ENTITIES_COLLECTION)
       .documents()
       .search({
-        q: "*",
+        q: args.titleQuery || "*",
         query_by: "title",
+        ...(args.titleQuery ? { num_typos: 0, prefix: true } : {}),
         filter_by: buildNearbyFilter(args),
         sort_by: `locationPoint(${args.lat.toFixed(5)}, ${args.lng.toFixed(5)}, precision: 0.5 mi):asc`,
         per_page: args.perPage,

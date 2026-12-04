@@ -14,7 +14,6 @@ import {
 import { resolveUkOrigin } from "@/lib/solicitors/uk-location";
 import {
   legalAidLikelyOutOfScope,
-  legalAidPracticeAreasFor,
   sraPracticeAreasFor,
 } from "@/lib/solicitors/practice-areas";
 import {
@@ -25,6 +24,30 @@ import {
   type NearbyFirm,
 } from "@/lib/solicitors/nearby";
 import { NearbySearchUnavailable, typesenseNearbySearch } from "@/lib/solicitors/nearby-typesense";
+import {
+  areaLabels,
+  detectLegalAidAreas,
+  looksLikeMediationService,
+  type LegalAidArea,
+} from "@/lib/solicitors/legal-aid-area";
+import {
+  searchLegalAidSolicitors,
+  searchMediators,
+  type MediatorFirm,
+} from "@/lib/solicitors/legal-aid-matcher";
+import type { NearbySearchFn } from "@/lib/solicitors/nearby";
+import { coversNation, ENGLAND_WALES } from "@/lib/cases/nation";
+
+export type ProviderType = "solicitor" | "mediator";
+
+/** Family Mediation Council finder (England & Wales). Same link as free-services' fmc-mediation. */
+export const FMC_FINDER = {
+  name: "Family Mediation Council — find a mediator",
+  url: "https://www.familymediationcouncil.org.uk/find-local-mediator/",
+  blurb:
+    "The FMC register lists accredited family mediators. Check that a mediator is FMC-registered, and ask whether your case qualifies for legal aid mediation.",
+  nations: ENGLAND_WALES,
+} as const;
 
 export type SolicitorMatchMode = "local" | "online" | "reviews" | "unsure";
 
@@ -112,6 +135,17 @@ export type SolicitorMatchResult = {
   locationNotice?: string;
   /** How the search was anchored when a location was given. */
   searchedNear?: { label: string; localRadiusMiles: number; nearestMiles: number | null };
+  providerType?: ProviderType;
+  /** Legal-aid searches: were these filtered to the case's area, or the nearest of any kind? */
+  matchBasis?: "specialist" | "nearest_fallback";
+  /** Legal-aid searches: the areas of law we recognised, e.g. ["immigration"]. */
+  areas?: LegalAidArea[];
+  /** Set when the list is a fallback (not specialists): shown above the results. */
+  matchNotice?: string;
+  /** Mediator mode: the people found (solicitors stays empty so the two never mix). */
+  mediators?: ActionPlanSolicitor[];
+  /** Mediator mode: official finders to check alongside the list. */
+  directoryLinks?: Array<{ name: string; url: string; blurb: string }>;
 };
 
 function toSolicitorFromNearby(
@@ -156,6 +190,22 @@ function toSolicitorFromNearby(
   };
 }
 
+function toMediator(f: MediatorFirm, originLabel: string): ActionPlanSolicitor {
+  const base = toSolicitorFromNearby(f, null, originLabel, f.mediatorSource === "legal_aid");
+  const dist = formatMiles(f.distanceMiles, f.isLocal);
+  return {
+    ...base,
+    publishedCosts: null,
+    providerType: "mediator",
+    listingSource: f.mediatorSource === "legal_aid" ? "legal_aid_directory" : "sra_register",
+    legalAid: f.mediatorSource === "legal_aid" ? true : undefined,
+    matchReason:
+      f.mediatorSource === "legal_aid"
+        ? `Family mediation provider on the GOV.UK legal aid directory, ${dist} from ${originLabel}`
+        : `SRA-regulated firm offering family mediation (not legal-aid listed), ${dist} from ${originLabel}`,
+  };
+}
+
 export async function matchSolicitorsForCase(input: {
   kind: DisputeKind | null;
   story: string;
@@ -163,12 +213,27 @@ export async function matchSolicitorsForCase(input: {
   locationHint?: string | null;
   limit?: number;
   legalAidOnly?: boolean;
+  /** `mediator` returns family mediators only; the default returns solicitors (never mediators). */
+  providerType?: ProviderType;
+  /** Explicit area of law (see LegalAidArea); beats anything inferred from the story. */
+  area?: string | null;
+  /** Nation already resolved by the caller; used to gate the mediator finder link. */
+  nation?: Parameters<typeof coversNation>[1];
+  /** Test seams. */
+  deps?: { search?: NearbySearchFn; resolveOrigin?: typeof resolveUkOrigin };
 }): Promise<SolicitorMatchResult> {
+  const search = input.deps?.search ?? typesenseNearbySearch;
+  const resolveOrigin = input.deps?.resolveOrigin ?? resolveUkOrigin;
+  const providerType: ProviderType = input.providerType === "mediator" ? "mediator" : "solicitor";
   const story = input.story.trim();
   const mode = input.mode || "unsure";
   const locationHint = (input.locationHint || "").trim();
   const limit = Math.min(Math.max(input.limit || 5, 1), 8);
   const legalAidOnly = Boolean(input.legalAidOnly);
+
+  if (providerType === "mediator") {
+    return matchMediators({ locationHint, limit, search, resolveOrigin, nation: input.nation });
+  }
 
   if (mode === "local" && !locationHint) {
     return {
@@ -197,7 +262,7 @@ export async function matchSolicitorsForCase(input: {
   // A location was given: geocode it and rank by real distance. Never fall back to "national
   // firms labelled local" — if nothing is close we say how far away the nearest firms are.
   if (locationHint) {
-    const origin = await resolveUkOrigin(locationHint);
+    const origin = await resolveOrigin(locationHint);
     if (!origin) {
       return {
         solicitors: [],
@@ -206,7 +271,8 @@ export async function matchSolicitorsForCase(input: {
         locationNotice: `We couldn't find “${locationHint}” as a UK town or postcode. Try a postcode (for example TN1 1AA) or the nearest big town.`,
       };
     }
-    if (legalAidOnly && legalAidLikelyOutOfScope(flags)) {
+    const detected = detectLegalAidAreas({ kind: input.kind, story, area: input.area });
+    if (legalAidOnly && !detected.areas.length && legalAidLikelyOutOfScope(flags)) {
       return {
         solicitors: [],
         source: "none",
@@ -215,9 +281,40 @@ export async function matchSolicitorsForCase(input: {
           "Civil legal aid doesn't usually cover employment problems (discrimination is the main exception). Try ACAS, Citizens Advice or a law centre, or untick Legal aid to see solicitors.",
       };
     }
-    const practiceAreas = legalAidOnly
-      ? legalAidPracticeAreasFor(flags, input.kind)
-      : sraPracticeAreasFor(flags, input.kind);
+    if (legalAidOnly) {
+      try {
+        const la = await searchLegalAidSolicitors({ origin, areas: detected.areas, limit, search });
+        const fallback = la.basis === "nearest_fallback";
+        const solicitors = la.firms.map((f) => {
+          const sol = toSolicitorFromNearby(f, input.kind, origin.label, true);
+          if (!fallback) {
+            return { ...sol, providerType: "solicitor" as const, matchReason: `Legal aid ${areaLabels(la.areas)} provider on the GOV.UK directory, ${formatMiles(f.distanceMiles, f.isLocal)} from ${origin.label}` };
+          }
+          return { ...sol, providerType: "solicitor" as const, matchReason: `Nearest legal aid provider (not matched to your area of law), ${formatMiles(f.distanceMiles, f.isLocal)} from ${origin.label}` };
+        });
+        return {
+          solicitors,
+          source: solicitors.length ? "sra_typesense" : "none",
+          providerType,
+          matchBasis: solicitors.length ? la.basis : undefined,
+          areas: la.areas,
+          matchNotice: solicitors.length ? la.basisNotice : undefined,
+          emptyReason: solicitors.length ? undefined : "no_matches",
+          locationNotice: solicitors.length
+            ? locationNotice(la.nearby, origin.label)
+            : `We couldn't find a legal aid provider within ${la.nearby.searchedRadiusMiles} miles of ${origin.label}.`,
+          searchedNear: solicitors.length
+            ? { label: origin.label, localRadiusMiles: 15, nearestMiles: la.nearby.nearestMiles }
+            : undefined,
+        };
+      } catch (e) {
+        if (e instanceof NearbySearchUnavailable) {
+          return { solicitors: [], source: "none", emptyReason: "unavailable" };
+        }
+        throw e;
+      }
+    }
+    const practiceAreas = sraPracticeAreasFor(flags, input.kind);
     let nearby;
     try {
       nearby = await findNearbyFirms({
@@ -225,7 +322,9 @@ export async function matchSolicitorsForCase(input: {
         practiceAreas,
         legalAidOnly,
         limit,
-        search: typesenseNearbySearch,
+        search,
+        // Solicitor results never include pure mediation services.
+        accept: (f) => !looksLikeMediationService(f.name),
       });
     } catch (e) {
       if (e instanceof NearbySearchUnavailable) {
@@ -238,6 +337,7 @@ export async function matchSolicitorsForCase(input: {
     );
     return {
       solicitors,
+      providerType,
       source: solicitors.length ? "sra_typesense" : "none",
       emptyReason: solicitors.length ? undefined : "no_matches",
       locationNotice: solicitors.length
@@ -264,7 +364,7 @@ export async function matchSolicitorsForCase(input: {
     legalAidOnly,
   });
 
-  let ranked = [...pool];
+  let ranked = pool.filter((h) => !looksLikeMediationService(h.name));
 
   if (legalAidOnly) {
     ranked.sort(
@@ -340,5 +440,56 @@ export async function matchSolicitorsForCase(input: {
     solicitors,
     source: solicitors.length ? "sra_typesense" : "none",
     emptyReason: solicitors.length ? undefined : "no_matches",
+  };
+}
+
+async function matchMediators(args: {
+  locationHint: string;
+  limit: number;
+  search: NearbySearchFn;
+  resolveOrigin: typeof resolveUkOrigin;
+  nation?: Parameters<typeof coversNation>[1];
+}): Promise<SolicitorMatchResult> {
+  const directoryLinks = coversNation(FMC_FINDER, args.nation)
+    ? [{ name: FMC_FINDER.name, url: FMC_FINDER.url, blurb: FMC_FINDER.blurb }]
+    : [];
+  const empty = (emptyReason: string, locationNotice?: string): SolicitorMatchResult => ({
+    solicitors: [],
+    mediators: [],
+    providerType: "mediator",
+    source: "none",
+    emptyReason,
+    locationNotice,
+    directoryLinks,
+  });
+  if (!args.locationHint) return empty("need_location");
+  const origin = await args.resolveOrigin(args.locationHint);
+  if (!origin) {
+    return empty(
+      "location_not_found",
+      `We couldn't find “${args.locationHint}” as a UK town or postcode. Try a postcode (for example TN1 1AA) or the nearest big town.`,
+    );
+  }
+  let found;
+  try {
+    found = await searchMediators({ origin, limit: args.limit, search: args.search });
+  } catch (e) {
+    if (e instanceof NearbySearchUnavailable) return empty("unavailable");
+    throw e;
+  }
+  const mediators = found.firms.map((f) => toMediator(f, origin.label));
+  return {
+    solicitors: [],
+    mediators,
+    providerType: "mediator",
+    source: mediators.length ? "sra_typesense" : "none",
+    emptyReason: mediators.length ? undefined : "no_matches",
+    locationNotice: mediators.length
+      ? locationNotice(found.nearby, origin.label)?.replace(/matching firm/g, "mediator")
+      : `We couldn't find a family mediator within ${found.nearby.searchedRadiusMiles} miles of ${origin.label}.`,
+    searchedNear: mediators.length
+      ? { label: origin.label, localRadiusMiles: 15, nearestMiles: found.nearby.nearestMiles }
+      : undefined,
+    directoryLinks,
   };
 }
