@@ -85,6 +85,10 @@ export type ActionPlanSolicitor = {
   matchReason?: string;
   legalAid?: boolean;
   website?: string;
+  /** Straight-line miles from the user's location (only set when a location was searched). */
+  distanceMiles?: number;
+  /** True only when the firm is within the "local" radius of the user's location. */
+  isLocal?: boolean;
   publishedCosts?: ActionPlanSolicitorCosts | null;
   reviews?: ActionPlanSolicitorReview | null;
 };

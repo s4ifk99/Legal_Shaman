@@ -6,6 +6,7 @@ import { buildTypesenseListingsClientFromEnv } from "@/lib/search/typesense-list
 import { sraProfileUrlForId } from "@/lib/search/sra-document";
 import { sraOrganisationAdmissible } from "@/lib/matter/graphAdmissibility";
 import { scoreSraWorkAreaForMatching, type SraSearchPayload } from "@/lib/coherence/sraQuery";
+import { firmDedupeKey, isAdmissibleSraFirm, dedupeBy } from "@/lib/solicitors/admissibility";
 
 export type CoherenceSraHit = {
   sraId: string;
@@ -136,6 +137,9 @@ export async function searchSraOrganisationsTypesense(opts: {
   const ranked: CoherenceSraHit[] = [];
   for (const hit of hits) {
     const doc = hit.document;
+    // SRA organisations must be authorised, UK-based law firms with a declared practice area
+    // (the index also holds in-house entities, regulators and overseas companies).
+    if (doc.entityType === "sra_organisation" && !isAdmissibleSraFirm(doc)) continue;
     const sraId = String(doc.sraId || doc.exactSraId || doc.id || "").trim();
     if (!sraId && !opts.legalAidOnly) continue;
     const workArea = workAreaFromDoc(doc);
@@ -177,13 +181,9 @@ export async function searchSraOrganisationsTypesense(opts: {
       (b.phone ? 1 : 0) - (a.phone ? 1 : 0) ||
       a.name.localeCompare(b.name),
   );
-  const seen = new Set<string>();
-  const out: CoherenceSraHit[] = [];
-  for (const row of ranked) {
-    if (seen.has(row.sraId)) continue;
-    seen.add(row.sraId);
-    out.push(row);
-    if (out.length >= opts.limit) break;
-  }
-  return out;
+  // One entry per firm: by register id, and by name + postcode district (legal-aid rows repeat per category).
+  return dedupeBy(ranked, (r) => [
+    r.sraId ? `id:${r.sraId}` : "",
+    firmDedupeKey(r.name, r.postcode),
+  ]).slice(0, opts.limit);
 }
