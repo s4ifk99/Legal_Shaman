@@ -1,6 +1,15 @@
 import type { DisputeKind } from "@/lib/cases/dispute-context";
 import { isSolicitorComplaintStory } from "@/lib/cases/solicitor-complaint";
 import {
+  ALL_NATIONS,
+  ENGLAND_WALES,
+  GREAT_BRITAIN,
+  filterByNation,
+  orderForNation,
+  type Nation,
+  type NationCoverage,
+} from "@/lib/cases/nation";
+import {
   detectGuideNation,
   guideServicesFor,
   type UkGuideNation,
@@ -13,6 +22,11 @@ export type FreeServiceLead = {
   /** Optional public site — shown as named door, not a bare dump of links. */
   url?: string;
   phone?: string;
+  /**
+   * Nations this service can help (see lib/cases/nation.ts). Omitted = decided by
+   * the legacy name/URL rules, else UK-wide.
+   */
+  nations?: NationCoverage;
 };
 
 /** Baseline doors when the matter is a problem with a solicitor (Exa-confirmed routes). */
@@ -24,6 +38,8 @@ export const SOLICITOR_COMPLAINT_SERVICES: FreeServiceLead[] = [
       "For poor service, delays, communication failures, lost papers, or bill disputes after you’ve complained to the firm (or waited 8 weeks). Can recommend apology, fee reduction, or compensation.",
     url: "https://www.legalombudsman.org.uk/how-to-complain/",
     phone: "0300 555 0333",
+ 
+    nations: ENGLAND_WALES,
   },
   {
     id: "sra-report",
@@ -31,6 +47,8 @@ export const SOLICITOR_COMPLAINT_SERVICES: FreeServiceLead[] = [
     blurb:
       "Report serious conduct concerns — dishonesty, misuse of money, discrimination, or rule breaches. Not for ordinary delays or fee arguments (use the Legal Ombudsman for those).",
     url: "https://www.sra.org.uk/consumers/problems/report-solicitor/",
+ 
+    nations: ENGLAND_WALES,
   },
   {
     id: "govuk-complain-legal-adviser",
@@ -38,6 +56,8 @@ export const SOLICITOR_COMPLAINT_SERVICES: FreeServiceLead[] = [
     blurb:
       "Official overview of the firm’s complaints process first, then Legal Ombudsman if unresolved.",
     url: "https://www.gov.uk/complain-about-legal-adviser",
+ 
+    nations: ENGLAND_WALES,
   },
   {
     id: "law-society-complain",
@@ -45,6 +65,8 @@ export const SOLICITOR_COMPLAINT_SERVICES: FreeServiceLead[] = [
     blurb:
       "Plain steps: complain to the firm, escalate service issues to the Legal Ombudsman, report conduct to the SRA.",
     url: "https://www.lawsociety.org.uk/public/for-public-visitors/using-a-solicitor/complain-about-a-solicitor",
+ 
+    nations: ENGLAND_WALES,
   },
   {
     id: "sra-right-to-complain",
@@ -52,6 +74,8 @@ export const SOLICITOR_COMPLAINT_SERVICES: FreeServiceLead[] = [
     blurb:
       "Firms must publish a complaints procedure and tell you about the SRA and Legal Ombudsman.",
     url: "https://www.sra.org.uk/consumers/instructing/your-right-to-complain/",
+ 
+    nations: ENGLAND_WALES,
   },
 ];
 
@@ -61,46 +85,58 @@ const DIVORCE: FreeServiceLead[] = [
     name: "Advicenow — divorce & separation guides",
     blurb: "Plain-English guides on divorce, children, and money arrangements.",
     url: "https://www.advicenow.org.uk/",
+ 
+    nations: ENGLAND_WALES,
   },
   {
     id: "fmc-mediation",
     name: "Family Mediation Council — find a mediator",
     blurb: "Search for family mediators if you want to agree children or money without a contested hearing.",
     url: "https://www.familymediationcouncil.org.uk/find-local-mediator/",
+    nations: ENGLAND_WALES,
   },
   {
     id: "sorting-out-separation",
     name: "Sorting Out Separation",
     blurb: "National online support and signposting for parents going through separation.",
     url: "https://www.gov.uk/separation-divorce",
+    nations: ENGLAND_WALES,
   },
   {
     id: "law-centres-family",
     name: "Law Centres Network",
     blurb: "Find a local law centre that may help with family and related problems.",
     url: "https://www.lawcentres.org.uk/",
+ 
+    nations: ENGLAND_WALES,
   },
 ];
 
 const HOUSING: FreeServiceLead[] = [
   {
     id: "shelter",
-    name: "Shelter",
+    name: "Shelter England",
     blurb: "Free housing advice — especially useful for eviction risk, homelessness, and serious disrepair.",
     url: "https://england.shelter.org.uk/get_help",
     phone: "0808 800 4444",
+ 
+    nations: ["england"],
   },
   {
     id: "housing-ombudsman",
     name: "Housing Ombudsman",
     blurb: "For many social landlords after you’ve completed their complaints process.",
     url: "https://www.housing-ombudsman.org.uk/",
+ 
+    nations: ["england"],
   },
   {
     id: "law-centres-housing",
     name: "Law Centres Network",
     blurb: "Local law centres often help with housing rights and notices.",
     url: "https://www.lawcentres.org.uk/",
+ 
+    nations: ENGLAND_WALES,
   },
 ];
 
@@ -111,12 +147,16 @@ const EMPLOYMENT: FreeServiceLead[] = [
     blurb: "Free guidance on workplace rights and Early Conciliation before most tribunal claims.",
     url: "https://www.acas.org.uk/",
     phone: "0300 123 1100",
+ 
+    nations: GREAT_BRITAIN,
   },
   {
     id: "law-centres-work",
     name: "Law Centres Network",
     blurb: "Some law centres and clinics help with employment problems.",
     url: "https://www.lawcentres.org.uk/",
+ 
+    nations: ENGLAND_WALES,
   },
 ];
 
@@ -124,15 +164,19 @@ const DEBT: FreeServiceLead[] = [
   {
     id: "national-debtline",
     name: "National Debtline",
-    blurb: "Free debt advice for England — budgets, creditors, and formal options explained.",
+    blurb: "Free debt advice across England, Wales and Scotland — budgets, creditors, and formal options explained.",
     url: "https://www.nationaldebtline.org/",
     phone: "0808 808 4000",
+ 
+    nations: GREAT_BRITAIN,
   },
   {
     id: "stepchange",
     name: "StepChange",
     blurb: "Free debt charity — repayment plans and breathing space guidance.",
     url: "https://www.stepchange.org/",
+ 
+    nations: ALL_NATIONS,
   },
 ];
 
@@ -142,12 +186,16 @@ const CONSUMER: FreeServiceLead[] = [
     name: "Resolver",
     blurb: "Free tool to complain to traders and keep a clear timeline.",
     url: "https://www.resolver.co.uk/",
+ 
+    nations: ALL_NATIONS,
   },
   {
     id: "fos",
     name: "Financial Ombudsman Service",
     blurb: "For many bank, insurance, and finance complaints after the firm’s final response.",
     url: "https://www.financial-ombudsman.org.uk/",
+ 
+    nations: ALL_NATIONS,
   },
 ];
 
@@ -157,30 +205,40 @@ const BENEFITS: FreeServiceLead[] = [
     name: "Citizens Advice — benefits",
     blurb: "Free help with Universal Credit decisions, sanctions, and appeals.",
     url: "https://www.citizensadvice.org.uk/benefits/",
+ 
+    nations: ENGLAND_WALES,
   },
   {
     id: "gov-mr",
     name: "GOV.UK — Mandatory reconsideration",
     blurb: "Official steps to ask DWP to look at a benefit decision again.",
     url: "https://www.gov.uk/mandatory-reconsideration",
+ 
+    nations: GREAT_BRITAIN,
   },
   {
     id: "gov-appeal-benefit",
     name: "GOV.UK — Appeal a benefit decision",
     blurb: "How to appeal to the tribunal after mandatory reconsideration.",
     url: "https://www.gov.uk/appeal-benefit-decision",
+ 
+    nations: GREAT_BRITAIN,
   },
   {
     id: "advicenow-benefits",
     name: "Advicenow",
     blurb: "Plain-English guides on benefits challenges and tribunals.",
     url: "https://www.advicenow.org.uk/",
+ 
+    nations: ENGLAND_WALES,
   },
   {
     id: "law-centres-benefits",
     name: "Law Centres Network",
     blurb: "Some local law centres help with benefits appeals — check what your area covers.",
     url: "https://www.lawcentres.org.uk/",
+ 
+    nations: ENGLAND_WALES,
   },
 ];
 
@@ -189,12 +247,16 @@ const NEIGHBOUR: FreeServiceLead[] = [
     id: "council-asb",
     name: "Your local council",
     blurb: "Noise and antisocial behaviour teams can investigate before you pay for private letters.",
+ 
+    nations: ALL_NATIONS,
   },
   {
     id: "law-centres-neighbour",
     name: "Law Centres Network",
     blurb: "Useful if the dispute overlaps with housing, harassment, or protection issues.",
     url: "https://www.lawcentres.org.uk/",
+ 
+    nations: ENGLAND_WALES,
   },
 ];
 
@@ -204,12 +266,16 @@ const GENERAL: FreeServiceLead[] = [
     name: "Advicenow",
     blurb: "Guides that explain common legal processes in plain English.",
     url: "https://www.advicenow.org.uk/",
+ 
+    nations: ENGLAND_WALES,
   },
   {
     id: "law-centres-general",
     name: "Law Centres Network",
     blurb: "Find free or low-cost local legal help by area.",
     url: "https://www.lawcentres.org.uk/",
+ 
+    nations: ENGLAND_WALES,
   },
 ];
 
@@ -234,24 +300,186 @@ function curatedForKind(kind: DisputeKind | null | undefined): FreeServiceLead[]
   }
 }
 
+type OverlayKey = DisputeKind | "solicitor_complaint";
+
+/**
+ * Nation-specific doors added on top of the England & Wales curated lists, so
+ * Scottish, Welsh and Northern Ireland users get their own equivalents rather
+ * than a hole where the England-only services were.
+ */
+const NATION_OVERLAY: Partial<Record<Nation, Partial<Record<OverlayKey | "all", FreeServiceLead[]>>>> = {
+  wales: {
+    housing: [
+      {
+        id: "ombudsman-wales",
+        name: "Public Services Ombudsman for Wales",
+        blurb: "Complaints about councils and social landlords in Wales once their own complaints process is finished.",
+        url: "https://www.ombudsman.wales/",
+        nations: ["wales"],
+      },
+    ],
+  },
+  scotland: {
+    all: [
+      {
+        id: "scotland-slab",
+        name: "Scottish Legal Aid Board",
+        blurb: "Runs legal aid in Scotland and lists solicitors who do legal aid work.",
+        url: "https://www.slab.org.uk/",
+        nations: ["scotland"],
+      },
+      {
+        id: "scotland-mygov-legal-aid",
+        name: "mygov.scot — legal aid",
+        blurb: "The Scottish Government's guide to who can get legal aid.",
+        url: "https://www.mygov.scot/legal-aid",
+        nations: ["scotland"],
+      },
+    ],
+    housing: [
+      {
+        id: "spso",
+        name: "Scottish Public Services Ombudsman",
+        blurb: "Final stage for complaints about councils and social landlords in Scotland.",
+        url: "https://www.spso.org.uk/",
+        nations: ["scotland"],
+      },
+    ],
+    consumer: [
+      {
+        id: "advice-direct-scotland",
+        name: "Advice Direct Scotland",
+        blurb: "Free consumer and money advice for people in Scotland.",
+        url: "https://advicedirect.scot/",
+        nations: ["scotland"],
+      },
+    ],
+    divorce: [
+      {
+        id: "relationships-scotland",
+        name: "Relationships Scotland",
+        blurb: "Family mediation and relationship support across Scotland.",
+        url: "https://www.relationships-scotland.org.uk/",
+        nations: ["scotland"],
+      },
+      {
+        id: "scottish-mediation",
+        name: "Scottish Mediation",
+        blurb: "Find a mediator in Scotland.",
+        url: "https://www.scottishmediation.org.uk/",
+        nations: ["scotland"],
+      },
+    ],
+    solicitor_complaint: [
+      {
+        id: "slcc",
+        name: "Scottish Legal Complaints Commission",
+        blurb: "Handles service complaints about Scottish solicitors after you have complained to the firm.",
+        url: "https://www.scottishlegalcomplaints.org.uk/",
+        nations: ["scotland"],
+      },
+      {
+        id: "lawscot-complaints",
+        name: "Law Society of Scotland",
+        blurb: "Regulates Scottish solicitors and takes conduct concerns.",
+        url: "https://www.lawscot.org.uk/",
+        nations: ["scotland"],
+      },
+    ],
+  },
+  northern_ireland: {
+    all: [
+      {
+        id: "ni-law-centre",
+        name: "Law Centre NI",
+        blurb: "Free legal advice on benefits, employment, housing and more in Northern Ireland.",
+        url: "https://www.lawcentreni.org/",
+        nations: ["northern_ireland"],
+      },
+      {
+        id: "ni-advice-ni",
+        name: "Advice NI",
+        blurb: "Independent advice network across Northern Ireland.",
+        url: "https://www.adviceni.net/",
+        nations: ["northern_ireland"],
+      },
+      {
+        id: "ni-nidirect-legal-aid",
+        name: "nidirect — legal aid",
+        blurb: "Official guide to legal aid in Northern Ireland.",
+        url: "https://www.nidirect.gov.uk/articles/legal-aid-information",
+        nations: ["northern_ireland"],
+      },
+    ],
+    housing: [
+      {
+        id: "ni-housing-rights",
+        name: "Housing Rights",
+        blurb: "Free housing advice in Northern Ireland.",
+        url: "https://www.housingrights.org.uk/housing-advice",
+        nations: ["northern_ireland"],
+      },
+    ],
+    employment: [
+      {
+        id: "ni-lra",
+        name: "Labour Relations Agency",
+        blurb: "Free workplace advice and conciliation (Northern Ireland's equivalent of Acas).",
+        url: "https://www.lra.org.uk/",
+        nations: ["northern_ireland"],
+      },
+    ],
+    solicitor_complaint: [
+      {
+        id: "ni-lawsoc",
+        name: "Law Society of Northern Ireland",
+        blurb: "Regulates solicitors in Northern Ireland and takes complaints.",
+        url: "https://lawsoc-ni.org/",
+        nations: ["northern_ireland"],
+      },
+    ],
+  },
+};
+
+function overlayFor(nation: Nation, key: OverlayKey): FreeServiceLead[] {
+  const table = NATION_OVERLAY[nation];
+  if (!table) return [];
+  return [...(table[key] || []), ...(table.all || [])];
+}
+
 /**
  * Free-advice doors for this matter — merges claim-type curated leads with
- * Pro Bono Week guide doors for the detected UK nation (England / Wales / Scotland).
+ * Pro Bono Week guide doors for the user's UK nation.
+ *
+ * Every lead declares which nations it covers (lib/cases/nation.ts). Doors that
+ * don't cover the user's nation are removed, nation-specific ones come first
+ * for Wales / Scotland / Northern Ireland, and Scottish / Welsh / NI
+ * equivalents are added. `nationHint` wins over anything we infer from the story.
  */
 export function freeServicesForKind(
   kind: DisputeKind | null | undefined,
   story?: string | null,
   nationHint?: UkGuideNation | null,
 ): FreeServiceLead[] {
+  const nation: UkGuideNation =
+    nationHint && nationHint !== "unknown" ? nationHint : detectGuideNation(story || "");
+  const known = nation !== "unknown" ? nation : null;
+
   if (story && isSolicitorComplaintStory(story)) {
-    return SOLICITOR_COMPLAINT_SERVICES;
+    const base = filterByNation(SOLICITOR_COMPLAINT_SERVICES, known);
+    const local = known ? overlayFor(known, "solicitor_complaint") : [];
+    return orderForNation(mergeFreeServiceLeads(local, base, 8), known);
   }
-  const nation = nationHint || detectGuideNation(story || "");
-  const curated = curatedForKind(kind);
+
+  const curated = filterByNation(curatedForKind(kind), known);
   // Nation overlays from the three official guides take priority for local accuracy.
   const fromGuides = guideServicesFor(kind, nation, 6);
-  if (nation === "scotland" || nation === "wales") {
-    return mergeFreeServiceLeads(fromGuides, curated, 8);
+  const overlay = known ? overlayFor(known, kind || "general") : [];
+
+  if (known && known !== "england") {
+    // Wales / Scotland / NI: their own doors first, then whatever else covers them.
+    const local = mergeFreeServiceLeads(overlay, fromGuides, 8);
+    return orderForNation(mergeFreeServiceLeads(local, curated, 8), known);
   }
   return mergeFreeServiceLeads(curated, fromGuides, 8);
 }

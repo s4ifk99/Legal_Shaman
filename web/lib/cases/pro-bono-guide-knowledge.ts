@@ -8,8 +8,14 @@
  */
 import type { DisputeKind } from "@/lib/cases/dispute-context";
 import type { FreeServiceLead } from "@/lib/cases/free-services";
+import {
+  ALL_NATIONS,
+  inferNationFromText,
+  type Nation,
+  type NationCoverage,
+} from "@/lib/cases/nation";
 
-export type UkGuideNation = "england" | "wales" | "scotland" | "unknown";
+export type UkGuideNation = Nation | "unknown";
 
 export type GuideTopic =
   | "general"
@@ -22,8 +28,9 @@ export type GuideTopic =
   | "neighbour"
   | "pro_bono";
 
-export type GuideService = FreeServiceLead & {
-  nations: Array<"england" | "wales" | "scotland" | "uk">;
+export type GuideService = Omit<FreeServiceLead, "nations"> & {
+  /** Authoring tags: a nation, or "uk" for UK-wide (all four nations incl. Northern Ireland). */
+  nations: Array<Nation | "uk">;
   topics: GuideTopic[];
   guideSource: "england_wales_2025" | "scotland_2024" | "wales_2024";
 };
@@ -38,38 +45,18 @@ export const GUIDE_ATTRIBUTION = {
     "Free and pro bono help is limited — providers may have no capacity. Check the organisation’s website before you call. This map is guided by the Pro Bono Week directories; it is not legal advice and does not guarantee help.",
 };
 
-/** Detect UK nation for guide selection from the client’s story / answers. */
+/**
+ * Detect UK nation for guide selection from the client’s story / answers.
+ * Thin wrapper over lib/cases/nation.ts (postcode, then unambiguous place names).
+ */
 export function detectGuideNation(text: string): UkGuideNation {
-  const t = (text || "").toLowerCase();
-  if (
-    /\b(northern ireland|belfast|ni\b|ulster)\b/.test(t) &&
-    !/\b(scotland|wales|england)\b/.test(t)
-  ) {
-    // Guides cover E&W + Scotland; NI falls back to UK-wide doors with a note.
-    return "unknown";
-  }
-  if (
-    /\b(scotland|scottish|glasgow|edinburgh|aberdeen|dundee|inverness|msp\b|mygov\.scot|citizens advice scotland)\b/.test(
-      t,
-    )
-  ) {
-    return "scotland";
-  }
-  if (
-    /\b(wales|welsh|cymru|cardiff|swansea|wrexham|newport|senedd|shelter cymru|advicelink)\b/.test(
-      t,
-    )
-  ) {
-    return "wales";
-  }
-  if (
-    /\b(england|english|london|manchester|birmingham|leeds|liverpool|bristol|newcastle|sra\b)\b/.test(
-      t,
-    )
-  ) {
-    return "england";
-  }
-  return "unknown";
+  return inferNationFromText(text).nation ?? "unknown";
+}
+
+/** Coverage for a guide entry: "uk" means all four nations. */
+export function guideCoverage(entry: Pick<GuideService, "nations">): NationCoverage {
+  if (entry.nations.includes("uk")) return ALL_NATIONS;
+  return entry.nations.filter((n): n is Nation => n !== "uk");
 }
 
 export function nationLabel(nation: UkGuideNation): string {
@@ -80,6 +67,8 @@ export function nationLabel(nation: UkGuideNation): string {
       return "Wales";
     case "england":
       return "England";
+    case "northern_ireland":
+      return "Northern Ireland";
     default:
       return "England & Wales (default) — tell us if you’re in Scotland or Wales";
   }
@@ -110,11 +99,11 @@ function nationMatches(
   entry: GuideService,
   nation: UkGuideNation,
 ): boolean {
-  if (entry.nations.includes("uk")) return true;
-  if (nation === "scotland") return entry.nations.includes("scotland");
-  if (nation === "wales") return entry.nations.includes("wales");
-  // england or unknown → England & Wales guide doors
-  return entry.nations.includes("england") || entry.nations.includes("wales");
+  const coverage = guideCoverage(entry);
+  // Unknown nation → the England doors (the site's default). Welsh-, Scottish- and
+  // NI-only doors are never shown until we know the user is there.
+  if (nation === "unknown") return coverage.includes("england");
+  return coverage.includes(nation);
 }
 
 /** Core national doors from the three guides. */
@@ -126,7 +115,7 @@ export const GUIDE_SERVICES: GuideService[] = [
     blurb:
       "Enter your postcode and topic to find free local advice organisations and online guidance (benefits, debt, housing, employment, and more).",
     url: "https://advicelocal.uk/",
-    nations: ["uk"],
+    nations: ["england", "wales"],
     topics: ["general", "benefits", "housing", "employment", "debt", "family", "neighbour"],
     guideSource: "england_wales_2025",
   },
@@ -136,7 +125,7 @@ export const GUIDE_SERVICES: GuideService[] = [
     blurb:
       "Plain-English guides on common legal processes — useful before or alongside speaking to an adviser.",
     url: "https://www.advicenow.org.uk/",
-    nations: ["uk"],
+    nations: ["england", "wales"],
     topics: ["general", "benefits", "family", "debt", "consumer"],
     guideSource: "england_wales_2025",
   },
@@ -146,7 +135,7 @@ export const GUIDE_SERVICES: GuideService[] = [
     blurb:
       "Largest network of advice organisations across England, Scotland and Wales — many help with benefits, debt, housing and employment.",
     url: "https://www.adviceuk.org.uk/about/contact",
-    nations: ["uk"],
+    nations: ["england", "wales"],
     topics: ["general", "benefits", "debt", "housing", "employment"],
     guideSource: "england_wales_2025",
   },
@@ -212,7 +201,7 @@ export const GUIDE_SERVICES: GuideService[] = [
     blurb:
       "Directory of free legal advice clinics staffed by volunteer solicitors — check what topics your local clinic covers.",
     url: "https://www.lawworks.org.uk/find-legal-advice/individuals/find-legal-advice-clinic",
-    nations: ["england", "wales", "scotland"],
+    nations: ["england", "wales"],
     topics: ["general", "pro_bono", "debt", "employment", "family", "consumer"],
     guideSource: "england_wales_2025",
   },
@@ -485,10 +474,14 @@ export function guideServicesFor(
       let score = 0;
       if (s.topics.includes(topic)) score += 5;
       if (s.topics.includes("general")) score += 1;
+      // A specialist for exactly this topic (Shelter Cymru for housing) beats broad hubs.
+      if (s.topics.length === 1 && s.topics[0] === topic) score += 3;
       if (s.topics.includes("pro_bono") && topic === "general") score += 2;
-      // Prefer nation-specific over uk-wide when nation known
-      if (nation !== "unknown" && !s.nations.includes("uk") && nationMatches(s, nation)) {
-        score += 2;
+      // Prefer nation-specific over uk-wide when nation known; built only for this nation ranks highest.
+      if (nation !== "unknown" && nationMatches(s, nation)) {
+        const coverage = guideCoverage(s);
+        if (coverage.length === 1) score += 4;
+        else if (coverage.length < ALL_NATIONS.length) score += 2;
       }
       return { s, score };
     })
@@ -507,6 +500,7 @@ export function guideServicesFor(
       blurb: s.blurb,
       url: s.url,
       phone: s.phone,
+      nations: guideCoverage(s),
     });
     if (out.length >= limit) break;
   }
@@ -528,6 +522,11 @@ export function guideSignpostNotes(nation: UkGuideNation): string[] {
       "Scotland has its own legal system and legal aid rules — use Scottish services (Citizens Advice Scotland, Scottish law centres, mygov.scot) rather than England-only routes.",
     );
   }
+  if (nation === "northern_ireland") {
+    notes.push(
+      "Northern Ireland has its own legal system and legal aid, which our guides don't cover yet — see nidirect, Law Centre NI and Advice NI.",
+    );
+  }
   if (nation === "unknown") {
     notes.push(
       "If you live in Scotland or Wales, say so — the free-advice map changes (devolved law and different national networks).",
@@ -542,6 +541,9 @@ export function pdfForNation(nation: UkGuideNation): { label: string; href: stri
   }
   if (nation === "wales") {
     return { label: "Wales free advice guide (PDF)", href: GUIDE_ATTRIBUTION.walesPdf };
+  }
+  if (nation === "northern_ireland") {
+    return { label: "Pro Bono Week guides (none for Northern Ireland yet)", href: GUIDE_ATTRIBUTION.hubUrl };
   }
   return {
     label: "England & Wales free advice guide (PDF)",

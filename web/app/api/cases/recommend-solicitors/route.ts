@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { DisputeKind } from "@/lib/cases/dispute-context";
+import { directoriesCoverNation, nationNotice, resolveNation } from "@/lib/cases/nation";
 import {
   matchSolicitorsForCase,
   type SolicitorMatchMode,
@@ -26,6 +27,7 @@ export async function POST(req: Request) {
     mode?: string;
     locationHint?: string;
     legalAidOnly?: boolean;
+    nation?: string;
   };
   try {
     body = (await req.json()) as typeof body;
@@ -44,6 +46,17 @@ export async function POST(req: Request) {
   const mode = (MODES.includes(body.mode as SolicitorMatchMode)
     ? body.mode
     : "unsure") as SolicitorMatchMode;
+
+  // The SRA register and legal aid directory are England & Wales only. A postcode or place in
+  // Scotland / Northern Ireland (or a stored nation) gets a notice, not a list of English firms.
+  const nation = resolveNation({
+    explicit: body.nation,
+    location: body.locationHint,
+    story,
+  }).nation;
+  if (!directoriesCoverNation(nation)) {
+    return NextResponse.json({ solicitors: [], nation, notice: nationNotice(nation) });
+  }
 
   const result = await matchSolicitorsForCase({
     kind,

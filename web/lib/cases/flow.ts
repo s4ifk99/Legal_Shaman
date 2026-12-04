@@ -34,6 +34,7 @@ import {
   ucScreenQuestionsFor,
 } from "@/lib/cases/universal-credit-knowledge";
 import { detectGuideNation } from "@/lib/cases/pro-bono-guide-knowledge";
+import { deriveNationAnswers, nationFromAnswers, parseNationAnswer } from "@/lib/cases/nation";
 import type { DocumentBrief } from "@/lib/cases/document-brief";
 import { documentBriefToStorySeed } from "@/lib/cases/document-brief";
 
@@ -264,20 +265,11 @@ function inferFundingKnowledge(text: string): FundingKnowledge {
   return "heard";
 }
 
+/** Fill in the stored nation from the location they gave or the story (never overrides an explicit answer). */
 function ensureUkNationFromStory(next: FlowState): void {
-  if (next.answers.ukNation && next.answers.ukNation !== "unknown") return;
   const story = next.answers.disputeStory || next.summary || "";
-  const detected = detectGuideNation(story);
-  if (detected !== "unknown") next.answers.ukNation = detected;
-}
-
-function parseUkNation(text: string): "england" | "wales" | "scotland" | "unknown" {
-  const t = text.toLowerCase();
-  if (/\b(scotland|scottish)\b/.test(t)) return "scotland";
-  if (/\b(wales|welsh|cymru)\b/.test(t)) return "wales";
-  if (/\b(england|english)\b/.test(t)) return "england";
-  if (/\b(not sure|unsure|skip|uk|britain|gb)\b/.test(t)) return "unknown";
-  return detectGuideNation(text);
+  const patch = deriveNationAnswers(next.answers, story);
+  if (patch.nation) Object.assign(next.answers, patch);
 }
 
 function beginFreeServicesTried(
@@ -286,16 +278,16 @@ function beginFreeServicesTried(
   leadIn?: string,
 ): { next: FlowState; shamanBurst: string[] } {
   ensureUkNationFromStory(next);
-  if (!next.answers.ukNation || next.answers.ukNation === "unknown") {
+  if (!nationFromAnswers(next.answers)) {
     const ask =
-      "Quick check so we pick the right free-advice guide: are you in England, Wales, or Scotland? " +
-      "Housing and some other rules differ. " +
+      "Quick check so we pick the right free-advice guide: are you in England, Wales, Scotland or Northern Ireland? " +
+      "The law and the services differ. " +
       MIC;
     const lines = [leadIn, ask].filter(Boolean) as string[];
     const burst = withBurst(messages, lines);
     next.phase = "uk_nation";
     next.messages = burst.messages;
-    next.inputHint = "England / Wales / Scotland";
+    next.inputHint = "England / Wales / Scotland / Northern Ireland";
     return { next, shamanBurst: burst.shamanBurst };
   }
   next.phase = "free_services_tried";
@@ -964,6 +956,8 @@ export function advanceFlow(state: FlowState, userText: string): FlowAdvanceResu
       } else {
         next.answers.solicitorLocation = place.slice(0, 80);
         next.answers.solicitorMatchMode = "local";
+        // A postcode or town can settle the nation (e.g. CF10 → Wales) without asking.
+        ensureUkNationFromStory(next);
       }
       const cont = continueAfterSolicitorPrefs(messages, next);
       next = cont.next;
@@ -1273,17 +1267,26 @@ export function advanceFlow(state: FlowState, userText: string): FlowAdvanceResu
     }
 
     case "uk_nation": {
-      next.answers.ukNation = parseUkNation(text);
+      const answered = parseNationAnswer(text);
+      if (answered) {
+        next.answers.nation = answered;
+        next.answers.nationSource = "explicit";
+        next.answers.ukNation = answered;
+      } else {
+        next.answers.ukNation = "unknown";
+      }
       const cont = beginFreeServicesTried(
         messages,
         next,
-        next.answers.ukNation === "scotland"
-          ? "Thanks — we’ll use the Scotland free-advice guide."
-          : next.answers.ukNation === "wales"
-            ? "Thanks — we’ll use the Wales free-advice guide (devolved law matters for housing and more)."
-            : next.answers.ukNation === "england"
-              ? "Thanks — we’ll use the England & Wales free-advice guide."
-              : "Okay — we’ll use the England & Wales guide as a default; say if you’re in Scotland or Wales later.",
+        answered === "scotland"
+          ? "Thanks — we’ll use the Scotland free-advice guide. Our solicitor and legal aid directories cover England & Wales only, so I’ll point you to Scottish services for those."
+          : answered === "northern_ireland"
+            ? "Thanks — we don’t cover Northern Ireland yet, but I’ll point you to services there."
+            : answered === "wales"
+              ? "Thanks — we’ll use the Wales free-advice guide (devolved law matters for housing and more)."
+              : answered === "england"
+                ? "Thanks — we’ll use the England & Wales free-advice guide."
+                : "Okay — we’ll use the England & Wales guide as a default; say if you’re in Scotland, Wales or Northern Ireland later.",
       );
       // beginFreeServicesTried will re-ask uk_nation if still unknown — force free services once answered.
       if (cont.next.phase === "uk_nation") {
