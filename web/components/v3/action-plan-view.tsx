@@ -756,13 +756,23 @@ function SolicitorSearchPanel({
           mode: opts.mode || "unsure",
           locationHint: opts.locationHint || "",
           legalAidOnly: opts.legalAidOnly,
+          nation: normalizeNation(plan?.nation) ?? undefined,
         }),
       });
       if (!res.ok) {
         setError("Solicitor search failed — try again in a moment.");
         return;
       }
-      const data = (await res.json()) as { solicitors?: ActionPlanSolicitor[] };
+      const data = (await res.json()) as {
+        solicitors?: ActionPlanSolicitor[];
+        notice?: { heading: string; body: string } | null;
+      };
+      if (data.notice) {
+        // The place they typed is in Scotland / Northern Ireland: say so instead of "no matches".
+        setSolicitors([]);
+        setError(`${data.notice.heading}. ${data.notice.body}`);
+        return;
+      }
       const next = data.solicitors || [];
       setSolicitors(next);
       setMode(opts.mode);

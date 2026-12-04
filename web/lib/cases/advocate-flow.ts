@@ -11,6 +11,7 @@ import type {
 import type { CaseFacts, AdvocateTurnRequest, AdvocateTurnResponse } from "@/lib/cases/advocate-types";
 import { resolveApiUrl } from "@/lib/site/api-url";
 import { detectDisputeKind } from "@/lib/cases/dispute-context";
+import { deriveNationAnswers, nationFromAnswers } from "@/lib/cases/nation";
 
 export function advocateModeEnabled(): boolean {
   if (typeof window === "undefined") return false;
@@ -92,6 +93,7 @@ export async function fetchAdvocateTurn(
       conversationHistory,
       currentFacts,
       matterType,
+      nation: nationFromAnswers(state.answers),
     };
     
     const res = await fetch(resolveApiUrl("/api/cases/turn"), {
@@ -155,6 +157,8 @@ export async function advanceAdvocateFlow(
   };
   next.disputeKind = kind;
   next.answers.disputeKind = kind;
+  // Store the user's nation as soon as a postcode / place in what they say tells us.
+  Object.assign(next.answers, deriveNationAnswers(next.answers, story));
   next.title = next.title || story.slice(0, 72).trim() + (story.length > 72 ? "…" : "");
   next.summary = story;
 

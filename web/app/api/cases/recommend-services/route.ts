@@ -14,7 +14,7 @@ const KINDS: DisputeKind[] = [
 ];
 
 export async function POST(req: Request) {
-  let body: { kind?: string; story?: string };
+  let body: { kind?: string; story?: string; nation?: string; location?: string };
   try {
     body = (await req.json()) as typeof body;
   } catch {
@@ -30,6 +30,11 @@ export async function POST(req: Request) {
     ? body.kind
     : "general") as DisputeKind;
 
-  const result = await recommendServicesForMatter({ kind, story });
+  const result = await recommendServicesForMatter({
+    kind,
+    story,
+    nation: body.nation,
+    location: typeof body.location === "string" ? body.location : null,
+  });
   return NextResponse.json(result);
 }

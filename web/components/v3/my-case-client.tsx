@@ -68,7 +68,7 @@ function mergeFreeServices(
 ): ActionPlan | null {
   if (!plan) return null;
   if (plan.freeServices && plan.freeServices.length > 0) return plan;
-  return { ...plan, freeServices: freeServicesForKind(kind, story) };
+  return { ...plan, freeServices: freeServicesForKind(kind, story, plan.nation) };
 }
 
 function snapshotAsRow(snap: LocalSnapshot, userId: string): CaseRecord {

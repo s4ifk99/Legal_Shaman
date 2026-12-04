@@ -22,6 +22,8 @@ export type AdvocateTurnRequest = {
   conversationHistory: Array<{ role: "user" | "assistant"; content: string }>;
   currentFacts: CaseFacts;
   matterType?: string | null;
+  /** The user's UK nation, when known (stored on the case). Falls back to location / the story. */
+  nation?: import("@/lib/cases/nation").Nation | null;
 };
 
 export type AdvocateSource = {

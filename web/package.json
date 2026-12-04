@@ -142,6 +142,7 @@
     "wiki:promote-approved": "tsx scripts/wiki-promote-approved.ts",
     "wiki:promote-local-approved": "tsx scripts/wiki-promote-local-approved.ts",
     "auth:cleanup:legacy-users": "tsx scripts/auth-cleanup-legacy-users.ts",
+    "test:nation": "tsx --test lib/cases/__tests__/nation.test.ts && tsx --conditions=react-server --test lib/cases/__tests__/nation-routes.test.ts",
     "test:signpost-loop": "tsx --test lib/wiki/signpost-loop/admit.test.ts",
     "test:signpost-loop-acceptance": "tsx scripts/signpost-loop-acceptance.ts"
   },

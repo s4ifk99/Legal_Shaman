@@ -285,3 +285,46 @@ describe("action plan carries the nation", () => {
     assert.ok(!names(plan.freeServices || []).some((n) => /Shelter England|Housing Ombudsman/.test(n)));
   });
 });
+
+describe("chat flow stores the nation", () => {
+  // Imported lazily: flow.ts pulls in the whole chat flow.
+  const base = async () => {
+    const { createInitialFlow } = await import("../flow");
+    return createInitialFlow(true);
+  };
+
+  test("asks once when nothing tells us, and stores an explicit answer incl. Northern Ireland", async () => {
+    const { advanceFlow } = await import("../flow");
+    const s0 = await base();
+    const asking = {
+      ...s0,
+      phase: "uk_nation" as const,
+      disputeKind: "housing" as const,
+      answers: { ...s0.answers, disputeKind: "housing" as const, disputeStory: "Landlord problem" },
+    };
+    const out = advanceFlow(asking, "Northern Ireland");
+    assert.strictEqual(out.state.answers.nation, "northern_ireland");
+    assert.strictEqual(out.state.answers.nationSource, "explicit");
+    assert.strictEqual(out.state.answers.ukNation, "northern_ireland");
+    assert.notStrictEqual(out.state.phase, "uk_nation"); // not asked again
+  });
+
+  test("an unclear answer re-uses the default and does not loop", async () => {
+    const { advanceFlow } = await import("../flow");
+    const s0 = await base();
+    const out = advanceFlow(
+      { ...s0, phase: "uk_nation" as const, disputeKind: "housing" as const, answers: { ...s0.answers, disputeKind: "housing" as const, disputeStory: "Landlord problem" } },
+      "not sure",
+    );
+    assert.strictEqual(out.state.answers.nation, undefined);
+    assert.strictEqual(out.state.phase, "free_services_tried");
+  });
+});
+
+describe("strict filtering of untagged feeds", () => {
+  test("a GOV.UK page with no coverage info is kept normally but dropped for NI/Scotland when strict", () => {
+    const gov = { id: "x", name: "Tenancy deposit protection: Overview - GOV.UK", url: "https://www.gov.uk/tenancy-deposit-protection" };
+    assert.strictEqual(filterByNation([gov], "northern_ireland").length, 1);
+    assert.strictEqual(filterByNation([gov], "northern_ireland", { strict: true }).length, 0);
+  });
+});

@@ -239,15 +239,36 @@ export function coverageOf(item: NationTagged): NationCoverage {
   return rule.nations && rule.nations.length ? rule.nations : DEFAULT_NATION_COVERAGE;
 }
 
+/** True when the resource's coverage was stated (field) or recognised (legacy rule), not defaulted. */
+export function hasKnownCoverage(item: NationTagged): boolean {
+  if (item.nations && item.nations.length) return true;
+  const rule = coverageForService({
+    id: item.id || "",
+    title: item.name || item.title || "",
+    url: item.url,
+  });
+  return Boolean(rule.nations && rule.nations.length);
+}
+
 /** Does the resource help someone in `nation`? Unknown nation → keep it. */
 export function coversNation(item: NationTagged, nation: Nation | null | undefined): boolean {
   if (!nation) return true;
   return coverageOf(item).includes(nation);
 }
 
-export function filterByNation<T extends NationTagged>(items: readonly T[], nation: Nation | null | undefined): T[] {
+/**
+ * Keep the resources that cover `nation`.
+ * `strict` also drops resources whose coverage we only guessed (the UK-wide default) — use it for
+ * untagged feeds (search index, Exa) when the user is in Scotland or Northern Ireland, where an
+ * England & Wales GOV.UK page would otherwise slip through.
+ */
+export function filterByNation<T extends NationTagged>(
+  items: readonly T[],
+  nation: Nation | null | undefined,
+  opts: { strict?: boolean } = {},
+): T[] {
   if (!nation) return [...items];
-  return items.filter((i) => coversNation(i, nation));
+  return items.filter((i) => coversNation(i, nation) && (!opts.strict || hasKnownCoverage(i)));
 }
 
 /**
