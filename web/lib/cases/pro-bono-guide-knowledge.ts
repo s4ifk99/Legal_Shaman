@@ -177,7 +177,7 @@ export const GUIDE_SERVICES: GuideService[] = [
     name: "AdviceLink Cymru (Citizens Advice)",
     blurb:
       "Welsh Government-funded advice on housing, welfare benefits, debt, employment, education, immigration and discrimination. Prefer Welsh organisations for devolved law.",
-    url: "https://www.citizensadvice.org.uk/about-us/our-work/advice-partnerships/advicelink-cymru/",
+    url: "https://advicelinkcymru.org.uk/",
     phone: "0800 702 2020",
     nations: ["wales"],
     topics: ["general", "housing", "benefits", "debt", "employment"],
@@ -200,7 +200,7 @@ export const GUIDE_SERVICES: GuideService[] = [
     name: "LawWorks Clinics Network",
     blurb:
       "Directory of free legal advice clinics staffed by volunteer solicitors — check what topics your local clinic covers.",
-    url: "https://www.lawworks.org.uk/legal-advice-individuals/find-legal-advice-clinic-near-you",
+    url: "https://www.lawworks.org.uk/find-legal-advice/individuals/find-legal-advice-clinic",
     nations: ["england", "wales"],
     topics: ["general", "pro_bono", "debt", "employment", "family", "consumer"],
     guideSource: "england_wales_2025",
@@ -283,7 +283,7 @@ export const GUIDE_SERVICES: GuideService[] = [
     name: "AdviceLink — private rent arrears (Wales)",
     blurb:
       "Dedicated line for private rent arrears advice in Wales via Citizens Advice / AdviceLink Cymru.",
-    url: "https://www.citizensadvice.org.uk/about-us/our-work/advice-partnerships/advicelink-cymru/",
+    url: "https://advicelinkcymru.org.uk/",
     phone: "0808 278 7920",
     nations: ["wales"],
     topics: ["housing", "debt"],
@@ -370,7 +370,7 @@ export const GUIDE_SERVICES: GuideService[] = [
     name: "Housing Loss Prevention Advice Service",
     blurb:
       "Legal aid duty advice for people at risk of losing their home — see GOV.UK legal aid / possession hearing guidance.",
-    url: "https://www.gov.uk/legal-aid/homelessness",
+    url: "https://www.gov.uk/get-housing-loss-advice",
     nations: ["england", "wales"],
     topics: ["housing"],
     guideSource: "england_wales_2025",
@@ -447,7 +447,7 @@ export const GUIDE_SERVICES: GuideService[] = [
     name: "Family Mediation Council — find a mediator",
     blurb:
       "Search for family mediators if you want to agree children or money arrangements without a contested hearing.",
-    url: "https://www.familymediationcouncil.org.uk/find-a-mediator/",
+    url: "https://www.familymediationcouncil.org.uk/find-local-mediator/",
     nations: ["england", "wales"],
     topics: ["family"],
     guideSource: "england_wales_2025",

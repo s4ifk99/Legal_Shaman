@@ -56,7 +56,7 @@ This section explains the general law. It is not advice on your situation.
 - If capacity or a family dispute is in issue, get advice before you rely on or reject the LPA.
 - **Civil Legal Advice (legal aid gateway)**: [Open](https://www.gov.uk/civil-legal-advice).
 - **Grandparents Legal Centre**: [Open](https://www.grandparentslegalcentre.com/).
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **Families Need Fathers**: [Open](https://fnf.org.uk/).
 - **Rights of Women**: [Open](https://rightsofwomen.org.uk/).
 - **Working Families**: [Open](https://workingfamilies.org.uk/).
@@ -69,7 +69,7 @@ This section explains the general law. It is not advice on your situation.
 | --- | --- | --- | --- |
 | **Civil Legal Advice (legal aid gateway)** | Check legal aid eligibility and speak to an adviser for housing, debt, family and other civil matters. | Will not give paid casework or act as your solicitor | [Open](https://www.gov.uk/civil-legal-advice) · 0345 345 4345 |
 | **Grandparents Legal Centre** | Specialists in advising about the steps grandparents need to take to try and resolve certain difficult issues | Will not give paid casework or act as your solicitor | [Open](https://www.grandparentslegalcentre.com/) · 0843 289 7130 |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **Families Need Fathers** | Info advice and support to both parents to help them maintain their relationship with their children | Will not give paid casework or act as your solicitor | [Open](https://fnf.org.uk/) · 0300 0300 363 |
 | **Rights of Women** | Free legal advice for women on family, criminal and immigration law. | Will not give paid casework or act as your solicitor | [Open](https://rightsofwomen.org.uk/) · 020 7251 6577 |
 | **Working Families** | For parents and carers needing advice on maternity and paternity leave and discrimination. They also provide basic benefits advice | Will not give paid casework or act as your solicitor | [Open](https://workingfamilies.org.uk/) · 0300 012 0312 |

@@ -35,14 +35,14 @@ What they will **not** do: Will not give paid casework or act as your solicitor.
 
 - Write to the **lender** asking for the legal basis of their claim and a hold on recovery while you take advice.
 - Report to the **police** on 101 if you believe the seller committed fraud, and keep the crime number.
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **MoneyHelper (MaPS)**: [Open](https://www.moneyhelper.org.uk/en/contact-us).
 
 ## Services
 
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **MoneyHelper (MaPS)** | Give free money guidance on debt, bills, and consumer finance choices | Will not give paid casework or act as your solicitor | [Open](https://www.moneyhelper.org.uk/en/contact-us) · 0800 011 3797 |
 
 ## FAQ

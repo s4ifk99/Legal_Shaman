@@ -55,7 +55,7 @@ const goodMatch = critiqueHelpMatch({
     topicId: 'consumer-parking',
     matterType: 'consumer',
     taxonomySlug: 'parking_pcn',
-    freeHelp: [{ title: 'Citizens Advice — parking tickets', url: 'https://www.citizensadvice.org.uk/consumer/parking-tickets/' }],
+    freeHelp: [{ title: 'Citizens Advice — parking tickets', url: 'https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/' }],
     solicitors: [
       {
         title: 'RTA Motoring Solicitors',

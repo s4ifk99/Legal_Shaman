@@ -21,7 +21,7 @@ For a **parking fine** in England, who helps depends on the paper: a council or 
 
 ## What Citizens Advice would actually do here
 
-Advisers help you identify council versus private using [parking tickets](https://www.citizensadvice.org.uk/consumer/cars/parking-tickets/) and [appealing a parking ticket](https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/appealing-a-parking-ticket/). They point to appeal templates and explain escalation to POPLA, IAS, or the tribunal. They will not lodge the appeal account for you, or guarantee a win.
+Advisers help you identify council versus private using [parking tickets](https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/) and [appealing a parking ticket](https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/appealing-a-parking-ticket/). They point to appeal templates and explain escalation to POPLA, IAS, or the tribunal. They will not lodge the appeal account for you, or guarantee a win.
 
 ## What POPLA or IAS would actually do here
 
@@ -45,7 +45,7 @@ They decide a private charge after the operator rejects your first appeal (schem
 | Traffic tribunal | Independent hearing after formal rejection | Not for most private land charges | Link on the Notice of Rejection |
 | Parking operator | First appeal on a private charge | Not independent | URL on the notice |
 | POPLA / IAS | Independent private land appeal after rejection | Not for council PCNs | [POPLA](https://www.popla.co.uk/) · check notice for IAS |
-| Citizens Advice | Explain the path; letter help | Will not cancel the ticket | [CA parking tickets](https://www.citizensadvice.org.uk/consumer/cars/parking-tickets/) |
+| Citizens Advice | Explain the path; letter help | Will not cancel the ticket | [CA parking tickets](https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/) |
 
 ## FAQ
 
@@ -57,7 +57,7 @@ Use the PayByPhone sibling page plus screenshots of the app error.
 
 ## Sources
 
-- [Citizens Advice: parking tickets](https://www.citizensadvice.org.uk/consumer/cars/parking-tickets/)
+- [Citizens Advice: parking tickets](https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/)
 - [Citizens Advice: appealing a parking ticket](https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/appealing-a-parking-ticket/)
 - [POPLA](https://www.popla.co.uk/)
 - Related wiki: [Appealing a parking ticket](https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/Appealing%20a%20parking%20ticket)

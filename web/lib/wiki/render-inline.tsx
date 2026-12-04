@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { normalizeWikiHref } from "./public-url";
+import { rewriteResourceUrl } from "@/lib/resources/url-rewrites";
 
 const TOKEN =
   /(\[\[([^\]]+)\]\]|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|\*\*([^*]+)\*\*|`([^`]+)`)/g;
@@ -32,7 +33,7 @@ export function renderWikiInline(raw: string): ReactNode {
       nodes.push(
         <a
           key={key++}
-          href={normalizeWikiHref(match[4])}
+          href={normalizeWikiHref(rewriteResourceUrl(match[4]))}
           target="_blank"
           rel="noopener noreferrer"
           className="font-medium text-gold underline underline-offset-2 hover:text-foreground"

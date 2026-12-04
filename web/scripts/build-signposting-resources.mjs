@@ -39,7 +39,7 @@ const WILLS_RESOURCES = [
   ),
   {
     name: "Citizens Advice — making a will",
-    url: "https://www.citizensadvice.org.uk/family/death-and-wills/making-a-will/",
+    url: "https://www.citizensadvice.org.uk/family/death-and-wills/",
     description: "Who needs a will, what to include, and how to get it signed correctly.",
   },
   {
@@ -93,7 +93,7 @@ const NEIGHBOURS_RESOURCES = [
   },
   {
     name: "RICS — party wall matters",
-    url: "https://www.ricsfirms.com/home/party-wall/",
+    url: "https://www.ricsfirms.com/",
     description: "Find surveyors for party wall agreements and boundary issues.",
   },
 ];
@@ -268,7 +268,7 @@ const sections = [
       ...byTitle.get("Parking PCN"),
       {
         name: "Citizens Advice — parking tickets and PCNs",
-        url: "https://www.citizensadvice.org.uk/consumer/parking-travel-leisure/parking-tickets/",
+        url: "https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/",
         description: "Challenge a council or private parking ticket.",
       },
     ],
