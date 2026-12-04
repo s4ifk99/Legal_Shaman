@@ -51,14 +51,14 @@ export const metadata: Metadata = {
     title: "Legal Shaman | UK Legal Directory",
     description:
       "Find legal information, financing, matched providers, reviews and costs across the UK — then get a clear plan for your situation.",
-    images: [{ url: "/spiral-mark.svg", width: 512, height: 512, alt: "Legal Shaman" }],
+    images: [{ url: "/logo.png", width: 512, height: 512, alt: "Legal Shaman" }],
   },
   twitter: {
     card: "summary",
     title: "Legal Shaman | UK Legal Directory",
     description:
       "UK legal directory: information, financing, providers, reviews and costs. Not a solicitor — we guide, we do not advise.",
-    images: ["/spiral-mark.svg"],
+    images: ["/logo.png"],
   },
   robots: {
     index: true,
@@ -66,7 +66,9 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
       { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
       {
         url: "/favicon-32x32.png",
         sizes: "32x32",
@@ -92,12 +94,23 @@ export const metadata: Metadata = {
         media: "(prefers-color-scheme: dark)",
       },
     ],
-    shortcut: [
-      { url: "/favicon-32x32.png", media: "(prefers-color-scheme: light)" },
-      { url: "/favicon-32x32-dark.png", media: "(prefers-color-scheme: dark)" },
-    ],
-    apple: "/apple-icon.png",
+    shortcut: "/favicon-48x48.png",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },
+};
+
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Legal Shaman",
+  url: "https://www.legalshaman.com",
+  logo: {
+    "@type": "ImageObject",
+    url: "https://www.legalshaman.com/logo.png",
+    width: 512,
+    height: 512,
+  },
+  email: "questions@legalshaman.com",
 };
 
 export default function RootLayout({
@@ -109,6 +122,12 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <AhrefsAnalytics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(ORGANIZATION_JSON_LD).replace(/</g, "\\u003c"),
+          }}
+        />
       </head>
       <body className={`${libreBaskerville.variable} ${playfairDisplay.variable} font-sans antialiased`}>
         <AppProviders>
