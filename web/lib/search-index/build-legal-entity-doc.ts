@@ -101,6 +101,8 @@ async function buildListingDoc(
         postcode: listing.postcode,
         city: listing.city,
         address: listing.address,
+        existingLat: listing.latitude,
+        existingLng: listing.longitude,
       });
 
   const id =
@@ -148,9 +150,12 @@ export async function buildCuratedDocuments(
 }
 
 export async function buildLegalAidDocuments(
-  options?: BuildListingOptions,
+  options?: BuildListingOptions & {
+    /** Override the bundled JSON snapshot (e.g. active rows from the legal-aid import table). */
+    listings?: Listing[];
+  },
 ): Promise<LegalEntityDocument[]> {
-  const all = fetchAllListings();
+  const all = options?.listings ?? fetchAllListings();
   const out: LegalEntityDocument[] = [];
   for (const l of all) {
     if (!l.isLegalAid) continue;

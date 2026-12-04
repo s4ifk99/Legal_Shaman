@@ -3,62 +3,214 @@
     "subcategorySlug": "human-rights",
     "parentCategory": "Public & Human Rights"
   },
+  "_comment": "`exact` is matched first on the normalised GOV.UK area-of-law label (lowercase, single spaces). `rules` are substring fallbacks. 'human-rights' is only the default for genuinely human-rights style areas (actions against the police, claims against public authorities) and unknown labels - NOT for family, immigration, mediation, discrimination, public law or modern slavery.",
+  "exact": {
+    "crime": {
+      "subcategorySlug": "criminal-defence",
+      "parentCategory": "Criminal Defence"
+    },
+    "prison law": {
+      "subcategorySlug": "criminal-defence",
+      "parentCategory": "Criminal Defence"
+    },
+    "actions against the police": {
+      "subcategorySlug": "human-rights",
+      "parentCategory": "Public & Human Rights"
+    },
+    "actions againt the police": {
+      "subcategorySlug": "human-rights",
+      "parentCategory": "Public & Human Rights"
+    },
+    "claims against public authorities": {
+      "subcategorySlug": "human-rights",
+      "parentCategory": "Public & Human Rights"
+    },
+    "clinical negligence": {
+      "subcategorySlug": "clinical-negligence",
+      "parentCategory": "Personal Injury"
+    },
+    "community care": {
+      "subcategorySlug": "community-care",
+      "parentCategory": "Public & Human Rights"
+    },
+    "debt": {
+      "subcategorySlug": "debt-management",
+      "parentCategory": "Debt & Insolvency"
+    },
+    "discrimination": {
+      "subcategorySlug": "discrimination",
+      "parentCategory": "Public & Human Rights"
+    },
+    "education": {
+      "subcategorySlug": "education-law",
+      "parentCategory": "Public & Human Rights"
+    },
+    "mediation": {
+      "subcategorySlug": "family-mediation",
+      "parentCategory": "Family Law"
+    },
+    "family mediation": {
+      "subcategorySlug": "family-mediation",
+      "parentCategory": "Family Law"
+    },
+    "housing": {
+      "subcategorySlug": "housing-homelessness",
+      "parentCategory": "Public & Human Rights"
+    },
+    "housing loss prevention advice service": {
+      "subcategorySlug": "housing-homelessness",
+      "parentCategory": "Public & Human Rights"
+    },
+    "housing loss prevention advice (in court location)": {
+      "subcategorySlug": "housing-homelessness",
+      "parentCategory": "Public & Human Rights"
+    },
+    "early legal advice": {
+      "subcategorySlug": "housing-homelessness",
+      "parentCategory": "Public & Human Rights"
+    },
+    "immigration asylum": {
+      "subcategorySlug": "immigration-asylum",
+      "parentCategory": "Public & Human Rights"
+    },
+    "immigration": {
+      "subcategorySlug": "immigration-asylum",
+      "parentCategory": "Public & Human Rights"
+    },
+    "family": {
+      "subcategorySlug": "family-law",
+      "parentCategory": "Family Law"
+    },
+    "mental health": {
+      "subcategorySlug": "mental-health-law",
+      "parentCategory": "Public & Human Rights"
+    },
+    "modern slavery": {
+      "subcategorySlug": "modern-slavery",
+      "parentCategory": "Public & Human Rights"
+    },
+    "public law": {
+      "subcategorySlug": "judicial-review",
+      "parentCategory": "Public & Human Rights"
+    },
+    "welfare benefits": {
+      "subcategorySlug": "benefits-appeals",
+      "parentCategory": "Public & Human Rights"
+    }
+  },
   "rules": [
     {
-      "containsAny": ["debt", "insolvency", "ivas", "ccjs", "debt recovery"],
+      "containsAny": [
+        "family mediation",
+        "mediation"
+      ],
+      "subcategorySlug": "family-mediation",
+      "parentCategory": "Family Law"
+    },
+    {
+      "containsAny": [
+        "debt",
+        "insolvency",
+        "ivas",
+        "ccjs",
+        "debt recovery"
+      ],
       "subcategorySlug": "debt-management",
       "parentCategory": "Debt & Insolvency"
     },
     {
-      "containsAny": ["housing", "homeless", "hlpas", "rent", "eviction"],
+      "containsAny": [
+        "housing",
+        "homeless",
+        "hlpas",
+        "rent",
+        "eviction"
+      ],
       "subcategorySlug": "housing-homelessness",
       "parentCategory": "Public & Human Rights"
     },
     {
-      "containsAny": ["education"],
+      "containsAny": [
+        "education"
+      ],
       "subcategorySlug": "education-law",
       "parentCategory": "Public & Human Rights"
     },
     {
-      "containsAny": ["mental health", "mental-health"],
+      "containsAny": [
+        "mental health",
+        "mental-health"
+      ],
       "subcategorySlug": "mental-health-law",
       "parentCategory": "Public & Human Rights"
     },
     {
-      "containsAny": ["benefits", "welfare"],
+      "containsAny": [
+        "benefits",
+        "welfare"
+      ],
       "subcategorySlug": "benefits-appeals",
       "parentCategory": "Public & Human Rights"
     },
     {
-      "containsAny": ["crime", "criminal", "prison law"],
+      "containsAny": [
+        "crime",
+        "criminal",
+        "prison law"
+      ],
       "subcategorySlug": "criminal-defence",
       "parentCategory": "Criminal Defence"
     },
     {
-      "containsAny": ["immigration", "asylum"],
-      "subcategorySlug": "human-rights",
+      "containsAny": [
+        "clinical negligence"
+      ],
+      "subcategorySlug": "clinical-negligence",
+      "parentCategory": "Personal Injury"
+    },
+    {
+      "containsAny": [
+        "community care"
+      ],
+      "subcategorySlug": "community-care",
       "parentCategory": "Public & Human Rights"
     },
     {
-      "containsAny": ["family", "divorce"],
-      "subcategorySlug": "human-rights",
+      "containsAny": [
+        "modern slavery"
+      ],
+      "subcategorySlug": "modern-slavery",
       "parentCategory": "Public & Human Rights"
     },
     {
-      "containsAny": ["discrimination"],
-      "subcategorySlug": "human-rights",
+      "containsAny": [
+        "public law"
+      ],
+      "subcategorySlug": "judicial-review",
       "parentCategory": "Public & Human Rights"
     },
     {
-      "containsAny": ["modern slavery"],
-      "subcategorySlug": "human-rights",
+      "containsAny": [
+        "immigration",
+        "asylum"
+      ],
+      "subcategorySlug": "immigration-asylum",
       "parentCategory": "Public & Human Rights"
     },
     {
-      "containsAny": ["mediation"],
-      "subcategorySlug": "human-rights",
+      "containsAny": [
+        "family",
+        "divorce"
+      ],
+      "subcategorySlug": "family-law",
+      "parentCategory": "Family Law"
+    },
+    {
+      "containsAny": [
+        "discrimination"
+      ],
+      "subcategorySlug": "discrimination",
       "parentCategory": "Public & Human Rights"
     }
   ]
 }
-
