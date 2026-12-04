@@ -744,6 +744,7 @@ function SolicitorSearchPanel({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [solicitors, setSolicitors] = useState<ActionPlanSolicitor[]>([]);
+  const [locationNotice, setLocationNotice] = useState<string | null>(null);
   const [location, setLocation] = useState(initialLocation || "");
   const [legalAidOnly, setLegalAidOnly] = useState(false);
   const [mode, setMode] = useState<ActionPlan["solicitorMatchMode"]>(
@@ -778,16 +779,22 @@ function SolicitorSearchPanel({
         setError("Solicitor search failed — try again in a moment.");
         return;
       }
-      const data = (await res.json()) as { solicitors?: ActionPlanSolicitor[] };
+      const data = (await res.json()) as {
+        solicitors?: ActionPlanSolicitor[];
+        locationNotice?: string;
+      };
       const next = data.solicitors || [];
       setSolicitors(next);
+      setLocationNotice(data.locationNotice || null);
       setMode(opts.mode);
       onPlanPatch?.({
         matchedSolicitors: next,
         solicitorMatchMode: opts.mode,
         solicitorLocation: opts.locationHint || null,
       });
-      if (!next.length) {
+      if (!next.length && data.locationNotice) {
+        setError(data.locationNotice);
+      } else if (!next.length) {
         setError(
           opts.legalAidOnly
             ? opts.locationHint
@@ -805,7 +812,9 @@ function SolicitorSearchPanel({
     }
   }
 
-  const subtitle = legalAidOnly
+  const subtitle = locationNotice
+    ? locationNotice
+    : legalAidOnly
     ? location.trim()
       ? `Legal aid providers near ${location.trim()}.`
       : "Legal aid providers from our index."
