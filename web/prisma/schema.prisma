@@ -1028,3 +1028,68 @@ model ChronologyShare {
   @@index([updateTokenHash])
   @@map("chronology_shares")
 }
+
+/// GOV.UK Directory of legal aid providers: one row per office or outreach location.
+/// System of record for the monthly import (`npm run legal-aid:import`); providers that drop out of
+/// the directory are kept with active=false (never deleted). Data DB only (db:migrate:data).
+model LegalAidProvider {
+  id              String    @id @default(cuid())
+  /// Stable natural key: slug(name)-slug(postcode)[-outreach-<address>].
+  officeKey       String    @unique @map("office_key") @db.VarChar(255)
+  /// "office" | "outreach"
+  kind            String    @default("office") @db.VarChar(16)
+  name            String    @db.VarChar(512)
+  addressLines    String[]  @map("address_lines")
+  city            String?   @db.VarChar(255)
+  county          String?   @db.VarChar(255)
+  postcode        String    @db.VarChar(32)
+  phone           String?   @db.VarChar(64)
+  latitude        Float?
+  longitude       Float?
+  /// Canonical GOV.UK area-of-law labels held at this location.
+  govCategories   String[]  @map("gov_categories")
+  /// App subcategory slugs derived from govCategories (data/legal-aid-mapping-rules.json).
+  subcategories   String[]
+  parentOfficeKey String?   @map("parent_office_key") @db.VarChar(255)
+  active          Boolean   @default(true)
+  contentHash     String    @map("content_hash") @db.VarChar(40)
+  /// Directory edition (YYYY-MM) in which this row was last seen.
+  lastSeenMonth   String    @map("last_seen_month") @db.VarChar(7)
+  firstSeenAt     DateTime  @default(now()) @map("first_seen_at") @db.Timestamptz(3)
+  lastSeenAt      DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  inactivatedAt   DateTime? @map("inactivated_at") @db.Timestamptz(3)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([active])
+  @@index([postcode])
+  @@index([name])
+  @@map("legal_aid_providers")
+}
+
+/// One row per `legal-aid:import` execution (including skipped / failed), for audit and idempotency.
+model LegalAidImportRun {
+  id              String    @id @default(cuid())
+  startedAt       DateTime  @default(now()) @map("started_at") @db.Timestamptz(3)
+  finishedAt      DateTime? @map("finished_at") @db.Timestamptz(3)
+  /// "running" | "success" | "skipped_unchanged" | "failed"
+  status          String    @default("running") @db.VarChar(24)
+  sourceUrl       String?   @map("source_url")
+  sourceFilename  String?   @map("source_filename")
+  sourceSha256    String?   @map("source_sha256") @db.VarChar(64)
+  /// Edition month (YYYY-MM) from the workbook's "Date Refreshed" cell.
+  sourceMonth     String?   @map("source_month") @db.VarChar(7)
+  rowsParsed      Int       @default(0) @map("rows_parsed")
+  added           Int       @default(0)
+  updated         Int       @default(0)
+  unchanged       Int       @default(0)
+  reactivated     Int       @default(0)
+  inactivated     Int       @default(0)
+  activeTotal     Int       @default(0) @map("active_total")
+  indexUpserted   Int       @default(0) @map("index_upserted")
+  indexDeleted    Int       @default(0) @map("index_deleted")
+  error           String?
+
+  @@index([startedAt])
+  @@map("legal_aid_import_runs")
+}

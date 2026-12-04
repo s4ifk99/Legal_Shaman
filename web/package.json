@@ -147,6 +147,8 @@
     "test:signpost-loop-acceptance": "tsx scripts/signpost-loop-acceptance.ts",
     "check:resource-links": "tsx scripts/check-resource-links.ts",
     "test:resource-urls": "tsx --test lib/resources/url-rewrites.test.ts lib/wiki/public-url.test.ts",
+    "legal-aid:import": "tsx scripts/import-legal-aid-providers.ts",
+    "test:legal-aid-import": "tsx --test lib/legal-aid/__tests__/gov-directory.test.ts",
     "test:probono-guides": "tsx --test lib/probono/__tests__/guide-dataset.test.ts"
   },
   "prisma": {

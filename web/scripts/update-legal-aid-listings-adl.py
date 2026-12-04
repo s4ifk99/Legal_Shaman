@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+DEPRECATED: superseded by `npm run legal-aid:import` (web/scripts/import-legal-aid-providers.ts), which also
+imports phone numbers, full addresses, outreach locations and writes to Postgres/Typesense. See docs/ops/legal-aid-import.md.
+
 Monthly ingest for the GOV.UK Legal Aid provider directory.
 
 Downloads the latest GOV.UK spreadsheet and generates:

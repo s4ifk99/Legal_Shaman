@@ -17,6 +17,7 @@ import {
   shortDbErrorMessage,
   sraIndexPageSize,
 } from "@/lib/search-index/sra-index-page";
+import type { Listing } from "@/lib/data";
 import { LEGAL_ENTITIES_COLLECTION } from "@/lib/search-index/config";
 import { ensureLegalEntitiesCollection } from "@/lib/search-index/typesense-legal-entities-index";
 import { applyProviderIntelligence, loadEnrichmentCache } from "@/lib/search-index/apply-provider-intelligence";
@@ -29,6 +30,8 @@ export type SyncLegalEntitiesOptions = {
   skipEnrichment?: boolean;
   /** Use compact Typesense payloads (SRA name/contact fields only). */
   slimRecords?: boolean;
+  /** Legal-aid listings to index instead of the bundled snapshot (legal_aid source only). */
+  legalAidListings?: Listing[];
   /** Reindex only these SRA organisation numbers (partial sync). */
   sraIds?: string[];
   /** Cap SRA rows indexed (keyset-paginated). */
@@ -48,7 +51,7 @@ async function collectDocuments(
     docs.push(...(await buildCuratedDocuments()));
   }
   if (source === "legal_aid" || source === "all") {
-    docs.push(...(await buildLegalAidDocuments()));
+    docs.push(...(await buildLegalAidDocuments({ listings: options?.legalAidListings })));
   }
   if (source === "lawyers" || source === "all") {
     docs.push(...(await buildLawyerDocuments()));

@@ -214,13 +214,23 @@ describe("directory category pages", () => {
     }
   });
 
+  test("human-rights no longer bundles family, immigration or mediation legal-aid providers", () => {
+    const hr = getCategoryListings("human-rights");
+    assert.ok(hr.length < CATEGORY_PAGE_SIZE * 10, `human-rights still oversized: ${hr.length}`);
+    const bundled = hr.filter((l) => /\b(family|immigration|mediation)\b/i.test(l.legalAidGovCategory ?? ""));
+    assert.strictEqual(bundled.length, 0, "family/immigration/mediation providers belong in their own categories");
+    for (const slug of ["family-law", "family-mediation", "immigration-asylum"]) {
+      assert.ok(getCategoryListingCount(slug) > 0, `${slug} has listings`);
+    }
+  });
+
   test("oversized categories are paged", () => {
-    for (const slug of ["human-rights", "criminal-defence"]) {
+    for (const slug of ["family-law", "criminal-defence"]) {
       const all = getCategoryListings(slug);
       assert.ok(all.length > CATEGORY_PAGE_SIZE * 10, `${slug} has ${all.length}`);
       const p1 = paginate(all, 1);
       assert.strictEqual(p1.items.length, CATEGORY_PAGE_SIZE);
-      assert.ok(p1.items[0].isGuideResource, "guide resources lead");
+      if (all.some((l) => l.isGuideResource)) assert.ok(p1.items[0].isGuideResource, "guide resources lead");
       const last = paginate(all, 99999);
       assert.strictEqual(last.page, last.totalPages);
       assert.ok(last.items.length > 0 && last.items.length <= CATEGORY_PAGE_SIZE);

@@ -1,77 +1,67 @@
 {
   "source_page": "https://www.gov.uk/government/publications/directory-of-legal-aid-providers",
-  "source_xlsx_url": "https://assets.publishing.service.gov.uk/media/6aaa934644ec1aa417346b5a/260915_Directory_of_provider_GOV.UK_v3.xlsx",
-  "pulled_at_utc": "2026-11-02T14:35:55+00:00",
-  "total_listings": 4832,
+  "source_xlsx_url": "https://assets.publishing.service.gov.uk/media/6aeb56fe9f13f2dd4931654e/261104_Directory_of_provider_GOV.UK_v3.xlsx",
+  "source_filename": "261104_Directory_of_provider_GOV.UK_v3.xlsx",
+  "source_sha256": "e32bfb20b8907ea3454c107ea44ab898f36fe274eb8abbd79f81865dad948929",
+  "source_month": "2026-11",
+  "refreshed_on": "2026-11-04",
+  "pulled_at_utc": "2026-12-04T14:12:24+00:00",
+  "total_listings": 6807,
   "total_sheets": 9,
   "sheet_stats": [
     {
       "sheet": "About the data",
-      "rows": 91
+      "rows": 132
     },
     {
       "sheet": "Summary",
-      "rows": 3351
+      "rows": 3429
     },
     {
       "sheet": "2024 Civil authorisations",
-      "rows": 3613
+      "rows": 3492
     },
     {
       "sheet": "Modern Slavery",
-      "rows": 518
+      "rows": 524
     },
     {
       "sheet": "Housing Loss Prevention Advice",
-      "rows": 112
+      "rows": 83
     },
     {
       "sheet": "2024 Civil PT & O Presence",
-      "rows": 250
+      "rows": 201
     },
     {
       "sheet": "2024 Mediation Outreach",
-      "rows": 1260
+      "rows": 1286
     },
     {
       "sheet": "2025 Crime Providers",
-      "rows": 1608
+      "rows": 1610
     },
     {
       "sheet": "2025 Crime provider DSCC scheme",
-      "rows": 3670
+      "rows": 3688
     }
   ],
-  "mapping_checks": [
-    {
-      "govNeedle": "Crime",
-      "expectedSubcategorySlug": "criminal-defence",
-      "matchingListings": 1604,
-      "passed": true
-    },
-    {
-      "govNeedle": "Housing",
-      "expectedSubcategorySlug": "housing-homelessness",
-      "matchingListings": 526,
-      "passed": true
-    },
-    {
-      "govNeedle": "Debt",
-      "expectedSubcategorySlug": "debt-management",
-      "matchingListings": 408,
-      "passed": true
-    },
-    {
-      "govNeedle": "Education",
-      "expectedSubcategorySlug": "education-law",
-      "matchingListings": 23,
-      "passed": true
-    },
-    {
-      "govNeedle": "Mental Health",
-      "expectedSubcategorySlug": "mental-health-law",
-      "matchingListings": 169,
-      "passed": true
-    }
-  ]
+  "listings_by_subcategory": {
+    "criminal-defence": 1609,
+    "family-law": 1507,
+    "modern-slavery": 516,
+    "immigration-asylum": 252,
+    "community-care": 116,
+    "debt-management": 388,
+    "housing-homelessness": 467,
+    "mental-health-law": 147,
+    "family-mediation": 1361,
+    "education-law": 23,
+    "clinical-negligence": 97,
+    "human-rights": 103,
+    "judicial-review": 147,
+    "discrimination": 32,
+    "benefits-appeals": 42
+  },
+  "generated_by": "web/scripts/import-legal-aid-providers.ts"
 }

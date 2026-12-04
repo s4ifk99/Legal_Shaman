@@ -1,0 +1,14 @@
+[Unit]
+Description=Check GOV.UK for a new Directory of legal aid providers (twice a month)
+
+[Timer]
+# GOV.UK says "published monthly on the 20th" but recent editions landed on the 4th and 15th,
+# so look on the 6th and the 22nd. The job is idempotent and does nothing when the file is unchanged.
+OnCalendar=*-*-06 05:30:00
+OnCalendar=*-*-22 05:30:00
+Persistent=true
+RandomizedDelaySec=15min
+AccuracySec=5min
+
+[Install]
+WantedBy=timers.target

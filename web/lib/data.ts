@@ -60,6 +60,13 @@ export const categories = {
     { name: "Community Care", slug: "community-care" },
     { name: "Mental Health Law", slug: "mental-health-law" },
     { name: "Public Inquiries", slug: "public-inquiries" },
+    { name: "Immigration & Asylum", slug: "immigration-asylum" },
+    { name: "Discrimination", slug: "discrimination" },
+    { name: "Modern Slavery", slug: "modern-slavery" },
+  ],
+  "Family Law": [
+    { name: "Family Law", slug: "family-law" },
+    { name: "Family Mediation", slug: "family-mediation" },
   ],
   "Military & Armed Forces": [
     { name: "Courts Martial", slug: "courts-martial" },
@@ -101,6 +108,9 @@ export type Listing = {
   isLegalAid?: boolean;
   /** GOV.UK directory area-of-law label (legal-aid ingest only); improves search text. */
   legalAidGovCategory?: string;
+  /** Office coordinates (legal-aid import geocodes postcodes via postcodes.io); optional. */
+  latitude?: number;
+  longitude?: number;
   /** Pro Bono Week guide resource (lib/probono/guide-dataset.ts) — free national/specialist door. */
   isGuideResource?: boolean;
   /** Short "who it's for" note (guide resources). */

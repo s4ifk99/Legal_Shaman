@@ -1,0 +1,15 @@
+[Unit]
+Description=Import the GOV.UK Directory of legal aid providers (data Postgres + Typesense)
+After=network-online.target signpost-postgres-data.service signpost-typesense.service
+Wants=network-online.target signpost-postgres-data.service signpost-typesense.service
+
+[Service]
+Type=oneshot
+# Follows the live prod symlink so it always runs the deployed code (+ its .env.local).
+WorkingDirectory=%h/.local/lib/legal-shaman-web
+Environment=NODE_ENV=production
+# --skip-unchanged: no-op unless GOV.UK published a new file. Dry-run is the CLI default, --apply writes.
+ExecStart=%h/.local/lib/legal-shaman-web/node_modules/.bin/tsx scripts/import-legal-aid-providers.ts --apply --skip-unchanged
+TimeoutStartSec=45min
+Nice=10
+IOSchedulingClass=idle
