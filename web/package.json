@@ -146,7 +146,8 @@
     "test:signpost-loop": "tsx --test lib/wiki/signpost-loop/admit.test.ts",
     "test:signpost-loop-acceptance": "tsx scripts/signpost-loop-acceptance.ts",
     "check:resource-links": "tsx scripts/check-resource-links.ts",
-    "test:resource-urls": "tsx --test lib/resources/url-rewrites.test.ts lib/wiki/public-url.test.ts"
+    "test:resource-urls": "tsx --test lib/resources/url-rewrites.test.ts lib/wiki/public-url.test.ts",
+    "test:probono-guides": "tsx --test lib/probono/__tests__/guide-dataset.test.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

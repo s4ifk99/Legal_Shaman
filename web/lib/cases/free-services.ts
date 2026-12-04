@@ -468,21 +468,37 @@ export function freeServicesForKind(
   if (story && isSolicitorComplaintStory(story)) {
     const base = filterByNation(SOLICITOR_COMPLAINT_SERVICES, known);
     const local = known ? overlayFor(known, "solicitor_complaint") : [];
-    return orderForNation(mergeFreeServiceLeads(local, base, 8), known);
+    return orderForNation(mergeFreeServiceLeads(local, base, FREE_SERVICES_LIMIT), known);
   }
 
   const curated = filterByNation(curatedForKind(kind), known);
   // Nation overlays from the three official guides take priority for local accuracy.
-  const fromGuides = guideServicesFor(kind, nation, 6);
+  // The guides now carry ~400 specialist doors, tagged by topic; the story picks
+  // specialist ones (e.g. immigration, domestic abuse) on top of the claim type.
+  const fromGuides = guideServicesFor(kind, nation, FREE_SERVICES_GUIDE_LIMIT, story);
   const overlay = known ? overlayFor(known, kind || "general") : [];
 
   if (known && known !== "england") {
     // Wales / Scotland / NI: their own doors first, then whatever else covers them.
-    const local = mergeFreeServiceLeads(overlay, fromGuides, 8);
-    return orderForNation(mergeFreeServiceLeads(local, curated, 8), known);
+    const local = mergeFreeServiceLeads(overlay, fromGuides, FREE_SERVICES_LIMIT);
+    return orderForNation(mergeFreeServiceLeads(local, curated, FREE_SERVICES_LIMIT), known);
   }
-  return mergeFreeServiceLeads(curated, fromGuides, 8);
+  // England / unknown: curated claim-type doors first, but always leave room for
+  // the best guide matches so specialist charities can surface.
+  const curatedHead = curated.slice(0, FREE_SERVICES_LIMIT - FREE_SERVICES_GUIDE_RESERVED);
+  return mergeFreeServiceLeads(
+    mergeFreeServiceLeads(curatedHead, fromGuides, FREE_SERVICES_LIMIT),
+    curated.slice(curatedHead.length),
+    FREE_SERVICES_LIMIT,
+  );
 }
+
+/** Max free-advice doors per matter (was 8 before the full guide import). */
+export const FREE_SERVICES_LIMIT = 10;
+/** Guide doors considered per matter. */
+export const FREE_SERVICES_GUIDE_LIMIT = 8;
+/** Slots always kept for guide doors in England / unknown. */
+export const FREE_SERVICES_GUIDE_RESERVED = 4;
 
 export function mergeFreeServiceLeads(
   primary: FreeServiceLead[],

@@ -1,4 +1,4 @@
-import { getAllSubcategories } from "@/lib/data";
+import { getVisibleSubcategories } from "@/lib/probono/category-listings";
 
 export type CategorySuggestion = {
   name: string;
@@ -11,7 +11,7 @@ export function searchSubcategories(query: string, limit: number): CategorySugge
   const q = query.trim().toLowerCase();
   if (q.length < 2 || limit <= 0) return [];
 
-  const subs = getAllSubcategories();
+  const subs = getVisibleSubcategories();
   const scored = subs
     .map((s) => {
       const name = s.name.toLowerCase();

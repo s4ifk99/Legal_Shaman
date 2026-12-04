@@ -117,6 +117,15 @@ export default function SignpostingView({
     <p className="text-lg text-muted-foreground">
       Browse by the kind of problem you have — for families, households, and people running a small business.
       Each area links to our wiki and trusted national organisations.
+      {variant === "page" && (
+        <span className="mt-2 block text-sm">
+          Includes every service in the Pro Bono Week{" "}
+          <a href="https://probonocommittee.uk/guide" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">
+            free advice guides
+          </a>{" "}
+          for England &amp; Wales, Wales and Scotland. Free help is limited — check the website before you call.
+        </span>
+      )}
     </p>
   );
 

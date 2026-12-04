@@ -3,7 +3,7 @@ import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { getAllSubcategories } from "@/lib/data";
+import { getVisibleSubcategories } from "@/lib/probono/category-listings";
 import { getWikiHub, listGuideHubIds } from "@/lib/wiki/hubs";
 import { latestGuideChange, listGuidesNewestFirst } from "@/lib/wiki/published";
 import { wikiPagePublicPath } from "@/lib/wiki/public-url";
@@ -89,7 +89,7 @@ function staticEntries(): SitemapEntry[] {
   ];
   const rows: SitemapEntry[] = paths.map(([p, lastmod]) => ({ loc: `${SITE}${p}`, lastmod }));
   try {
-    for (const cat of getAllSubcategories()) {
+    for (const cat of getVisibleSubcategories()) {
       rows.push({ loc: `${SITE}/category/${cat.slug}`, lastmod: STATIC_LASTMOD });
     }
   } catch {

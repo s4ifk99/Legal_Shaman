@@ -14,25 +14,24 @@ import {
   type Nation,
   type NationCoverage,
 } from "@/lib/cases/nation";
+import type { GuideResourceTopic } from "@/lib/probono/guide-dataset";
+import guideServicesData from "@/data/pro-bono-guide-services.json";
 
 export type UkGuideNation = Nation | "unknown";
 
-export type GuideTopic =
-  | "general"
-  | "benefits"
-  | "housing"
-  | "employment"
-  | "debt"
-  | "consumer"
-  | "family"
-  | "neighbour"
-  | "pro_bono";
+/** Topic tags shared with the structured guide dataset (lib/probono/guide-dataset.ts). */
+export type GuideTopic = GuideResourceTopic;
 
 export type GuideService = Omit<FreeServiceLead, "nations"> & {
   /** Authoring tags: a nation, or "uk" for UK-wide (all four nations incl. Northern Ireland). */
   nations: Array<Nation | "uk">;
   topics: GuideTopic[];
   guideSource: "england_wales_2025" | "scotland_2024" | "wales_2024";
+  /** A = national/core door, B = specialist national, C = niche/local/info. Hand-curated entries count as A. */
+  tier?: "A" | "B" | "C";
+  /** Tier A national resource — surfaces first. */
+  national?: boolean;
+  eligibility?: string;
 };
 
 export const GUIDE_ATTRIBUTION = {
@@ -135,7 +134,7 @@ export const GUIDE_SERVICES: GuideService[] = [
     blurb:
       "Largest network of advice organisations across England, Scotland and Wales — many help with benefits, debt, housing and employment.",
     url: "https://www.adviceuk.org.uk/about/contact",
-    nations: ["england", "wales"],
+    nations: ["uk"],
     topics: ["general", "benefits", "debt", "housing", "employment"],
     guideSource: "england_wales_2025",
   },
@@ -463,21 +462,133 @@ export const GUIDE_SERVICES: GuideService[] = [
   },
 ];
 
+type SlimGuideService = {
+  id: string;
+  name: string;
+  blurb: string;
+  topics: GuideTopic[];
+  nations: Nation[];
+  tier: "A" | "B" | "C";
+  url?: string;
+  phone?: string;
+  eligibility?: string;
+  national?: boolean;
+  guideSource: GuideService["guideSource"];
+};
+
+function toGuideNations(nations: Nation[]): GuideService["nations"] {
+  // All four nations → "uk" (UK-wide); otherwise keep the exact coverage, Northern Ireland included.
+  if (ALL_NATIONS.every((n) => nations.includes(n))) return ["uk"];
+  return [...nations];
+}
+
+/**
+ * Every other free, public resource from the three guides (generated from
+ * data/pro-bono-guide-resources.json; excludes entries already curated above
+ * or elsewhere in the results). ~320 entries.
+ */
+export const GUIDE_DATASET_SERVICES: GuideService[] = (
+  (guideServicesData as { services: SlimGuideService[] }).services
+).map((s) => ({
+  id: s.id,
+  name: s.name,
+  blurb: s.eligibility ? `${s.blurb} Who it's for: ${s.eligibility.replace(/\.$/, "")}.` : s.blurb,
+  url: s.url,
+  phone: s.phone,
+  nations: toGuideNations(s.nations),
+  topics: s.topics,
+  guideSource: s.guideSource,
+  tier: s.tier,
+  national: Boolean(s.national),
+  eligibility: s.eligibility,
+}));
+
+/** Hand-curated doors + the full guide dataset. */
+export function allGuideServices(): GuideService[] {
+  return [...GUIDE_SERVICES.map((s) => ({ ...s, tier: s.tier ?? ("A" as const) })), ...GUIDE_DATASET_SERVICES];
+}
+
+/** Specialist topics detected from the client's own words (beyond the coarse DisputeKind). */
+const TOPIC_PATTERNS: Array<[GuideTopic, RegExp]> = [
+  ["immigration", /\b(immigration|asylum|visa|refugee|home office|leave to remain|settlement|citizenship|deport|euss|settled status|windrush|brp|nrpf|no recourse)\b/i],
+  ["domestic_abuse", /\b(domestic (abuse|violence)|abusive (partner|husband|wife|ex)|coercive control|non[- ]molestation|occupation order|stalk(ing|er)|forced marriage|honour[- ]based|revenge porn|intimate image|economic abuse)\b/i],
+  ["children", /\b(child(ren)?|kid|son|daughter|custody|contact with my|child arrangements|social services|care proceedings|in care|foster|adoption|school)\b/i],
+  ["family", /\b(divorce|separat|custody|child arrangements|child maintenance|cafcass|mediation|family court|parental)\b/i],
+  ["crime", /\b(arrest|police|charged|caution|criminal|prosecut|magistrates|crown court|offence|victim of crime|witness|youth court|conviction)\b/i],
+  ["prisoners", /\b(prison|prisoner|probation|parole|in custody|jail|criminal record|dbs check)\b/i],
+  ["discrimination", /\b(discriminat|racis|racial|islamophob|antisemit|homophob|transphob|hate crime|equality act|harass(ment)? because)\b/i],
+  ["disability", /\b(disab|pip\b|personal independence|dla\b|reasonable adjustment|wheelchair|deaf|blind|autis|learning difficult)\b/i],
+  ["education", /\b(school|exclusion|excluded|send\b|ehcp|special educational|university|college|student|tribunal.*send)\b/i],
+  ["health", /\b(nhs|hospital|gp\b|doctor|clinical negligence|medical negligence|misdiagnos|patient|treatment)\b/i],
+  ["clinical_negligence", /\b(clinical negligence|medical negligence|misdiagnos|surgery went wrong|botched)\b/i],
+  ["mental_health", /\b(mental health|sectioned|mental health act|depress|anxiety|psychiatr|capacity|court of protection)\b/i],
+  ["social_care", /\b(social care|care home|carer|care package|community care|care assessment|council care)\b/i],
+  ["older_people", /\b(elderly|older (person|people|relative)|pensioner|my (mum|dad|parent) is \d{2}|care home)\b/i],
+  ["bereavement", /\b(died|death|bereave|funeral|inquest|coroner|probate|my will|a will|wills|estate of)\b/i],
+  ["inquest", /\b(inquest|coroner|death in custody)\b/i],
+  ["veterans", /\b(veteran|armed forces|army|navy|raf\b|military|service personnel|war pension)\b/i],
+  ["human_rights", /\b(human rights|judicial review|public law|protest|article \d|echr|civil liberties)\b/i],
+  ["cost_of_living", /\b(food bank|foodbank|can'?t afford (food|bills|to eat)|cost of living|emergency (food|grant)|household support fund|hardship)\b/i],
+  ["tax", /\b(hmrc|tax (bill|credit|return|debt)|self[- ]assessment|income tax)\b/i],
+  ["business", /\b(my (business|company|shop)|sole trader|director|limited company|insolven)\b/i],
+  ["planning", /\b(planning (permission|application|appeal)|planning officer)\b/i],
+  ["environment", /\b(pollution|environmental|contaminat)\b/i],
+  ["driving", /\b(parking|pcn|car crash|road (traffic|accident)|driving|motor)\b/i],
+  ["data_protection", /\b(data protection|gdpr|subject access|personal data)\b/i],
+  ["solicitor_complaint", /\b(complain(t)? about (my|a|the) (solicitor|lawyer)|solicitor (overcharged|ignored|negligen))\b/i],
+  ["courts", /\b(court hearing|small claims|litigant in person|represent myself|tribunal hearing|county court)\b/i],
+  ["employment", /\b(employer|dismiss|sacked|redundan|tribunal|wages|grievance|zero[- ]hours)\b/i],
+  ["housing", /\b(landlord|evict|tenan|homeless|rent|deposit|repairs|mould|section 21|council housing)\b/i],
+  ["benefits", /\b(universal credit|benefit|pip\b|esa\b|dwp|sanction|mandatory reconsideration)\b/i],
+  ["debt", /\b(debt|bailiff|enforcement agent|arrears|ccj|bankrupt|iva\b|creditor|loan)\b/i],
+  ["consumer", /\b(refund|faulty|consumer|retailer|trader|airline|energy (bill|supplier)|broadband)\b/i],
+];
+
+export function detectGuideTopics(text: string | null | undefined): GuideTopic[] {
+  const t = text || "";
+  if (!t.trim()) return [];
+  const out: GuideTopic[] = [];
+  for (const [topic, re] of TOPIC_PATTERNS) {
+    if (re.test(t) && !out.includes(topic)) out.push(topic);
+  }
+  return out;
+}
+
+const TIER_SCORE: Record<"A" | "B" | "C", number> = { A: 3, B: 2, C: 0 };
+
+/**
+ * Guide doors for a matter: coarse topic from the claim type plus specialist
+ * topics detected in the client's story; nation-gated; Tier A nationals first.
+ */
 export function guideServicesFor(
   kind: DisputeKind | null | undefined,
   nation: UkGuideNation,
   limit = 6,
+  story?: string | null,
 ): FreeServiceLead[] {
   const topic = topicForKind(kind);
-  const scored = GUIDE_SERVICES.filter((s) => nationMatches(s, nation))
+  const storyTopics = detectGuideTopics(story).filter((t) => t !== topic);
+  const scored = allGuideServices()
+    .filter((s) => nationMatches(s, nation))
     .map((s) => {
       let score = 0;
-      if (s.topics.includes(topic)) score += 5;
-      if (s.topics.includes("general")) score += 1;
+      const kindHit = s.topics.includes(topic);
+      const storyHits = storyTopics.filter((t) => s.topics.includes(t)).length;
+      if (kindHit) score += 5;
+      score += Math.min(storyHits, 2) * 4;
+      if (!kindHit && storyHits === 0) {
+        // Off-topic: only generic front doors may fill the list.
+        if (!s.topics.includes("general")) return { s, score: 0 };
+        score += 1;
+      } else {
+        if (s.topics.includes("general")) score += 1;
+      }
       // A specialist for exactly this topic (Shelter Cymru for housing) beats broad hubs.
       if (s.topics.length === 1 && s.topics[0] === topic) score += 3;
       if (s.topics.includes("pro_bono") && topic === "general") score += 2;
-      // Prefer nation-specific over uk-wide when nation known; built only for this nation ranks highest.
+      score += TIER_SCORE[s.tier ?? "A"];
+      if (s.national) score += 1;
+      // Prefer nation-specific over UK-wide when nation known; built only for this nation ranks highest.
       if (nation !== "unknown" && nationMatches(s, nation)) {
         const coverage = guideCoverage(s);
         if (coverage.length === 1) score += 4;
@@ -491,7 +602,7 @@ export function guideServicesFor(
   const out: FreeServiceLead[] = [];
   const seen = new Set<string>();
   for (const { s } of scored) {
-    const key = (s.url || s.id).toLowerCase();
+    const key = (s.url || s.id).toLowerCase().replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
     if (seen.has(key)) continue;
     seen.add(key);
     out.push({

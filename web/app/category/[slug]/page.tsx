@@ -5,27 +5,59 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { getCategoryInfo, getListingsBySubcategory, type Listing } from "@/lib/data";
+import type { Metadata } from "next";
+import { getCategoryInfo, type Listing } from "@/lib/data";
+import {
+  getCategoryListings,
+  getGuideListingsForCategory,
+  paginate,
+} from "@/lib/probono/category-listings";
+import { getListingsBySubcategory } from "@/lib/data";
 import { inferPracticeAreaSlugFromText } from "@/lib/legal/taxonomy";
 import { searchListingsInCategory } from "@/lib/legal-search/category-listing-search";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
-  searchParams?: Promise<{ q?: string }>;
+  searchParams?: Promise<{ q?: string; page?: string }>;
 };
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const info = getCategoryInfo(slug);
+  if (!info) return {};
+  const empty = getCategoryListings(slug).length === 0;
+  return {
+    title: `${info.name} | Legal Shaman`,
+    // Empty categories are hidden from navigation and the sitemap; keep them out of search engines too.
+    ...(empty ? { robots: { index: false, follow: true } } : {}),
+  };
+}
+
+function guideMatches(l: Listing, q: string): boolean {
+  const hay = `${l.businessName} ${l.description} ${l.eligibility ?? ""}`.toLowerCase();
+  return q
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((w) => w.length >= 2)
+    .every((w) => hay.includes(w));
+}
 
 export default async function CategoryPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
   const sp = (await searchParams) ?? {};
   const filterQ = (sp.q || "").trim();
+  const pageParam = Number.parseInt(sp.page || "1", 10);
   const categoryInfo = getCategoryInfo(slug);
 
   if (!categoryInfo) {
     notFound();
   }
 
+  const guideListings = getGuideListingsForCategory(slug);
   let listings = getListingsBySubcategory(slug);
+  let guideShown = guideListings;
   if (filterQ.length >= 2) {
+    guideShown = guideListings.filter((l) => guideMatches(l, filterQ));
     listings = await searchListingsInCategory(slug, filterQ, listings);
     const hint = inferPracticeAreaSlugFromText(filterQ);
     if (hint) {
@@ -35,8 +67,19 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
       listings = [...listings].sort((a, b) => Number(match(b)) - Number(match(a)));
     }
   }
-  const freeListings = listings.filter((l) => l.isFree);
-  const paidListings = listings.filter((l) => !l.isFree);
+  // Free first (guide resources lead, Tier A national first), then paid / legal-aid listings.
+  const all = [...guideShown, ...listings.filter((l) => l.isFree), ...listings.filter((l) => !l.isFree)];
+  const totalFree = guideShown.length + listings.filter((l) => l.isFree).length;
+  const paged = paginate(all, pageParam);
+  const freeListings = paged.items.filter((l) => l.isFree);
+  const paidListings = paged.items.filter((l) => !l.isFree);
+  const pageHref = (n: number) => {
+    const qs = new URLSearchParams();
+    if (filterQ) qs.set("q", filterQ);
+    if (n > 1) qs.set("page", String(n));
+    const str = qs.toString();
+    return `/category/${slug}${str ? `?${str}` : ""}`;
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -67,7 +110,8 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
           )}
           <p className="mt-4 text-muted-foreground">
             Find trusted {categoryInfo.name.toLowerCase()} services across the United Kingdom. 
-            {freeListings.length > 0 && ` ${freeListings.length} free services available.`}
+            {totalFree > 0 && ` ${totalFree} free services available.`}
+            {paged.total > paged.pageSize && ` Showing ${(paged.page - 1) * paged.pageSize + 1}–${Math.min(paged.page * paged.pageSize, paged.total)} of ${paged.total}.`}
           </p>
           <form className="mt-6 flex max-w-lg flex-col gap-2 sm:flex-row sm:items-center" method="get" action="">
             <div className="relative flex-1">
@@ -118,16 +162,42 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
           </section>
         )}
 
+        {/* Pagination */}
+        {paged.totalPages > 1 && (
+          <nav aria-label="Pages" className="mb-10 flex flex-wrap items-center justify-center gap-2 text-sm">
+            {paged.page > 1 && (
+              <Link href={pageHref(paged.page - 1)} className="rounded border px-3 py-1.5 hover:bg-muted" rel="prev">
+                ← Previous
+              </Link>
+            )}
+            <span className="px-2 text-muted-foreground">
+              Page {paged.page} of {paged.totalPages}
+            </span>
+            {paged.page < paged.totalPages && (
+              <Link href={pageHref(paged.page + 1)} className="rounded border px-3 py-1.5 hover:bg-muted" rel="next">
+                Next →
+              </Link>
+            )}
+          </nav>
+        )}
+
         {/* Empty State */}
-        {listings.length === 0 && (
+        {all.length === 0 && (
           <Card>
             <CardContent className="py-12 text-center">
               <p className="text-muted-foreground mb-4">
-                No listings found for this category yet.
+                {filterQ
+                  ? "Nothing in this category matches that filter."
+                  : "We don't have listings for this area yet. Free national help is on our Signpost page, or search for a solicitor near you."}
               </p>
-              <Button asChild>
-                <Link href="/submit">List Your Business</Link>
-              </Button>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Button asChild>
+                  <Link href="/signposting">Free help by topic</Link>
+                </Button>
+                <Button asChild variant="secondary">
+                  <Link href="/find-a-lawyer">Find a lawyer</Link>
+                </Button>
+              </div>
             </CardContent>
           </Card>
         )}
@@ -169,11 +239,19 @@ function ListingCard({ listing }: { listing: Listing }) {
               </h3>
               <p className="text-sm text-muted-foreground">
                 {listing.contactName}
+                {listing.sourceLabel && (
+                  <span className="ml-1 text-xs">· Listed in the Pro Bono Week {listing.sourceLabel}</span>
+                )}
               </p>
             </div>
             <div className="flex gap-2">
               {listing.isFree && (
                 <Badge className="bg-green-100 text-green-800">Free</Badge>
+              )}
+              {listing.coverageLabel && (
+                <Badge variant="outline" className="border-primary/30 text-foreground/80">
+                  {listing.coverageLabel}
+                </Badge>
               )}
               {listing.isLegalAid && (
                 <Badge
@@ -195,12 +273,17 @@ function ListingCard({ listing }: { listing: Listing }) {
           <p className="text-sm text-muted-foreground mb-4">
             {listing.description}
           </p>
+          {listing.eligibility && (
+            <p className="-mt-2 mb-4 text-xs text-muted-foreground">
+              <span className="font-medium text-foreground/80">Who it&apos;s for:</span> {listing.eligibility}
+            </p>
+          )}
 
           {/* Contact Info */}
           <div className="grid gap-2 sm:grid-cols-2">
             {listing.phone && (
               <a
-                href={`tel:${listing.phone}`}
+                href={`tel:${listing.phone.replace(/\s/g, "")}`}
                 className="flex items-center gap-2 text-sm text-accent hover:underline"
               >
                 <Phone className="h-4 w-4 shrink-0" />

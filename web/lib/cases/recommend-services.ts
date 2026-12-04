@@ -3,6 +3,7 @@ import "server-only";
 import type { DisputeKind } from "@/lib/cases/dispute-context";
 import {
   freeServicesForKind,
+  FREE_SERVICES_LIMIT,
   mergeFreeServiceLeads,
   type FreeServiceLead,
 } from "@/lib/cases/free-services";
@@ -273,7 +274,7 @@ export async function recommendServicesForMatter(input: {
 
   const exaLeads = filterByNation(fromExaLayer, nation, { strict: untaggedFeedsAreStrict(nation) });
   const services = orderForNation(
-    filterByNation(mergeFreeServiceLeads(curated, [...indexed, ...exaLeads], 8), nation),
+    filterByNation(mergeFreeServiceLeads(curated, [...indexed, ...exaLeads], FREE_SERVICES_LIMIT), nation),
     nation,
   );
 
