@@ -49,13 +49,13 @@ This section explains the general law. It is not advice on your situation.
 - Check your number is on the **TPS** register and note the date you registered.
 - Report each call to the **ICO** with the details you logged.
 - Ask your phone provider about free call blocking, and report scam calls as fraud.
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 
 ## Services
 
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 
 ## FAQ
 

@@ -36,14 +36,14 @@ This section explains the general law. It is not advice on your situation.
 
 ## Practical Guidance
 
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **Complain about a legal adviser**: [Open](https://www.gov.uk/complain-about-legal-adviser).
 
 ## Services
 
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **Complain about a legal adviser** | This GOV.UK page explains how to complain about a legal adviser and when to contact the Legal Ombudsman. Steps: follow your adviser’s own complaints procedure first; ask them… | Will not give paid casework or act as your solicitor | [Open](https://www.gov.uk/complain-about-legal-adviser) · 0300 555 0333 |
 
 ## FAQ

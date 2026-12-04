@@ -11,14 +11,10 @@
  * lib/cases/pro-bono-guide-knowledge.ts.
  */
 import dataset from "@/data/pro-bono-guide-resources.json";
+import type { Nation } from "@/lib/cases/nation";
 
-/**
- * Nation coverage for a service.
- * NOTE (reconcile): the parallel nation-gating fix (fix/nation-gating) is adding a
- * nations coverage field for services; it was not pushed when this was written,
- * so this uses the agreed fallback shape. Swap for its exported type once merged.
- */
-export type ServiceNation = "england" | "wales" | "scotland" | "northern_ireland";
+/** Nation coverage for a service: the shared Nation schema from lib/cases/nation.ts. */
+export type ServiceNation = Nation;
 
 export type GuideSourceKey = "england_wales_2025" | "wales_2024" | "scotland_2024";
 

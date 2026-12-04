@@ -53,23 +53,23 @@ This section explains the general law. It is not advice on your situation.
 - Speak to the lender about whether a transfer or remortgage is possible, without assuming it will be agreed.
 - If you both agree in principle, instruct a solicitor or licensed conveyancer for the transfer of equity.
 - If you cannot agree, contact an advice service and ask about mediation or a TOLATA application before you go to court.
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **Families Need Fathers**: [Open](https://fnf.org.uk/).
 - **HMRC Tax and Benefits Confidential Helpline**: use the contact on their official page.
 - **Complain about a legal adviser**: [Open](https://www.gov.uk/complain-about-legal-adviser).
 - **Legal Aid Agency**: [Open](https://www.gov.uk/legal-aid).
-- **Rachel's Voice**: [Open](https://rachelsvoice.co.uk/).
+- **Rachel's Voice**: [Open](https://www.rachelsvoice.org.uk/).
 
 ## Services
 
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **Families Need Fathers** | Info advice and support to both parents to help them maintain their relationship with their children | Will not give paid casework or act as your solicitor | [Open](https://fnf.org.uk/) · 0300 0300 363 |
 | **HMRC Tax and Benefits Confidential Helpline** | Helps families and individuals with targeted financial support | Will not give paid casework or act as your solicitor | 0845 608 6000 |
 | **Complain about a legal adviser** | This GOV.UK page explains how to complain about a legal adviser and when to contact the Legal Ombudsman. Steps: follow your adviser’s own complaints procedure first; ask them… | Will not give paid casework or act as your solicitor | [Open](https://www.gov.uk/complain-about-legal-adviser) · 0300 555 0333 |
 | **Legal Aid Agency** | Information on legal aid and finding a legal aid provider. | Will not give paid casework or act as your solicitor | [Open](https://www.gov.uk/legal-aid) · 0300 200 2020 |
-| **Rachel's Voice** | Offers advice to families who have suffered a bereavement after the death of a person with a learning disability. Advice is offered to clients free of charge by lawyers who are… | Will not give paid casework or act as your solicitor | [Open](https://rachelsvoice.co.uk/) · 0808 808 1111 |
+| **Rachel's Voice** | Offers advice to families who have suffered a bereavement after the death of a person with a learning disability. Advice is offered to clients free of charge by lawyers who are… | Will not give paid casework or act as your solicitor | [Open](https://www.rachelsvoice.org.uk/) · 0808 808 1111 |
 
 ## FAQ
 

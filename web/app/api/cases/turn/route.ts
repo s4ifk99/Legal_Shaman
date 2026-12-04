@@ -12,6 +12,7 @@ import {
   userHasSelfHarmSignals,
   withSamaritansIfNeeded,
 } from "@/lib/safety/reply-safety";
+import { directoriesCoverNation, NATION_NAMES, resolveNation, WALES_NOTE, type Nation } from "@/lib/cases/nation";
 import { filterRelevantHits } from "@/lib/cases/advocate-relevance";
 import { TurnResponseSchema } from "@/lib/cases/advocate-schema";
 
@@ -71,10 +72,32 @@ Output JSON only (no markdown, no thinking):
 CRITICAL: Merge with prior facts — do NOT drop existing fields. Add new info to existing arrays (e.g. amounts: ["prior", "new"]).
 Never guarantee an outcome. Keep disclaimers light (once). Focus on useful facts and the next step.`;
 
-function buildUserMessage(req: AdvocateTurnRequest, retrievedGuidance?: string): string {
+/** What the model must know about where the user is. */
+function nationContext(nation: Nation | null): string | null {
+  if (!nation) return null;
+  const name = NATION_NAMES[nation];
+  if (nation === "england") return `User's nation: ${name}.`;
+  if (nation === "wales") {
+    return `User's nation: ${name}. ${WALES_NOTE} Prefer Welsh sources and say where Welsh rules differ.`;
+  }
+  return (
+    `User's nation: ${name}. Legal Shaman's guidance and solicitor/legal aid directories cover England and Wales only. ` +
+    `Do NOT apply England and Wales law, courts, deadlines or services to this user. Say plainly that you do not have ` +
+    `${name} guidance yet, keep gathering facts, and point them to ${name} services (the results page lists them).`
+  );
+}
+
+function buildUserMessage(
+  req: AdvocateTurnRequest,
+  retrievedGuidance?: string,
+  nation: Nation | null = null,
+): string {
   const parts: string[] = [];
   
   parts.push(`User's message: ${req.userMessage}`);
+
+  const nationLine = nationContext(nation);
+  if (nationLine) parts.push(`\n${nationLine}`);
   
   if (req.matterType) {
     parts.push(`\nMatter type: ${req.matterType}`);
@@ -262,12 +285,20 @@ export async function POST(req: Request) {
     );
   }
 
-  const retrieval = await retrieveGuidanceForTurn(
-    body.userMessage,
-    body.matterType || null,
-    body.currentFacts,
-  );
-  const userMessage = buildUserMessage(body, retrieval?.guidance || undefined);
+  const nation = resolveNation({
+    explicit: body.nation,
+    location: typeof body.currentFacts.location === "string" ? body.currentFacts.location : null,
+    story: [
+      ...body.conversationHistory.filter((m) => m?.role === "user").map((m) => String(m.content || "")),
+      body.userMessage,
+    ].join("\n"),
+  }).nation;
+
+  // The wiki is England & Wales: never ground (or cite) a Scottish / NI user's answer in it.
+  const retrieval = directoriesCoverNation(nation)
+    ? await retrieveGuidanceForTurn(body.userMessage, body.matterType || null, body.currentFacts)
+    : null;
+  const userMessage = buildUserMessage(body, retrieval?.guidance || undefined, nation);
   const sources: AdvocateSource[] = retrieval?.sources || [];
 
   try {

@@ -81,14 +81,14 @@ export function buildMatterLedAnswerPackage(
   const resolved = resolveFreeHelp(session, 6)
   const freeHelp = resolved.freeHelp.map((s) => ({
     title: s.title,
-    url: s.url || 'https://www.citizensadvice.org.uk/get-advice/',
+    url: s.url || 'https://www.citizensadvice.org.uk/about-us/contact-us/',
     blurb: s.blurb?.slice(0, 160) || '',
   }))
 
   if (freeHelp.length === 0) {
     freeHelp.push({
       title: 'Citizens Advice — get advice',
-      url: 'https://www.citizensadvice.org.uk/get-advice/',
+      url: 'https://www.citizensadvice.org.uk/about-us/contact-us/',
       blurb: 'Free guidance and local referral pathways.',
     })
   }

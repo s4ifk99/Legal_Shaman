@@ -56,7 +56,7 @@ This section explains the general law. It is not advice on your situation.
 - Keep a dated file of every plan, agreement and email.
 - **Coram Children's Legal Centre's Child Law Advice Service**: [Open](https://www.childlawadvice.org.uk/).
 - **Civil Legal Advice (legal aid gateway)**: [Open](https://www.gov.uk/civil-legal-advice).
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **Turn2Us - Advice Finder - IPSEA - Independent Parental Special Education Advice -**: [Open](https://advicefinder.turn2us.org.uk/Home/Details/3665).
 - **Turn2Us - Advice Finder - University of Law Legal Advice Centre (London) ULLAC - London**: [Open](https://advicefinder.turn2us.org.uk/Home/Details/7573).
 - **Legal Aid Agency**: [Open](https://www.gov.uk/legal-aid).
@@ -69,7 +69,7 @@ This section explains the general law. It is not advice on your situation.
 | --- | --- | --- | --- |
 | **Coram Children's Legal Centre's Child Law Advice Service** | Provides advice on parental disputes about child arrangements, child protection and attending court. | Will not give paid casework or act as your solicitor | [Open](https://www.childlawadvice.org.uk/) · 020 7520 0300 |
 | **Civil Legal Advice (legal aid gateway)** | Check legal aid eligibility and speak to an adviser for housing, debt, family and other civil matters. | Will not give paid casework or act as your solicitor | [Open](https://www.gov.uk/civil-legal-advice) · 0345 345 4345 |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **Turn2Us - Advice Finder - IPSEA - Independent Parental Special Education Advice -** | IPSEA offers free, independent, legally based information and advice for parents and carers of children with SEN and disabilities in England and Wales. Key contact: IPSEA… | Will not give paid casework or act as your solicitor | [Open](https://advicefinder.turn2us.org.uk/Home/Details/3665) · 0300 222 5899 |
 | **Turn2Us - Advice Finder - University of Law Legal Advice Centre (London) ULLAC - London** | Summary for user query: LawWorks pro bono legal advice contact phone UK University of Law Legal Advice Centre (London) ULLAC offers free initial legal advice for people in need… | Will not give paid casework or act as your solicitor | [Open](https://advicefinder.turn2us.org.uk/Home/Details/7573) · 01483 216 528 |
 | **Legal Aid Agency** | Information on legal aid and finding a legal aid provider. | Will not give paid casework or act as your solicitor | [Open](https://www.gov.uk/legal-aid) · 0300 200 2020 |

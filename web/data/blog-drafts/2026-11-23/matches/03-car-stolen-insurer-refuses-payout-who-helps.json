@@ -38,7 +38,7 @@
       "type": "Free advice · charity",
       "blurb": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
       "phone": "0800 144 8848",
-      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
       "score": 99,
       "topicKeys": [
         "area-consumer-goods-traders",
@@ -65,7 +65,7 @@
       "title": "Citizens Advice Adviceline (England)",
       "kind": "cab",
       "blurb": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
-      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
       "phone": "0800 144 8848",
       "tool": "match_free_help"
     },

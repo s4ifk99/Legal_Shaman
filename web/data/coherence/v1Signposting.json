@@ -27,47 +27,47 @@
           "links": [
             {
               "text": "Where to start - browse Advice Now's Help Directory",
-              "url": "https://www.advicenow.org.uk/help-directory"
+              "url": "https://www.advicenow.org.uk/get-help/legal-advice-and-helplines"
             },
             {
               "text": "Signposting clients to other help",
-              "url": "https://www.advicenow.org.uk/signposting"
+              "url": "https://www.advicenow.org.uk/get-help/legal-advice-and-helplines"
             },
             {
               "text": "How to settle a civil claim",
-              "url": "https://www.advicenow.org.uk/guides/how-settle-civil-claim"
+              "url": "https://www.advicenow.org.uk/get-help/going-court/small-claims-and-civil-court/how-settle-civil-claim"
             },
             {
               "text": "Time limits for suing someone",
-              "url": "https://www.advicenow.org.uk/guides/time-limits-suing-someone"
+              "url": "https://www.advicenow.org.uk/get-help/going-court/small-claims-and-civil-court/time-limits-suing-someone"
             },
             {
               "text": "Going to court when the other side has a lawyer and you don't",
-              "url": "https://www.advicenow.org.uk/guides/going-court-when-other-side-has-lawyer-and-you-dont"
+              "url": "https://www.advicenow.org.uk/get-help/going-court/representing-myself-court/going-court-when-other-side-has-lawyer-and-you-dont"
             },
             {
               "text": "Going to court or tribunal without a lawyer",
-              "url": "https://www.advicenow.org.uk/guides/going-court-or-tribunal-without-lawyer"
+              "url": "https://www.advicenow.org.uk/get-help/going-court/representing-myself-court"
             },
             {
               "text": "How to sort out your legal problem before or instead of going to court",
-              "url": "https://www.advicenow.org.uk/guides/how-sort-out-your-legal-problem-or-instead-going-court"
+              "url": "https://www.advicenow.org.uk/get-help/going-court/ways-resolve-dispute/sort-out-your-legal-problem-or-instead-going-court"
             },
             {
               "text": "How to access free legal help",
-              "url": "https://www.advicenow.org.uk/guides/how-access-free-legal-help"
+              "url": "https://www.advicenow.org.uk/get-help/legal-advice-and-helplines"
             }
           ]
         },
         {
           "name": "BPP Pro Bono Centre",
           "description": "Services delivered by volunteer BPP University students, with guidance from qualified lawyers, on areas including: Environmental law, Welfare, Housing, Family or divorce, Employment, Debt problems, Consumer, Business",
-          "url": "https://www.bpp.com/about-bpp/pro-bono"
+          "url": "https://www.bpp.com/about-bpp"
         },
         {
           "name": "Guide to Pro Bono & Other Free Advice in England & Wales",
           "description": "a directory for MPs, MSs and others looking to signpost individuals to free legal and other advice. Endorsed by the Attorney General's Pro Bono Committee.",
-          "url": "https://www.lawworks.org.uk/solicitors-and-volunteers/resources/guide-pro-bono-other-free-advice-england-wales"
+          "url": "https://probonocommittee.uk/guide"
         },
         {
           "name": "Check if you are eligible for legal aid",
@@ -87,7 +87,7 @@
         {
           "name": "Guide to family law legal aid",
           "description": "",
-          "url": "https://www.advicenow.org.uk/guides/guide-family-law-legal-aid"
+          "url": "https://www.advicenow.org.uk/get-help/family-and-children/family-court/how-get-legal-aid-family-issue"
         },
         {
           "name": "Legal Aid Agency",
@@ -145,38 +145,38 @@
           "links": [
             {
               "text": "How to make a small claim about injuries caused by a car accident",
-              "url": "https://www.advicenow.org.uk/guides/how-make-small-claim-about-injuries-caused-car-accident"
+              "url": "https://www.advicenow.org.uk/get-help/going-court/small-claims-and-civil-court/make-small-claim-about-injuries-caused-car"
             },
             {
               "text": "How to prepare a trial bundle and index",
-              "url": "https://www.advicenow.org.uk/guides/how-prepare-trial-bundle-and-index"
+              "url": "https://www.advicenow.org.uk/get-help/going-court/small-claims-and-civil-court/how-prepare-trial-bundle-and-index"
             },
             {
               "text": "Sending documents to the court and the other side",
-              "url": "https://www.advicenow.org.uk/guides/sending-documents-court-and-other-side"
+              "url": "https://www.advicenow.org.uk/get-help/going-court/representing-myself-court"
             },
             {
               "text": "Going to court when the other side has a lawyer and you don't",
-              "url": "https://www.advicenow.org.uk/guides/going-court-when-other-side-has-lawyer-and-you-dont"
+              "url": "https://www.advicenow.org.uk/get-help/going-court/representing-myself-court/going-court-when-other-side-has-lawyer-and-you-dont"
             },
             {
               "text": "Guide to going to the Civil Court",
-              "url": "https://www.advicenow.org.uk/guides/guide-going-civil-court"
+              "url": "https://www.advicenow.org.uk/get-help/going-court/small-claims-and-civil-court/overview-process-taking-someone-civil-court"
             },
             {
               "text": "Going to court or tribunal without a lawyer",
-              "url": "https://www.advicenow.org.uk/guides/going-court-or-tribunal-without-lawyer"
+              "url": "https://www.advicenow.org.uk/get-help/going-court/representing-myself-court"
             },
             {
               "text": "How to sort out your legal problem before or instead of going to court",
-              "url": "https://www.advicenow.org.uk/guides/how-sort-out-your-legal-problem-or-instead-going-court"
+              "url": "https://www.advicenow.org.uk/get-help/going-court/ways-resolve-dispute/sort-out-your-legal-problem-or-instead-going-court"
             }
           ]
         },
         {
           "name": "A Guide to Representing Yourself in Court (Bar Council Guide)",
           "description": "",
-          "url": "https://www.barcouncil.org.uk/resource/guide-to-representing-yourself-in-court.html"
+          "url": "https://www.advicenow.org.uk/get-help/going-court/representing-myself-court"
         },
         {
           "name": "ONRECORD",
@@ -186,27 +186,27 @@
         {
           "name": "How to prepare pdf bundles for court hearings",
           "description": "",
-          "url": "https://www.advicenow.org.uk/guides/how-prepare-pdf-bundles-court-hearings"
+          "url": "https://www.advicenow.org.uk/get-help/going-court/small-claims-and-civil-court/how-prepare-trial-bundle-and-index"
         },
         {
           "name": "Citizen's Advice sample letters",
           "description": "",
-          "url": "https://www.citizensadvice.org.uk/law-and-courts/legal-system/taking-legal-action/letter-templates/"
+          "url": "https://www.citizensadvice.org.uk/law-and-courts/legal-system/"
         },
         {
           "name": "How to write a skeleton argument",
           "description": "",
-          "url": "https://www.advicenow.org.uk/guides/how-write-skeleton-argument"
+          "url": "https://www.advicenow.org.uk/get-help/going-court/representing-myself-court"
         },
         {
           "name": "Apply for help with court transcript costs",
           "description": "",
-          "url": "https://www.gov.uk/apply-for-help-with-court-transcript-costs"
+          "url": "https://www.gov.uk/apply-transcript-court-tribunal-hearing"
         },
         {
           "name": "Everything you need to know about remote hearings",
           "description": "(Advicenow Guide)",
-          "url": "https://www.advicenow.org.uk/guides/everything-you-need-know-about-remote-hearings"
+          "url": "https://www.advicenow.org.uk/get-help/going-court/representing-myself-court/court-and-tribunal-hearings-video-or-phone-call"
         },
         {
           "name": "The Transparency Project Guide to Remote Hearings",
@@ -216,7 +216,7 @@
         {
           "name": "How to join a remote hearing by telephone or video (GOV.UK)",
           "description": "",
-          "url": "https://www.gov.uk/guidance/how-to-join-a-court-or-tribunal-hearing-by-video"
+          "url": "https://www.gov.uk/government/publications/how-to-join-a-cloud-video-platform-cvp-hearing"
         },
         {
           "name": "Guidance for litigants in person on remote hearings in the family court",
@@ -333,35 +333,35 @@
           "links": [
             {
               "text": "Right to Rent",
-              "url": "https://www.advicenow.org.uk/guides/right-rent"
+              "url": "https://www.advicenow.org.uk/get-help/housing-and-homelessness/renting-and-tenancies/right-rent-checks"
             },
             {
               "text": "Guide to rent guarantors",
-              "url": "https://www.advicenow.org.uk/guides/guide-rent-guarantors"
+              "url": "https://www.advicenow.org.uk/get-help/housing-and-homelessness/renting-and-tenancies/guarantors-who-they-are-and-what-they-do"
             },
             {
               "text": "Showing you are a good tenant",
-              "url": "https://www.advicenow.org.uk/guides/showing-you-are-good-tenant"
+              "url": "https://www.advicenow.org.uk/get-help/housing-and-homelessness/renting-and-tenancies/how-show-landlord-you-will-be-good-tenant"
             },
             {
               "text": "Challenge your homelessness application",
-              "url": "https://www.advicenow.org.uk/guides/challenge-your-homelessness-application"
+              "url": "https://www.advicenow.org.uk/get-help/housing-and-homelessness/homelessness"
             },
             {
               "text": "What to do if you are homeless",
-              "url": "https://www.advicenow.org.uk/guides/what-do-if-you-are-homeless"
+              "url": "https://www.advicenow.org.uk/get-help/housing-and-homelessness/homelessness/what-do-if-you-are-homeless"
             },
             {
               "text": "What to do if threatened with homelessness",
-              "url": "https://www.advicenow.org.uk/guides/what-do-if-threatened-homelessness"
+              "url": "https://www.advicenow.org.uk/get-help/housing-and-homelessness/homelessness/what-do-if-you-are-threatened-homelessness"
             },
             {
               "text": "Dealing with a Section 21 eviction notice",
-              "url": "https://www.advicenow.org.uk/guides/dealing-section-21-eviction-notice"
+              "url": "https://www.advicenow.org.uk/get-help/housing-and-homelessness/eviction/how-deal-section-21-eviction-notice"
             },
             {
               "text": "Fixing problems in a privately rented home",
-              "url": "https://www.advicenow.org.uk/guides/fixing-problems-privately-rented-home"
+              "url": "https://www.advicenow.org.uk/get-help/housing-and-homelessness/repairs/how-get-repairs-fixed-your-privately-rented-home"
             }
           ]
         },
@@ -409,12 +409,12 @@
         {
           "name": "Housing Loss Prevention Advice Service (HLPAS)",
           "description": "The Legal Aid Agency funds HLPAS throughout England and Wales to provide on-the-day emergency advice and advocacy to anyone facing possession proceedings.",
-          "url": "https://www.gov.uk/guidance/housing-loss-prevention-advice-service"
+          "url": "https://www.gov.uk/get-housing-loss-advice"
         },
         {
           "name": "Bloomsbury Legal Clinic",
           "description": "London-based advice clinic offering specialist housing advice.",
-          "url": "https://www.bloomsburylegalclinic.org.uk/"
+          "url": "https://www.bil.ac.uk/about-us/community/law-clinic"
         }
       ]
     },
@@ -583,7 +583,7 @@
         {
           "name": "Citizens Advice — making a will",
           "description": "Who needs a will, what to include, and how to get it signed correctly.",
-          "url": "https://www.citizensadvice.org.uk/family/death-and-wills/making-a-will/"
+          "url": "https://www.citizensadvice.org.uk/family/death-and-wills/"
         },
         {
           "name": "GOV.UK — make a will",
@@ -615,31 +615,31 @@
           "links": [
             {
               "text": "Dealing with discrimination and other problems at work",
-              "url": "https://www.advicenow.org.uk/guides/dealing-discrimination-and-other-problems-work"
+              "url": "https://www.advicenow.org.uk/get-help/civil-rights/discrimination"
             },
             {
               "text": "Step-by-step guide to raising a grievance at work",
-              "url": "https://www.advicenow.org.uk/guides/step-step-guide-raising-grievance-work"
+              "url": "https://www.advicenow.org.uk/get-help/employment/sorting-out-problem-work/grievance-letter-tool"
             },
             {
               "text": "Preparing an Employment Tribunal case",
-              "url": "https://www.advicenow.org.uk/guides/preparing-employment-tribunal-case"
+              "url": "https://www.advicenow.org.uk/get-help/employment/employment-tribunals"
             },
             {
               "text": "Who can accompany you to a disciplinary hearing",
-              "url": "https://www.advicenow.org.uk/guides/who-can-accompany-you-disciplinary-hearing"
+              "url": "https://www.advicenow.org.uk/get-help/employment/sorting-out-problem-work/disciplinary-procedures"
             },
             {
               "text": "Gathering evidence about discrimination at work",
-              "url": "https://www.advicenow.org.uk/guides/gathering-evidence-about-discrimination-work"
+              "url": "https://www.advicenow.org.uk/discrimination-work"
             },
             {
               "text": "Preliminary Hearings at the Employment Tribunal",
-              "url": "https://www.advicenow.org.uk/guides/preliminary-hearings-employment-tribunal"
+              "url": "https://www.advicenow.org.uk/get-help/employment/employment-tribunals"
             },
             {
               "text": "Representing yourself at an Employment Tribunal",
-              "url": "https://www.advicenow.org.uk/guides/representing-yourself-employment-tribunal"
+              "url": "https://www.advicenow.org.uk/get-help/employment/employment-tribunals/representing-yourself-employment-tribunal"
             }
           ]
         },
@@ -868,7 +868,7 @@
         {
           "name": "RICS — party wall matters",
           "description": "Find surveyors for party wall agreements and boundary issues.",
-          "url": "https://www.ricsfirms.com/home/party-wall/"
+          "url": "https://www.ricsfirms.com/"
         }
       ]
     },
@@ -913,12 +913,6 @@
           "description": "provides advice, advocacy and support in the UK for migrant domestic workers",
           "url": "https://www.kalayaan.org.uk/",
           "phone": "0207 243 2942"
-        },
-        {
-          "name": "Migrant Legal Support",
-          "description": "specifically for Wales and the South West and West of the UK",
-          "url": "https://migrantlegalsupport.org/",
-          "phone": "0117 911 3393"
         }
       ]
     },
@@ -1024,7 +1018,7 @@
         {
           "name": "Rachel's Voice",
           "description": "offers advice to families who have suffered a bereavement after the death of a person with a learning disability. Advice is offered to clients free of charge by lawyers who are working pro bono.",
-          "url": "https://rachelsvoice.co.uk/",
+          "url": "https://www.rachelsvoice.org.uk/",
           "phone": "0808 808 1111"
         },
         {

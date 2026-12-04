@@ -54,7 +54,7 @@ What they will **not** do: Will not give paid casework or act as your solicitor.
 - Copy the **hotel or venue** only to confirm what they remitted.
 - Contact **ACAS** early conciliation if unpaid wages may go to tribunal.
 - Use **HMRC** National Minimum Wage routes if pay looks below the minimum once tips are stripped out.
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **Protect**: [Open](https://protect-advice.org.uk/).
 - **BPP Law School Employment Law Telephone Advice Line (ELTAL)**: [Open](https://www.bpp.com/).
 - **Free Representation Unit**: [Open](https://www.thefru.org.uk/).
@@ -64,7 +64,7 @@ What they will **not** do: Will not give paid casework or act as your solicitor.
 
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **Protect** | Advise on whistleblowing and speaking up about wrongdoing at work | Will not run a tips or wages claim as your solicitor | [Open](https://protect-advice.org.uk/) · 020 3117 2520 |
 | **BPP Law School Employment Law Telephone Advice Line (ELTAL)** | Offer an initial employment law call back from a supervised student advice line | Will not give paid casework or act as your solicitor | [Open](https://www.bpp.com/) · 0207 633 4534 |
 | **Free Representation Unit** | May help with advice or representation in some employment tribunal cases if you qualify | Will not give paid casework or act as your solicitor | [Open](https://www.thefru.org.uk/) · 020 7611 9555 |

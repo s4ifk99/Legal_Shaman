@@ -28,6 +28,8 @@ import {
 import type { CaseRecord } from "@/lib/cases/types";
 import type { DocumentBrief } from "@/lib/cases/document-brief";
 import { freeServicesForKind } from "@/lib/cases/free-services";
+import { nationFromAnswers } from "@/lib/cases/nation";
+import { jurisdictionForNation } from "@/lib/coherence/serviceCoverage";
 import {
   CASE_SNAPSHOT_KEY,
   clearFlowResume,
@@ -54,7 +56,11 @@ function saveCaseSnapshot(state: FlowState) {
           freeServices:
             state.actionPlan.freeServices?.length
               ? state.actionPlan.freeServices
-              : freeServicesForKind(kind, state.answers.disputeStory || state.summary),
+              : freeServicesForKind(
+                kind,
+                state.answers.disputeStory || state.summary,
+                nationFromAnswers(state.answers),
+              ),
         }
       : null;
     sessionStorage.setItem(
@@ -105,6 +111,7 @@ async function persistCase(state: FlowState, caseId: string | null): Promise<str
         summary: state.summary || state.answers.disputeStory || null,
         matterType: state.disputeKind || state.answers.disputeKind || null,
         locationHint: state.answers.solicitorLocation || null,
+        jurisdiction: jurisdictionForNation(nationFromAnswers(state.answers)),
         status: state.actionPlan ? "exploring" : "open",
         fundingKnowledge: state.fundingKnowledge,
         fundingPreference: state.fundingPreference,
@@ -145,6 +152,8 @@ async function fetchExplanation(state: FlowState): Promise<string[]> {
         kind: state.disputeKind || state.answers.disputeKind || "general",
         story: state.answers.disputeStory || state.summary || state.title,
         disputeAnswers: state.answers.disputeAnswers || {},
+        nation: nationFromAnswers(state.answers),
+        location: state.answers.solicitorLocation || null,
       }),
     });
     if (!res.ok) return localOptionsExplanation(state);
@@ -265,7 +274,7 @@ function withPlanServices(state: FlowState): FlowState {
       ...state.actionPlan,
       freeServices: state.actionPlan.freeServices?.length
         ? state.actionPlan.freeServices
-        : freeServicesForKind(kind, story),
+        : freeServicesForKind(kind, story, nationFromAnswers(state.answers)),
     },
   };
 }
@@ -280,7 +289,12 @@ async function enrichPlanServices(state: FlowState): Promise<FlowState> {
     const res = await fetch(resolveApiUrl("/api/cases/recommend-services"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind, story }),
+      body: JSON.stringify({
+        kind,
+        story,
+        nation: nationFromAnswers(state.answers),
+        location: state.answers.solicitorLocation || null,
+      }),
     });
     if (res.ok) {
       const data = (await res.json()) as {
@@ -876,6 +890,7 @@ export function ThirdEyeShell() {
                           : freeServicesForKind(
                               flow.disputeKind || flow.answers.disputeKind || null,
                               flow.answers.disputeStory || flow.summary,
+                              nationFromAnswers(flow.answers),
                             ),
                     }}
                     title="Your results"

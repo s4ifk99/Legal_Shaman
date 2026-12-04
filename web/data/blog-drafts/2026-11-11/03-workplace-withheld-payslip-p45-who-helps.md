@@ -37,8 +37,8 @@ This section explains the general law. It is not advice on your situation.
 
 ## Practical Guidance
 
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
-- **Rachel's Voice**: [Open](https://rachelsvoice.co.uk/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
+- **Rachel's Voice**: [Open](https://www.rachelsvoice.org.uk/).
 - **BPP Law School Employment Law Telephone Advice Line (ELTAL)**: [Open](https://www.bpp.com/).
 - **Free Representation Unit**: [Open](https://www.thefru.org.uk/).
 - **Protect**: [Open](https://protect-advice.org.uk/).
@@ -47,8 +47,8 @@ This section explains the general law. It is not advice on your situation.
 
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
-| **Rachel's Voice** | Offers advice to families who have suffered a bereavement after the death of a person with a learning disability. Advice is offered to clients free of charge by lawyers who are… | Will not give paid casework or act as your solicitor | [Open](https://rachelsvoice.co.uk/) · 0808 808 1111 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
+| **Rachel's Voice** | Offers advice to families who have suffered a bereavement after the death of a person with a learning disability. Advice is offered to clients free of charge by lawyers who are… | Will not give paid casework or act as your solicitor | [Open](https://www.rachelsvoice.org.uk/) · 0808 808 1111 |
 | **BPP Law School Employment Law Telephone Advice Line (ELTAL)** | Offer an initial employment law call back from a supervised student advice line | Will not give paid casework or act as your solicitor | [Open](https://www.bpp.com/) · 0207 633 4534 |
 | **Free Representation Unit** | May help with advice or representation in some employment tribunal cases if you qualify | Will not give paid casework or act as your solicitor | [Open](https://www.thefru.org.uk/) · 020 7611 9555 |
 | **Protect** | Advise on whistleblowing and speaking up about wrongdoing at work | Will not run a tips or wages claim as your solicitor | [Open](https://protect-advice.org.uk/) · 020 3117 2520 |

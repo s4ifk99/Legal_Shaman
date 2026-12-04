@@ -72,7 +72,7 @@ export const TRUSTED_SOURCES: TrustedSourceDefinition[] = [
   {
     id: "lawworks",
     name: "LawWorks — Free legal help",
-    officialUrl: "https://www.lawworks.org.uk/our-services/",
+    officialUrl: "https://www.lawworks.org.uk/find-legal-advice/individuals/find-legal-advice-clinic",
     attribution: "LawWorks",
     fundingType: "pro_bono",
     regulatedStatus: "not_regulated",
@@ -82,7 +82,7 @@ export const TRUSTED_SOURCES: TrustedSourceDefinition[] = [
     description:
       "Charity connecting people with free legal advice clinics and pro bono support. Availability varies by area.",
     buildSearchUrl() {
-      return "https://www.lawworks.org.uk/our-services/";
+      return "https://www.lawworks.org.uk/find-legal-advice/individuals/find-legal-advice-clinic";
     },
   },
   {
@@ -98,7 +98,7 @@ export const TRUSTED_SOURCES: TrustedSourceDefinition[] = [
     description:
       "Charity helping to find pro bono representation from barristers. Subject to eligibility and capacity.",
     buildSearchUrl() {
-      return "https://www.weareadvocate.org.uk/get-legal-help";
+      return "https://weareadvocate.org.uk/apply-for-help/how-our-service-works.html";
     },
   },
   {
@@ -124,7 +124,7 @@ export const TRUSTED_SOURCES: TrustedSourceDefinition[] = [
         return "https://www.citizensadvice.org.uk/immigration/";
       if (topic.includes("family") || topic.includes("divorce"))
         return "https://www.citizensadvice.org.uk/family/";
-      return "https://www.citizensadvice.org.uk/get-advice/";
+      return "https://www.citizensadvice.org.uk/about-us/contact-us/";
     },
   },
   {

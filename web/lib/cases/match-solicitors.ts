@@ -2,11 +2,7 @@ import "server-only";
 
 import type { DisputeKind } from "@/lib/cases/dispute-context";
 import type { ActionPlanSolicitor, ActionPlanSolicitorCosts } from "@/lib/cases/types";
-import {
-  resolveSraSearchFlags,
-  hasPracticeRoute,
-  postcodePrefixesForLocation,
-} from "@/lib/coherence/sraQuery";
+import { resolveSraSearchFlags, hasPracticeRoute } from "@/lib/coherence/sraQuery";
 import {
   searchSraOrganisationsTypesense,
   type CoherenceSraHit,
@@ -15,6 +11,20 @@ import {
   serviceLabelForKind,
   sraRequiresPublishedPrices,
 } from "@/lib/cases/solicitor-costs";
+import { resolveUkOrigin } from "@/lib/solicitors/uk-location";
+import {
+  legalAidLikelyOutOfScope,
+  legalAidPracticeAreasFor,
+  sraPracticeAreasFor,
+} from "@/lib/solicitors/practice-areas";
+import {
+  distanceBlurb,
+  findNearbyFirms,
+  formatMiles,
+  locationNotice,
+  type NearbyFirm,
+} from "@/lib/solicitors/nearby";
+import { NearbySearchUnavailable, typesenseNearbySearch } from "@/lib/solicitors/nearby-typesense";
 
 export type SolicitorMatchMode = "local" | "online" | "reviews" | "unsure";
 
@@ -76,34 +86,11 @@ function sraRegisterUrl(sraId?: string, name?: string): string {
   return "https://www.sra.org.uk/consumers/register/";
 }
 
-function locationMatches(
-  hit: { city: string; postcode: string },
-  locationHint: string,
-): boolean {
-  const hint = locationHint.trim().toLowerCase();
-  if (!hint) return true;
-  const city = (hit.city || "").toLowerCase();
-  const postcode = (hit.postcode || "").toUpperCase();
-  if (city && hint.includes(city)) return true;
-  if (city && city.includes(hint.replace(/[^a-z\s]/g, " ").trim())) return true;
-  const prefixes = postcodePrefixesForLocation(locationHint);
-  if (prefixes.length && postcode) {
-    return prefixes.some((p) => postcode.startsWith(p.toUpperCase()));
-  }
-  const area = hint.toUpperCase().match(/\b([A-Z]{1,2}\d{1,2}[A-Z]?)\b/)?.[1];
-  if (area && postcode.startsWith(area)) return true;
-  return false;
-}
-
 function matchReasonFor(
   mode: SolicitorMatchMode,
   hit: { city: string; postcode: string; website: string },
-  locationHint: string,
 ): string {
   const place = [hit.city, hit.postcode].filter(Boolean).join(" · ");
-  if (mode === "local" && locationHint) {
-    return place ? `Local match near ${locationHint} (${place})` : `Local search for ${locationHint}`;
-  }
   if (mode === "online") {
     return hit.website
       ? "Online-friendly — firm has a public website"
@@ -117,6 +104,58 @@ function matchReasonFor(
   return place || "SRA-regulated firm";
 }
 
+export type SolicitorMatchResult = {
+  solicitors: ActionPlanSolicitor[];
+  source: "sra_typesense" | "none";
+  emptyReason?: string;
+  /** One plain sentence about where the firms are, e.g. "The nearest are about 38 miles away". */
+  locationNotice?: string;
+  /** How the search was anchored when a location was given. */
+  searchedNear?: { label: string; localRadiusMiles: number; nearestMiles: number | null };
+};
+
+function toSolicitorFromNearby(
+  f: NearbyFirm,
+  kind: DisputeKind | null,
+  originLabel: string,
+  legalAidOnly: boolean,
+): ActionPlanSolicitor {
+  const costs = publishedCostsForHit({ fundingCapabilities: f.fundingCapabilities, website: f.website, profileUrl: f.profileUrl } as CoherenceSraHit, kind);
+  const reviews =
+    f.rating || f.reviewCount
+      ? {
+          rating: f.rating,
+          reviewCount: f.reviewCount,
+          summary: f.rating
+            ? `Rated ${f.rating.toFixed(1)}${f.reviewCount ? ` from ${f.reviewCount} review${f.reviewCount === 1 ? "" : "s"}` : ""} on Legal Shaman’s index.`
+            : f.reviewCount
+              ? `${f.reviewCount} review${f.reviewCount === 1 ? "" : "s"} on Legal Shaman’s index.`
+              : undefined,
+        }
+      : null;
+  const dist = formatMiles(f.distanceMiles, f.isLocal);
+  return {
+    id: f.id.startsWith("sra:") || f.id.includes(":") ? f.id : `sra:${f.id}`,
+    name: f.name,
+    blurb: distanceBlurb(f, originLabel),
+    url: f.profileUrl || f.website || sraRegisterUrl(f.sraId, f.name),
+    phone: f.phone || undefined,
+    email: f.email,
+    city: f.city || undefined,
+    postcode: f.postcode || undefined,
+    sraId: f.sraId || undefined,
+    website: f.website || undefined,
+    legalAid: f.legalAid || undefined,
+    publishedCosts: costs,
+    reviews,
+    distanceMiles: Math.round(f.distanceMiles * 10) / 10,
+    isLocal: f.isLocal,
+    matchReason: legalAidOnly
+      ? `Legal aid provider on the GOV.UK directory, ${dist} from ${originLabel}`
+      : `SRA-authorised firm that lists this area of law, ${dist} from ${originLabel}`,
+  };
+}
+
 export async function matchSolicitorsForCase(input: {
   kind: DisputeKind | null;
   story: string;
@@ -124,11 +163,7 @@ export async function matchSolicitorsForCase(input: {
   locationHint?: string | null;
   limit?: number;
   legalAidOnly?: boolean;
-}): Promise<{
-  solicitors: ActionPlanSolicitor[];
-  source: "sra_typesense" | "none";
-  emptyReason?: string;
-}> {
+}): Promise<SolicitorMatchResult> {
   const story = input.story.trim();
   const mode = input.mode || "unsure";
   const locationHint = (input.locationHint || "").trim();
@@ -159,6 +194,61 @@ export async function matchSolicitorsForCase(input: {
     return { solicitors: [], source: "none", emptyReason: "no_practice_route" };
   }
 
+  // A location was given: geocode it and rank by real distance. Never fall back to "national
+  // firms labelled local" — if nothing is close we say how far away the nearest firms are.
+  if (locationHint) {
+    const origin = await resolveUkOrigin(locationHint);
+    if (!origin) {
+      return {
+        solicitors: [],
+        source: "none",
+        emptyReason: "location_not_found",
+        locationNotice: `We couldn't find “${locationHint}” as a UK town or postcode. Try a postcode (for example TN1 1AA) or the nearest big town.`,
+      };
+    }
+    if (legalAidOnly && legalAidLikelyOutOfScope(flags)) {
+      return {
+        solicitors: [],
+        source: "none",
+        emptyReason: "legal_aid_out_of_scope",
+        locationNotice:
+          "Civil legal aid doesn't usually cover employment problems (discrimination is the main exception). Try ACAS, Citizens Advice or a law centre, or untick Legal aid to see solicitors.",
+      };
+    }
+    const practiceAreas = legalAidOnly
+      ? legalAidPracticeAreasFor(flags, input.kind)
+      : sraPracticeAreasFor(flags, input.kind);
+    let nearby;
+    try {
+      nearby = await findNearbyFirms({
+        origin,
+        practiceAreas,
+        legalAidOnly,
+        limit,
+        search: typesenseNearbySearch,
+      });
+    } catch (e) {
+      if (e instanceof NearbySearchUnavailable) {
+        return { solicitors: [], source: "none", emptyReason: "unavailable" };
+      }
+      throw e;
+    }
+    const solicitors = nearby.firms.map((f) =>
+      toSolicitorFromNearby(f, input.kind, origin.label, legalAidOnly),
+    );
+    return {
+      solicitors,
+      source: solicitors.length ? "sra_typesense" : "none",
+      emptyReason: solicitors.length ? undefined : "no_matches",
+      locationNotice: solicitors.length
+        ? locationNotice(nearby, origin.label)
+        : `We couldn't find a matching firm within ${nearby.searchedRadiusMiles} miles of ${origin.label}.`,
+      searchedNear: solicitors.length
+        ? { label: origin.label, localRadiusMiles: 15, nearestMiles: nearby.nearestMiles }
+        : undefined,
+    };
+  }
+
   const minScore = legalAidOnly
     ? 6
     : mode === "reviews" || mode === "online"
@@ -175,11 +265,6 @@ export async function matchSolicitorsForCase(input: {
   });
 
   let ranked = [...pool];
-
-  if (mode === "local" && locationHint) {
-    const local = ranked.filter((h) => locationMatches(h, locationHint));
-    ranked = local.length ? local : ranked;
-  }
 
   if (legalAidOnly) {
     ranked.sort(
@@ -230,7 +315,7 @@ export async function matchSolicitorsForCase(input: {
     return {
       id: h.sraId.startsWith("sra:") || h.sraId.includes(":") ? h.sraId : `sra:${h.sraId}`,
       name: h.name,
-      blurb: matchReasonFor(mode, h, locationHint),
+      blurb: matchReasonFor(mode, h),
       url: h.profileUrl || h.website || sraRegisterUrl(h.sraId, h.name),
       phone: h.phone || undefined,
       email: h.email,
@@ -238,14 +323,12 @@ export async function matchSolicitorsForCase(input: {
       postcode: h.postcode || undefined,
       sraId: h.sraId,
       website: h.website || undefined,
-      legalAid: h.legalAid || legalAidOnly || undefined,
+      legalAid: h.legalAid || undefined,
       publishedCosts: costs,
       reviews,
       matchReason: legalAidOnly
         ? "Matched as a legal aid provider / legal-aid flagged firm"
-        : mode === "local"
-          ? "Matched from the SRA register near you"
-          : mode === "online"
+        : mode === "online"
             ? "Matched from the SRA register for online-friendly contact"
             : mode === "reviews"
               ? "Matched from the SRA register — compare reviews on Legal Shaman before instructing"

@@ -56,13 +56,14 @@ const SCOTLAND_AREAS = new Set([
 ])
 const WALES_AREAS = new Set(['CF', 'LD', 'LL', 'NP', 'SA'])
 
-function nationForPostcode(letters: string, district: number | null): UkNation | null {
+export function nationForPostcode(letters: string, district: number | null): UkNation | null {
   if (letters === 'BT') return 'northern_ireland'
   if (letters === 'TD' && district === 15) return 'england' // Berwick-upon-Tweed
   if (SCOTLAND_AREAS.has(letters)) return 'scotland'
   if (WALES_AREAS.has(letters)) return 'wales'
   if (letters === 'SY' && district != null && district >= 15) return 'wales'
   if (letters === 'CH' && district != null && district >= 5 && district <= 8) return 'wales'
+  if (letters === 'HR' && district === 3) return 'wales' // Hay-on-Wye
   if (letters === 'GY' || letters === 'JE' || letters === 'IM') return null
   return 'england'
 }

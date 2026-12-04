@@ -1,3 +1,4 @@
+import { nationFromAnswers } from "@/lib/cases/nation";
 import type {
   ActionPlan,
   CaseAttachment,
@@ -36,6 +37,7 @@ function asObject(value: unknown): Record<string, unknown> | null {
 }
 
 export function toCaseRecord(row: CaseRow): CaseRecord {
+  const profileAnswers = (asObject(row.profileAnswers) as CaseProfileAnswers | null) ?? null;
   return {
     id: row.id,
     userId: row.userId,
@@ -44,11 +46,12 @@ export function toCaseRecord(row: CaseRow): CaseRecord {
     matterType: row.matterType,
     jurisdiction: row.jurisdiction,
     locationHint: row.locationHint,
+    nation: nationFromAnswers(profileAnswers),
     status: (row.status || "open") as CaseStatus,
     fundingKnowledge: (row.fundingKnowledge as FundingKnowledge | null) ?? null,
     fundingPreference: (row.fundingPreference as FundingPreference | null) ?? null,
     fundingNotes: row.fundingNotes,
-    profileAnswers: (asObject(row.profileAnswers) as CaseProfileAnswers | null) ?? null,
+    profileAnswers,
     actionPlan: (asObject(row.actionPlan) as ActionPlan | null) ?? null,
     attachments: Array.isArray(row.attachments)
       ? (row.attachments as CaseAttachment[])

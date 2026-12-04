@@ -217,17 +217,42 @@ export function searchWikiPages(query: string, limit = 12): WikiSearchHit[] {
     .slice(0, limit);
 }
 
+function foldWikiId(value: string): string {
+  return value
+    .replace(/^\/+/, "")
+    .replace(/\/+$/, "")
+    .replace(/[\u2018\u2019\u02BC'`]/g, "")
+    .replace(/\?+$/, "")
+    .toLowerCase();
+}
+
+function closeUnmatchedParen(id: string): string {
+  const leaf = id.split("/").pop() ?? "";
+  const opens = (leaf.match(/\(/g) ?? []).length;
+  const closes = (leaf.match(/\)/g) ?? []).length;
+  return opens > closes ? `${id})` : id;
+}
+
 export function getWikiPageById(id: string): WikiPageIndex | null {
   const normalized = id.replace(/^\/+/, "").replace(/\/+$/, "");
-  return getWikiIndex().pages.find((p) => p.id === normalized) ?? null;
+  const pages = getWikiIndex().pages;
+  const exact = pages.find((p) => p.id === normalized);
+  if (exact) return exact;
+  const withParen = closeUnmatchedParen(normalized);
+  if (withParen !== normalized) {
+    const hit = pages.find((p) => p.id === withParen);
+    if (hit) return hit;
+  }
+  const folded = foldWikiId(normalized);
+  return pages.find((p) => foldWikiId(p.id) === folded) ?? null;
 }
 
 function conceptKey(value: string): string {
-  return value
-    .replace(/^\[\[|\]\]$/g, "")
-    .trim()
-    .toLowerCase()
-    .replace(/\?+$/, "");
+  return foldWikiId(
+    value
+      .replace(/^\[\[|\]\]$/g, "")
+      .trim(),
+  );
 }
 
 let pagesByConcept: Map<string, WikiPageIndex> | null = null;

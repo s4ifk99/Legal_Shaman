@@ -11,6 +11,15 @@ import {
   isSolicitorComplaintStory,
   solicitorComplaintSearchQuery,
 } from "@/lib/cases/solicitor-complaint";
+import {
+  filterByNation,
+  nationNotice,
+  NATION_NAMES,
+  orderForNation,
+  resolveNation,
+  type Nation,
+  type NationNotice,
+} from "@/lib/cases/nation";
 import { matchFreeServices } from "@/lib/coherence/matchFreeServices";
 import type { MatterType, SessionState } from "@/lib/coherence/types";
 import { exaPenumbraConfigured, searchExaForPenumbra, type ExaSearchHit } from "@/lib/penumbra/exaSearch";
@@ -106,11 +115,21 @@ function exaHitToLead(hit: ExaSearchHit): FreeServiceLead | null {
   };
 }
 
-function searchQueryFor(kind: DisputeKind | null, story: string): string {
+/**
+ * The search index and Exa are England & Wales feeds with no nation tags. For Scotland and
+ * Northern Ireland only keep their results when we positively know they cover the nation.
+ */
+function untaggedFeedsAreStrict(nation: Nation | null): boolean {
+  return nation === "scotland" || nation === "northern_ireland";
+}
+
+function searchQueryFor(kind: DisputeKind | null, story: string, nation: Nation | null): string {
   if (isSolicitorComplaintStory(story)) return solicitorComplaintSearchQuery(story);
   const kindBit =
     kind && kind !== "general" ? `${kind} dispute` : "civil legal problem";
-  return `${kindBit} England Wales free advice helpline who can help Legal Ombudsman law centre ${story.slice(0, 160)}`;
+  const place = nation ? NATION_NAMES[nation] : "England Wales";
+  const ombudsman = !nation || nation === "england" || nation === "wales" ? "Legal Ombudsman " : "";
+  return `${kindBit} ${place} free advice helpline who can help ${ombudsman}law centre ${story.slice(0, 160)}`;
 }
 
 export type RecommendServicesResult = {
@@ -123,20 +142,33 @@ export type RecommendServicesResult = {
     | "curated+index+exa";
   archetype: string;
   liveExa: boolean;
+  /** The nation the services were chosen for (null = not known). */
+  nation: Nation | null;
+  /** Set for Scotland / Northern Ireland: our solicitor and legal aid directories do not apply. */
+  notice: NationNotice | null;
 };
 
 export async function recommendServicesForMatter(input: {
   kind: DisputeKind | null;
   story: string;
+  /** Nation the user told us or we stored on the case. Falls back to location, then the story. */
+  nation?: Nation | string | null;
+  /** Postcode or town the user gave, if any. */
+  location?: string | null;
 }): Promise<RecommendServicesResult> {
   const story = input.story.trim();
   const kind = input.kind;
+  const nation = resolveNation({ explicit: input.nation, location: input.location, story }).nation;
   const archetype = servicesArchetype(kind, story);
-  const curated = freeServicesForKind(kind, story); // includes Pro Bono Week guide doors by nation
+  const curated = freeServicesForKind(kind, story, nation); // Pro Bono Week guide doors, gated by nation
 
   let indexed: FreeServiceLead[] = [];
   try {
-    indexed = matchFreeServices(sessionFromStory(kind, story), 8).map(hitToLead);
+    indexed = filterByNation(
+      matchFreeServices(sessionFromStory(kind, story), 8).map(hitToLead),
+      nation,
+      { strict: untaggedFeedsAreStrict(nation) },
+    );
   } catch (err) {
     console.warn(
       "[recommend-services] index match failed:",
@@ -144,9 +176,11 @@ export async function recommendServicesForMatter(input: {
     );
   }
 
-  const query = searchQueryFor(kind, story);
+  const query = searchQueryFor(kind, story, nation);
   const matterSlug = archetype;
-  const cacheKey = buildExaHitsCacheKey(`case-recommend-v1|${archetype}|${query.slice(0, 240)}`, matterSlug);
+  // Nation is part of every cache key so a Scottish fill is never served to an English user.
+  const nationKey = nation || "any";
+  const cacheKey = buildExaHitsCacheKey(`case-recommend-v1|${nationKey}|${archetype}|${query.slice(0, 240)}`, matterSlug);
 
   let offlineHits: ExaSearchHit[] = [];
   if (penumbraOfflineExaEnabled() && story) {
@@ -175,7 +209,7 @@ export async function recommendServicesForMatter(input: {
   // Also try archetype-only key so one solicitor fill serves many wordings.
   if (!cachedHits.length) {
     try {
-      const archetypeKey = buildExaHitsCacheKey(`case-recommend-v1|archetype|${archetype}`, matterSlug);
+      const archetypeKey = buildExaHitsCacheKey(`case-recommend-v1|archetype|${nationKey}|${archetype}`, matterSlug);
       const cached = await getPenumbraExaHitsCache(archetypeKey);
       if (cached?.hits?.length) cachedHits = cached.hits;
     } catch {
@@ -202,7 +236,7 @@ export async function recommendServicesForMatter(input: {
         });
         // Shared archetype bucket — next users skip live Exa.
         await putPenumbraExaHitsCache({
-          cacheKey: buildExaHitsCacheKey(`case-recommend-v1|archetype|${archetype}`, matterSlug),
+          cacheKey: buildExaHitsCacheKey(`case-recommend-v1|archetype|${nationKey}|${archetype}`, matterSlug),
           query: `archetype:${archetype}`,
           matterSlug,
           hits: liveHits,
@@ -238,7 +272,11 @@ export async function recommendServicesForMatter(input: {
     .map(exaHitToLead)
     .filter((x): x is FreeServiceLead => Boolean(x));
 
-  const services = mergeFreeServiceLeads(curated, [...indexed, ...fromExaLayer], FREE_SERVICES_LIMIT);
+  const exaLeads = filterByNation(fromExaLayer, nation, { strict: untaggedFeedsAreStrict(nation) });
+  const services = orderForNation(
+    filterByNation(mergeFreeServiceLeads(curated, [...indexed, ...exaLeads], FREE_SERVICES_LIMIT), nation),
+    nation,
+  );
 
   let source: RecommendServicesResult["source"] = "curated";
   if (liveHits.length) source = "curated+index+exa";
@@ -251,5 +289,7 @@ export async function recommendServicesForMatter(input: {
     source,
     archetype,
     liveExa: liveHits.length > 0,
+    nation,
+    notice: nationNotice(nation),
   };
 }

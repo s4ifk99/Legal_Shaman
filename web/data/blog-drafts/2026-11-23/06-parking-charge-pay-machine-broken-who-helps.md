@@ -48,7 +48,7 @@ This section explains the general law. It is not advice on your situation.
 - Appeal to the **parking operator** in writing with your photos and payment attempts, quoting the **Appeals Charter**.
 - If they reject it, check the rejection letter: use **POPLA** for BPA members or the **IAS** for IPC members.
 - For a council ticket, make informal and formal representations to the council, then go to the tribunal.
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **POPLA: Parking on Private Land Appeals**: [Open](https://www.popla.co.uk/).
 - **Independent Appeals Service (IAS)**: [Open](https://theias.org/appeal).
 - **Traffic Penalty Tribunal**: [Open](https://www.trafficpenaltytribunal.gov.uk/).
@@ -59,7 +59,7 @@ This section explains the general law. It is not advice on your situation.
 
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **POPLA: Parking on Private Land Appeals** | Free independent appeal for private parking charge notices after the operator rejects your first appeal (BPA operators). Online appeal; phone support available. | Will not start until you used their complaint or appeal process | [Open](https://www.popla.co.uk/) · 0330 1596 126 |
 | **Independent Appeals Service (IAS)** | Free standard appeal for private parking charges from International Parking Community (IPC) accredited operators. Appeals are online / in writing. | Will not start until you used their complaint or appeal process | [Open](https://theias.org/appeal) |
 | **Traffic Penalty Tribunal** | Free independent appeal for council parking and traffic PCNs in England (outside London) and Wales, after the council rejects your representations. | Will not start until you used their complaint or appeal process | [Open](https://www.trafficpenaltytribunal.gov.uk/) |
@@ -85,7 +85,7 @@ A private **parking charge** is a contractual charge, not a criminal fine. A cou
 - [Private Parking Code of Practice (GOV.UK)](https://www.gov.uk/government/publications/private-parking-code-of-practice/private-parking-code-of-practice)
 - [POPLA](https://www.popla.co.uk/)
 - [Independent Appeals Service](https://theias.org/)
-- [Citizens Advice: parking tickets](https://www.citizensadvice.org.uk/consumer/parking-tickets/)
+- [Citizens Advice: parking tickets](https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/)
 - [Appealing a parking ticket](https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/Appealing%20a%20parking%20ticket)
 - [Private parking charge for a car I never owned: who helps](https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/Private%20parking%20charge%20for%20a%20car%20I%20never%20owned%3A%20who%20helps)
 

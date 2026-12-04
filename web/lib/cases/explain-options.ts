@@ -23,6 +23,16 @@ import {
   isSolicitorComplaintStory,
   solicitorComplaintSearchQuery,
 } from "@/lib/cases/solicitor-complaint";
+import {
+  directoriesCoverNation,
+  nationNotice,
+  nationNoticeMessages,
+  NATION_NAMES,
+  resolveNation,
+  WALES_NOTE,
+  type Nation,
+  type NationNotice,
+} from "@/lib/cases/nation";
 import { runMeasuredSignpostLoop } from "@/lib/wiki/signpost-loop/run";
 import type { AdmittedEvidence } from "@/lib/wiki/signpost-loop/types";
 
@@ -152,11 +162,14 @@ async function wikiExtras(kind: DisputeKind, story: string): Promise<OptionExtra
 async function exaFillGaps(
   kind: DisputeKind,
   story: string,
+  nation: Nation | null,
 ): Promise<{ extras: string[]; source: "offline" | "live" | "cache" | "none" }> {
   const solicitor = isSolicitorComplaintStory(story);
+  // Only reached for England / Wales / unknown (Scotland and NI return before research).
+  const place = nation ? NATION_NAMES[nation] : "England Wales";
   const query = solicitor
     ? solicitorComplaintSearchQuery(story)
-    : `${wikiQueryFor(kind, story)} England Wales options process`;
+    : `${wikiQueryFor(kind, story)} ${place} options process`;
   const matterSlug = solicitor ? "solicitor_complaint" : kind === "divorce" ? "family" : kind;
   const cacheKey = buildExaHitsCacheKey(query, matterSlug);
 
@@ -236,15 +249,52 @@ export type ExplainOptionsResult = {
   explanationText: string;
   options: ExplainedOption[];
   financingNotes: ExplainedOption[];
-  gapFillSource: "wiki" | "offline" | "live" | "cache" | "guide_only";
+  gapFillSource: "wiki" | "offline" | "live" | "cache" | "guide_only" | "nation_notice";
+  /** The nation the explanation was written for (null = not known). */
+  nation: Nation | null;
+  /** Set for Scotland / Northern Ireland, where we do not have guidance yet. */
+  notice: NationNotice | null;
 };
 
 export async function explainDisputeOptions(input: {
   kind: DisputeKind;
   story: string;
   disputeAnswers?: Record<string, string>;
+  /** Nation the user told us or we stored on the case. Falls back to location, then the story. */
+  nation?: Nation | string | null;
+  location?: string | null;
 }): Promise<ExplainOptionsResult> {
   const guide = getProcessGuide(input.kind);
+  const nation = resolveNation({
+    explicit: input.nation,
+    location: input.location,
+    story: input.story,
+  }).nation;
+  const notice = nationNotice(nation);
+
+  // Our wiki, process guides and the research loop are England & Wales. For Scotland and
+  // Northern Ireland say so and signpost, rather than describing the wrong legal system.
+  if (!directoriesCoverNation(nation)) {
+    const explanationMessages = nationNoticeMessages(nation);
+    return {
+      kind: input.kind,
+      explanationMessages,
+      explanationText: explanationMessages.join("\n\n"),
+      options: [],
+      financingNotes: [],
+      gapFillSource: "nation_notice",
+      nation,
+      notice,
+    };
+  }
+  // Welsh users get the England & Wales answer plus a note on what is devolved.
+  const withNationNote = (messages: string[]): string[] => {
+    if (nation !== "wales") return messages;
+    const last = messages[messages.length - 1];
+    return /not legal advice/i.test(last || "")
+      ? [...messages.slice(0, -1), WALES_NOTE, last]
+      : [...messages, WALES_NOTE];
+  };
 
   // Prefer the measured UK signpost loop (facet → admit → Exa → write) so V3
   // Ask the Shaman does not fall through to the old keyword wiki path.
@@ -252,9 +302,8 @@ export async function explainDisputeOptions(input: {
     console.info("[cases/explain] running measured signpost loop");
     const measured = await runMeasuredSignpostLoop(input.story);
     if (measured.mode === "synthesis" && measured.answer?.trim()) {
-      const explanationMessages = measuredLoopMessages(
-        measured.answer,
-        measured.admitted,
+      const explanationMessages = withNationNote(
+        measuredLoopMessages(measured.answer, measured.admitted),
       );
       console.info(
         "[cases/explain] measured loop ok — admitted",
@@ -267,6 +316,8 @@ export async function explainDisputeOptions(input: {
         options: guide.options,
         financingNotes: guide.financingNotes,
         gapFillSource: "wiki",
+        nation,
+        notice,
       };
     }
     console.warn(
@@ -288,7 +339,7 @@ export async function explainDisputeOptions(input: {
   // Always Exa-fill solicitor complaints — wiki packs rarely cover LeO/SRA paths.
   // Also Exa-fill when measured research admitted nothing, so we don't dump the rigid doors template.
   if (fromWiki.length < 2 || isSolicitorComplaintStory(input.story)) {
-    const filled = await exaFillGaps(input.kind, input.story);
+    const filled = await exaFillGaps(input.kind, input.story, nation);
     if (filled.extras.length) {
       extras = [
         ...fromWiki,
@@ -301,7 +352,7 @@ export async function explainDisputeOptions(input: {
 
   // Research path: prefer source notes over the old dispute-process dump.
   if (extras.length >= 1) {
-    const researchMessages = [
+    const researchMessages = withNationNote([
       "Here’s what official sources say that relates to your question:",
       ...extras.slice(0, 5).map((e) => {
         const body = stripUrls(e.text);
@@ -310,7 +361,7 @@ export async function explainDisputeOptions(input: {
         return `${body}\n[${label}](${e.url})`;
       }),
       "This is general information, not legal advice. Say if you want me to dig further or find someone local.",
-    ];
+    ]);
     return {
       kind: input.kind,
       explanationMessages: researchMessages,
@@ -318,6 +369,8 @@ export async function explainDisputeOptions(input: {
       options: guide.options,
       financingNotes: guide.financingNotes,
       gapFillSource,
+      nation,
+      notice,
     };
   }
 
@@ -351,9 +404,11 @@ export async function explainDisputeOptions(input: {
     }
   }
 
-  const explanationMessages = formatOptionsMessages(guide, {
-    extras: [...personal, ...extras].slice(0, 4),
-  });
+  const explanationMessages = withNationNote(
+    formatOptionsMessages(guide, {
+      extras: [...personal, ...extras].slice(0, 4),
+    }),
+  );
 
   return {
     kind: input.kind,
@@ -362,5 +417,7 @@ export async function explainDisputeOptions(input: {
     options: guide.options,
     financingNotes: guide.financingNotes,
     gapFillSource,
+    nation,
+    notice,
   };
 }
