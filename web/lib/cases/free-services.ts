@@ -66,13 +66,13 @@ const DIVORCE: FreeServiceLead[] = [
     id: "fmc-mediation",
     name: "Family Mediation Council — find a mediator",
     blurb: "Search for family mediators if you want to agree children or money without a contested hearing.",
-    url: "https://www.familymediationcouncil.org.uk/find-a-mediator/",
+    url: "https://www.familymediationcouncil.org.uk/find-local-mediator/",
   },
   {
     id: "sorting-out-separation",
     name: "Sorting Out Separation",
     blurb: "National online support and signposting for parents going through separation.",
-    url: "https://www.sortingoutseparation.org.uk/",
+    url: "https://www.gov.uk/separation-divorce",
   },
   {
     id: "law-centres-family",

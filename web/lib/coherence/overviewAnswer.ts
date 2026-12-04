@@ -548,7 +548,7 @@ function toPackage(
     freeHelp: [
       {
         title: "Citizens Advice",
-        url: "https://www.citizensadvice.org.uk/get-advice/",
+        url: "https://www.citizensadvice.org.uk/about-us/contact-us/",
         blurb: "Free guidance — start here before paid advice.",
       },
     ],

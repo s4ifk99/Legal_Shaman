@@ -343,7 +343,7 @@ export async function serviceUrl(id: string): Promise<string | undefined> {
   if (id === 'find-an-immigration-adviser' || id === 'find-adviser') {
     return 'https://www.gov.uk/find-an-immigration-adviser'
   }
-  if (id === 'cab') return 'https://www.citizensadvice.org.uk/get-advice/'
+  if (id === 'cab') return 'https://www.citizensadvice.org.uk/about-us/contact-us/'
   if (id === 'sra-find') return 'https://solicitors.lawsociety.org.uk/'
 
   const { default: dirs } = await import('@/data/coherence/v1Directories.json')

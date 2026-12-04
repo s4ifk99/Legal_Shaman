@@ -56,7 +56,7 @@ This section explains the general law. It is not advice on your situation.
 - Check legal aid eligibility early, especially where there is domestic abuse.
 - **Civil Legal Advice (legal aid gateway)**: [Open](https://www.gov.uk/civil-legal-advice).
 - **Coram Children's Legal Centre's Child Law Advice Service**: [Open](https://www.childlawadvice.org.uk/).
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **Families Need Fathers**: [Open](https://fnf.org.uk/).
 - **Family Rights Group**: [Open](https://frg.org.uk/).
 - **Turn2Us: Advice Finder: IPSEA: Independent Parental Special Education Advice -**: [Open](https://advicefinder.turn2us.org.uk/Home/Details/3665).
@@ -69,7 +69,7 @@ This section explains the general law. It is not advice on your situation.
 | --- | --- | --- | --- |
 | **Civil Legal Advice (legal aid gateway)** | Check legal aid eligibility and speak to an adviser for housing, debt, family and other civil matters. | Will not give paid casework or act as your solicitor | [Open](https://www.gov.uk/civil-legal-advice) · 0345 345 4345 |
 | **Coram Children's Legal Centre's Child Law Advice Service** | Provides advice on parental disputes about child arrangements, child protection and attending court. | Will not give paid casework or act as your solicitor | [Open](https://www.childlawadvice.org.uk/) · 020 7520 0300 |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **Families Need Fathers** | Info advice and support to both parents to help them maintain their relationship with their children | Will not give paid casework or act as your solicitor | [Open](https://fnf.org.uk/) · 0300 0300 363 |
 | **Family Rights Group** | Advice for parents and kinship carers involved with children's services. | Will not give paid casework or act as your solicitor | [Open](https://frg.org.uk/) · 0808 801 0366 |
 | **Turn2Us: Advice Finder: IPSEA: Independent Parental Special Education Advice -** | IPSEA offers free, independent, legally based information and advice for parents and carers of children with SEN and disabilities in England and Wales. Key contact: IPSEA… | Will not give paid casework or act as your solicitor | [Open](https://advicefinder.turn2us.org.uk/Home/Details/3665) · 0300 222 5899 |

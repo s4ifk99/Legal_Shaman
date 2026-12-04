@@ -21,7 +21,7 @@ For a **private parking charge** on a residential estate, who helps is the parki
 
 ## What Citizens Advice would actually do here
 
-Advisers explain [parking tickets](https://www.citizensadvice.org.uk/consumer/cars/parking-tickets/) paths and how private appeals differ from council ones. They will not lodge POPLA for you, rewrite your lease, or attend the hearing as your advocate.
+Advisers explain [parking tickets](https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/) paths and how private appeals differ from council ones. They will not lodge POPLA for you, rewrite your lease, or attend the hearing as your advocate.
 
 ## What POPLA or IAS would actually do here
 
@@ -42,7 +42,7 @@ They decide after the operator rejects your first appeal, if the operator is in 
 | Parking operator | First appeal on the charge | Not independent | URL on the notice |
 | POPLA / IAS | Independent appeal after rejection | Not for council PCNs | [POPLA](https://www.popla.co.uk/) · IAS details on notice |
 | Managing agent / freeholder | Clarify bay rights and permit rules | Not a POPLA substitute | Address in service charge pack |
-| Citizens Advice | Explain path; letter help | Will not cancel the ticket | [CA parking tickets](https://www.citizensadvice.org.uk/consumer/cars/parking-tickets/) |
+| Citizens Advice | Explain path; letter help | Will not cancel the ticket | [CA parking tickets](https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/) |
 
 ## FAQ
 
@@ -54,7 +54,7 @@ Usually no. Look for “Parking Charge” and a private company logo.
 
 ## Sources
 
-- [Citizens Advice: parking tickets](https://www.citizensadvice.org.uk/consumer/cars/parking-tickets/)
+- [Citizens Advice: parking tickets](https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/)
 - [POPLA](https://www.popla.co.uk/)
 - Related wiki: [Parking charge for parking in my own space: who helps](https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/Parking%20charge%20for%20parking%20in%20my%20own%20space%3A%20who%20helps)
 - Related wiki: [Parking fine in England: who helps first?](https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/Parking%20fine%20England%20first%20steps%3A%20who%20helps)

@@ -54,7 +54,7 @@ This section explains the general law. It is not advice on your situation.
 - For large or hazardous loads, ask whether the **Environment Agency** should also be notified.
 - If it is happening now, contact the **police** on 101, or 999 if you are unsafe.
 - If a neighbour or a contractor is involved, write to them and keep copies. Take advice before you try to recover costs. Check your **insurer** if you have to pay for clearance on private land.
-- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/).
+- **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
 - **Report fly-tipping (GOV.UK)**: [Open](https://www.gov.uk/report-flytipping).
 - **Environment Agency**: [Open](https://www.gov.uk/report-an-environmental-incident).
 - **Contact the police (101 or 999)**: [Open](https://www.gov.uk/contact-police).
@@ -66,7 +66,7 @@ This section explains the general law. It is not advice on your situation.
 
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
-| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/) · 0800 144 8848 |
+| **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
 | **Report fly-tipping (GOV.UK)** | Report fly tipping to your local council in England. The council investigates illegal dumping on public land and may arrange clearance. On private land the occupier often has… | Will not give paid casework or act as your solicitor | [Open](https://www.gov.uk/report-flytipping) |
 | **Environment Agency** | Report serious environmental incidents in England, including large, organised or hazardous fly tipping. Use the incident line if the waste is harmful or on a large scale. | Will not give paid casework or act as your solicitor | [Open](https://www.gov.uk/report-an-environmental-incident) · 0800 80 70 60 |
 | **Contact the police (101 or 999)** | Call 999 if a crime is happening now or someone is in danger. Call 101 to report a crime that is not an emergency, including fly tipping in progress. | Will not give paid casework or act as your solicitor | [Open](https://www.gov.uk/contact-police) · 101 |

@@ -70,7 +70,7 @@ const HOUSING_URGENCY: UrgencyNotice = {
     { label: "Shelter", href: "https://www.shelter.org.uk/" },
     {
       label: "Housing Loss Prevention Advice Service",
-      href: "https://www.gov.uk/guidance/housing-loss-prevention-advice-service",
+      href: "https://www.gov.uk/get-housing-loss-advice",
     },
   ],
 };

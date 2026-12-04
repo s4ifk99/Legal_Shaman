@@ -59,7 +59,7 @@ This section explains the general law. It is not advice on your situation.
 - If you are in a union, contact your rep. **Working Families** advises parents and carers on work and care.
 - Speak to a solicitor if the deadline is close, or if the refusal may be discrimination.
 - **Citizens Advice Adviceline (England)**: [Open](https://www.citizensadvice.org.uk/about-us/contact-us/).
-- **Rachel's Voice**: [Open](https://rachelsvoice.co.uk/).
+- **Rachel's Voice**: [Open](https://www.rachelsvoice.org.uk/).
 - **BPP Law School Employment Law Telephone Advice Line (ELTAL)**: [Open](https://www.bpp.com/).
 - **Working Families**: [Open](https://workingfamilies.org.uk/).
 - **YESS Law**: [Open](https://yesslaw.org.uk/).
@@ -70,7 +70,7 @@ This section explains the general law. It is not advice on your situation.
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
 | **Citizens Advice Adviceline (England)** | Explain your rights, point to templates, and route you to local or specialist help | Will not chase the other party or represent you in court | [Open](https://www.citizensadvice.org.uk/about-us/contact-us/) · 0800 144 8848 |
-| **Rachel's Voice** | Offers advice to families who have suffered a bereavement after the death of a person with a learning disability. Advice is offered to clients free of charge by lawyers who are… | Will not give paid casework or act as your solicitor | [Open](https://rachelsvoice.co.uk/) · 0808 808 1111 |
+| **Rachel's Voice** | Offers advice to families who have suffered a bereavement after the death of a person with a learning disability. Advice is offered to clients free of charge by lawyers who are… | Will not give paid casework or act as your solicitor | [Open](https://www.rachelsvoice.org.uk/) · 0808 808 1111 |
 | **BPP Law School Employment Law Telephone Advice Line (ELTAL)** | Offer an initial employment law call back from a supervised student advice line | Will not give paid casework or act as your solicitor | [Open](https://www.bpp.com/) · 0207 633 4534 |
 | **Working Families** | For parents and carers needing advice on maternity and paternity leave and discrimination. They also provide basic benefits advice | Will not give paid casework or act as your solicitor | [Open](https://workingfamilies.org.uk/) · 0300 012 0312 |
 | **YESS Law** | Offer low cost employment advice aimed at resolving workplace problems early | Will not give paid casework or act as your solicitor | [Open](https://yesslaw.org.uk/) · 020 3701 7530 |

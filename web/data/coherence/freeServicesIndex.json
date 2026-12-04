@@ -12,7 +12,7 @@
       "title": "Citizens Advice Adviceline (England)",
       "description": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
       "phone": "0800 144 8848",
-      "website": "https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/advice-line/",
+      "website": "https://www.citizensadvice.org.uk/about-us/contact-us/",
       "topicKeys": [
         "area-consumer-goods-traders",
         "area-debt-bailiffs-finance",
@@ -75,7 +75,7 @@
       "title": "Shelter Housing Advice",
       "description": "Free national helpline for housing, eviction, homelessness and disrepair.",
       "phone": "0808 800 4444",
-      "website": "https://www.shelter.org.uk/get_help",
+      "website": "https://england.shelter.org.uk/get_help",
       "topicKeys": [
         "area-housing-landlord-tenant",
         "area-leasehold-service-charge"
@@ -1591,34 +1591,6 @@
       "signpostSection": "Immigration and Citizenship"
     },
     {
-      "id": "signpost-migrantlegalsupport-org-migrant-legal-support",
-      "entityType": "advice_charity",
-      "title": "Migrant Legal Support",
-      "description": "specifically for Wales and the South West and West of the UK",
-      "phone": "0117 911 3393",
-      "website": "https://migrantlegalsupport.org/",
-      "topicKeys": [
-        "area-immigration-visas"
-      ],
-      "matterTypes": [
-        "immigration"
-      ],
-      "keywords": [
-        "migrant",
-        "legal",
-        "support",
-        "specifically",
-        "wales",
-        "south",
-        "west",
-        "immigration",
-        "citizenship"
-      ],
-      "source": "signpost-import",
-      "indexedAt": "2026-08-23",
-      "signpostSection": "Immigration and Citizenship"
-    },
-    {
       "id": "signpost-airecentre-org-the-aire-centre",
       "entityType": "advice_charity",
       "title": "The AIRE Centre",
@@ -1822,7 +1794,7 @@
       "title": "Rachel's Voice",
       "description": "offers advice to families who have suffered a bereavement after the death of a person with a learning disability. Advice is offered to clients free of charge by lawyers who are working pro bono.",
       "phone": "0808 808 1111",
-      "website": "https://rachelsvoice.co.uk/",
+      "website": "https://www.rachelsvoice.org.uk/",
       "topicKeys": [
         "area-common-unclassified",
         "area-employment-workplace",
