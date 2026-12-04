@@ -101,6 +101,14 @@ export type Listing = {
   isLegalAid?: boolean;
   /** GOV.UK directory area-of-law label (legal-aid ingest only); improves search text. */
   legalAidGovCategory?: string;
+  /** Pro Bono Week guide resource (lib/probono/guide-dataset.ts) — free national/specialist door. */
+  isGuideResource?: boolean;
+  /** Short "who it's for" note (guide resources). */
+  eligibility?: string;
+  /** e.g. "Scotland only", "England & Wales" (guide resources; omitted when UK-wide). */
+  coverageLabel?: string;
+  /** e.g. "England & Wales guide (Nov 2025), p. 103". */
+  sourceLabel?: string;
 };
 
 // Sample listings data - in production this would come from a database
@@ -500,6 +508,40 @@ export const listings: Listing[] = [
     isFree: false,
     isSponsored: true,
   },
+  {
+    id: "release-drug-law",
+    businessName: "Release",
+    contactName: "Drugs, the law & human rights",
+    phone: "",
+    email: "",
+    address: "",
+    city: "",
+    postcode: "",
+    category: "Free Legal Help",
+    subcategory: "release-drug-law",
+    description:
+      "National charity giving free, confidential advice on drug law — police stops and searches, possession charges, and drug-related problems with housing, benefits or work.",
+    website: "https://www.release.org.uk/",
+    isFree: true,
+    isSponsored: false,
+  },
+  {
+    id: "release-drug-offences",
+    businessName: "Release — free drug law advice",
+    contactName: "Drugs, the law & human rights",
+    phone: "",
+    email: "",
+    address: "",
+    city: "",
+    postcode: "",
+    category: "Criminal Defence",
+    subcategory: "drug-offences",
+    description:
+      "Free, confidential advice from Release on drug offences, stop and search, and your rights — before or alongside a criminal defence solicitor.",
+    website: "https://www.release.org.uk/",
+    isFree: true,
+    isSponsored: false,
+  },
 ];
 
 const legalAidListings: Listing[] = (legalAidListingsRaw as any[]).map((l) => ({
@@ -533,6 +575,7 @@ export function getCategoryInfo(slug: string): { name: string; parentCategory: s
   return null;
 }
 
+/** All subcategories, including empty ones. Use getVisibleSubcategories (lib/probono/category-listings) for navigation. */
 export function getAllSubcategories(): { name: string; slug: string; parentCategory: string; free?: boolean }[] {
   const result: { name: string; slug: string; parentCategory: string; free?: boolean }[] = [];
   for (const [parentCategory, subcategories] of Object.entries(categories)) {

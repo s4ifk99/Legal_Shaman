@@ -3,6 +3,7 @@ import "server-only";
 import type { DisputeKind } from "@/lib/cases/dispute-context";
 import {
   freeServicesForKind,
+  FREE_SERVICES_LIMIT,
   mergeFreeServiceLeads,
   type FreeServiceLead,
 } from "@/lib/cases/free-services";
@@ -237,7 +238,7 @@ export async function recommendServicesForMatter(input: {
     .map(exaHitToLead)
     .filter((x): x is FreeServiceLead => Boolean(x));
 
-  const services = mergeFreeServiceLeads(curated, [...indexed, ...fromExaLayer], 8);
+  const services = mergeFreeServiceLeads(curated, [...indexed, ...fromExaLayer], FREE_SERVICES_LIMIT);
 
   let source: RecommendServicesResult["source"] = "curated";
   if (liveHits.length) source = "curated+index+exa";

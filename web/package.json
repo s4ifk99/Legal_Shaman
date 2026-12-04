@@ -143,6 +143,7 @@
     "wiki:promote-local-approved": "tsx scripts/wiki-promote-local-approved.ts",
     "auth:cleanup:legacy-users": "tsx scripts/auth-cleanup-legacy-users.ts",
     "test:signpost-loop": "tsx --test lib/wiki/signpost-loop/admit.test.ts",
+    "test:probono-guides": "tsx --test lib/probono/__tests__/guide-dataset.test.ts",
     "test:signpost-loop-acceptance": "tsx scripts/signpost-loop-acceptance.ts"
   },
   "prisma": {
