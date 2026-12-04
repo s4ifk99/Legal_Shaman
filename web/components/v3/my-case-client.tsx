@@ -6,6 +6,7 @@ import { useBookmarks } from "@/components/bookmarks/bookmarks-provider";
 import { ActionPlanView } from "@/components/v3/action-plan-view";
 import { LawyerBriefActions } from "@/components/v3/lawyer-brief-actions";
 import { freeServicesForKind } from "@/lib/cases/free-services";
+import { nationFromAnswers } from "@/lib/cases/nation";
 import { CASE_SNAPSHOT_KEY } from "@/lib/cases/flow-resume";
 import type { ActionPlan, CaseRecord } from "@/lib/cases/types";
 import type { DisputeKind } from "@/lib/cases/dispute-context";
@@ -67,7 +68,7 @@ function mergeFreeServices(
 ): ActionPlan | null {
   if (!plan) return null;
   if (plan.freeServices && plan.freeServices.length > 0) return plan;
-  return { ...plan, freeServices: freeServicesForKind(kind, story) };
+  return { ...plan, freeServices: freeServicesForKind(kind, story, plan.nation) };
 }
 
 function snapshotAsRow(snap: LocalSnapshot, userId: string): CaseRecord {
@@ -79,6 +80,7 @@ function snapshotAsRow(snap: LocalSnapshot, userId: string): CaseRecord {
     matterType: snap.matterType || null,
     jurisdiction: null,
     locationHint: null,
+    nation: nationFromAnswers(snap.profileAnswers),
     status: "exploring",
     fundingKnowledge: null,
     fundingPreference: snap.fundingPreference || null,

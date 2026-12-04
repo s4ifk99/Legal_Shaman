@@ -27,12 +27,13 @@ import {
   universalCreditMapToPlanDetail,
 } from "@/lib/cases/universal-credit-knowledge";
 import {
-  detectGuideNation,
   GUIDE_ATTRIBUTION,
   guideSignpostNotes,
   nationLabel,
   pdfForNation,
+  type UkGuideNation,
 } from "@/lib/cases/pro-bono-guide-knowledge";
+import { nationFromAnswers, resolveNation } from "@/lib/cases/nation";
 /** Client-safe Blog deep link (avoids importing server-only wiki index into the browser bundle). */
 function wikiLinkForStory(story: string, kind: DisputeKind | null): {
   wikiPath?: string;
@@ -544,8 +545,12 @@ export function buildActionPlan(input: {
     spendAdvice: spendAdviceFor(pref),
   });
 
-  const nation =
-    input.answers.ukNation || detectGuideNation(input.story);
+  const resolvedNation = resolveNation({
+    explicit: nationFromAnswers(input.answers),
+    location: input.answers.solicitorLocation,
+    story: input.story,
+  }).nation;
+  const nation: UkGuideNation = resolvedNation ?? "unknown";
   const freeServices = freeServicesForKind(kind, input.story, nation);
   const guidePdf = pdfForNation(nation);
   const freeAdviceGuide = {
@@ -626,6 +631,7 @@ export function buildActionPlan(input: {
   return {
     steps,
     timeline,
+    nation: resolvedNation,
     freeServices,
     matchedSolicitors: [],
     solicitorMatchMode: input.answers.solicitorMatchMode,

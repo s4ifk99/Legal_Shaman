@@ -26,7 +26,7 @@ function bytesToBase64(bytes: Uint8Array): string {
 function mergePlan(plan: ActionPlan | null | undefined, kind: DisputeKind | null): ActionPlan | null {
   if (!plan) return null;
   if (plan.freeServices?.length) return plan;
-  return { ...plan, freeServices: freeServicesForKind(kind) };
+  return { ...plan, freeServices: freeServicesForKind(kind, null, plan.nation) };
 }
 
 export async function POST(req: Request) {
