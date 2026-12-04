@@ -10,6 +10,7 @@ import { parseQuery } from "@/lib/legal-search/query-understanding";
 import type { DirectorySearchParams, ParsedQuery, SearchResult } from "@/lib/legal-search/types";
 import { attachExplanations } from "@/lib/legal-search/explanations";
 import { rerankSearchResults, sortByFinalScore } from "@/lib/legal-search/rerank";
+import { categoriesForAreas, MEDIATION_CATEGORY, PRACTICE_HINT_AREAS } from "@/lib/solicitors/legal-aid-area";
 import { buildFilterBy, buildGeoFilter } from "@/lib/search-index/typesense-legal-entities-search";
 import {
   enrichListingResultsFromIndex,
@@ -437,6 +438,10 @@ export async function runTypesenseDirectorySearch(
   );
 }
 
+function isMediationRow(r: SearchResult): boolean {
+  return (r.categories ?? []).some((c) => c === MEDIATION_CATEGORY);
+}
+
 function filterByParams(
   results: SearchResult[],
   p: DirectorySearchParams,
@@ -445,12 +450,22 @@ function filterByParams(
   let out = results;
   if (p.source === "sra") out = out.filter((r) => r.source === "sra");
   if (p.source === "legal_aid") out = out.filter((r) => r.source === "legal_aid");
+  // Mediators have their own mode: legal-aid solicitor searches never list them, mediator mode lists only them.
+  if (p.source === "mediator") out = out.filter((r) => r.source === "legal_aid" && isMediationRow(r));
+  else if (p.source === "legal_aid" || p.legalAidOnly) out = out.filter((r) => !(r.source === "legal_aid" && isMediationRow(r)));
   if (p.source === "curated") out = out.filter((r) => r.source === "curated_listing");
   if (p.practiceArea && !opts?.vagueQueryMode) {
     const slugs = p.searchIntent
       ? directoryPracticeAreaSlugsForIntent(p.searchIntent)
       : [p.practiceArea.toLowerCase()];
-    out = out.filter((r) => directoryRowMatchesPracticeArea(r, slugs));
+    // Legal-aid rows carry directory category slugs (immigration-asylum, human-rights, …): match on those.
+    const hintArea = PRACTICE_HINT_AREAS[p.practiceArea.trim().toLowerCase()];
+    const hintCategories = hintArea ? categoriesForAreas([hintArea]) : [];
+    out = out.filter((r) =>
+      r.source === "legal_aid" && hintCategories.length
+        ? (r.categories ?? []).some((c) => hintCategories.includes(c))
+        : directoryRowMatchesPracticeArea(r, slugs),
+    );
   }
   if (p.location) {
     out = filterResultsByLocation(out, p.location);

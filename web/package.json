@@ -149,6 +149,7 @@
     "test:resource-urls": "tsx --test lib/resources/url-rewrites.test.ts lib/wiki/public-url.test.ts",
     "legal-aid:import": "tsx scripts/import-legal-aid-providers.ts",
     "test:legal-aid-import": "tsx --test lib/legal-aid/__tests__/gov-directory.test.ts",
+    "test:legal-aid-matching": "tsx --test lib/solicitors/__tests__/legal-aid-area.test.ts lib/solicitors/__tests__/legal-aid-matcher.test.ts lib/solicitors/__tests__/nearby.test.ts && tsx --conditions=react-server --test lib/cases/__tests__/match-solicitors-legal-aid.test.ts",
     "test:probono-guides": "tsx --test lib/probono/__tests__/guide-dataset.test.ts"
   },
   "prisma": {

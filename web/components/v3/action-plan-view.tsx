@@ -21,6 +21,7 @@ import {
   serviceLabelForKind,
   sraRequiresPublishedPrices,
 } from "@/lib/cases/solicitor-costs";
+import { detectLegalAidAreas } from "@/lib/solicitors/legal-aid-area";
 import { resolveApiUrl } from "@/lib/site/api-url";
 import { NationNotice } from "@/components/v3/nation-notice";
 import {
@@ -729,12 +730,15 @@ function SolicitorSearchPanel({
   const [error, setError] = useState<string | null>(null);
   const [solicitors, setSolicitors] = useState<ActionPlanSolicitor[]>([]);
   const [locationNotice, setLocationNotice] = useState<string | null>(null);
+  const [matchNotice, setMatchNotice] = useState<string | null>(null);
   const [location, setLocation] = useState(initialLocation || "");
   const [legalAidOnly, setLegalAidOnly] = useState(false);
   const [mode, setMode] = useState<ActionPlan["solicitorMatchMode"]>(
     initialMode || (initialLocation ? "local" : "unsure"),
   );
   const cachedInitial = initialSolicitors;
+  // Family problems get a separate mediator search alongside the solicitors.
+  const showMediators = detectLegalAidAreas({ kind, story }).areas.includes("family");
 
   async function runSearch(opts: {
     locationHint: string;
@@ -757,6 +761,7 @@ function SolicitorSearchPanel({
           mode: opts.mode || "unsure",
           locationHint: opts.locationHint || "",
           legalAidOnly: opts.legalAidOnly,
+          providerType: "solicitor",
           nation: normalizeNation(plan?.nation) ?? undefined,
         }),
       });
@@ -768,6 +773,7 @@ function SolicitorSearchPanel({
         solicitors?: ActionPlanSolicitor[];
         notice?: { heading: string; body: string } | null;
         locationNotice?: string;
+        matchNotice?: string;
       };
       if (data.notice) {
         // The place they typed is in Scotland / Northern Ireland: say so instead of "no matches".
@@ -779,6 +785,8 @@ function SolicitorSearchPanel({
       const next = data.solicitors || [];
       setSolicitors(next);
       setLocationNotice(data.locationNotice || null);
+      // Set when these are the nearest providers of any kind rather than specialists.
+      setMatchNotice(data.matchNotice || null);
       setMode(opts.mode);
       onPlanPatch?.({
         matchedSolicitors: next,
@@ -895,7 +903,7 @@ function SolicitorSearchPanel({
             <span>
               Legal aid only{" "}
               <span className="text-muted-foreground">
-                (show firms / providers that offer legal aid)
+                (show firms / providers that offer legal aid; mediators are listed separately)
               </span>
               {legalAidOnly ? (
                 <a
@@ -914,6 +922,15 @@ function SolicitorSearchPanel({
 
           {solicitors.length ? (
             <>
+              {matchNotice ? (
+                <p
+                  role="status"
+                  className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-foreground"
+                >
+                  <span className="font-semibold">Not specialists: </span>
+                  {matchNotice}
+                </p>
+              ) : null}
               <p className="mt-4 text-sm text-muted-foreground">{subtitle}</p>
               <ul className="mt-3 space-y-3">
                 {solicitors.map((s) => (
@@ -949,7 +966,156 @@ function SolicitorSearchPanel({
           ) : null}
         </>
       )}
+      {showMediators ? (
+        <MediatorSection location={location} nation={normalizeNation(plan?.nation) ?? undefined} story={story} kind={kind} />
+      ) : null}
     </section>
+  );
+}
+
+type MediatorLink = { name: string; url: string; blurb: string };
+
+/** Family mediators are a different service from solicitors, so they get their own search and list. */
+function MediatorSection({
+  location,
+  nation,
+  story,
+  kind,
+}: {
+  location: string;
+  nation?: Nation;
+  story?: string;
+  kind?: DisputeKind | null;
+}) {
+  const [place, setPlace] = useState(location);
+  const [loading, setLoading] = useState(false);
+  const [searched, setSearched] = useState(false);
+  const [mediators, setMediators] = useState<ActionPlanSolicitor[]>([]);
+  const [links, setLinks] = useState<MediatorLink[]>([]);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  async function search() {
+    if (!place.trim()) {
+      setError("Add a town or postcode to find mediators near you.");
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch(resolveApiUrl("/api/cases/recommend-solicitors"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: kind || "general",
+          story: story || "family mediation",
+          mode: "local",
+          locationHint: place.trim(),
+          providerType: "mediator",
+          nation,
+        }),
+      });
+      if (!res.ok) {
+        setError("Mediator search failed — try again in a moment.");
+        return;
+      }
+      const data = (await res.json()) as {
+        mediators?: ActionPlanSolicitor[];
+        directoryLinks?: MediatorLink[];
+        notice?: { heading: string; body: string } | null;
+        locationNotice?: string;
+      };
+      setSearched(true);
+      if (data.notice) {
+        setMediators([]);
+        setLinks([]);
+        setError(`${data.notice.heading}. ${data.notice.body}`);
+        return;
+      }
+      setMediators(data.mediators || []);
+      setLinks(data.directoryLinks || []);
+      setNotice(data.locationNotice || null);
+    } catch {
+      setError("Mediator search failed — check your connection and try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="mt-6 border-t border-border/60 pt-5" data-testid="mediator-section">
+      <h4 className="font-serif text-lg font-semibold text-foreground">Prefer to agree things with a mediator?</h4>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Family mediators help you agree arrangements for children or money without going to court. They are not
+        solicitors and they are listed separately from the solicitors above. Legal aid can pay for mediation if you
+        qualify.
+      </p>
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
+        <label className="min-w-0 flex-1 text-sm">
+          <span className="mb-1 block font-medium text-foreground">Town or postcode</span>
+          <input
+            type="text"
+            value={place}
+            onChange={(e) => setPlace(e.target.value)}
+            placeholder="e.g. Tunbridge Wells or TN1"
+            className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none ring-primary focus:ring-2"
+          />
+        </label>
+        <button
+          type="button"
+          disabled={loading}
+          onClick={() => void search()}
+          className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl border-2 border-primary/40 bg-background px-5 text-sm font-semibold text-primary hover:bg-primary/10 disabled:opacity-60"
+        >
+          {loading ? "Searching…" : "Find a family mediator"}
+        </button>
+      </div>
+      {error ? <p className="mt-3 text-sm text-destructive">{error}</p> : null}
+      {searched && mediators.length ? (
+        <>
+          {notice ? <p className="mt-3 text-sm text-muted-foreground">{notice}</p> : null}
+          <ul className="mt-3 space-y-3">
+            {mediators.map((m) => (
+              <li key={m.id} className="rounded-2xl border border-gold/25 bg-background/90 px-4 py-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <p className="font-medium text-foreground">{m.name}</p>
+                  <span className="rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+                    {m.listingSource === "legal_aid_directory" ? "Mediator · legal aid" : "Mediator"}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{m.matchReason || m.blurb}</p>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-primary">
+                  {[m.city, m.postcode].filter(Boolean).length ? (
+                    <span className="text-muted-foreground">{[m.city, m.postcode].filter(Boolean).join(" · ")}</span>
+                  ) : null}
+                  {m.phone ? <span>{m.phone}</span> : null}
+                  {m.website ? (
+                    <a href={m.website} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                      Website
+                    </a>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : searched && !error ? (
+        <p className="mt-3 text-sm text-muted-foreground">{notice || "No family mediators found near that place yet."}</p>
+      ) : null}
+      {links.length ? (
+        <ul className="mt-3 space-y-1 text-xs text-muted-foreground">
+          {links.map((l) => (
+            <li key={l.url}>
+              <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+                {l.name}
+              </a>
+              {" — "}
+              {l.blurb}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
   );
 }
 

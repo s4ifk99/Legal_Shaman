@@ -1,6 +1,11 @@
 import { buildTypesenseListingsClientFromEnv } from "@/lib/search/typesense-listings-client";
 import { LEGAL_ENTITIES_COLLECTION } from "@/lib/search-index/config";
 import { reciprocalRankFusion } from "@/lib/search/rrf";
+import {
+  categoriesForAreas,
+  MEDIATION_CATEGORY,
+  PRACTICE_HINT_AREAS,
+} from "@/lib/solicitors/legal-aid-area";
 
 export type LegalEntitiesSearchParams = {
   q: string;
@@ -86,6 +91,19 @@ export function buildFilterBy(parts: {
   }
   if (parts.source === "sra") clauses.push("entityType:=`sra_organisation`");
   if (parts.source === "legal_aid") clauses.push("entityType:=`legal_aid_provider`");
+  // Mediator mode: family mediation listings from the GOV.UK legal aid directory, nothing else.
+  if (parts.source === "mediator") {
+    clauses.push("entityType:=`legal_aid_provider`", `categories:=\`${MEDIATION_CATEGORY}\``);
+  } else if (parts.legalAidOnly || parts.source === "legal_aid") {
+    // Legal-aid solicitor search: mediators have their own mode, and a recognised practice hint
+    // (immigration, family, police, …) narrows to that directory category.
+    clauses.push(`categories:!=\`${MEDIATION_CATEGORY}\``);
+    const area = parts.practiceArea ? PRACTICE_HINT_AREAS[parts.practiceArea.trim().toLowerCase()] : undefined;
+    if (area) {
+      const list = categoriesForAreas([area]).map((c) => `\`${escapeFilterValue(c)}\``).join(",");
+      clauses.push(`categories:=[${list}]`);
+    }
+  }
   if (parts.source === "curated") clauses.push("entityType:=`curated_listing`");
   if (parts.source === "private") {
     clauses.push("entityType:=[`lawyer`,`firm`,`sra_organisation`,`curated_listing`]");
