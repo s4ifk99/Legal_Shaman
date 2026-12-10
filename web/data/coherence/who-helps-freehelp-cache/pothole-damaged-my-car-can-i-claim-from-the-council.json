@@ -1,0 +1,64 @@
+{
+  "queryKeys": [
+    "Pothole damaged my car: can I claim from the council",
+    "Pothole damaged my car: can I claim from the council?",
+    "I hit a deep pothole on a council road in England and it damaged my tyre and wheel. The garage says repairs will cost £450. Can I claim from the council for pothole damage, and what if they refuse. Who helps.",
+    "I hit a deep pothole on a council road in England and it damaged my tyre and wheel. The garage says repairs will cost £450. Can I claim from the council for pothole damage, and what if they refuse. Who helps."
+  ],
+  "title": "Pothole damaged my car: can I claim from the council",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/Pothole damaged my car: can I claim from the council",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/Pothole%20damaged%20my%20car%3A%20can%20I%20claim%20from%20the%20council",
+  "freeHelp": [
+    {
+      "id": "fs-gov-report-pothole",
+      "title": "Report a pothole (GOV.UK)",
+      "type": "Official helpline",
+      "blurb": "Find the council responsible for a road in England or Wales and report the pothole. Reporting creates a record and may support a later claim.",
+      "url": "https://www.gov.uk/report-pothole",
+      "topicKeys": [
+        "area-motoring-parking-rta"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-national-highways",
+      "title": "National Highways",
+      "type": "Official helpline",
+      "blurb": "Responsible for motorways and major A roads in England. Report potholes on roads it manages, 24 hours a day.",
+      "url": "https://nationalhighways.co.uk/",
+      "phone": "0300 123 5000",
+      "topicKeys": [
+        "area-motoring-parking-rta"
+      ],
+      "score": 96
+    },
+    {
+      "id": "fs-traffic-wales",
+      "title": "Traffic Wales",
+      "type": "Official helpline",
+      "blurb": "Welsh Government service for motorways and trunk roads in Wales. Report carriageway defects such as potholes.",
+      "url": "https://traffic.wales/carriageway-defects-and-hazards",
+      "phone": "0300 123 1213",
+      "topicKeys": [
+        "area-motoring-parking-rta"
+      ],
+      "score": 92
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta"
+      ],
+      "score": 88
+    }
+  ],
+  "publishedAt": "2026-12-10T01:13:41.044Z",
+  "stage": "published"
+}

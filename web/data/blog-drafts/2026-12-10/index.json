@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-10",
+  "status": "Approved",
+  "source": "Seven seasonal England and Wales questions for 10 Dec 2026 (Christmas leave, snow, work party, returns, online cancellations, potholes). Fact checked against official sources on 10 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-employer-making-me-take-annual-leave-at-christmas.md",
+      "title": "Can my employer make me take annual leave between Christmas and New Year?",
+      "demandRef": "employer-forced-annual-leave-christmas-shutdown",
+      "matter": "employment",
+      "why": "Seasonal search: Christmas shutdowns where staff are told to save days. Sibling to the general holiday pages, which do not cover the notice rule for enforced leave.",
+      "matchFile": "matches/01-employer-making-me-take-annual-leave-at-christmas.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-not-paid-when-snow-stops-me-getting-to-work.md",
+      "title": "Do I get paid if I cannot get to work because of snow?",
+      "demandRef": "pay-when-snow-stops-travel-to-work",
+      "matter": "employment",
+      "why": "Winter search spike when snow and ice close roads and trains. No existing page covers pay when an employee cannot get in, or when the employer closes the workplace.",
+      "matchFile": "matches/02-not-paid-when-snow-stops-me-getting-to-work.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-school-closed-for-snow-time-off-work.md",
+      "title": "School closed because of snow: can I take time off work for my child?",
+      "demandRef": "school-closed-snow-time-off-for-dependants",
+      "matter": "employment",
+      "why": "Winter search from working parents when schools close at short notice. No existing page explains time off for dependants for a school closure.",
+      "matchFile": "matches/03-school-closed-for-snow-time-off-work.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-sacked-for-behaviour-at-work-christmas-party.md",
+      "title": "Can I be sacked for what I did at the work Christmas party?",
+      "demandRef": "dismissed-for-conduct-at-work-christmas-party",
+      "matter": "employment",
+      "why": "Seasonal search in December. Existing disciplinary pages are generic and predate the unfair dismissal qualifying period change on 1 January 2027.",
+      "matchFile": "matches/04-sacked-for-behaviour-at-work-christmas-party.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-return-christmas-present-without-receipt.md",
+      "title": "Can I return a Christmas present without a receipt?",
+      "demandRef": "return-christmas-present-without-receipt",
+      "matter": "consumer",
+      "why": "Peak search after Christmas. No existing page covers returning an unwanted gift, gift receipts or who can return it.",
+      "matchFile": "matches/05-return-christmas-present-without-receipt.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-cancel-online-christmas-order-refund.md",
+      "title": "Can I cancel an online Christmas order and get a refund?",
+      "demandRef": "cancel-online-christmas-order-refund",
+      "matter": "consumer",
+      "why": "Peak December search for late, unwanted or duplicate online orders. The existing page is only a letter template, not the rules on timing, refunds and late delivery.",
+      "matchFile": "matches/06-cancel-online-christmas-order-refund.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-pothole-damaged-car-claim-from-council.md",
+      "title": "Pothole damaged my car: can I claim from the council?",
+      "demandRef": "pothole-damage-claim-council",
+      "matter": "other",
+      "why": "Winter search spike as potholes worsen after freezing weather. No existing page covers claiming from a highway authority for pothole damage.",
+      "matchFile": "matches/07-pothole-damaged-car-claim-from-council.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

@@ -1,17 +1,17 @@
 {
-  "Areas/Consumer Rights/Faulty Goods and Services/Courier left my parcel outside and it went missing \u2014 can I use Section 75": {
+  "Areas/Consumer Rights/Faulty Goods and Services/Courier left my parcel outside and it went missing — can I use Section 75": {
     "publishedAt": "2026-09-21T11:22:42+01:00",
     "updatedAt": "2026-09-21T11:22:42+01:00"
   },
-  "Areas/Consumer Rights/Faulty Goods and Services/A company called my private number with my name and job title \u2014 what can I do": {
+  "Areas/Consumer Rights/Faulty Goods and Services/A company called my private number with my name and job title — what can I do": {
     "publishedAt": "2026-09-21T13:17:45+01:00",
     "updatedAt": "2026-09-21T13:17:45+01:00"
   },
-  "Areas/Home and Housing/Buying and Selling/Ground rent reviewed every 10 years by RPI \u2014 what should a buyer check": {
+  "Areas/Home and Housing/Buying and Selling/Ground rent reviewed every 10 years by RPI — what should a buyer check": {
     "publishedAt": "2026-09-21T11:22:42+01:00",
     "updatedAt": "2026-09-21T11:22:42+01:00"
   },
-  "Areas/Money, Benefits and Debt/Debt Solutions/Family spent on my credit card and won\u2019t repay: who helps": {
+  "Areas/Money, Benefits and Debt/Debt Solutions/Family spent on my credit card and won’t repay: who helps": {
     "publishedAt": "2026-09-21T13:46:04+01:00",
     "updatedAt": "2026-09-21T13:46:04+01:00"
   },
@@ -335,7 +335,7 @@
     "publishedAt": "2026-11-05T17:45:20Z",
     "updatedAt": "2026-11-05T17:45:20Z"
   },
-  "Areas/Money, Benefits and Debt/Debt Solutions/Debt collector text about an ex partner\u2019s contract: who helps": {
+  "Areas/Money, Benefits and Debt/Debt Solutions/Debt collector text about an ex partner’s contract: who helps": {
     "publishedAt": "2026-11-05T17:45:20Z",
     "updatedAt": "2026-11-05T17:45:20Z"
   },
@@ -518,5 +518,33 @@
   "Areas/Consumer Rights/Faulty Goods and Services/Does car insurance cover a stolen car Who helps if the insurer refuses": {
     "publishedAt": "2026-11-23T18:32:27Z",
     "updatedAt": "2026-11-30T17:28:20.393Z"
+  },
+  "Areas/Work and Employment/Your Rights at Work/Can my employer make me take annual leave between Christmas and New Year": {
+    "publishedAt": "2026-12-10T01:13:02.731Z",
+    "updatedAt": "2026-12-10T01:13:02.731Z"
+  },
+  "Areas/Work and Employment/Your Rights at Work/Do I get paid if I cannot get to work because of snow": {
+    "publishedAt": "2026-12-10T01:13:10.539Z",
+    "updatedAt": "2026-12-10T01:13:10.539Z"
+  },
+  "Areas/Work and Employment/Your Rights at Work/School closed because of snow: can I take time off work for my child": {
+    "publishedAt": "2026-12-10T01:13:17.775Z",
+    "updatedAt": "2026-12-10T01:13:17.775Z"
+  },
+  "Areas/Work and Employment/Redundancy and Dismissal/Can I be sacked for what I did at the work Christmas party": {
+    "publishedAt": "2026-12-10T01:13:23.812Z",
+    "updatedAt": "2026-12-10T01:13:23.812Z"
+  },
+  "Areas/Consumer Rights/Faulty Goods and Services/Can I return a Christmas present without a receipt": {
+    "publishedAt": "2026-12-10T01:13:29.573Z",
+    "updatedAt": "2026-12-10T01:13:29.573Z"
+  },
+  "Areas/Consumer Rights/Faulty Goods and Services/Can I cancel an online Christmas order and get a refund": {
+    "publishedAt": "2026-12-10T01:13:35.248Z",
+    "updatedAt": "2026-12-10T01:13:35.248Z"
+  },
+  "Areas/Courts and Disputes/Starting a Claim/Pothole damaged my car: can I claim from the council": {
+    "publishedAt": "2026-12-10T01:13:40.898Z",
+    "updatedAt": "2026-12-10T01:13:40.898Z"
   }
 }

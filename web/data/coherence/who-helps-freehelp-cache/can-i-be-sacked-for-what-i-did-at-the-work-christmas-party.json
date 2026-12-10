@@ -1,0 +1,52 @@
+{
+  "queryKeys": [
+    "Can I be sacked for what I did at the work Christmas party?",
+    "I said something offensive at the work Christmas party in front of a client and now I have been invited to a disciplinary meeting. I have worked there for 18 months in England. Can I be sacked for what I did at the work Christmas party, and can I claim unfair dismissal. Who helps.",
+    "Can I be sacked for what I did at the work Christmas party"
+  ],
+  "title": "Can I be sacked for what I did at the work Christmas party",
+  "wikiId": "Areas/Work and Employment/Redundancy and Dismissal/Can I be sacked for what I did at the work Christmas party",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Redundancy%20and%20Dismissal/Can%20I%20be%20sacked%20for%20what%20I%20did%20at%20the%20work%20Christmas%20party",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "ACAS helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free impartial advice on employment rights, holiday, pay, time off and disciplinary issues, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [
+        "area-employment-workplace"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta"
+      ],
+      "score": 96
+    },
+    {
+      "id": "signpost-yesslaw-org-uk-yess-law",
+      "title": "YESS Law",
+      "type": "Free advice · charity",
+      "blurb": "Offers affordable advice to employees and employers who want to resolve problems at work.",
+      "url": "https://yesslaw.org.uk/",
+      "phone": "020 3701 7530",
+      "topicKeys": [
+        "area-employment-workplace"
+      ],
+      "score": 92
+    }
+  ],
+  "publishedAt": "2026-12-10T01:13:23.962Z",
+  "stage": "published"
+}

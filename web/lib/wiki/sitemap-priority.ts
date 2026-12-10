@@ -134,6 +134,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Work and Employment/Your Rights at Work/Flexible working request refused over the school holidays: who helps",
   "Areas/Family and Relationships/Children/Do you need a solicitor for child maintenance Free help and when to pay for advice",
   "Areas/Family and Relationships/Children/How to apply for sole custody in the UK",
+  "Areas/Work and Employment/Your Rights at Work/Can my employer make me take annual leave between Christmas and New Year",
+  "Areas/Work and Employment/Your Rights at Work/Do I get paid if I cannot get to work because of snow",
+  "Areas/Work and Employment/Your Rights at Work/School closed because of snow: can I take time off work for my child",
+  "Areas/Work and Employment/Redundancy and Dismissal/Can I be sacked for what I did at the work Christmas party",
+  "Areas/Consumer Rights/Faulty Goods and Services/Can I return a Christmas present without a receipt",
+  "Areas/Consumer Rights/Faulty Goods and Services/Can I cancel an online Christmas order and get a refund",
+  "Areas/Courts and Disputes/Starting a Claim/Pothole damaged my car: can I claim from the council",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

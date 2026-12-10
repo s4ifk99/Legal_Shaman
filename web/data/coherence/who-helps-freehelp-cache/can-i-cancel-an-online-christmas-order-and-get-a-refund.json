@@ -1,0 +1,53 @@
+{
+  "queryKeys": [
+    "Can I cancel an online Christmas order and get a refund",
+    "Can I cancel an online Christmas order and get a refund?",
+    "I ordered a Christmas present online and want to cancel and get a refund. It arrived 5 days ago. The seller in England says I have to pay for returns and the refund will take weeks. Can I cancel an online order and get a refund. Who helps.",
+    "I ordered a Christmas present online and want to cancel and get a refund. It arrived 5 days ago. The seller in England says I have to pay for returns and the refund will take weeks. Can I cancel an online order and get a refund. Who helps."
+  ],
+  "title": "Can I cancel an online Christmas order and get a refund",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/Can I cancel an online Christmas order and get a refund",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/Can%20I%20cancel%20an%20online%20Christmas%20order%20and%20get%20a%20refund",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Help with faulty goods, refunds, traders, contracts and consumer rights. Can pass complaints to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [
+        "area-consumer-goods-traders"
+      ],
+      "score": 100
+    },
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Ombudsman / appeals",
+      "blurb": "Free, independent service that looks at complaints about banks and card providers, including refused Section 75 and chargeback claims, after you complain to the firm.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "topicKeys": [
+        "area-insurance-financial-ombudsman"
+      ],
+      "score": 96
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta"
+      ],
+      "score": 92
+    }
+  ],
+  "publishedAt": "2026-12-10T01:13:35.386Z",
+  "stage": "published"
+}
