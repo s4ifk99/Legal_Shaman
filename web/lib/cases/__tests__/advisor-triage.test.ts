@@ -222,8 +222,8 @@ describe("Deterministic routing, verb 'will' safety, and display gating", () => 
 
   test("routing stays sticky past 10 messages when priorRouting is passed", () => {
     const turn1Routing = enforceHelpRouting({
-      story: "My estranged sister is executor of my dad's will in Manchester.",
-      latestMessage: "My estranged sister is executor of my dad's will in Manchester.",
+      story: "My estranged sister is executor of my dad's will in Manchester and refuses to share it.",
+      latestMessage: "My estranged sister is executor of my dad's will in Manchester and refuses to share it.",
       area: "wills-probate",
     });
     assert.equal(turn1Routing.needsMediator, true);
