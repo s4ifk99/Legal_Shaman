@@ -14,6 +14,7 @@ import {
   applyExplanation,
   createInitialFlow,
   localOptionsExplanation,
+  quickRepliesForPhase,
   shamanPromptForPhase,
   typingDelayMs,
   type FlowMessage,
@@ -25,7 +26,7 @@ import {
   advanceAdvocateFlow,
   extractFactsFromState,
 } from "@/lib/cases/advocate-flow";
-import type { CaseRecord } from "@/lib/cases/types";
+import type { ActionPlanSolicitor, CaseRecord } from "@/lib/cases/types";
 import type { DocumentBrief } from "@/lib/cases/document-brief";
 import { freeServicesForKind } from "@/lib/cases/free-services";
 import { nationFromAnswers } from "@/lib/cases/nation";
@@ -255,11 +256,14 @@ function stripTrailingShaman(state: FlowState, count: number): FlowState {
   return { ...state, messages: msgs };
 }
 
-function appendShaman(state: FlowState, text: string): FlowState {
+function appendShaman(state: FlowState, text: string, meta?: Partial<FlowMessage>): FlowState {
   const msg: FlowMessage = {
     id: `live-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     role: "shaman",
     text,
+    ...(meta?.sources ? { sources: meta.sources } : {}),
+    ...(meta?.quickReplies ? { quickReplies: meta.quickReplies } : {}),
+    ...(meta?.checklist ? { checklist: meta.checklist } : {}),
   };
   return { ...state, messages: [...state.messages, msg] };
 }
@@ -279,48 +283,139 @@ function withPlanServices(state: FlowState): FlowState {
   };
 }
 
+function enrichmentCacheKey(state: FlowState): string {
+  const kind = state.disputeKind || state.answers.disputeKind || "general";
+  const location = (
+    state.answers.solicitorLocation ||
+    state.answers.caseFacts?.location ||
+    ""
+  )
+    .trim()
+    .toLowerCase();
+  const routing = state.actionPlan?.helpRouting || state.answers.helpRouting;
+  const area = state.actionPlan?.caseSummary?.category.area || state.answers.caseSummary?.category.area || "";
+  const routingKey = routing
+    ? `${routing.needsFreeAdvice ? 1 : 0}:${routing.needsMediator ? 1 : 0}:${routing.needsSolicitor ? 1 : 0}:${routing.legalAidOnly ? 1 : 0}:${routing.urgency}`
+    : "none";
+  return `${kind}|${area}|${location}|${routingKey}`;
+}
+
+async function fetchMatchedProviders(opts: {
+  providerType: "solicitor" | "mediator";
+  kind: string | null;
+  area?: string;
+  story: string;
+  locationHint: string;
+  nation: string;
+  legalAidOnly?: boolean;
+}): Promise<ActionPlanSolicitor[]> {
+  try {
+    const isOnlinePref = /online|phone|remote/i.test(opts.locationHint);
+    const res = await fetch(resolveApiUrl("/api/cases/recommend-solicitors"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        providerType: opts.providerType,
+        kind: opts.kind || "general",
+        area: opts.area || undefined,
+        story: opts.story,
+        locationHint: isOnlinePref ? "" : opts.locationHint,
+        mode: isOnlinePref ? "online" : opts.locationHint ? "local" : "unsure",
+        nation: opts.nation,
+        legalAidOnly: Boolean(opts.legalAidOnly),
+      }),
+    });
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      solicitors?: ActionPlanSolicitor[];
+      mediators?: ActionPlanSolicitor[];
+    };
+    const list =
+      opts.providerType === "mediator"
+        ? data.mediators || data.solicitors || []
+        : data.solicitors || [];
+    return list.slice(0, 3);
+  } catch {
+    return [];
+  }
+}
+
 async function enrichPlanServices(state: FlowState): Promise<FlowState> {
   if (!state.actionPlan) return state;
   const kind = state.disputeKind || state.answers.disputeKind || null;
   const story = state.answers.disputeStory || state.summary || state.title || "";
+  const nation = nationFromAnswers(state.answers);
+  const locationHint = (
+    state.answers.solicitorLocation ||
+    state.answers.caseFacts?.location ||
+    ""
+  ).trim();
+  const routing = state.actionPlan.helpRouting || state.answers.helpRouting;
+  const area =
+    state.actionPlan.caseSummary?.category.area ||
+    state.answers.caseSummary?.category.area ||
+    undefined;
   let next = withPlanServices(state);
 
-  try {
-    const res = await fetch(resolveApiUrl("/api/cases/recommend-services"), {
+  const shouldMatchMediators = Boolean(routing?.needsMediator && locationHint);
+  const shouldMatchSolicitors = Boolean(routing?.needsSolicitor && locationHint);
+
+  const [servicesRes, mediators, solicitors] = await Promise.all([
+    fetch(resolveApiUrl("/api/cases/recommend-services"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         kind,
         story,
-        nation: nationFromAnswers(state.answers),
-        location: state.answers.solicitorLocation || null,
+        nation,
+        location: locationHint || null,
       }),
-    });
-    if (res.ok) {
-      const data = (await res.json()) as {
-        services?: Array<{ id: string; name: string; blurb: string; url?: string; phone?: string }>;
-      };
-      if (data.services?.length && next.actionPlan) {
-        next = {
-          ...next,
-          actionPlan: { ...next.actionPlan, freeServices: data.services },
+    })
+      .then(async (res) => {
+        if (!res.ok) return null;
+        return (await res.json()) as {
+          services?: Array<{
+            id: string;
+            name: string;
+            blurb: string;
+            url?: string;
+            phone?: string;
+          }>;
         };
-      }
-    }
-  } catch {
-    /* keep baseline free services */
-  }
+      })
+      .catch(() => null),
+    shouldMatchMediators
+      ? fetchMatchedProviders({
+          providerType: "mediator",
+          kind,
+          area,
+          story,
+          locationHint,
+          nation: nation || "unknown",
+        })
+      : Promise.resolve(null),
+    shouldMatchSolicitors
+      ? fetchMatchedProviders({
+          providerType: "solicitor",
+          kind,
+          area,
+          story,
+          locationHint,
+          nation: nation || "unknown",
+          legalAidOnly: Boolean(routing?.legalAidOnly),
+        })
+      : Promise.resolve(null),
+  ]);
 
-  // Solicitors stay opt-in in the plan UI ("If these don’t help, look for a solicitor")
-  // so free services remain the first answer when someone only wants free advice.
   if (next.actionPlan) {
     next = {
       ...next,
       actionPlan: {
         ...next.actionPlan,
-        matchedSolicitors: [],
-        solicitorMatchMode: undefined,
-        solicitorLocation: null,
+        ...(servicesRes?.services?.length ? { freeServices: servicesRes.services } : {}),
+        ...(mediators !== null ? { matchedMediators: mediators } : {}),
+        ...(solicitors !== null ? { matchedSolicitors: solicitors } : {}),
+        ...(locationHint ? { solicitorLocation: locationHint } : {}),
       },
     };
   }
@@ -341,12 +436,17 @@ export function ThirdEyeShell() {
   const [researching, setResearching] = useState(false);
   const [rothkoPulse, setRothkoPulse] = useState(0);
   const [hydrated, setHydrated] = useState(false);
+  const [focusSignal, setFocusSignal] = useState(0);
+  const [customPlaceholder, setCustomPlaceholder] = useState<string | null>(null);
+  const [hasNewBelow, setHasNewBelow] = useState(false);
   const flowRef = useRef(flow);
   const caseIdRef = useRef(caseId);
   const submittingRef = useRef(false);
   const pendingPromptRef = useRef<string | null>(null);
-  const threadEndRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const isNearBottomRef = useRef(true);
   const lastTrackedPhase = useRef<string | null>(null);
+  const lastEnrichmentKeyRef = useRef<string>("");
   const signedIn = Boolean(user);
   const wasSignedIn = useRef(false);
 
@@ -429,19 +529,45 @@ export function ThirdEyeShell() {
     saveFlowResume(flow, caseId);
   }, [flow, caseId, hydrated]);
 
+  const scrollThreadToBottom = useCallback((behavior: ScrollBehavior = "smooth") => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior });
+    setHasNewBelow(false);
+  }, []);
+
+  const handleThreadScroll = useCallback(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const distance = el.scrollHeight - el.scrollTop - el.clientHeight;
+    const near = distance < 96;
+    isNearBottomRef.current = near;
+    if (near) setHasNewBelow(false);
+  }, []);
+
   useEffect(() => {
-    threadEndRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    if (isNearBottomRef.current) {
+      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+      setHasNewBelow(false);
+    } else if (flow.messages.length > 1) {
+      setHasNewBelow(true);
+    }
   }, [flow.messages.length, typing]);
 
   const revealBurst = useCallback(async (base: FlowState, burst: string[]) => {
+    const trailing = base.messages.slice(-burst.length);
     let live = stripTrailingShaman(base, burst.length);
     setFlow(live);
     flowRef.current = live;
-    for (const line of burst) {
+    for (let i = 0; i < burst.length; i += 1) {
+      const line = burst[i]!;
+      const orig = trailing[i];
       setTyping(true);
       await sleep(typingDelayMs(line));
       setTyping(false);
-      live = appendShaman(live, line);
+      live = appendShaman(live, line, orig?.role === "shaman" ? orig : undefined);
       setFlow(live);
       flowRef.current = live;
       setRothkoPulse((n) => n + 1);
@@ -531,6 +657,7 @@ export function ThirdEyeShell() {
     const fresh = createInitialFlow(true, advocateMode);
     flowRef.current = fresh;
     lastTrackedPhase.current = null;
+    lastEnrichmentKeyRef.current = "";
     caseIdRef.current = null;
     setFlow(fresh);
     setCaseId(null);
@@ -558,6 +685,8 @@ export function ThirdEyeShell() {
       setRothkoPulse((n) => n + 1);
 
       submittingRef.current = true;
+      isNearBottomRef.current = true;
+      setCustomPlaceholder(null);
       setUploadNote(null);
       setStatus(null);
       const fromPhase = flowRef.current.phase;
@@ -590,12 +719,20 @@ export function ThirdEyeShell() {
           }
 
           if (result.planReady || revealed.actionPlan) {
-            setStatus("Searching who can help…");
-            const withServices = await withTimeout(
-              enrichPlanServices(revealed),
-              22_000,
-              withPlanServices(revealed),
-            );
+            const cacheKey = enrichmentCacheKey(revealed);
+            const needsEnrich =
+              cacheKey !== lastEnrichmentKeyRef.current ||
+              !revealed.actionPlan?.freeServices?.length;
+            let withServices = revealed;
+            if (needsEnrich) {
+              setStatus("Searching who can help…");
+              withServices = await withTimeout(
+                enrichPlanServices(revealed),
+                22_000,
+                withPlanServices(revealed),
+              );
+              lastEnrichmentKeyRef.current = cacheKey;
+            }
             setFlow(withServices);
             flowRef.current = withServices;
             saveCaseSnapshot(withServices);
@@ -753,6 +890,11 @@ export function ThirdEyeShell() {
     [signedIn, caseId, revealBurst],
   );
 
+  const quickReplies = quickRepliesForPhase(flow);
+  const latestChecklist = [...flow.messages]
+    .reverse()
+    .find((m) => m.role === "shaman" && m.checklist && m.checklist.length > 0)?.checklist;
+
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
       {/* Fixed colour fields sit at document level styles (globals.css). Keep outside
@@ -764,7 +906,7 @@ export function ThirdEyeShell() {
         highlightInput
       />
 
-      <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col overflow-hidden px-3 py-3 md:px-4 md:py-4">
+      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col px-3 py-2 md:px-4 md:py-3">
         <header className="relative shrink-0 px-1 pb-2 text-center">
           <p className="font-serif text-xs font-medium tracking-wide text-primary drop-shadow-sm">
             Legal Shaman
@@ -784,8 +926,8 @@ export function ThirdEyeShell() {
         </header>
 
         {!loading && !signedIn ? (
-          <div className="mb-2 shrink-0 rounded-2xl border border-white/30 bg-background/20 px-4 py-2 text-center text-xs text-foreground/85 backdrop-blur-[2px]">
-            Chat freely — upload letters or photos without an account. Sign in to save results and Your case.{" "}
+          <div className="mb-2 shrink-0 rounded-2xl border border-white/30 bg-background/25 px-4 py-1.5 text-center text-xs text-foreground/85 backdrop-blur-[2px]">
+            Chat freely without an account. Sign in to save results and Your case.{" "}
             <button
               type="button"
               onClick={() => openAuth("case")}
@@ -796,9 +938,13 @@ export function ThirdEyeShell() {
           </div>
         ) : null}
 
-        {/* One blended surface: thread + composer */}
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.75rem] border border-white/35 bg-background/20 shadow-[0_12px_40px_rgba(20,30,20,0.12)] backdrop-blur-[2px]">
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 md:px-4 md:py-4">
+        {/* Responsive flex-fill chat surface: safe when mobile virtual keyboard shrinks viewport */}
+        <div className="relative flex min-h-[20rem] flex-1 max-h-[54rem] h-[calc(100dvh-7.5rem)] sm:h-[calc(100dvh-9.5rem)] flex-col overflow-hidden rounded-[1.75rem] border border-white/35 bg-background/25 shadow-[0_12px_40px_rgba(20,30,20,0.12)] backdrop-blur-[2px]">
+          <div
+            ref={scrollContainerRef}
+            onScroll={handleThreadScroll}
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 md:px-4 md:py-4"
+          >
             <div className="space-y-3">
               {flow.messages.map((m) => (
                 <div
@@ -807,10 +953,10 @@ export function ThirdEyeShell() {
                 >
                   <div className="flex max-w-[92%] min-w-0 flex-col gap-1.5">
                     <div
-                      className={`overflow-hidden break-words whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm [overflow-wrap:anywhere] md:text-base ${
+                      className={`overflow-hidden break-words whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm [overflow-wrap:anywhere] md:text-[0.95rem] ${
                         m.role === "you"
                           ? "bg-primary/95 text-primary-foreground"
-                          : "border border-white/40 bg-background/55 text-foreground backdrop-blur-sm"
+                          : "border border-white/40 bg-background/70 text-foreground backdrop-blur-sm"
                       }`}
                     >
                       <ChatText text={m.text} isYou={m.role === "you"} />
@@ -838,7 +984,7 @@ export function ThirdEyeShell() {
               ))}
               {researching ? (
                 <div className="flex justify-start" aria-live="polite" aria-busy="true">
-                  <div className="inline-flex max-w-[92%] items-center gap-3 rounded-2xl border border-white/40 bg-background/55 px-4 py-3 text-sm text-foreground shadow-sm backdrop-blur-sm">
+                  <div className="inline-flex max-w-[92%] items-center gap-3 rounded-2xl border border-white/40 bg-background/65 px-4 py-3 text-sm text-foreground shadow-sm backdrop-blur-sm">
                     <span className="ls-research-hourglass" aria-hidden="true">
                       <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
                         <path
@@ -860,14 +1006,14 @@ export function ThirdEyeShell() {
                     <span className="leading-snug">
                       <span className="font-medium text-foreground">Researching</span>
                       <span className="mt-0.5 block text-xs text-muted-foreground">
-                        Checking official guidance — this can take a minute or two…
+                        Checking official guidance now…
                       </span>
                     </span>
                   </div>
                 </div>
               ) : typing ? (
                 <div className="flex justify-start">
-                  <div className="rounded-2xl border border-white/40 bg-background/55 px-4 py-3 text-sm text-muted-foreground shadow-sm backdrop-blur-sm">
+                  <div className="rounded-2xl border border-white/40 bg-background/65 px-4 py-2.5 text-sm text-muted-foreground shadow-sm backdrop-blur-sm">
                     <span className="inline-flex gap-1">
                       <span className="animate-pulse">●</span>
                       <span className="animate-pulse [animation-delay:150ms]">●</span>
@@ -880,7 +1026,7 @@ export function ThirdEyeShell() {
                 <CaseFactsPanel facts={extractFactsFromState(flow)} />
               ) : null}
               {flow.actionPlan ? (
-                <div className="rounded-2xl border border-white/35 bg-background/70 p-2 shadow-sm backdrop-blur-sm">
+                <div className="rounded-2xl border border-white/35 bg-background/75 p-2 shadow-sm backdrop-blur-sm">
                   <ActionPlanView
                     plan={{
                       ...flow.actionPlan,
@@ -893,10 +1039,13 @@ export function ThirdEyeShell() {
                               nationFromAnswers(flow.answers),
                             ),
                     }}
-                    title="Your results"
+                    title="Your checklist and free services"
                     kind={flow.disputeKind || flow.answers.disputeKind || null}
                     story={flow.answers.disputeStory || flow.summary || flow.title}
-                    preferFreeOpen={false}
+                    preferFreeOpen
+                    compact
+                    advocateChecklist={latestChecklist}
+                    onAskStep={(q) => onSubmit(q)}
                     brief={{
                       title: flow.title || "Your situation",
                       summary: flow.summary || flow.answers.disputeStory || null,
@@ -927,18 +1076,18 @@ export function ThirdEyeShell() {
                       });
                     }}
                   />
-                  <div className="mt-4 flex flex-wrap justify-center gap-3 pb-2">
+                  <div className="mt-3 flex flex-wrap justify-center gap-3 pb-2">
                     <button
                       type="button"
                       onClick={openResults}
-                      className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+                      className="inline-flex h-10 items-center justify-center rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground hover:bg-primary/90 sm:text-sm"
                     >
-                      {signedIn ? "Open full results page" : "Sign in to open full results"}
+                      {signedIn ? "Open full results page" : "Sign in to save full results"}
                     </button>
                     {signedIn ? (
                       <Link
                         href="/my-case"
-                        className="inline-flex h-11 items-center justify-center rounded-xl border border-border bg-background/60 px-5 text-sm font-medium text-foreground"
+                        className="inline-flex h-10 items-center justify-center rounded-xl border border-border bg-background/60 px-4 text-xs font-medium text-foreground sm:text-sm"
                       >
                         Your case
                       </Link>
@@ -946,20 +1095,60 @@ export function ThirdEyeShell() {
                   </div>
                 </div>
               ) : null}
-              <div ref={threadEndRef} />
             </div>
           </div>
 
-          <div className="shrink-0 bg-background/15 px-3 py-3 md:px-4 md:py-4">
+          {hasNewBelow ? (
+            <button
+              type="button"
+              onClick={() => scrollThreadToBottom("smooth")}
+              className="absolute bottom-36 left-1/2 z-20 -translate-x-1/2 rounded-full border border-primary/30 bg-background/95 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-md backdrop-blur-sm hover:bg-primary hover:text-primary-foreground"
+            >
+              Jump to latest ↓
+            </button>
+          ) : null}
+
+          {/* Pinned bottom dock: 3 preemptive quick options + Other + dynamic composer */}
+          <div className="shrink-0 border-t border-white/35 bg-background/65 px-3 py-2.5 backdrop-blur-md md:px-4 md:py-3">
+            {!researching ? (
+              <div
+                className="mb-2 flex flex-wrap gap-1.5"
+                role="group"
+                aria-label="Quick reply options"
+              >
+                {quickReplies.options.map((opt) => (
+                  <button
+                    key={opt.label}
+                    type="button"
+                    onClick={() => onSubmit(opt.value)}
+                    className="rounded-full border border-primary/35 bg-background/90 px-3 py-1.5 text-xs font-medium text-foreground shadow-xs transition hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCustomPlaceholder(quickReplies.otherPlaceholder);
+                    setFocusSignal((n) => n + 1);
+                  }}
+                  className="rounded-full border border-border/80 bg-background/65 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+                >
+                  {quickReplies.otherLabel}
+                </button>
+              </div>
+            ) : null}
+
             <ThirdEyeInput
               onSubmit={onSubmit}
               onUpload={(f) => onUpload(f)}
               allowUpload
               useAdvocateMode={advocateMode}
-              placeholder={shamanPromptForPhase(flow)}
+              placeholder={customPlaceholder || shamanPromptForPhase(flow)}
+              focusSignal={focusSignal}
             />
             {status ? (
-              <p className="mt-2 text-center text-xs text-foreground/75">
+              <p className="mt-1.5 text-center text-xs text-foreground/75">
                 {researching ? (
                   <span className="inline-flex items-center justify-center gap-1.5">
                     <span className="ls-research-hourglass ls-research-hourglass--sm" aria-hidden="true">
@@ -973,10 +1162,10 @@ export function ThirdEyeShell() {
               </p>
             ) : null}
             {uploadNote ? (
-              <p className="mt-2 text-center text-xs text-primary">{uploadNote}</p>
+              <p className="mt-1.5 text-center text-xs text-primary">{uploadNote}</p>
             ) : null}
-            <p className="mt-2 text-center text-[11px] text-foreground/65">
-              We signpost and map claims, financing, and solicitor costs — a tool to access justice, not a solicitor or legal advice. Chat is saved on this device until you sign in.
+            <p className="mt-1.5 text-center text-[11px] text-foreground/65">
+              Signposting and access to justice tool, not a solicitor or legal advice.
             </p>
           </div>
         </div>

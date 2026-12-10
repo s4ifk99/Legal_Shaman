@@ -1,5 +1,6 @@
 import type { DisputeKind } from "@/lib/cases/dispute-context";
 import { isSolicitorComplaintStory } from "@/lib/cases/solicitor-complaint";
+import { WILL_NOUN_RE } from "@/lib/cases/advisor-rules";
 import {
   ALL_NATIONS,
   ENGLAND_WALES,
@@ -456,6 +457,74 @@ function overlayFor(nation: Nation, key: OverlayKey): FreeServiceLead[] {
  * for Wales / Scotland / Northern Ireland, and Scottish / Welsh / NI
  * equivalents are added. `nationHint` wins over anything we infer from the story.
  */
+/** Curated free doors for wills, probate, and estate disputes. */
+export const WILLS_PROBATE_SERVICES: FreeServiceLead[] = [
+  {
+    id: "citizens-advice-wills-probate",
+    name: "Citizens Advice — Wills and probate",
+    blurb:
+      "Free guidance on wills, executors, probate, and challenging a will. Explains your options and points to next steps.",
+    url: "https://www.citizensadvice.org.uk/family/death-and-wills/wills/",
+    phone: "0800 144 8848",
+    nations: ENGLAND_WALES,
+  },
+  {
+    id: "hmcts-probate-registry",
+    name: "Probate Registry helpline (HMCTS)",
+    blurb:
+      "Official court helpline for checking whether a grant of probate has been issued, ordering a copy of a will, or entering a caveat.",
+    url: "https://www.gov.uk/applying-for-probate",
+    phone: "0300 303 0648",
+    nations: ENGLAND_WALES,
+  },
+  {
+    id: "lawworks-clinics",
+    name: "LawWorks — Free legal advice clinics",
+    blurb:
+      "Find a free volunteer solicitor clinic near you for initial advice on wills, estates, and civil disputes.",
+    url: "https://www.lawworks.org.uk/legal-advice-individuals/find-legal-advice-clinic-near-you",
+    nations: ENGLAND_WALES,
+  },
+  {
+    id: "law-society-find-solicitor",
+    name: "The Law Society — Find a Solicitor",
+    blurb:
+      "Official directory to search regulated wills, probate, and contentious probate solicitors across England and Wales.",
+    url: "https://solicitors.lawsociety.org.uk/",
+    nations: ENGLAND_WALES,
+  },
+];
+
+const WILLS_PROBATE_TERMS_RE =
+  /\b(?:probate|executor|beneficiary|intestacy|inheritance|estate\s+dispute|caveat|letters?\s+of\s+administration)\b/i;
+const WILLS_PROBATE_STORY_RE = {
+  test: (story: string) => WILL_NOUN_RE.test(story) || WILLS_PROBATE_TERMS_RE.test(story),
+};
+
+const PROBATE_OFF_TOPIC_ID_NAME_RE =
+  /(?:insolvency|companyinsolvencyscheme|kids\s+in\s+need\s+of\s+defense|kidsinneedofdefense|\bkind\s+uk\b|\bkind-uk\b|^kind$)/i;
+
+export function isWillsProbateStory(story?: string | null): boolean {
+  return Boolean(story && WILLS_PROBATE_STORY_RE.test(story));
+}
+
+export function filterOffTopicProbateServices(
+  leads: FreeServiceLead[],
+  story?: string | null,
+): FreeServiceLead[] {
+  if (!isWillsProbateStory(story)) return leads;
+  return leads.filter((s) => {
+    const id = (s.id || "").trim();
+    const name = (s.name || "").trim();
+    const url = (s.url || "").trim();
+    return (
+      !PROBATE_OFF_TOPIC_ID_NAME_RE.test(id) &&
+      !PROBATE_OFF_TOPIC_ID_NAME_RE.test(name) &&
+      !PROBATE_OFF_TOPIC_ID_NAME_RE.test(url)
+    );
+  });
+}
+
 export function freeServicesForKind(
   kind: DisputeKind | null | undefined,
   story?: string | null,
@@ -469,6 +538,20 @@ export function freeServicesForKind(
     const base = filterByNation(SOLICITOR_COMPLAINT_SERVICES, known);
     const local = known ? overlayFor(known, "solicitor_complaint") : [];
     return orderForNation(mergeFreeServiceLeads(local, base, FREE_SERVICES_LIMIT), known);
+  }
+
+  if (isWillsProbateStory(story)) {
+    const base = filterByNation(WILLS_PROBATE_SERVICES, known);
+    const fromGuides = filterOffTopicProbateServices(
+      guideServicesFor(kind, nation, FREE_SERVICES_GUIDE_LIMIT, story),
+      story,
+    );
+    const overlay = known ? overlayFor(known, kind || "general") : [];
+    const merged =
+      known && known !== "england"
+        ? mergeFreeServiceLeads(overlay, mergeFreeServiceLeads(base, fromGuides, FREE_SERVICES_LIMIT), FREE_SERVICES_LIMIT)
+        : mergeFreeServiceLeads(base, fromGuides, FREE_SERVICES_LIMIT);
+    return orderForNation(filterOffTopicProbateServices(merged, story), known);
   }
 
   const curated = filterByNation(curatedForKind(kind), known);
