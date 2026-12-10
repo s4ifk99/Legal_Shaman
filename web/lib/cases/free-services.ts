@@ -1,5 +1,6 @@
 import type { DisputeKind } from "@/lib/cases/dispute-context";
 import { isSolicitorComplaintStory } from "@/lib/cases/solicitor-complaint";
+import { WILL_NOUN_RE } from "@/lib/cases/advisor-rules";
 import {
   ALL_NATIONS,
   ENGLAND_WALES,
@@ -494,8 +495,11 @@ export const WILLS_PROBATE_SERVICES: FreeServiceLead[] = [
   },
 ];
 
-const WILLS_PROBATE_STORY_RE =
-  /\b(?:(?:the|a|an|my|his|her|their|our|last|father(?:'s)?|mother(?:'s)?|dad(?:'s)?|mum(?:'s)?|parent(?:'s)?|grandmother(?:'s)?|grandfather(?:'s)?|valid|invalid|new|old|contested|disputed|signed|unsigned|copy\s+of\s+(?:the\s+|a\s+)?|contest(?:ing)?\s+(?:a\s+|the\s+)?|challeng(?:e|ing)\s+(?:a\s+|the\s+)?|left\s+out\s+of\s+(?:a\s+|the\s+)?)\s+will|wills?\s+(?:and|&)\s+probate|probate|executor|beneficiary|intestacy|inheritance|estate\s+dispute|caveat|letters?\s+of\s+administration)\b/i;
+const WILLS_PROBATE_TERMS_RE =
+  /\b(?:probate|executor|beneficiary|intestacy|inheritance|estate\s+dispute|caveat|letters?\s+of\s+administration)\b/i;
+const WILLS_PROBATE_STORY_RE = {
+  test: (story: string) => WILL_NOUN_RE.test(story) || WILLS_PROBATE_TERMS_RE.test(story),
+};
 
 const PROBATE_OFF_TOPIC_ID_NAME_RE =
   /(?:insolvency|companyinsolvencyscheme|kids\s+in\s+need\s+of\s+defense|kidsinneedofdefense|\bkind\s+uk\b|\bkind-uk\b|^kind$)/i;

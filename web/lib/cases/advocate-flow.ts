@@ -13,7 +13,11 @@ import { resolveApiUrl } from "@/lib/site/api-url";
 import { buildActionPlan } from "@/lib/cases/build-action-plan";
 import { detectDisputeKind } from "@/lib/cases/dispute-context";
 import { deriveNationAnswers, nationFromAnswers } from "@/lib/cases/nation";
-import { isVagueAnswer } from "@/lib/cases/advisor-rules";
+import { isVagueAnswer, locationWasAsked } from "@/lib/cases/advisor-rules";
+
+/** Chip shown instead of re-asking for a location once we have asked once. */
+export const ADD_TOWN_CHIP = "Add my town for local matches";
+const LOCATION_ASK_TEXT = "What town or postcode are you near so I can match local help?";
 
 export function advocateModeEnabled(): boolean {
   if (typeof window === "undefined") return false;
@@ -103,6 +107,9 @@ export async function fetchAdvocateTurn(
       priorSummary: state.answers.caseSummary ?? null,
       fullStory: state.answers.disputeStory || state.summary || "",
       priorRouting: state.answers.helpRouting ?? null,
+      locationAsked: locationWasAsked(
+        state.messages.filter((m) => m.role === "shaman").map((m) => m.text),
+      ),
     };
 
     const res = await fetch(resolveApiUrl("/api/cases/turn"), {
@@ -149,6 +156,18 @@ export async function advanceAdvocateFlow(
     ...state.messages,
     { id: mid(), role: "you", text },
   ];
+
+  // The "add my town" chip opens the location question locally, without a model turn.
+  if (text.toLowerCase() === ADD_TOWN_CHIP.toLowerCase()) {
+    const askMsg: FlowMessage = { id: mid(), role: "shaman", text: LOCATION_ASK_TEXT };
+    return {
+      state: { ...state, messages: [...messages, askMsg] },
+      shouldPersist: true,
+      planReady: false,
+      needsExplain: false,
+      shamanBurst: [askMsg.text],
+    };
+  }
 
   // If this is the first user message, detect matter type from their story
   let next: FlowState = {
@@ -219,9 +238,11 @@ export async function advanceAdvocateFlow(
     next.answers.solicitorLocation?.trim() || turnResponse.updatedFacts.location?.trim(),
   );
   const isVague = isVagueAnswer(text);
-  const alreadyAskedLocation = state.messages.some(
-    (m) => m.role === "shaman" && /\b(town|postcode|post\s+code|city|where are you based)\b/i.test(m.text),
-  );
+  const alreadyAskedLocation =
+    locationWasAsked(state.messages.filter((m) => m.role === "shaman").map((m) => m.text)) ||
+    state.messages.some(
+      (m) => m.role === "shaman" && /\b(town|postcode|post\s+code|city|where are you based)\b/i.test(m.text),
+    );
   let quickReplies: string[] = turnResponse.quickReplies?.slice(0, 4) || [];
 
   if (
@@ -232,8 +253,17 @@ export async function advanceAdvocateFlow(
     !turnResponse.escalatedToSummary &&
     !/\b(town|postcode|post\s+code|city)\b/i.test(replyText)
   ) {
-    replyText = `${replyText}\n\nWhat town or postcode are you near so I can match local help?`;
+    replyText = `${replyText}\n\n${LOCATION_ASK_TEXT}`;
     quickReplies = ["Online or phone is fine", "Not sure"];
+  } else if (
+    needsPerson &&
+    !hasLocation &&
+    alreadyAskedLocation &&
+    !isVague &&
+    !turnResponse.escalatedToSummary
+  ) {
+    // Asked once already: offer a small chip instead of asking again.
+    quickReplies = [...quickReplies.filter((q) => !/town|postcode/i.test(q)).slice(0, 2), ADD_TOWN_CHIP];
   } else if (isVague && !turnResponse.escalatedToSummary && quickReplies.length > 0) {
     const base = quickReplies.filter((q) => !/^(?:none of these|not sure|online or phone is fine)$/i.test(q.trim()));
     quickReplies = [...base.slice(0, 2), "None of these", "Not sure"];
@@ -241,7 +271,7 @@ export async function advanceAdvocateFlow(
     quickReplies.length > 0 &&
     !quickReplies.some((q) => /^not sure$/i.test(q.trim()))
   ) {
-    quickReplies = [...quickReplies.slice(0, 2), "Not sure"];
+    quickReplies = [...quickReplies.slice(0, 3), "Not sure"];
   }
 
   // Add advocate reply to messages (with sources, preemptive quick replies, and checklist)

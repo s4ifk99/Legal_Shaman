@@ -115,6 +115,8 @@ export type AdvocateTurnRequest = {
   fullStory?: string;
   /** Prior turn's helpRouting so routing flags stay sticky unless the user changes topic. */
   priorRouting?: HelpRouting | null;
+  /** True once any assistant turn has asked for a town, postcode or nation (whole chat, not just the 10-message window). */
+  locationAsked?: boolean;
 };
 
 export type AdvocateSource = {

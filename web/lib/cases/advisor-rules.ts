@@ -21,11 +21,22 @@ import { NATION_NAMES } from "@/lib/cases/nation";
 const SMALL_TALK_RE =
   /^\s*(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|how\s+are\s+you|hello\s+how\s+are\s+you|hi\s+how\s+are\s+you|hey\s+how\s+are\s+you|hi\s+there|hey\s+there|thanks?(?:\s+you)?(?:\s+(?:very\s+much|so\s+much|a\s+lot))?|thank\s+you(?:\s+(?:very\s+much|so\s+much))?|ok(?:ay)?|cool|great|cheers|bye|goodbye|test(?:ing)?)(?:\s+(?:today|now|mate|friend|there|please|bot|shaman|legal\s+shaman|everyone|guys|doing))?[!?. ,]*$/i;
 
-const WILL_NOUN_RE =
-  /\b(?:(?:the|a|an|my|his|her|their|our|last|father(?:'s)?|mother(?:'s)?|dad(?:'s)?|mum(?:'s)?|parent(?:'s)?|grandmother(?:'s)?|grandfather(?:'s)?|valid|invalid|new|old|contested|disputed|signed|unsigned|copy\s+of\s+(?:the\s+|a\s+)?|contest(?:ing)?\s+(?:a\s+|the\s+)?|challeng(?:e|ing)\s+(?:a\s+|the\s+)?|left\s+out\s+of\s+(?:a\s+|the\s+)?)\s+will|wills?\s+(?:and|&)\s+probate)\b/i;
+// "will" as a noun only: determiners ("the/a will"), possessives ("father's will", "mum's will"),
+// or a pronoun not followed by a bare verb ("his will" yes, "his will be"/"mum will evict" no).
+const WILL_VERB_FOLLOW =
+  "(?!\\s+(?:be|not|never|probably|definitely|evict|sack|dismiss|fire|take|make|get|go|come|have|do|try|kick|throw|stop|pay|give|want|need|let|call|send|serve|change|sell|move|tell|say|see|know|help|find|start|keep|put|lose|win|sue|report|charge|cut|refuse|chase|end|ask|text|ring|contact|visit|look|use)\\b)";
+export const WILL_NOUN_RE = new RegExp(
+  "\\b(?:" +
+    "(?:the|a|an|last|valid|invalid|new|old|contested|disputed|signed|unsigned|copy\\s+of(?:\\s+the|\\s+a)?|contest(?:ing)?(?:\\s+a|\\s+the)?|challeng(?:e|ing)(?:\\s+a|\\s+the)?|left\\s+out\\s+of(?:\\s+a|\\s+the)?)\\s+will\\b" +
+    "|(?:father|mother|dad|mum|mom|parent|grandmother|grandfather|gran|grandad|nan|husband|wife|partner|brother|sister|aunt|uncle)(?:'|\u2019)s\\s+will\\b" +
+    "|(?:my|his|her|their|our)\\s+will\\b" + WILL_VERB_FOLLOW +
+    "|wills?\\s+(?:and|&)\\s+probate\\b" +
+    ")",
+  "i",
+);
 
 const LEGAL_SIGNAL_RE =
-  /\b(probate|estate|executor|beneficiary|inherit(?:ance|ed)?|landlord|tenant|evict|section\s*21|section\s*8|deposit|rent|disrepair|homeless|dismiss|fired|redundan|employer|tribunal|acas|wages?|harass|discriminat|divorce|child\s+arrangements?|custody|contact|maintenance|domestic\s+abuse|refund|faulty|trader|bailiff|debt|arrears|court|claim|solicitor|lawyer|mediator|mediation|legal\s+aid|free\s+advice|visa|asylum|immigration|arrest|police|criminal|charged|universal\s+credit|dwp|sanction|pip|benefit|school|ehcp|exclusion|injury|accident|negligence|neighbour|boundary|noise|caveat|intestacy)\b/i;
+  /\b(probate|estate|executor|beneficiary|inherit(?:ance|ed)?|landlord|tenant|evict|section\s*21|section\s*8|deposit|rent|disrepair|homeless|dismiss|fired|redundan|employer|tribunal|acas|wages?|harass|discriminat|divorce|child\s+arrangements?|custody|contact|maintenance|domestic\s+abuse|refund|faulty|trader|bailiff|debt|arrears|court|claim|solicitor|lawyer|mediator|mediation|legal\s+aid|free\s+advice|visa|asylum|immigration|arrest|police|criminal|charged|universal\s+credit|dwp|sanction|pip|benefit|school|ehcp|exclusion|injury|accident|negligence|neighbour|boundary|noise|caveat|intestacy)\w*\b/i;
 
 export function isSmallTalk(text: string): boolean {
   const cleaned = text.trim();
@@ -36,7 +47,7 @@ export function isSmallTalk(text: string): boolean {
 
 export function isExplicitPersonRequest(text: string): boolean {
   const t = text.toLowerCase();
-  return /\b(need\s+a\s+(?:solicitor|lawyer|mediator)|speak\s+(?:to|with)\s+(?:a\s+)?(?:solicitor|lawyer|mediator|someone|adviser|advisor)|find\s+(?:me\s+)?(?:a\s+)?(?:solicitor|lawyer|mediator)|free\s+legal\s+advice|recommend\s+(?:a\s+)?(?:solicitor|lawyer|mediator)|can\s+i\s+talk\s+to\s+someone)\b/.test(
+  return /\b(need\s+a\s+(?:solicitor|lawyer|mediator)s?|speak\s+(?:to|with)\s+(?:a\s+)?(?:solicitor|lawyer|mediator|someone|adviser|advisor)s?|find\s+(?:me\s+)?(?:a\s+)?(?:solicitor|lawyer|mediator)s?|free\s+legal\s+advice|recommend\s+(?:a\s+)?(?:solicitor|lawyer|mediator)s?|can\s+i\s+talk\s+to\s+someone)\b/.test(
     t,
   );
 }
@@ -54,7 +65,7 @@ export function classifyCaseArea(story: string, modelArea?: CaseArea | null): Ca
     return "wills-probate";
   }
   if (
-    /\b(section\s*21|section\s*8|evict|possession\s+notice|landlord|tenant|tenancy|deposit|disrepair|homeless|housing\s+association|rent\s+arrears)\b/.test(
+    /\b(section\s*21|section\s*8|evict\w*|possession\s+notice|landlord|tenant|tenancy|deposit|disrepair|homeless|housing\s+association|rent\s+arrears)\b/.test(
       t,
     )
   ) {
@@ -68,7 +79,7 @@ export function classifyCaseArea(story: string, modelArea?: CaseArea | null): Ca
     return "family";
   }
   if (
-    /\b(employer|dismiss|fired|redundan|workplace|wages?|payslip|tribunal|acas|grievance|unfair\s+dismissal|zero\s+hours)\b/.test(
+    /\b(employer|dismiss\w*|fired|redundan\w*|workplace|wages?|payslip|tribunal|acas|grievance|unfair\s+dismissal|zero\s+hours)\b/.test(
       t,
     )
   ) {
@@ -96,6 +107,30 @@ export function classifyCaseArea(story: string, modelArea?: CaseArea | null): Ca
     return "consumer";
   }
   return "other";
+}
+
+/**
+ * Decide the case area for this turn. Once an area is established it sticks: a short follow-up
+ * ("no", "cant find her", "no notification") never switches it, and the model's guessed area never
+ * overrides it. Only a substantive new message whose own words clearly point at another area switches.
+ */
+export function resolveCaseArea(input: {
+  story: string;
+  latestMessage: string;
+  modelArea?: CaseArea | null;
+  priorArea?: CaseArea | null;
+}): CaseArea {
+  const prior = input.priorArea && input.priorArea !== "other" ? input.priorArea : null;
+  if (prior) {
+    const latest = (input.latestMessage || "").trim();
+    const latestArea = classifyCaseArea(latest);
+    const words = latest.split(/\s+/).filter(Boolean).length;
+    if (latestArea !== "other" && latestArea !== prior && words >= 6) return latestArea;
+    return prior;
+  }
+  const deterministic = classifyCaseArea(input.story);
+  if (deterministic !== "other") return deterministic;
+  return input.modelArea && input.modelArea !== "other" ? input.modelArea : "other";
 }
 
 export function inferSubtype(area: CaseArea, story: string): string | undefined {
@@ -142,6 +177,9 @@ const COURT_OR_SOLICITOR_RE =
 
 const RELATIVE_RE =
   /\b(sibling|brother|sister|stepbrother|stepsister|mother|father|mum|dad|parent|aunt|uncle|cousin|relative|family\s+member|estranged)\b/i;
+
+const ESTATE_DISPUTE_RE =
+  /\b(disput\w*|disagree\w*|argu\w*|fall(?:ing|en)?\s+out|fell\s+out|contest\w*|challeng\w*|refus\w*|won'?t\s+(?:share|show|tell|give|pay|let|speak|talk|respond|reply)|not\s+(?:sharing|communicating|responding|replying)|ignor\w*|withh[oe]ld\w*|excluded|cut\s+(?:me|us)\s+out|left\s+(?:me|us)\s+out|sole\s+beneficiary|unfair|undue\s+influence|capacity|dementia|changed\s+(?:his|her|the)\s+will|fight\w*|selling\s+the\s+house\s+without)\b/i;
 
 const NEIGHBOUR_RE = /\b(neighbour|neighbor|boundary|fence|noise|shared\s+drive)\b/i;
 
@@ -251,7 +289,11 @@ export function enforceHelpRouting(input: {
     needsMediator = true;
     reasons.add("Neighbour disputes often resolve faster through mediation");
   }
-  if (input.area === "wills-probate" && RELATIVE_RE.test(t)) {
+  // A dispute found on an earlier turn stays found (the story window can be short on later turns).
+  const estateFamilyDispute =
+    input.area === "wills-probate" &&
+    ((RELATIVE_RE.test(t) && ESTATE_DISPUTE_RE.test(t)) || Boolean(stickyPrior?.needsMediator));
+  if (estateFamilyDispute) {
     needsFreeAdvice = true;
     needsMediator = true;
     needsSolicitor = true;
@@ -259,8 +301,20 @@ export function enforceHelpRouting(input: {
   }
   if (input.area === "employment" && !/\b(tribunal\s+claim\s+issued|et1\s+submitted)\b/i.test(t)) {
     needsFreeAdvice = true;
+    reasons.add("ACAS early conciliation usually comes before an employment tribunal claim");
+  }
+  if (/\bmediat/i.test(input.latestMessage) && !/\b(domestic\s+abuse|domestic\s+violence)\b/i.test(t)) {
     needsMediator = true;
-    reasons.add("Workplace disputes usually go through ACAS conciliation before tribunal");
+    reasons.add("You asked about mediation");
+  }
+  // Mediator scope: probate only for a family dispute over the estate; employment goes to ACAS, not a mediator.
+  const askedForMediation =
+    /\bmediat/i.test(input.latestMessage) || reasons.has("You asked about mediation");
+  if (!askedForMediation) {
+    if (input.area === "employment" || (input.area === "wills-probate" && !estateFamilyDispute)) {
+      needsMediator = false;
+      reasons.delete("There is a dispute with a family member over an estate");
+    }
   }
 
   // 5. Solicitor routing rules
@@ -417,8 +471,13 @@ export function isVagueAnswer(text: string): boolean {
   return false;
 }
 
-export function shouldEscalateVague(priorVagueTurns: number, currentIsVague: boolean): boolean {
-  return currentIsVague && priorVagueTurns >= 1;
+/** Escalate on the second consecutive vague answer, and only once per chat. */
+export function shouldEscalateVague(
+  priorVagueTurns: number,
+  currentIsVague: boolean,
+  alreadyEscalated = false,
+): boolean {
+  return !alreadyEscalated && currentIsVague && priorVagueTurns >= 1;
 }
 
 export function suggestedHelpFromRouting(routing: HelpRouting): SuggestedHelpDoor[] {
@@ -466,6 +525,270 @@ function mergeUniqueStrings(lists: Array<string[] | undefined>, max = 10): strin
     }
   }
   return out;
+}
+
+const DOC_WORD_RE =
+  /\b(certificate|will|letter|notice|contract|tenancy|agreement|statement|receipt|invoice|email|photo|report|record|records|medical|bank|mortgage|deed|order|payslip|p45|p60|grant|probate|id|identity|passport|licen[cs]e|evidence|messages?|texts?|documents?|paperwork|forms?|application|policy|accounts?)\b/i;
+
+/** Split model/user document strings on newlines and sentence breaks; keep only document-like pieces. */
+function cleanDocList(items: string[]): string[] {
+  const pieces: string[] = [];
+  for (const raw of items) {
+    for (const part of String(raw || "").split(/\n+|(?<=[.;!?])\s+/)) {
+      const val = part.replace(/[.;!?]+$/, "").trim();
+      if (val && val.length <= 80 && DOC_WORD_RE.test(val)) pieces.push(val);
+    }
+  }
+  const out: string[] = [];
+  for (const doc of pieces) {
+    const idx = out.findIndex((o) => docMatches(o, doc));
+    if (idx === -1) out.push(doc);
+    else if (doc.length > out[idx]!.length) out[idx] = doc;
+  }
+  return out;
+}
+
+function extractDocsUserSaysMissing(story: string): string[] {
+  const found: string[] = [];
+  const re =
+    /\b(?:i\s+(?:don'?t|do\s+not)\s+have|i\s+haven'?t\s+got|i\s+have\s+no|i\s+lost|(?:just\s+)?not|no|without|missing)\s+(?:a\s+|the\s+|any\s+|my\s+|his\s+|her\s+)?((?:copy\s+of\s+(?:the\s+)?)?[a-z][a-z\s]{2,40}?)(?=[.,;!?]|\s+(?:and|but|yet)\b|$)/gim;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(story)) !== null) {
+    const candidate = match[1]?.trim();
+    if (candidate && DOC_WORD_RE.test(candidate) && !/\b(sure|idea|notification)\b/i.test(candidate)) {
+      found.push(candidate.charAt(0).toUpperCase() + candidate.slice(1));
+    }
+  }
+  return found;
+}
+
+const PARTY_USER_RE = /\b(user|me|myself|you|client|claimant)\b/i;
+const PARTY_DECEASED_RE = /\b(deceased|late|passed|died|dead)\b/i;
+const PARTY_RELATION_WORDS: Array<[RegExp, string]> = [
+  [/\b(sister|stepsister)\b/i, "Sister"],
+  [/\b(brother|stepbrother)\b/i, "Brother"],
+  [/\b(father|dad)\b/i, "Father"],
+  [/\b(mother|mum|mom)\b/i, "Mother"],
+  [/\b(son)\b/i, "Son"],
+  [/\b(daughter)\b/i, "Daughter"],
+  [/\b(husband)\b/i, "Husband"],
+  [/\b(wife)\b/i, "Wife"],
+  [/\b(ex[- ]?(?:partner|husband|wife|spouse)|ex)\b/i, "Ex-partner"],
+  [/\b(partner)\b/i, "Partner"],
+  [/\b(grandmother|gran|nan)\b/i, "Grandmother"],
+  [/\b(grandfather|grandad)\b/i, "Grandfather"],
+  [/\b(aunt)\b/i, "Aunt"],
+  [/\b(uncle)\b/i, "Uncle"],
+  [/\b(landlord|landlady|letting\s+agent)\b/i, "Landlord"],
+  [/\b(employer|manager|boss)\b/i, "Employer"],
+  [/\b(neighbour|neighbor)\b/i, "Neighbour"],
+  [/\b(children|child|kids?)\b/i, "Children"],
+];
+const PARTY_ROLE_DESCRIPTORS: Array<[RegExp, string]> = [
+  [/\bexecutor\b/i, "executor"],
+  [/\badministrator\b/i, "administrator"],
+  [/\bsole\s+beneficiary\b/i, "sole beneficiary"],
+  [/\bbeneficiary\b/i, "beneficiary"],
+  [/\bestranged\b/i, "estranged"],
+];
+
+// Words in the user's story that evidence a party or descriptor ("only what the user said").
+const PARTY_EVIDENCE: Record<string, RegExp> = {
+  sister: /\b(sister|stepsister|sibling)\b/i,
+  brother: /\b(brother|stepbrother|sibling)\b/i,
+  father: /\b(father|dad|daddy)\b/i,
+  mother: /\b(mother|mum|mom|mummy)\b/i,
+  "ex-partner": /\bex\b|\bex[- ](?:partner|husband|wife|spouse)\b/i,
+  children: /\b(child|children|kids?|son|daughter)\b/i,
+  landlord: /\b(landlord|landlady|letting\s+agent|agent)\b/i,
+  employer: /\b(employer|boss|manager|work|job|dismiss\w*|fired|sacked)\b/i,
+  deceased: /\b(died|passed|late|deceased|death)\b/i,
+  executor: /\bexecut(?:or|rix)\b/i,
+  administrator: /\badministrator\b/i,
+  beneficiary: /\bbeneficiar(?:y|ies)\b/i,
+  "sole beneficiary": /\bsole\s+beneficiary\b/i,
+  estranged: /\bestrang\w*\b/i,
+};
+
+function partyEvidenced(word: string, story: string): boolean {
+  const key = word.toLowerCase();
+  const re = PARTY_EVIDENCE[key];
+  if (re) return re.test(story);
+  const toks = meaningfulTokens(word);
+  if (toks.length === 0) return true;
+  const st = story.toLowerCase();
+  return toks.some((t) => st.includes(t.replace(/s$/, "")));
+}
+
+/**
+ * Collapse "executor/sister", "sister", "sister, executor" into one party: role + relationship.
+ * Drops parties and descriptors the user never mentioned, and folds a bare "Executor" into the
+ * relative the story names as executor.
+ */
+function normaliseParties(
+  parties: Array<{ role: string; relationship?: string }>,
+  story = "",
+): Array<{ role: string; relationship?: string }> {
+  const order: string[] = [];
+  const byKey = new Map<string, { role: string; descriptors: string[] }>();
+  for (const p of parties) {
+    const roleText = (p.role || "").trim();
+    if (!roleText) continue;
+    const relText = (p.relationship || "").trim();
+    const both = `${roleText} ${relText}`;
+    let key: string;
+    let role: string;
+    const relation = PARTY_RELATION_WORDS.find(([re]) => re.test(roleText));
+    if (PARTY_USER_RE.test(roleText)) {
+      key = "user";
+      role = "User";
+    } else if (relation) {
+      key = relation[1].toLowerCase();
+      role = relation[1];
+    } else {
+      const roleDesc = PARTY_ROLE_DESCRIPTORS.find(([re]) => re.test(roleText));
+      const deceased = PARTY_DECEASED_RE.test(roleText);
+      role = deceased ? "Deceased" : roleDesc ? roleDesc[1].replace(/^\w/, (c) => c.toUpperCase()) : roleText;
+      key = normaliseKey(role);
+    }
+    const descriptors: string[] = [];
+    if (key !== "user" && PARTY_DECEASED_RE.test(both)) descriptors.push("deceased");
+    for (const [re, label] of PARTY_ROLE_DESCRIPTORS) {
+      if (re.test(both) && label.toLowerCase() !== role.toLowerCase()) descriptors.push(label);
+    }
+    if (relText) descriptors.push(relText);
+    const existing = byKey.get(key);
+    if (!existing) {
+      order.push(key);
+      byKey.set(key, { role, descriptors });
+    } else {
+      existing.descriptors.push(...descriptors);
+    }
+  }
+  // "deceased" + relation word (e.g. "Deceased" and "Father") describe the same person: fold Deceased into the relative
+  const deceasedEntry = byKey.get("deceased");
+  if (deceasedEntry) {
+    const relKeys = order.filter((k) => k !== "user" && k !== "deceased");
+    const target = relKeys.find((k) => byKey.get(k)!.descriptors.includes("deceased"));
+    if (target) {
+      byKey.get(target)!.descriptors.push(...deceasedEntry.descriptors);
+      byKey.delete("deceased");
+    }
+  }
+  if (story) {
+    // "my late father" / "deceased mum": mark that relative as deceased.
+    for (const k of order) {
+      const relRe = PARTY_EVIDENCE[k];
+      const entry = byKey.get(k);
+      if (!relRe || !entry || ["deceased", "executor", "administrator", "beneficiary", "sole beneficiary", "estranged"].includes(k)) continue;
+      if (new RegExp(`(?:late|deceased)\\s+(?:${relRe.source})`, "i").test(story) && !entry.descriptors.includes("deceased")) {
+        entry.descriptors.push("deceased");
+      }
+    }
+    // Fold bare role parties (Executor / Administrator / Beneficiary) into the relative the story ties them to.
+    for (const roleKey of ["executor", "administrator", "beneficiary", "sole beneficiary"]) {
+      const bare = byKey.get(roleKey);
+      if (!bare) continue;
+      const relKey = order.find((k) => {
+        if (k === roleKey || k === "user" || k === "deceased" || !byKey.has(k)) return false;
+        // The deceased is not the executor of their own will.
+        if (byKey.get(k)!.descriptors.some((d) => /deceased/i.test(d))) return false;
+        const relRe = PARTY_EVIDENCE[k];
+        const roleRe = PARTY_EVIDENCE[roleKey];
+        if (!relRe || !roleRe) return false;
+        return story.split(/[.!?\n]+/).some((sentence) => relRe.test(sentence) && roleRe.test(sentence));
+      });
+      if (relKey) byKey.get(relKey)!.descriptors.push(roleKey, ...bare.descriptors);
+      byKey.delete(roleKey);
+    }
+    // "User is a beneficiary" only when the user said so.
+    const userEntry = byKey.get("user");
+    if (userEntry && !/\bi\s*(?:am|'m)\s+(?:a|the|one\s+of\s+the)\s+(?:sole\s+)?beneficiar|\b(?:named|left\s+\w+)\s+in\s+the\s+will\b/i.test(story)) {
+      userEntry.descriptors = userEntry.descriptors.filter((d) => !/beneficiar/i.test(d));
+    }
+  }
+  const out: Array<{ role: string; relationship?: string }> = [];
+  for (const key of order) {
+    const entry = byKey.get(key);
+    if (!entry) continue;
+    if (story && key !== "user" && !partyEvidenced(key, story)) continue;
+    const descs: string[] = [];
+    for (const d of entry.descriptors) {
+      if (story && !partyEvidenced(d, story)) continue;
+      const nd = normaliseKey(d);
+      if (!nd) continue;
+      if (descs.some((x) => normaliseKey(x).includes(nd))) continue;
+      for (let i = descs.length - 1; i >= 0; i -= 1) {
+        if (nd.includes(normaliseKey(descs[i]!))) descs.splice(i, 1);
+      }
+      descs.push(d);
+    }
+    out.push({ role: entry.role, ...(descs.length ? { relationship: descs.join("; ") } : {}) });
+  }
+  return out.slice(0, 6);
+}
+
+const FACT_SYNONYMS: Record<string, string> = {
+  held: "hold", holds: "hold", holding: "hold", has: "hold", have: "hold", got: "hold",
+  estranged: "estrang", estrangement: "estrang",
+  tried: "try", attempted: "try", attempt: "try", attempts: "try",
+  agreement: "arrang", agreements: "arrang", arrangement: "arrang", arrangements: "arrang",
+  orders: "order", exists: "exist", established: "exist",
+  whereabouts: "locat", location: "locat", located: "locat", where: "locat", address: "locat",
+  executor: "executor", executors: "executor", father: "father", dad: "father", mother: "mother", mum: "mother",
+};
+
+function factTokens(text: string): Set<string> {
+  return new Set(
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .map((w) => FACT_SYNONYMS[w] || w)
+      .filter(
+        (w) =>
+          w.length >= 3 &&
+          !STOPWORDS.has(w) &&
+          !["user", "users", "late", "is", "are", "the", "whether", "showing", "details", "status", "any", "yet", "provided"].includes(w),
+      )
+      .map((w) => w.replace(/ies$/, "y").replace(/(?:'s|s)$/, "")),
+  );
+}
+
+/** Drop key facts that repeat another fact (same or subset tokens); keep the more informative one. */
+function dedupeFacts(facts: string[], max: number): string[] {
+  const out: string[] = [];
+  const toks: Array<Set<string>> = [];
+  for (const raw of facts) {
+    const f = raw.trim();
+    if (!f || /^document\s+held\s*:/i.test(f)) continue;
+    const t = factTokens(f);
+    if (t.size === 0) continue;
+    let dupIdx = -1;
+    for (let i = 0; i < out.length; i += 1) {
+      const o = toks[i]!;
+      const inter = Array.from(t).filter((x) => o.has(x)).length;
+      const union = new Set([...t, ...o]).size;
+      const minSize = Math.min(t.size, o.size);
+      if (
+        inter === t.size ||
+        inter === o.size ||
+        inter / union >= 0.6 ||
+        (minSize >= 3 && inter / minSize >= 0.66)
+      ) {
+        dupIdx = i;
+        break;
+      }
+    }
+    if (dupIdx === -1) {
+      out.push(f);
+      toks.push(t);
+    } else if (t.size > toks[dupIdx]!.size) {
+      out[dupIdx] = f;
+      toks[dupIdx] = t;
+    }
+  }
+  return out.slice(0, max);
 }
 
 function extractDocsUserConfirmedHaving(story: string): string[] {
@@ -535,10 +858,39 @@ export function buildNeutralCaseSummary(input: {
     8,
   );
 
+  const userSaidMissing = /\b(missing|don'?t\s+have|do\s+not\s+have|haven'?t\s+got|lost|no\s+copy)\b/i.test(input.story);
+  let dedupedFacts = dedupeFacts(
+    factCandidates.filter((f) => userSaidMissing || !/\b(missing|not\s+provided)\b/i.test(f)),
+    12,
+  );
+  // "Date mentioned: 3 months ago" repeats a fact that already carries the date.
+  dedupedFacts = dedupedFacts.filter((f) => {
+    const m = f.match(/^(?:date|amount)\s+mentioned\s*:\s*(.+)$/i);
+    if (!m) return true;
+    const needle = normaliseKey(m[1]!);
+    return !dedupedFacts.some((o) => o !== f && normaliseKey(o).includes(needle));
+  });
+  // A verbatim "User said" line is only a fallback for thin summaries.
+  if (dedupedFacts.filter((f) => !/^user\s+said:/i.test(f)).length >= 3) {
+    dedupedFacts = dedupedFacts.filter((f) => !/^user\s+said:/i.test(f));
+  }
+  dedupedFacts = dedupedFacts.slice(0, 8);
+  const anyDocHeld =
+    (input.facts.documentsHeld || []).length > 0 ||
+    (basePrior?.documents?.have || []).length > 0 ||
+    (model?.documents?.have || []).length > 0 ||
+    extractDocsUserConfirmedHaving(input.story).length > 0;
+  if (anyDocHeld) {
+    dedupedFacts = dedupedFacts.filter((f) => !/^no\s+documents?\b/i.test(f.trim()));
+  }
+  factCandidates.length = 0;
+  factCandidates.push(...dedupedFacts);
+
   if (factCandidates.length < 3) {
     for (const line of storyLines) {
       if (factCandidates.length >= 4) break;
-      const clipped = line.length > 140 ? `${line.slice(0, 137)}…` : line;
+      const raw = line.length > 130 ? `${line.slice(0, 127)}…` : line;
+      const clipped = `User said: "${raw}"`;
       if (!factCandidates.some((f) => normaliseKey(f) === normaliseKey(clipped))) {
         factCandidates.push(clipped);
       }
@@ -547,7 +899,7 @@ export function buildNeutralCaseSummary(input: {
 
   // Merge parties incrementally so prior roles (e.g. "User") and relationships (e.g. "estranged") are preserved
   const partyMap = new Map<string, { role: string; relationship?: string }>();
-  const allParties = [
+  const allParties: Array<{ role: string; relationship?: string }> = [
     ...(basePrior?.parties || []),
     ...(model?.parties || []),
     ...(input.facts.parties || []).map((p) => ({ role: p })),
@@ -572,7 +924,7 @@ export function buildNeutralCaseSummary(input: {
       });
     }
   }
-  const parties = Array.from(partyMap.values()).slice(0, 6);
+  const parties = normaliseParties(Array.from(partyMap.values()), input.story);
 
   // Merge timeline events incrementally
   const timelineSeen = new Set<string>();
@@ -588,27 +940,50 @@ export function buildNeutralCaseSummary(input: {
 
   // Documents: move items to `have` whenever confirmed, and remove them from `missing`
   const storyConfirmedHave = extractDocsUserConfirmedHaving(input.story);
-  const haveDocs = mergeUniqueStrings(
-    [
-      basePrior?.documents?.have,
-      model?.documents?.have,
-      input.facts.documentsHeld,
-      storyConfirmedHave,
-    ],
-    10,
+  const haveCandidates = cleanDocList(
+    mergeUniqueStrings(
+      [
+        basePrior?.documents?.have,
+        model?.documents?.have,
+        input.facts.documentsHeld,
+        storyConfirmedHave,
+      ],
+      20,
+    ),
   );
-  const rawMissing = mergeUniqueStrings(
-    [basePrior?.documents?.missing, model?.documents?.missing],
-    10,
+  // Hedged entries ("will (unknown if user has a copy)") are not confirmed: they are unknowns.
+  const HEDGED_DOC_RE = /\b(unknown|unsure|not\s+sure|unclear|asked\s+about|maybe|possibly|unconfirmed|if\s+(?:user|they)\s+ha(?:s|ve))\b|\?/i;
+  const hedgedDocs = haveCandidates
+    .filter((d) => HEDGED_DOC_RE.test(d))
+    .map((d) => d.replace(/\s*\([^)]*\)\s*/g, " ").trim());
+  const haveDocs = haveCandidates.filter((d) => !HEDGED_DOC_RE.test(d)).slice(0, 10);
+  // Only list a document as missing when the user said they don't have it; otherwise it is an unknown.
+  const userSaysMissing = extractDocsUserSaysMissing(input.story);
+  const rawMissing = cleanDocList(
+    mergeUniqueStrings([basePrior?.documents?.missing, model?.documents?.missing], 20),
   );
-  const missingDocs = rawMissing.filter(
-    (mDoc) => !haveDocs.some((hDoc) => docMatches(mDoc, hDoc)),
+  const notHave = (doc: string) =>
+    !haveDocs.some((hDoc) => {
+      if (docMatches(doc, hDoc)) return true;
+      const ht = factTokens(hDoc);
+      const dt = factTokens(doc);
+      return ht.size > 0 && Array.from(ht).every((t) => dt.has(t)) && dt.size <= ht.size + 1;
+    });
+  const missingDocs = cleanDocList([
+    ...rawMissing.filter((m) => userSaysMissing.some((u) => docMatches(m, u))),
+    ...userSaysMissing,
+  ])
+    .filter(notHave)
+    .slice(0, 8);
+  const unconfirmedDocs = rawMissing.filter(
+    (m) => notHave(m) && !missingDocs.some((d) => docMatches(m, d)),
   );
 
-  const unknowns = mergeUniqueStrings(
-    [basePrior?.unknowns, model?.unknowns, input.facts.missing],
-    8,
-  ).filter((u) => !haveDocs.some((hDoc) => docMatches(u, hDoc)));
+  const unknownsRaw = mergeUniqueStrings(
+    [basePrior?.unknowns, model?.unknowns, input.facts.missing, unconfirmedDocs, hedgedDocs],
+    20,
+  ).filter((u) => notHave(u) && !missingDocs.some((d) => docMatches(u, d)));
+  const unknowns = dedupeFacts(unknownsRaw, 5);
 
   const deadlines = mergeUniqueStrings(
     [basePrior?.deadlines, model?.deadlines, input.facts.deadlines],
@@ -662,7 +1037,18 @@ export function buildNeutralCaseSummary(input: {
 }
 
 const LOCATION_QUESTION_RE =
-  /\b(town|postcode|post\s+code|city|where\s+(?:are\s+you|do\s+you\s+live|are\s+you\s+based)|which\s+part\s+of\s+the\s+uk)\b/i;
+  /\b(town|postcode|post\s+code|city|where\s+(?:are\s+you|do\s+you\s+live|are\s+you\s+based)|which\s+part\s+of\s+the\s+uk|what\s+area\s+(?:are\s+you|do\s+you)|which\s+area\s+(?:are\s+you|do\s+you)|where\s+in\s+the\s+uk|england|wales|scotland|northern\s+ireland)\b/i;
+
+/** Inline "Next steps include…" lists duplicate the checklist card. */
+const NEXT_STEPS_SENTENCE_RE =
+  /^(?:(?:your\s+)?next\s+steps?\s+(?:include|includes|are|would\s+be|could\s+be|might\s+be)\b|next,\s|as\s+next\s+steps\b)/i;
+
+/** True when an earlier assistant turn already asked for a town, postcode or UK nation. */
+export function locationWasAsked(assistantTexts: string[]): boolean {
+  return assistantTexts.some((t) =>
+    splitSentences(t).some((s) => s.endsWith("?") && LOCATION_QUESTION_RE.test(s)),
+  );
+}
 
 function splitSentences(text: string): string[] {
   return text
@@ -701,6 +1087,10 @@ export function enforceReplyDiscipline(input: {
   currentIsVague: boolean;
   escalated: boolean;
   clientWillAskLocation?: boolean;
+  /** A town/postcode/nation question was already asked earlier in the chat: never ask again. */
+  locationAsked?: boolean;
+  /** Vague escalation already fired on an earlier turn: answer, don't probe. */
+  alreadyEscalated?: boolean;
 }): { reply: string; quickReplies: string[] } {
   // 1. Strip repeated checklist blocks / numbered or bulleted lists from prose
   const lines = input.reply
@@ -722,23 +1112,36 @@ export function enforceReplyDiscipline(input: {
   // 2. Strip duplicate or unwanted location questions from model output
   const sentences = splitSentences(prose);
   const stripLocationQuestions =
-    input.hasLocation || input.currentIsVague || Boolean(input.clientWillAskLocation);
-  let filteredSentences = stripLocationQuestions
-    ? sentences.filter((s) => !(s.endsWith("?") && LOCATION_QUESTION_RE.test(s)))
-    : sentences;
+    input.hasLocation ||
+    input.currentIsVague ||
+    Boolean(input.clientWillAskLocation) ||
+    Boolean(input.locationAsked);
+  const isLocationQuestion = (s: string) => s.endsWith("?") && LOCATION_QUESTION_RE.test(s);
+  const strippedLocationQuestion = stripLocationQuestions && sentences.some(isLocationQuestion);
+  let filteredSentences = (
+    stripLocationQuestions ? sentences.filter((s) => !isLocationQuestion(s)) : sentences
+  ).filter((s) => !NEXT_STEPS_SENTENCE_RE.test(s));
 
   // 3. Enforce question discipline after turn 2 or once a checklist exists
   const needsLocation =
     (input.routing.needsSolicitor || input.routing.needsMediator) &&
     !input.hasLocation &&
     !input.currentIsVague &&
-    !input.clientWillAskLocation;
-  const needsNation = !input.hasNation && !input.hasLocation && !input.currentIsVague;
+    !input.clientWillAskLocation &&
+    !input.locationAsked;
+  // Ask for the nation at most once, early on; an unknown nation never reopens questions later.
+  const needsNation =
+    !input.hasNation &&
+    !input.hasLocation &&
+    !input.currentIsVague &&
+    !input.locationAsked &&
+    input.turnCount <= 2;
   const needsUrgentDeadline = input.routing.urgency === "urgent" && !input.hasDeadline;
   const isSafety = input.routing.urgency === "emergency";
 
   const allowQuestion =
     !input.escalated &&
+    !(input.alreadyEscalated && input.currentIsVague) &&
     (input.currentIsVague ||
       (input.turnCount <= 2 && !input.hasChecklist) ||
       needsLocation ||
@@ -746,7 +1149,10 @@ export function enforceReplyDiscipline(input: {
       needsUrgentDeadline ||
       isSafety);
 
-  let quickReplies = (input.quickReplies || []).map((q) => q.trim()).filter(Boolean);
+  // Chips that answered a stripped location question ("London", "Manchester") go with it.
+  let quickReplies = strippedLocationQuestion
+    ? []
+    : (input.quickReplies || []).map((q) => q.trim()).filter(Boolean);
 
   if (!allowQuestion) {
     const withoutQuestions = filteredSentences.filter((s) => !s.endsWith("?"));
@@ -776,6 +1182,7 @@ export function shouldShowCaseSummary(
 ): boolean {
   if (!summary) return false;
   if (escalatedToSummary) return true;
+  if (summary.suggestedHelp?.includes("solicitor") && summary.keyFacts.length >= 1) return true;
   return summary.category.area !== "other" && summary.keyFacts.length >= 3;
 }
 
