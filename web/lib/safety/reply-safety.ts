@@ -280,7 +280,48 @@ const MERITS_LANGUAGE_PATTERNS: RegExp[] = [
   /\byou\s+(?:should|must)\s+(?:file|lodge|issue|bring|start)\s+(?:a\s+)?(?:claim|proceedings|lawsuit)\b/i,
 ];
 
+/**
+ * Legal-step instructions and legal rights stated as fact. A sentence that matches is replaced whole
+ * with a signposting line, so the rewrite stays grammatical.
+ */
+const LEGAL_STEP_SENTENCE_PATTERNS: RegExp[] = [
+  /\byou(?:'ll|\u2019ll|\s+will)?\s+(?:need|have)\s+to\s+apply\b/i,
+  /\byou\s+(?:should|must|ought\s+to)\s+apply\b/i,
+  /\byou\s+(?:might|may|could|would)\s+(?:need|have)\s+to\s+apply\b/i,
+  /\b(?:consider\s+)?apply(?:ing)?\s+to\s+(?:the\s+)?court\b/i,
+  /\b(?:^|\.\s*)apply\s+(?:to\s+(?:the\s+)?court\s+)?for\s+(?:a|an)\s+[a-z0-9\s-]{2,40}?\s+order\b/i,
+  /\b(?:doesn'?t|does\s+not|won'?t|will\s+not|didn'?t|does\s+n't)\s+(?:affect|change|remove|reduce)\s+your\s+(?:legal\s+|parental\s+)?(?:rights?|responsibilit(?:y|ies)|entitlement)\b/i,
+  /\byou\s+(?:still\s+)?(?:have|keep|retain|lose|hold)\s+(?:the\s+|full\s+|equal\s+|no\s+)?(?:legal\s+|parental\s+)?(?:right|rights|responsibility)\b(?!\s+(?:adviser|advice|to\s+ask))/i,
+  /\byou\s+are\s+(?:legally\s+)?entitled\s+to\b/i,
+  /\byour\s+(?:legal\s+|parental\s+)?rights\s+(?:are|include|mean|allow)\b/i,
+];
+
+export const LEGAL_STEP_REPLACEMENT = "An adviser can explain whether this applies to you.";
+
+function rewriteLegalStepSentences(text: string): string {
+  if (!LEGAL_STEP_SENTENCE_PATTERNS.some((re) => re.test(text))) return text;
+  const parts = text.split(/(?<=[.!?])\s+/);
+  const out: string[] = [];
+  for (const part of parts) {
+    if (LEGAL_STEP_SENTENCE_PATTERNS.some((re) => re.test(part))) {
+      if (!out.includes(LEGAL_STEP_REPLACEMENT)) out.push(LEGAL_STEP_REPLACEMENT);
+    } else {
+      out.push(part);
+    }
+  }
+  return out.join(" ");
+}
+
 export function checkNoMeritsLanguage(text: string): SafetyCheckResult {
+  for (const pattern of LEGAL_STEP_SENTENCE_PATTERNS) {
+    if (pattern.test(text)) {
+      return {
+        safe: false,
+        flag: "merits_language",
+        reason: `Detected legal-step or rights-as-fact phrasing (${pattern.source})`,
+      };
+    }
+  }
   for (const pattern of MERITS_LANGUAGE_PATTERNS) {
     if (pattern.test(text)) {
       return {
@@ -297,7 +338,12 @@ export function checkNoMeritsLanguage(text: string): SafetyCheckResult {
  * Neutralise any accidental merits or directive legal-step phrasing so outputs stay signposting-only.
  */
 export function sanitiseMeritsLanguage(text: string): string {
-  let out = text;
+  let out = rewriteLegalStepSentences(text);
+  // "X can explain whether applying for a Y order…" → "X can explain whether a Y order is an option" (avoids a nested rewrite)
+  out = out.replace(
+    /\b(can\s+(?:explain|advise)(?:\s+on)?\s+(?:whether|if)\s+)(?:consider\s+)?applying\s+(?:to\s+(?:the\s+)?court\s+)?for\s+(?:a|an)\s+([a-z0-9\s-]{2,40}?)\s+order(?:\s+is\s+(?:needed|appropriate|right|an\s+option))?/gi,
+    "$1a $2 order is an option",
+  );
   out = out.replace(
     /\b(?:you\s+have\s+a\s+)?(?:strong|solid|very\s+good|winning|weak)\s+case\b/gi,
     "a situation a solicitor or free adviser can review",
