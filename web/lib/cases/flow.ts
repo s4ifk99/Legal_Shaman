@@ -65,6 +65,19 @@ export type FlowMessage = {
   role: "shaman" | "you";
   text: string;
   sources?: AdvocateSource[]; // advocate mode: wiki pages used in this reply
+  quickReplies?: string[]; // advocate mode: up to 3 preemptive answer chips
+  checklist?: string[]; // advocate mode: tailored practical checklist items
+};
+
+export type QuickReplyOption = {
+  label: string;
+  value: string;
+};
+
+export type QuickReplySet = {
+  options: QuickReplyOption[];
+  otherLabel: string;
+  otherPlaceholder: string;
 };
 
 export type FlowState = {
@@ -1491,8 +1504,123 @@ export function shamanPromptForPhase(state: FlowState): string {
   return "Tap the mic if speaking is easier";
 }
 
-/** Typing delay in ms for a shaman line (feels human, stays snappy). */
+/**
+ * Preemptive 3-option quick replies + "Other" for every turn.
+ * Prefers the model's latest 3 tailored quickReplies in Advocate mode,
+ * with smart deterministic fallbacks by phase and dispute kind.
+ */
+export function quickRepliesForPhase(state: FlowState): QuickReplySet {
+  const defaultOther = {
+    otherLabel: "Other (tell us what happened)",
+    otherPlaceholder: "Tell me in your own words what happened",
+  };
+
+  // Prefer the latest model-generated 3 preemptive options if present
+  for (let i = state.messages.length - 1; i >= 0; i -= 1) {
+    const m = state.messages[i];
+    if (m?.role === "shaman" && m.quickReplies && m.quickReplies.length > 0) {
+      return {
+        options: m.quickReplies.slice(0, 3).map((label) => ({ label, value: label })),
+        ...defaultOther,
+      };
+    }
+    if (m?.role === "you") break;
+  }
+
+  const kind = state.disputeKind || state.answers.disputeKind || "general";
+  const hasStory = Boolean((state.answers.disputeStory || "").trim());
+
+  if (!hasStory) {
+    return {
+      options: [
+        { label: "Housing or landlord issue", value: "Housing or landlord issue" },
+        { label: "Work, pay, or dismissal", value: "Work, pay, or dismissal" },
+        { label: "Consumer, debt, or family", value: "Consumer, debt, or family" },
+      ],
+      ...defaultOther,
+    };
+  }
+
+  switch (state.phase) {
+    case "uk_nation":
+      return {
+        options: [
+          { label: "England", value: "England" },
+          { label: "Wales", value: "Wales" },
+          { label: "Scotland", value: "Scotland" },
+        ],
+        otherLabel: "Other (Northern Ireland or unsure)",
+        otherPlaceholder: "Type your location or nation",
+      };
+
+    case "solicitor_match_mode":
+      return {
+        options: [
+          { label: "Local to me", value: "Local to me" },
+          { label: "Online or remote", value: "Online" },
+          { label: "Compare by reviews", value: "Compare by reviews" },
+        ],
+        otherLabel: "Other",
+        otherPlaceholder: "Say how you prefer to find a solicitor",
+      };
+
+    case "legal_aid_heard":
+    case "legal_aid_explain":
+      return {
+        options: [
+          { label: "Yes, check legal aid", value: "Yes, check legal aid" },
+          { label: "Skip to free services", value: "Skip legal aid" },
+          { label: "Expect to pay privately", value: "Pay privately" },
+        ],
+        ...defaultOther,
+      };
+
+    case "legal_aid_screen":
+      return {
+        options: [
+          { label: "Yes", value: "Yes" },
+          { label: "No", value: "No" },
+          { label: "Not sure", value: "Not sure" },
+        ],
+        otherLabel: "Other (or skip)",
+        otherPlaceholder: "Add a short detail or type skip",
+      };
+
+    default: {
+      if (kind === "housing") {
+        return {
+          options: [
+            { label: "Check legal aid for housing", value: "Check if I qualify for legal aid on this housing issue" },
+            { label: "Explain my deadlines", value: "What deadlines do I need to watch for?" },
+            { label: "Find a local housing solicitor", value: "Help me find a local housing solicitor" },
+          ],
+          ...defaultOther,
+        };
+      }
+      if (kind === "employment") {
+        return {
+          options: [
+            { label: "Explain ACAS Early Conciliation", value: "How does ACAS Early Conciliation work for this?" },
+            { label: "Check my tribunal deadline", value: "What is my employment tribunal deadline?" },
+            { label: "Find an employment solicitor", value: "Help me find an employment solicitor" },
+          ],
+          ...defaultOther,
+        };
+      }
+      return {
+        options: [
+          { label: "Check if I qualify for legal aid", value: "Check if I qualify for legal aid" },
+          { label: "Explain deadlines and next step", value: "Explain deadlines and my next step" },
+          { label: "Find a local solicitor", value: "Help me find a local solicitor" },
+        ],
+        ...defaultOther,
+      };
+    }
+  }
+}
+
+/** Typing delay in ms for a shaman line — snappy so the thread never lags or jumps. */
 export function typingDelayMs(text: string): number {
   const len = text.trim().length;
-  return Math.min(2200, Math.max(450, Math.round(len * 12)));
+  return Math.min(420, Math.max(140, Math.round(len * 3)));
 }

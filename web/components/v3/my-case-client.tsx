@@ -278,7 +278,7 @@ export function MyCaseClient() {
           title="Plan of action"
           kind={kind}
           story={story || undefined}
-          preferFreeOpen={false}
+          preferFreeOpen
           brief={{
             title: row.title,
             summary: row.summary,

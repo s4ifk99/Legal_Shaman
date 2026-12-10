@@ -1,20 +1,99 @@
 /**
- * Advocate mode: conversational agent that extracts and remembers structured case facts
+ * Advocate mode: conversational agent that extracts and remembers structured case facts,
+ * routes to free advice / mediators / solicitors, and builds a neutral handoff summary.
  */
 
+export type CaseArea =
+  | "family"
+  | "housing"
+  | "employment"
+  | "consumer"
+  | "debt"
+  | "wills-probate"
+  | "immigration"
+  | "crime"
+  | "benefits"
+  | "education"
+  | "personal-injury"
+  | "other";
+
+export type HelpUrgency = "emergency" | "urgent" | "standard";
+
+export type SuggestedHelpDoor =
+  | "free-advice"
+  | "mediator"
+  | "solicitor"
+  | "legal-aid";
+
+export type HelpRouting = {
+  /** Always true when needsSolicitor is true. */
+  needsFreeAdvice: boolean;
+  needsMediator: boolean;
+  needsSolicitor: boolean;
+  /** True when legal aid scope likely applies (e.g. housing eviction, family with DA, immigration). */
+  legalAidOnly?: boolean;
+  /** True when a family mediation MIAM note should be shown. */
+  miamApplies?: boolean;
+  urgency: HelpUrgency;
+  /** Short user-facing reasons, e.g. "There is a dispute with a family member over an estate". */
+  reasons: string[];
+};
+
+export type CaseCategory = {
+  area: CaseArea;
+  subtype?: string;
+  nation?: string;
+};
+
+export type CaseSummaryParty = {
+  role: string;
+  relationship?: string;
+};
+
+export type CaseSummaryTimelineEvent = {
+  date?: string;
+  event: string;
+};
+
+export type CaseSummary = {
+  headline: string;
+  category: CaseCategory;
+  parties: CaseSummaryParty[];
+  /** Only what the user said; no inference presented as fact. */
+  keyFacts: string[];
+  timeline: CaseSummaryTimelineEvent[];
+  documents: {
+    have: string[];
+    missing: string[];
+  };
+  /** What still needs to be established. */
+  unknowns: string[];
+  /** In the user's own words. */
+  userGoal: string;
+  urgency: HelpUrgency;
+  deadlines: string[];
+  stepsAlreadyTaken: string[];
+  suggestedHelp: SuggestedHelpDoor[];
+};
+
 export type CaseFacts = {
-  amounts?: string[]; // e.g., ["£1,200 deposit", "£500 advance rent"]
-  dates?: string[]; // e.g., ["moved out six weeks ago", "lease ended 15 Oct"]
-  parties?: string[]; // e.g., ["landlord John Smith", "letting agent Acme Properties"]
-  tenancyType?: string; // e.g., "12-month AST", "rolling monthly", "lodger"
-  employmentType?: string; // e.g., "employee", "worker", "zero hours", "self-employed"
-  documentsHeld?: string[]; // e.g., ["tenancy agreement", "deposit protection certificate missing"]
-  deadlines?: string[]; // e.g., ["must respond by 10 Jan", "tribunal deadline 20 Dec"]
-  goal?: string; // what they want: "get deposit back", "challenge dismissal", "stop eviction"
-  stage?: string; // where they are: "pre-action", "letter sent", "court claim issued"
-  missing?: string[]; // key unknowns: "deposit scheme name", "dismissal letter date"
-  location?: string; // e.g., "Tunbridge Wells", "Glasgow", "online workplace"
-  matterType?: string; // classified kind: housing, employment, consumer, etc.
+  amounts?: string[];
+  dates?: string[];
+  parties?: string[];
+  tenancyType?: string;
+  employmentType?: string;
+  documentsHeld?: string[];
+  deadlines?: string[];
+  goal?: string;
+  stage?: string;
+  missing?: string[];
+  location?: string;
+  matterType?: string;
+  stepsAlreadyTaken?: string[];
+  /** Count of consecutive vague/unclear user turns for escalation tracking. */
+  vagueTurns?: number;
+  /** True once vague-answer escalation has fired and summary handoff is produced. */
+  escalatedToSummary?: boolean;
 };
 
 export type AdvocateTurnRequest = {
@@ -24,6 +103,18 @@ export type AdvocateTurnRequest = {
   matterType?: string | null;
   /** The user's UK nation, when known (stored on the case). Falls back to location / the story. */
   nation?: import("@/lib/cases/nation").Nation | null;
+  /** Number of user turns so far (1-indexed including current turn). */
+  turnCount?: number;
+  /** True when a checklist has already been shown to the user. */
+  hasChecklist?: boolean;
+  /** Prior vague-shaping count from client state. */
+  vagueTurns?: number;
+  /** Prior case summary to merge into on subsequent turns. */
+  priorSummary?: CaseSummary | null;
+  /** Full accumulated user story across all turns (not truncated by the 10-message chat window). */
+  fullStory?: string;
+  /** Prior turn's helpRouting so routing flags stay sticky unless the user changes topic. */
+  priorRouting?: HelpRouting | null;
 };
 
 export type AdvocateSource = {
@@ -35,8 +126,20 @@ export type AdvocateTurnResponse = {
   reply: string;
   updatedFacts: CaseFacts;
   nextQuestion?: string;
+  /** Up to 3 short preemptive answer chips for the user to click in one tap. */
+  quickReplies?: string[];
+  /** 3-4 short practical checklist items grounded in guidance. */
+  checklist?: string[];
+  /** Structured routing for free advice, mediator, and solicitor matching. */
+  helpRouting: HelpRouting;
+  /** Categorised, neutral third-person handoff summary. */
+  caseSummary?: CaseSummary;
+  /** True when vague-answer escalation fired on this turn. */
+  escalatedToSummary?: boolean;
+  /** True when a plan/checklist/services card should be displayed (false for small talk). */
+  showPlan: boolean;
   confidence: "high" | "medium" | "low";
-  shouldResearch: boolean; // true when enough facts to retrieve guidance
-  shouldFindHelp: boolean; // true when ready to suggest solicitor/free advice
-  sources: AdvocateSource[]; // wiki pages retrieved and passed to model (max 3, deduped)
+  shouldResearch: boolean;
+  shouldFindHelp: boolean;
+  sources: AdvocateSource[];
 };

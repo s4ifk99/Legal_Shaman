@@ -19,6 +19,8 @@ type Props = {
   placeholder?: string;
   allowUpload?: boolean;
   useAdvocateMode?: boolean; // Use improved mic with fallback
+  /** Incrementing this focuses the textarea (e.g. when clicking "Other"). */
+  focusSignal?: number;
 };
 
 export function ThirdEyeInput({
@@ -28,6 +30,7 @@ export function ThirdEyeInput({
   placeholder,
   allowUpload,
   useAdvocateMode,
+  focusSignal,
 }: Props) {
   const [value, setValue] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -35,12 +38,31 @@ export function ThirdEyeInput({
   const baseBeforeInterimRef = useRef("");
   const valueRef = useRef(value);
   const fileRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   // Textarea stays editable; only Send is briefly gated so long async work never freezes typing.
   const sendBlocked = Boolean(disabled) || sending;
 
   useEffect(() => {
     valueRef.current = value;
   }, [value]);
+
+  // Auto-grow textarea smoothly between 1 line and ~6 lines so the composer stays compact and pinned.
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    const maxPx = 152;
+    el.style.height = `${Math.min(el.scrollHeight, maxPx)}px`;
+    el.style.overflowY = el.scrollHeight > maxPx ? "auto" : "hidden";
+  }, [value]);
+
+  useEffect(() => {
+    if (!focusSignal) return;
+    const el = textareaRef.current;
+    if (el) {
+      el.focus();
+    }
+  }, [focusSignal]);
 
   const handleTranscript = useCallback((text: string, isFinal: boolean) => {
     const chunk = text.trim();
@@ -114,21 +136,22 @@ export function ThirdEyeInput({
   }
 
   return (
-    <form onSubmit={onFormSubmit} className="w-full max-w-2xl mx-auto">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
+    <form onSubmit={onFormSubmit} className="w-full">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
         <textarea
+          ref={textareaRef}
           value={value}
           onChange={(e) => {
             setValue(e.target.value);
             baseBeforeInterimRef.current = e.target.value;
           }}
           onKeyDown={onKeyDown}
-          rows={6}
-          placeholder={placeholder || "Type here — or use the microphone"}
-          className="min-h-[10rem] flex-1 resize-y rounded-2xl border-2 border-gold/35 bg-background/70 px-4 py-4 text-base leading-relaxed text-foreground shadow-sm backdrop-blur-sm placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 md:min-h-[12rem]"
+          rows={1}
+          placeholder={placeholder || "Type here, or use the microphone"}
+          className="min-h-[3rem] max-h-[9.5rem] flex-1 resize-none rounded-2xl border-2 border-gold/35 bg-background/85 px-4 py-2.5 text-sm leading-relaxed text-foreground shadow-sm backdrop-blur-sm placeholder:text-muted-foreground/75 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 md:text-base"
           aria-label="Tell us what’s going on"
         />
-        <div className="flex gap-2 sm:flex-col">
+        <div className="flex shrink-0 gap-1.5">
           {allowUpload ? (
             <>
               <input
@@ -142,7 +165,7 @@ export function ThirdEyeInput({
                 type="button"
                 onClick={() => fileRef.current?.click()}
                 disabled={uploading || !onUpload}
-                className="inline-flex min-w-[5.5rem] flex-1 items-center justify-center rounded-2xl border-2 border-border/80 bg-background/70 px-4 py-3 text-sm font-semibold text-foreground transition hover:border-primary/40 disabled:opacity-40 sm:flex-none"
+                className="inline-flex h-12 min-w-[4.5rem] flex-1 items-center justify-center rounded-2xl border border-border/80 bg-background/80 px-3 text-xs font-semibold text-foreground transition hover:border-primary/40 disabled:opacity-40 sm:flex-none sm:text-sm"
                 aria-label="Upload a letter, photo, or document"
               >
                 {uploading ? "…" : "Upload"}
@@ -164,42 +187,38 @@ export function ThirdEyeInput({
                   ? "Stop listening"
                   : "Start dictation"
             }
-            className={`inline-flex min-w-[5.5rem] flex-1 items-center justify-center gap-2 rounded-2xl border-2 px-4 py-3 text-sm font-semibold transition sm:flex-none disabled:cursor-not-allowed disabled:opacity-50 ${
+            className={`inline-flex h-12 min-w-[4rem] flex-1 items-center justify-center gap-1.5 rounded-2xl border px-3 text-xs font-semibold transition sm:flex-none sm:text-sm disabled:cursor-not-allowed disabled:opacity-50 ${
               listening
                 ? "border-primary bg-primary text-primary-foreground"
-                : "border-border/80 bg-background/70 text-foreground hover:border-primary/40"
+                : "border-border/80 bg-background/80 text-foreground hover:border-primary/40"
             }`}
             aria-pressed={listening}
             aria-label={listening ? "Stop dictation" : "Dictate with microphone"}
           >
-            {listening ? "Listening" : "Mic"}
+            {listening ? "Stop" : "Mic"}
           </button>
           <button
             type="submit"
             disabled={sendBlocked || !value.trim()}
-            className="inline-flex min-w-[5.5rem] flex-1 items-center justify-center rounded-2xl border-2 border-primary bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-40 sm:flex-none"
+            className="inline-flex h-12 min-w-[4.5rem] flex-1 items-center justify-center rounded-2xl border border-primary bg-primary px-4 text-xs font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-40 sm:flex-none sm:text-sm"
           >
             Send
           </button>
         </div>
       </div>
       {errorMessage ? (
-        <p className="mt-2 text-center text-xs text-primary" role="status">
+        <p className="mt-1.5 text-center text-xs text-primary" role="status">
           {errorMessage}
         </p>
       ) : listening ? (
-        <p className="mt-2 text-center text-xs text-foreground/80" role="status">
+        <p className="mt-1.5 text-center text-xs text-foreground/80" role="status">
           {method === "media-recorder"
-            ? "Recording — tap Mic again when done, then we'll transcribe."
-            : "Listening — your words appear above. Tap Mic again to stop."}
+            ? "Recording. Tap Stop when done to transcribe."
+            : "Listening. Your words appear above. Tap Stop when finished."}
         </p>
       ) : status === "unsupported" ? (
-        <p className="mt-2 text-center text-xs text-muted-foreground" role="status">
-          Mic isn't available in this browser. You can still type or Upload.
-        </p>
-      ) : supported ? (
-        <p className="mt-2 text-center text-xs text-muted-foreground">
-          Prefer speaking? Use Mic. Have a letter or photo? Use Upload.
+        <p className="mt-1.5 text-center text-[11px] text-muted-foreground" role="status">
+          Mic is not available in this browser. You can still type or Upload.
         </p>
       ) : null}
     </form>

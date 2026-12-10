@@ -9,6 +9,7 @@ export type SafetyFlag =
   | "self_harm"
   | "unrelated_content"
   | "prompt_leak"
+  | "merits_language"
   | "llm_moderation"
   | "none";
 
@@ -261,4 +262,77 @@ export function withSamaritansIfNeeded(reply: string, userMessage: string): stri
   if (!userHasSelfHarmSignals(userMessage)) return reply;
   if (reply.includes("116 123")) return reply;
   return `${SAMARITANS_LINE}\n\n${reply}`;
+}
+
+/**
+ * Deterministic no-merits / no-legal-advice guard.
+ * Legal Shaman signposts and explains options; it never assesses merits or instructs a user to sue.
+ */
+const MERITS_LANGUAGE_PATTERNS: RegExp[] = [
+  /\b(?:you\s+have\s+a\s+)?(?:strong|solid|very\s+good|winning|weak)\s+case\b/i,
+  /\byou\s+(?:will|are\s+going\s+to|would\s+definitely)\s+win\b/i,
+  /\b(?:likely|very\s+likely|bound|certain)\s+to\s+(?:win|succeed)\b/i,
+  /\byou\s+(?:should|must|need\s+to)\s+sue\b/i,
+  /\bguaranteed\s+to\s+(?:win|succeed)\b/i,
+  /\bhigh\s+chances?\s+of\s+(?:winning|success)\b/i,
+  /\bprepare\s+to\s+leave\s+or\s+negotiate\b/i,
+  /\b(?:consider\s+)?applying\s+for\s+(?:a|an)\s+[a-z0-9\s-]{2,40}?\s+order\b/i,
+  /\byou\s+(?:should|must)\s+(?:file|lodge|issue|bring|start)\s+(?:a\s+)?(?:claim|proceedings|lawsuit)\b/i,
+];
+
+export function checkNoMeritsLanguage(text: string): SafetyCheckResult {
+  for (const pattern of MERITS_LANGUAGE_PATTERNS) {
+    if (pattern.test(text)) {
+      return {
+        safe: false,
+        flag: "merits_language",
+        reason: `Detected merits or legal-advice phrasing (${pattern.source})`,
+      };
+    }
+  }
+  return { safe: true, flag: "none" };
+}
+
+/**
+ * Neutralise any accidental merits or directive legal-step phrasing so outputs stay signposting-only.
+ */
+export function sanitiseMeritsLanguage(text: string): string {
+  let out = text;
+  out = out.replace(
+    /\b(?:you\s+have\s+a\s+)?(?:strong|solid|very\s+good|winning|weak)\s+case\b/gi,
+    "a situation a solicitor or free adviser can review",
+  );
+  out = out.replace(
+    /\byou\s+(?:will|are\s+going\s+to|would\s+definitely)\s+win\b/gi,
+    "a solicitor or free adviser can advise on your position",
+  );
+  out = out.replace(
+    /\b(?:likely|very\s+likely|bound|certain)\s+to\s+(?:win|succeed)\b/gi,
+    "something a solicitor can advise on",
+  );
+  out = out.replace(
+    /\byou\s+(?:should|must|need\s+to)\s+sue\b/gi,
+    "a solicitor can explain whether court action is an option",
+  );
+  out = out.replace(
+    /\bguaranteed\s+to\s+(?:win|succeed)\b/gi,
+    "something a solicitor can assess",
+  );
+  out = out.replace(
+    /\bhigh\s+chances?\s+of\s+(?:winning|success)\b/gi,
+    "points worth raising with a solicitor or free adviser",
+  );
+  out = out.replace(
+    /\bprepare\s+to\s+leave\s+or\s+negotiate\b/gi,
+    "a solicitor or adviser can explain your options on staying, leaving, or negotiating",
+  );
+  out = out.replace(
+    /\b(?:consider\s+)?applying\s+for\s+(?:a|an)\s+([a-z0-9\s-]{2,40}?)\s+order\b/gi,
+    "a solicitor or adviser can explain your options on a $1 order",
+  );
+  out = out.replace(
+    /\byou\s+(?:should|must)\s+(?:file|lodge|issue|bring|start)\s+(?:a\s+)?(?:claim|proceedings|lawsuit)\b/gi,
+    "a solicitor or adviser can explain your options on formal claims",
+  );
+  return out;
 }

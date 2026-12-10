@@ -194,6 +194,12 @@ export type ActionPlan = {
   freeServices?: ActionPlanFreeService[];
   /** Matched SRA firms when the client asked for a solicitor */
   matchedSolicitors?: ActionPlanSolicitor[];
+  /** Matched mediators (PR #131 mediator mode) when mediation fits */
+  matchedMediators?: ActionPlanSolicitor[];
+  /** Structured routing metadata from advisor */
+  helpRouting?: import("@/lib/cases/advocate-types").HelpRouting | null;
+  /** Neutral third-person handoff summary */
+  caseSummary?: import("@/lib/cases/advocate-types").CaseSummary | null;
   solicitorMatchMode?: "local" | "online" | "reviews" | "unsure";
   solicitorLocation?: string | null;
   /** Full financing menu + selective funders/brokers */
@@ -242,6 +248,14 @@ export type CaseProfileAnswers = {
   disputeAnswers?: Record<string, string>;
   /** Advocate mode: structured case facts extracted from conversation */
   caseFacts?: import("@/lib/cases/advocate-types").CaseFacts;
+  /** Structured routing metadata from advisor */
+  helpRouting?: import("@/lib/cases/advocate-types").HelpRouting;
+  /** Categorised, neutral third-person handoff summary */
+  caseSummary?: import("@/lib/cases/advocate-types").CaseSummary;
+  /** Number of consecutive vague/unclear answers for escalation tracking */
+  vagueTurns?: number;
+  /** True once vague escalation has fired */
+  escalatedToSummary?: boolean;
   processAwareness?: string;
   /**
    * After the story: researching the law vs finding someone local to speak to.

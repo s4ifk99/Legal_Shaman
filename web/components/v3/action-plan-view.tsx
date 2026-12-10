@@ -10,6 +10,7 @@ import type {
   ActionPlanUcMap,
 } from "@/lib/cases/types";
 import type { DisputeKind } from "@/lib/cases/dispute-context";
+import { getProcessGuide } from "@/lib/cases/process-guides";
 import {
   briefFilename,
   buildLawyerBriefPdf,
@@ -24,6 +25,8 @@ import {
 import { detectLegalAidAreas } from "@/lib/solicitors/legal-aid-area";
 import { resolveApiUrl } from "@/lib/site/api-url";
 import { NationNotice } from "@/components/v3/nation-notice";
+import { CaseSummaryCard } from "@/components/v3/case-summary-card";
+import { hashChecklistItem, shouldShowCaseSummary } from "@/lib/cases/advisor-rules";
 import {
   directoriesCoverNation,
   filterByNation,
@@ -453,9 +456,9 @@ function FreeServicesPanel({
 
   return (
     <section className="mt-6 rounded-2xl border-2 border-primary/25 bg-primary/5 p-4 md:p-5">
-      <h3 className="font-serif text-xl font-semibold text-foreground">Free services</h3>
+      <h3 className="font-serif text-xl font-semibold text-foreground">Who can help</h3>
       <p className="mt-1 text-sm text-muted-foreground">
-        Start here — people and organisations you can speak to without paying a solicitor first.
+        Before paying, get free advice first. These can help at no cost.
         {guide ? ` Using the ${guide.nationLabel} free-advice guide.` : ""}
       </p>
       {!open ? (
@@ -1217,12 +1220,240 @@ function StepDetail({ detail }: { detail: string }) {
   );
 }
 
+function PracticalChecklist({
+  kind,
+  plan,
+  advocateChecklist,
+  onAskStep,
+}: {
+  kind?: DisputeKind | null;
+  plan: ActionPlan;
+  advocateChecklist?: string[];
+  onAskStep?: (question: string) => void;
+}) {
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const guide = getProcessGuide(kind || "general");
+  const gather = plan.steps.find((s) => s.id === "gather");
+
+  const items: Array<{ id: string; title: string; summary?: string; url?: string }> =
+    advocateChecklist && advocateChecklist.length > 0
+      ? advocateChecklist.map((text) => ({
+          id: hashChecklistItem(text),
+          title: text,
+        }))
+      : [
+          ...(gather
+            ? [
+                {
+                  id: "gather-evidence",
+                  title: "Gather your papers and dates",
+                  summary: gather.detail,
+                },
+              ]
+            : []),
+          ...guide.options.slice(0, 4).map((o) => ({
+            id: `opt-${o.id}`,
+            title: o.title,
+            summary: o.explanation,
+            url: o.url,
+          })),
+        ];
+
+  const doneCount = items.filter((i) => checked[i.id]).length;
+
+  return (
+    <section className="mt-4 rounded-2xl border border-gold/30 bg-background/85 p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-serif text-lg font-semibold text-foreground">
+          Practical checklist
+        </h3>
+        <span className="text-xs font-medium text-muted-foreground">
+          {doneCount} of {items.length} ticked
+        </span>
+      </div>
+      <p className="mt-1 text-xs text-muted-foreground">
+        Tick items off as you go, or click Ask about this to query any step in chat.
+      </p>
+      <ul className="mt-3 space-y-2.5">
+        {items.map((item) => {
+          const isDone = Boolean(checked[item.id]);
+          return (
+            <li
+              key={item.id}
+              className="rounded-xl border border-border/60 bg-background/90 px-3 py-2.5"
+            >
+              <div className="flex items-start gap-2.5">
+                <input
+                  type="checkbox"
+                  checked={isDone}
+                  onChange={() =>
+                    setChecked((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                  }
+                  className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-border text-primary focus:ring-primary"
+                  aria-label={`Mark ${item.title} as done`}
+                />
+                <div className="min-w-0 flex-1">
+                  <p
+                    className={`text-sm font-medium ${
+                      isDone ? "line-through text-muted-foreground" : "text-foreground"
+                    }`}
+                  >
+                    {item.title}
+                  </p>
+                  {item.summary ? (
+                    <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                      {item.summary}
+                    </p>
+                  ) : null}
+                  <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                    {onAskStep ? (
+                      <button
+                        type="button"
+                        onClick={() => onAskStep(`Tell me more about: ${item.title}`)}
+                        className="text-xs font-semibold text-primary underline-offset-2 hover:underline"
+                      >
+                        Ask about this
+                      </button>
+                    ) : null}
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+                      >
+                        Official guide
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function EmergencyHelpBanner() {
+  return (
+    <section
+      aria-label="Emergency contacts"
+      className="mt-4 rounded-2xl border-2 border-red-500/40 bg-red-50/90 p-4 text-red-950 dark:bg-red-950/30 dark:text-red-100"
+    >
+      <p className="text-xs font-bold uppercase tracking-wide">Immediate safety and emergency help</p>
+      <ul className="mt-2 space-y-1.5 text-sm">
+        <li>
+          <strong>Immediate danger:</strong> Call <strong>999</strong> now.
+        </li>
+        <li>
+          <strong>National Domestic Abuse Helpline (24/7):</strong>{" "}
+          <a href="tel:08082000247" className="font-semibold underline">
+            0808 2000 247
+          </a>
+        </li>
+        <li>
+          <strong>Shelter emergency housing helpline:</strong>{" "}
+          <a href="tel:08088004444" className="font-semibold underline">
+            0808 800 4444
+          </a>
+        </li>
+      </ul>
+    </section>
+  );
+}
+
+function MatchedProvidersStrip({
+  heading,
+  providerLabel,
+  providers,
+  miamNote,
+}: {
+  heading: string;
+  providerLabel: "Mediator" | "Solicitor";
+  providers: ActionPlanSolicitor[];
+  miamNote?: boolean;
+}) {
+  if (!providers.length) return null;
+  return (
+    <section className="mt-4 rounded-2xl border border-gold/30 bg-background/85 p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-serif text-lg font-semibold text-foreground">{heading}</h3>
+        <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+          {providerLabel}
+        </span>
+      </div>
+      {miamNote ? (
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+          For most family court applications in England and Wales, you are expected to attend a Mediation Information and Assessment Meeting (MIAM) first unless an exemption applies (such as domestic abuse).
+        </p>
+      ) : null}
+      <ul className="mt-3 space-y-2.5">
+        {providers.slice(0, 3).map((p) => (
+          <li
+            key={p.id}
+            className="rounded-xl border border-border/60 bg-background/95 px-3.5 py-2.5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-semibold text-foreground">{p.name}</p>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="rounded-full bg-secondary/70 px-2 py-0.5 text-[10px] font-medium text-foreground">
+                  {providerLabel}
+                </span>
+                {p.legalAid ? (
+                  <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-semibold text-primary">
+                    Legal aid
+                  </span>
+                ) : null}
+              </div>
+            </div>
+            {p.distanceMiles !== undefined || p.city || p.postcode ? (
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {[
+                  p.distanceMiles !== undefined
+                    ? `${p.distanceMiles.toFixed(1)} miles away`
+                    : null,
+                  p.city || null,
+                  p.postcode || null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            ) : null}
+            <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-primary">
+              {p.phone ? (
+                <a href={`tel:${p.phone.replace(/\s+/g, "")}`} className="font-medium underline underline-offset-2">
+                  {p.phone}
+                </a>
+              ) : null}
+              {p.website ? (
+                <a
+                  href={p.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2"
+                >
+                  Website
+                </a>
+              ) : null}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function ActionPlanView({
   plan,
-  title = "Your results",
+  title = "Your checklist and free services",
   kind,
   story,
-  preferFreeOpen = false,
+  preferFreeOpen = true,
+  compact = false,
+  advocateChecklist,
+  onAskStep,
   brief,
   onPlanPatch,
 }: {
@@ -1230,16 +1461,28 @@ export function ActionPlanView({
   title?: string;
   kind?: DisputeKind | null;
   story?: string;
-  /** When true, expand free services without an extra click. Default stays behind the CTA. */
+  /** When true, expand free services without an extra click. */
   preferFreeOpen?: boolean;
+  /** When true (inline in chat), keep long reference sections behind a toggle. */
+  compact?: boolean;
+  /** Optional tailored checklist items from Advocate mode. */
+  advocateChecklist?: string[];
+  /** Called when the user clicks "Ask about this" on a checklist item. */
+  onAskStep?: (question: string) => void;
   /** Optional matter brief for cost-request PDF attachment. */
   brief?: LawyerBriefInput | null;
   onPlanPatch?: (patch: Partial<ActionPlan>) => void;
 }) {
+  const [showDetails, setShowDetails] = useState(!compact);
   const freeServices = plan.freeServices || [];
   const nation: Nation | null = normalizeNation(plan.nation) ?? normalizeNation(plan.freeAdviceGuide?.nation);
   const directoriesApply = directoriesCoverNation(nation);
   const matchedSolicitors = plan.matchedSolicitors || [];
+  const matchedMediators = plan.matchedMediators || [];
+  const helpRouting = plan.helpRouting || brief?.profileAnswers?.helpRouting;
+  const caseSummary = plan.caseSummary || brief?.profileAnswers?.caseSummary || null;
+  const escalated = Boolean(brief?.profileAnswers?.escalatedToSummary);
+  const showSummaryCard = shouldShowCaseSummary(caseSummary, escalated);
   const financingMap = plan.financingMap || null;
   const legalAidMap = plan.legalAidMap || null;
   const ucMap = plan.universalCreditMap || null;
@@ -1255,70 +1498,57 @@ export function ActionPlanView({
       fundingPreference: null,
       generatedAt: new Date().toISOString(),
     } satisfies LawyerBriefInput);
+  if (helpRouting?.urgency === "emergency") {
+    return (
+      <section className="rounded-3xl border-2 border-red-500/40 bg-card/95 p-4 shadow-sm md:p-6">
+        <EmergencyHelpBanner />
+      </section>
+    );
+  }
+
   return (
-    <section className="rounded-3xl border-2 border-gold/30 bg-card/95 p-5 shadow-sm md:p-7">
-      <h2 className="font-serif text-2xl font-semibold text-foreground md:text-3xl">{title}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Free help first. Then, only if you need it, search for a solicitor. Not a solicitor; not
-        legal advice.
+    <section className="rounded-3xl border-2 border-gold/30 bg-card/95 p-4 shadow-sm md:p-6">
+      <h2 className="font-serif text-xl font-semibold text-foreground md:text-2xl">{title}</h2>
+      <p className="mt-1 text-xs text-muted-foreground md:text-sm">
+        Free help first, then a mediator or solicitor if you need one. Signposting only, not legal advice.
       </p>
 
-      {timeline.length ? (
-        <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-4">
-          <h3 className="font-serif text-lg font-semibold text-foreground">Your timeline</h3>
-          <ol className="mt-3 space-y-3">
-            {timeline.map((item) => (
-              <li key={item.id} className="text-sm">
-                <p className="font-medium text-foreground">
-                  {item.band === "this_week"
-                    ? "This week"
-                    : item.band === "before_deadline"
-                      ? "Before deadline"
-                      : "Later"}
-                  {" — "}
-                  {item.label}
-                </p>
-                <p className="mt-1 text-muted-foreground leading-relaxed">{item.detail}</p>
-                {item.dueHint ? (
-                  <p className="mt-1 text-xs font-medium text-primary">Diary: {item.dueHint}</p>
-                ) : null}
-                {item.wikiPath ? (
-                  <p className="mt-1 text-xs">
-                    <a
-                      href={item.wikiPath}
-                      className="font-medium text-primary underline-offset-2 hover:underline"
-                    >
-                      Read guide{item.wikiTitle ? `: ${item.wikiTitle}` : ""} →
-                    </a>
-                  </p>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-        </div>
-      ) : null}
+      {/* 1) Practical checklist */}
+      <PracticalChecklist
+        kind={kind}
+        plan={plan}
+        advocateChecklist={advocateChecklist}
+        onAskStep={onAskStep}
+      />
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        <a
-          href={`/financing?kind=${encodeURIComponent(kind || "general")}&story=${encodeURIComponent((story || title || "").slice(0, 400))}`}
-          className="inline-flex h-9 items-center rounded-xl border border-primary/40 bg-background px-3 text-sm font-medium text-primary hover:bg-primary/10"
-        >
-          Explore financing options
-        </a>
-        <a
-          href="/blog"
-          className="inline-flex h-9 items-center rounded-xl border border-border/70 bg-background px-3 text-sm font-medium text-foreground/80 hover:border-primary/40"
-        >
-          Browse Blog / wiki
-        </a>
-      </div>
-
+      {/* 2) Who can help: free advice -> mediators -> solicitors */}
       <FreeServicesPanel
         services={freeServices}
         guide={plan.freeAdviceGuide}
         nation={nation}
         defaultOpen={preferFreeOpen}
       />
+
+      {directoriesApply && matchedMediators.length > 0 ? (
+        <MatchedProvidersStrip
+          heading="Matched mediators near you"
+          providerLabel="Mediator"
+          providers={matchedMediators}
+          miamNote={Boolean(helpRouting?.miamApplies)}
+        />
+      ) : null}
+
+      {directoriesApply && matchedSolicitors.length > 0 ? (
+        <MatchedProvidersStrip
+          heading={
+            helpRouting?.legalAidOnly
+              ? "Matched legal aid solicitors near you"
+              : "Matched solicitors near you"
+          }
+          providerLabel="Solicitor"
+          providers={matchedSolicitors}
+        />
+      ) : null}
 
       {directoriesApply ? (
         <SolicitorSearchPanel
@@ -1336,55 +1566,131 @@ export function ActionPlanView({
         <NationNotice nation={nation} />
       )}
 
-      <ol className="mt-8 space-y-6 border-t border-gold/20 pt-6">
-        {plan.steps
-          .filter((step) => {
-            if (step.id === "free-services") return false;
-            if (step.id === "solicitor-match" || step.id === "solicitors") return false;
-            // Rich sections below — avoid duplicating long menus in the numbered list.
-            if (financingMap && step.id === "financing") return false;
-            if (legalAidMap && step.id === "legal-aid-map") return false;
-            if (ucMap && step.id === "universal-credit-map") return false;
-            return true;
-          })
-          .map((step, index) => (
-            <li key={step.id} className="flex gap-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 font-serif text-sm font-bold text-primary">
-                {index + 1}
-              </span>
-              <div className="min-w-0 flex-1 border-b border-border/40 pb-6 last:border-0 last:pb-0">
-                <h3 className="font-serif text-lg font-semibold text-foreground">{step.label}</h3>
-                <StepDetail detail={step.detail} />
-                {step.wikiPath ? (
-                  <p className="mt-2 text-xs">
-                    <a
-                      href={step.wikiPath}
-                      className="font-medium text-primary underline-offset-2 hover:underline"
-                    >
-                      Related guide{step.wikiTitle ? `: ${step.wikiTitle}` : ""} →
-                    </a>
-                  </p>
-                ) : null}
-                {step.url === "/financing" ? (
-                  <p className="mt-2 text-xs">
-                    <a
-                      href={`/financing?kind=${encodeURIComponent(kind || "general")}&story=${encodeURIComponent((story || "").slice(0, 400))}`}
-                      className="font-medium text-primary underline-offset-2 hover:underline"
-                    >
-                      Open financing tool →
-                    </a>
-                  </p>
-                ) : null}
-                {step.spendAdvice ? (
-                  <p className="mt-3 text-xs font-medium text-primary">{step.spendAdvice}</p>
-                ) : null}
-              </div>
-            </li>
-          ))}
-      </ol>
-      {ucMap ? <UcMapSection map={ucMap} /> : null}
-      {legalAidMap && directoriesApply ? <LegalAidMapSection map={legalAidMap} /> : null}
-      {financingMap ? <FinancingMapSection map={financingMap} /> : null}
+      {/* 3) Case Summary card */}
+      {showSummaryCard && caseSummary ? (
+        <CaseSummaryCard summary={caseSummary} brief={costBrief} />
+      ) : null}
+
+      {compact && !showDetails ? (
+        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-gold/20 pt-4">
+          <button
+            type="button"
+            onClick={() => setShowDetails(true)}
+            className="inline-flex h-9 items-center rounded-xl border border-primary/40 bg-background px-3.5 text-xs font-semibold text-primary hover:bg-primary/10"
+          >
+            Show full timeline, legal aid &amp; financing details
+          </button>
+          <a
+            href={`/financing?kind=${encodeURIComponent(kind || "general")}&story=${encodeURIComponent((story || title || "").slice(0, 400))}`}
+            className="inline-flex h-9 items-center rounded-xl border border-border/70 bg-background px-3 text-xs font-medium text-foreground/80 hover:border-primary/40"
+          >
+            Open financing tool
+          </a>
+        </div>
+      ) : null}
+
+      {showDetails ? (
+        <>
+          {timeline.length ? (
+            <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-4">
+              <h3 className="font-serif text-lg font-semibold text-foreground">Your timeline</h3>
+              <ol className="mt-3 space-y-3">
+                {timeline.map((item) => (
+                  <li key={item.id} className="text-sm">
+                    <p className="font-medium text-foreground">
+                      {item.band === "this_week"
+                        ? "This week"
+                        : item.band === "before_deadline"
+                          ? "Before deadline"
+                          : "Later"}
+                      {": "}
+                      {item.label}
+                    </p>
+                    <p className="mt-1 text-muted-foreground leading-relaxed">{item.detail}</p>
+                    {item.dueHint ? (
+                      <p className="mt-1 text-xs font-medium text-primary">Diary: {item.dueHint}</p>
+                    ) : null}
+                    {item.wikiPath ? (
+                      <p className="mt-1 text-xs">
+                        <a
+                          href={item.wikiPath}
+                          className="font-medium text-primary underline-offset-2 hover:underline"
+                        >
+                          Read guide{item.wikiTitle ? `: ${item.wikiTitle}` : ""} →
+                        </a>
+                      </p>
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a
+              href={`/financing?kind=${encodeURIComponent(kind || "general")}&story=${encodeURIComponent((story || title || "").slice(0, 400))}`}
+              className="inline-flex h-9 items-center rounded-xl border border-primary/40 bg-background px-3 text-sm font-medium text-primary hover:bg-primary/10"
+            >
+              Explore financing options
+            </a>
+            <a
+              href="/blog"
+              className="inline-flex h-9 items-center rounded-xl border border-border/70 bg-background px-3 text-sm font-medium text-foreground/80 hover:border-primary/40"
+            >
+              Browse Blog / wiki
+            </a>
+          </div>
+
+          <ol className="mt-8 space-y-6 border-t border-gold/20 pt-6">
+            {plan.steps
+              .filter((step) => {
+                if (step.id === "free-services") return false;
+                if (step.id === "solicitor-match" || step.id === "solicitors") return false;
+                if (financingMap && step.id === "financing") return false;
+                if (legalAidMap && step.id === "legal-aid-map") return false;
+                if (ucMap && step.id === "universal-credit-map") return false;
+                return true;
+              })
+              .map((step, index) => (
+                <li key={step.id} className="flex gap-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 font-serif text-sm font-bold text-primary">
+                    {index + 1}
+                  </span>
+                  <div className="min-w-0 flex-1 border-b border-border/40 pb-6 last:border-0 last:pb-0">
+                    <h3 className="font-serif text-lg font-semibold text-foreground">{step.label}</h3>
+                    <StepDetail detail={step.detail} />
+                    {step.wikiPath ? (
+                      <p className="mt-2 text-xs">
+                        <a
+                          href={step.wikiPath}
+                          className="font-medium text-primary underline-offset-2 hover:underline"
+                        >
+                          Related guide{step.wikiTitle ? `: ${step.wikiTitle}` : ""} →
+                        </a>
+                      </p>
+                    ) : null}
+                    {step.url === "/financing" ? (
+                      <p className="mt-2 text-xs">
+                        <a
+                          href={`/financing?kind=${encodeURIComponent(kind || "general")}&story=${encodeURIComponent((story || "").slice(0, 400))}`}
+                          className="font-medium text-primary underline-offset-2 hover:underline"
+                        >
+                          Open financing tool →
+                        </a>
+                      </p>
+                    ) : null}
+                    {step.spendAdvice ? (
+                      <p className="mt-3 text-xs font-medium text-primary">{step.spendAdvice}</p>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+          </ol>
+          {ucMap ? <UcMapSection map={ucMap} /> : null}
+          {legalAidMap && directoriesApply ? <LegalAidMapSection map={legalAidMap} /> : null}
+          {financingMap ? <FinancingMapSection map={financingMap} /> : null}
+        </>
+      ) : null}
     </section>
   );
 }
