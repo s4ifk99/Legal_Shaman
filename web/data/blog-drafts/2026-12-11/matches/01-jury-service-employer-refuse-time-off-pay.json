@@ -1,0 +1,79 @@
+{
+  "query": "I have been summoned for jury service in January but my employer says it cannot spare me and will not pay me while I am away. I work in England. Can my employer refuse me time off for jury service or stop my pay. Who helps.",
+  "title": "Jury service: can my employer refuse me time off or stop my pay",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "ACAS helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free impartial advice on employment rights, holiday, pay, time off and disciplinary issues, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [
+        "area-employment-workplace"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-jury-central-summoning-bureau",
+      "title": "Jury Central Summoning Bureau",
+      "type": "Official helpline",
+      "blurb": "HM Courts and Tribunals Service office that handles jury summonses. Ask here to change the date of your jury service or to appeal a refusal.",
+      "url": "https://www.gov.uk/jury-service/delaying-or-being-excused-from-jury-service",
+      "phone": "0300 456 1024",
+      "topicKeys": [
+        "area-employment-workplace"
+      ],
+      "score": 96
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta"
+      ],
+      "score": 92
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-acas",
+      "title": "ACAS helpline",
+      "kind": "charity",
+      "blurb": "Free impartial advice on employment rights, holiday, pay, time off and disciplinary issues, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-jury-central-summoning-bureau",
+      "title": "Jury Central Summoning Bureau",
+      "kind": "official",
+      "blurb": "HM Courts and Tribunals Service office that handles jury summonses. Ask here to change the date of your jury service or to appeal a refusal.",
+      "url": "https://www.gov.uk/jury-service/delaying-or-being-excused-from-jury-service",
+      "phone": "0300 456 1024",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "cab",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "3 free doors, curated after matcher review (matcher returned: Protect, Free Representation Unit, YESS Law, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-11T12:09:03.000Z"
+}

@@ -1,0 +1,53 @@
+{
+  "queryKeys": [
+    "Can I take time off work when a close relative dies?",
+    "Can I take time off work when a close relative dies?. England. Who helps?",
+    "Can I take time off work when a close relative dies",
+    "My father died suddenly and my employer says I can only have one day off for the funeral and it will be unpaid. I am an employee in England. Can I take time off work when a close relative dies, and does it have to be paid. Who helps."
+  ],
+  "title": "Can I take time off work when a close relative dies",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/Can I take time off work when a close relative dies",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/Can%20I%20take%20time%20off%20work%20when%20a%20close%20relative%20dies",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "ACAS helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free impartial advice on employment rights, holiday, pay, time off and disciplinary issues, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [
+        "area-employment-workplace"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta"
+      ],
+      "score": 96
+    },
+    {
+      "id": "signpost-yesslaw-org-uk-yess-law",
+      "title": "YESS Law",
+      "type": "Free advice · charity",
+      "blurb": "Offers affordable advice to employees and employers who want to resolve problems at work.",
+      "url": "https://yesslaw.org.uk/",
+      "phone": "020 3701 7530",
+      "topicKeys": [
+        "area-employment-workplace"
+      ],
+      "score": 92
+    }
+  ],
+  "publishedAt": "2026-12-11T12:10:02.008Z",
+  "stage": "published"
+}

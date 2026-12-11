@@ -1,0 +1,40 @@
+{
+  "queryKeys": [
+    "Can I drive my car if the MOT has expired",
+    "Can I drive my car if the MOT has expired?",
+    "I just realised my car's MOT ran out last week and I need to get to work in England. Can I drive my car if the MOT has expired, can I drive it to the MOT test, and what is the fine. Who helps.",
+    "I just realised my car's MOT ran out last week and I need to get to work in England. Can I drive my car if the MOT has expired, can I drive it to the MOT test, and what is the fine. Who helps."
+  ],
+  "title": "Can I drive my car if the MOT has expired",
+  "wikiId": "Areas/Driving and Parking/Motoring Offences/Can I drive my car if the MOT has expired",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Motoring%20Offences/Can%20I%20drive%20my%20car%20if%20the%20MOT%20has%20expired",
+  "freeHelp": [
+    {
+      "id": "fs-gov-check-mot-history",
+      "title": "Check MOT history (GOV.UK)",
+      "type": "Official helpline",
+      "blurb": "Free official service to check when a vehicle's MOT runs out and see past MOT results.",
+      "url": "https://www.gov.uk/check-mot-history",
+      "topicKeys": [
+        "area-motoring-parking-rta"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta"
+      ],
+      "score": 96
+    }
+  ],
+  "publishedAt": "2026-12-11T12:10:23.975Z",
+  "stage": "published"
+}

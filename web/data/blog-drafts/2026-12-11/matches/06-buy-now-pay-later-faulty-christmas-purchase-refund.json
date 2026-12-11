@@ -1,0 +1,77 @@
+{
+  "query": "I bought a games console for £250 as a Christmas present using buy now pay later in November 2026. It stopped working after two days and the online retailer in England will not refund me. Bought a Christmas present with buy now pay later and it is faulty: can I get a refund from the buy now pay later company. Who helps.",
+  "title": "Bought a Christmas present with buy now pay later and it is faulty: can I get a refund",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Help with faulty goods, refunds, traders, contracts and consumer rights. Can pass complaints to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [
+        "area-consumer-goods-traders"
+      ],
+      "score": 100
+    },
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Ombudsman / appeals",
+      "blurb": "Free, independent service that looks at complaints about regulated financial firms, including buy now pay later lenders, after you complain to the firm.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "topicKeys": [
+        "area-insurance-financial-ombudsman"
+      ],
+      "score": 96
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper",
+      "type": "Free advice · charity",
+      "blurb": "Free, government backed guidance on money, credit and debt, including buy now pay later and what to do if you struggle to pay.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "phone": "0800 011 3797",
+      "topicKeys": [
+        "area-debt-bailiffs-finance"
+      ],
+      "score": 92
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "kind": "cab",
+      "blurb": "Help with faulty goods, refunds, traders, contracts and consumer rights. Can pass complaints to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "kind": "ombudsman",
+      "blurb": "Free, independent service that looks at complaints about regulated financial firms, including buy now pay later lenders, after you complain to the firm.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper",
+      "kind": "charity",
+      "blurb": "Free, government backed guidance on money, credit and debt, including buy now pay later and what to do if you struggle to pay.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "phone": "0800 011 3797",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "3 free doors, curated after matcher review (matcher returned: Complain about a legal adviser - GOV.UK, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-11T12:09:03.000Z"
+}

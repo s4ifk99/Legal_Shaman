@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-11",
+  "status": "Approved",
+  "source": "Seven England and Wales questions for 11 Dec 2026 (jury service and work, bereavement time off, no heating in a rented home, personalised Christmas presents, dog bite compensation, buy now pay later faulty purchases, expired MOT). Fact checked against official sources on 11 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand where the matcher returned doors that did not fit. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-jury-service-employer-refuse-time-off-pay.md",
+      "title": "Jury service: can my employer refuse me time off or stop my pay?",
+      "demandRef": "jury-service-employer-time-off-pay",
+      "matter": "employment",
+      "why": "Common search when a jury summons arrives. No existing wiki page or blog post covers jury service and work.",
+      "matchFile": "matches/01-jury-service-employer-refuse-time-off-pay.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-time-off-work-when-relative-dies.md",
+      "title": "Can I take time off work when a close relative dies?",
+      "demandRef": "bereavement-time-off-work-relative-dies",
+      "matter": "employment",
+      "why": "Common search after a death in the family. Existing parental bereavement pages cover only the death of a child.",
+      "matchFile": "matches/02-time-off-work-when-relative-dies.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-no-heating-or-hot-water-rented-home.md",
+      "title": "No heating or hot water in my rented home: what can I do?",
+      "demandRef": "no-heating-hot-water-rented-home",
+      "matter": "housing",
+      "why": "Winter search spike when boilers fail. The general repairs page lists heating as a landlord duty but does not cover urgent loss of heating, the council route or Wales.",
+      "matchFile": "matches/03-no-heating-or-hot-water-rented-home.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-return-personalised-engraved-christmas-present.md",
+      "title": "Can I return a personalised or engraved Christmas present?",
+      "demandRef": "return-personalised-engraved-christmas-present",
+      "matter": "consumer",
+      "why": "Seasonal search after Christmas. The 10 December returns and cancellation posts mention personalised goods only in passing.",
+      "matchFile": "matches/04-return-personalised-engraved-christmas-present.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-dog-bite-claim-compensation.md",
+      "title": "A dog bit me: can I claim compensation from the owner?",
+      "demandRef": "dog-bite-compensation-owner",
+      "matter": "other",
+      "why": "Common search after a dog attack. No existing wiki guide or blog post covers dog bite compensation.",
+      "matchFile": "matches/05-dog-bite-claim-compensation.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-buy-now-pay-later-faulty-christmas-purchase-refund.md",
+      "title": "Bought a Christmas present with buy now pay later and it is faulty: can I get a refund?",
+      "demandRef": "buy-now-pay-later-faulty-christmas-purchase-refund",
+      "matter": "consumer",
+      "why": "Buy now pay later is widely used for Christmas shopping and gained Section 75 protection for regulated agreements from 15 July 2026. No existing page covers it.",
+      "matchFile": "matches/06-buy-now-pay-later-faulty-christmas-purchase-refund.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-drive-car-mot-expired.md",
+      "title": "Can I drive my car if the MOT has expired?",
+      "demandRef": "drive-car-mot-expired",
+      "matter": "other",
+      "why": "Common motoring search. No existing wiki page or blog post covers driving with an expired MOT.",
+      "matchFile": "matches/07-drive-car-mot-expired.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

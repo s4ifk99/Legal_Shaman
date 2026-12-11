@@ -1,0 +1,41 @@
+{
+  "queryKeys": [
+    "Can I return a personalised or engraved Christmas present",
+    "Can I return a personalised or engraved Christmas present?",
+    "I ordered a necklace engraved with my daughter's name online as a Christmas present, but she already has one and I want to send it back. The seller in England says personalised items cannot be returned. Can I return a personalised or engraved Christmas present, and what if the engraving was misspelt. Who helps.",
+    "I ordered a necklace engraved with my daughter's name online as a Christmas present, but she already has one and I want to send it back. The seller in England says personalised items cannot be returned. Can I return a personalised or engraved Christmas present, and what if the engraving was misspelt. Who helps."
+  ],
+  "title": "Can I return a personalised or engraved Christmas present",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/Can I return a personalised or engraved Christmas present",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/Can%20I%20return%20a%20personalised%20or%20engraved%20Christmas%20present",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Help with faulty goods, refunds, traders, contracts and consumer rights. Can pass complaints to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [
+        "area-consumer-goods-traders"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta"
+      ],
+      "score": 96
+    }
+  ],
+  "publishedAt": "2026-12-11T12:10:10.688Z",
+  "stage": "published"
+}

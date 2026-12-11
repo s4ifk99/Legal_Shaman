@@ -141,6 +141,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Consumer Rights/Faulty Goods and Services/Can I return a Christmas present without a receipt",
   "Areas/Consumer Rights/Faulty Goods and Services/Can I cancel an online Christmas order and get a refund",
   "Areas/Courts and Disputes/Starting a Claim/Pothole damaged my car: can I claim from the council",
+  "Areas/Work and Employment/Your Rights at Work/Jury service: can my employer refuse me time off or stop my pay",
+  "Areas/Work and Employment/Your Rights at Work/Can I take time off work when a close relative dies",
+  "Areas/Home and Housing/Renting/No heating or hot water in my rented home: what can I do",
+  "Areas/Consumer Rights/Faulty Goods and Services/Can I return a personalised or engraved Christmas present",
+  "Areas/Health and Injury/Personal Injury/A dog bit me: can I claim compensation from the owner",
+  "Areas/Consumer Rights/Faulty Goods and Services/Bought a Christmas present with buy now pay later and it is faulty: can I get a refund",
+  "Areas/Driving and Parking/Motoring Offences/Can I drive my car if the MOT has expired",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

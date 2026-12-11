@@ -1,0 +1,52 @@
+{
+  "queryKeys": [
+    "No heating or hot water in my rented home: what can I do?",
+    "No heating or hot water in my rented home: what can I do?. England. Who helps?",
+    "No heating or hot water in my rented home: what can I do",
+    "The boiler in my rented flat in England broke last week and I have no heating or hot water. I told the letting agent but nobody has come to fix it. No heating or hot water in my rented home: what can I do, and can the council help. Who helps."
+  ],
+  "title": "No heating or hot water in my rented home: what can I do",
+  "wikiId": "Areas/Home and Housing/Renting/No heating or hot water in my rented home: what can I do",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Home%20and%20Housing/Renting/No%20heating%20or%20hot%20water%20in%20my%20rented%20home%3A%20what%20can%20I%20do",
+  "freeHelp": [
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-shelter",
+      "title": "Shelter",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice online and by webchat on repairs and disrepair in England. Its phone helpline is for emergencies such as homelessness.",
+      "url": "https://england.shelter.org.uk/get_help",
+      "topicKeys": [
+        "area-housing-landlord-tenant"
+      ],
+      "score": 96
+    },
+    {
+      "id": "fs-cla",
+      "title": "Civil Legal Advice (legal aid gateway)",
+      "type": "Official helpline",
+      "blurb": "Checks whether you can get legal aid and refers eligible people to a legal aid adviser, including for some serious housing disrepair.",
+      "url": "https://www.gov.uk/civil-legal-advice",
+      "phone": "0345 345 4345",
+      "topicKeys": [
+        "area-housing-landlord-tenant"
+      ],
+      "score": 92
+    }
+  ],
+  "publishedAt": "2026-12-11T12:10:06.353Z",
+  "stage": "published"
+}

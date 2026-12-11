@@ -1,0 +1,53 @@
+{
+  "queryKeys": [
+    "Jury service: can my employer refuse me time off or stop my pay?",
+    "Jury service: can my employer refuse me time off or stop my pay?. England. Who helps?",
+    "Jury service: can my employer refuse me time off or stop my pay",
+    "I have been summoned for jury service in January but my employer says it cannot spare me and will not pay me while I am away. I work in England. Can my employer refuse me time off for jury service or stop my pay. Who helps."
+  ],
+  "title": "Jury service: can my employer refuse me time off or stop my pay",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/Jury service: can my employer refuse me time off or stop my pay",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/Jury%20service%3A%20can%20my%20employer%20refuse%20me%20time%20off%20or%20stop%20my%20pay",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "ACAS helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free impartial advice on employment rights, holiday, pay, time off and disciplinary issues, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [
+        "area-employment-workplace"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-jury-central-summoning-bureau",
+      "title": "Jury Central Summoning Bureau",
+      "type": "Official helpline",
+      "blurb": "HM Courts and Tribunals Service office that handles jury summonses. Ask here to change the date of your jury service or to appeal a refusal.",
+      "url": "https://www.gov.uk/jury-service/delaying-or-being-excused-from-jury-service",
+      "phone": "0300 456 1024",
+      "topicKeys": [
+        "area-employment-workplace"
+      ],
+      "score": 96
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta"
+      ],
+      "score": 92
+    }
+  ],
+  "publishedAt": "2026-12-11T12:09:57.628Z",
+  "stage": "published"
+}

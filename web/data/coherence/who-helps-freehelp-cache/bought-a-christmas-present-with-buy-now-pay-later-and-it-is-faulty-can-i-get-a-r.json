@@ -1,0 +1,51 @@
+{
+  "queryKeys": [
+    "Bought a Christmas present with buy now pay later and it is faulty: can I get a refund?",
+    "Bought a Christmas present with buy now pay later and it is faulty: can I get a refund?. England. Who helps?",
+    "Bought a Christmas present with buy now pay later and it is faulty: can I get a refund",
+    "I bought a games console for £250 as a Christmas present using buy now pay later in November 2026. It stopped working after two days and the online retailer in England will not refund me. Bought a Christmas present with buy now pay later and it is faulty: can I get a refund from the buy now pay later company. Who helps."
+  ],
+  "title": "Bought a Christmas present with buy now pay later and it is faulty: can I get a refund",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/Bought a Christmas present with buy now pay later and it is faulty: can I get a refund",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/Bought%20a%20Christmas%20present%20with%20buy%20now%20pay%20later%20and%20it%20is%20faulty%3A%20can%20I%20get%20a%20refund",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Help with faulty goods, refunds, traders, contracts and consumer rights. Can pass complaints to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [
+        "area-consumer-goods-traders"
+      ],
+      "score": 100
+    },
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Ombudsman / appeals",
+      "blurb": "Free, independent service that looks at complaints about regulated financial firms, including buy now pay later lenders, after you complain to the firm.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "topicKeys": [
+        "area-insurance-financial-ombudsman"
+      ],
+      "score": 96
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper",
+      "type": "Free advice · charity",
+      "blurb": "Free, government backed guidance on money, credit and debt, including buy now pay later and what to do if you struggle to pay.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "phone": "0800 011 3797",
+      "topicKeys": [
+        "area-debt-bailiffs-finance"
+      ],
+      "score": 92
+    }
+  ],
+  "publishedAt": "2026-12-11T12:10:19.543Z",
+  "stage": "published"
+}
