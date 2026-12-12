@@ -1,0 +1,39 @@
+{
+  "queryKeys": [
+    "My Christmas order arrived too late: can I get a refund?",
+    "I ordered a present online in England with guaranteed delivery before Christmas and it arrived on 29 December. The shop says the courier was late and will not refund. My Christmas order arrived too late, can I get a refund. Who helps.",
+    "My Christmas order arrived too late: can I get a refund"
+  ],
+  "title": "My Christmas order arrived too late: can I get a refund",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/My Christmas order arrived too late: can I get a refund",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/My%20Christmas%20order%20arrived%20too%20late%3A%20can%20I%20get%20a%20refund",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Help with faulty goods, late deliveries, refunds, traders, contracts and consumer rights. Can pass complaints to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [
+        "area-consumer-goods-traders"
+      ],
+      "score": 100
+    },
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Ombudsman / appeals",
+      "blurb": "Free complaints service if a card provider or bank rejects a section 75 or chargeback claim, after you have complained to the firm first.",
+      "url": "https://www.financial-ombudsman.org.uk/",
+      "phone": "0800 023 4567",
+      "topicKeys": [
+        "area-insurance-financial-ombudsman",
+        "area-consumer-goods-traders"
+      ],
+      "score": 96
+    }
+  ],
+  "publishedAt": "2026-12-12T20:27:36.648Z",
+  "stage": "published"
+}

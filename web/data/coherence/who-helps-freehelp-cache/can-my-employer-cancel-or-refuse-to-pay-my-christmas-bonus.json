@@ -1,0 +1,42 @@
+{
+  "queryKeys": [
+    "Can my employer cancel or refuse to pay my Christmas bonus?",
+    "I work in an office in England and every year we get a Christmas bonus that is in my offer letter. This year my employer emailed to say it is cancelled. Can my employer cancel or refuse to pay my Christmas bonus. Who helps.",
+    "Can my employer cancel or refuse to pay my Christmas bonus"
+  ],
+  "title": "Can my employer cancel or refuse to pay my Christmas bonus",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/Can my employer cancel or refuse to pay my Christmas bonus",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/Can%20my%20employer%20cancel%20or%20refuse%20to%20pay%20my%20Christmas%20bonus",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "ACAS helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free impartial advice on employment rights, holiday, pay, time off and disciplinary issues, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [
+        "area-employment-workplace"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant"
+      ],
+      "score": 96
+    }
+  ],
+  "publishedAt": "2026-12-12T20:27:31.376Z",
+  "stage": "published"
+}

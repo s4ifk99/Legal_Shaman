@@ -1,0 +1,41 @@
+{
+  "queryKeys": [
+    "Caught using my phone while driving: what happens now?",
+    "Police stopped me in England for holding my phone at traffic lights to change a song. I passed my test 18 months ago. Caught using my phone while driving, what happens now. Who helps.",
+    "Caught using my phone while driving: what happens now"
+  ],
+  "title": "Caught using my phone while driving: what happens now",
+  "wikiId": "Areas/Driving and Parking/Parking and PCNs/Caught using my phone while driving: what happens now",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/Caught%20using%20my%20phone%20while%20driving%3A%20what%20happens%20now",
+  "freeHelp": [
+    {
+      "id": "fs-gov-view-driving-licence",
+      "title": "View your driving licence (GOV.UK)",
+      "type": "Official helpline",
+      "blurb": "Free official service to check the penalty points on your licence and when they expire.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "topicKeys": [
+        "area-motoring-parking-rta"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant"
+      ],
+      "score": 96
+    }
+  ],
+  "publishedAt": "2026-12-12T20:27:58.160Z",
+  "stage": "published"
+}

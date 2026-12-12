@@ -148,6 +148,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Health and Injury/Personal Injury/A dog bit me: can I claim compensation from the owner",
   "Areas/Consumer Rights/Faulty Goods and Services/Bought a Christmas present with buy now pay later and it is faulty: can I get a refund",
   "Areas/Driving and Parking/Motoring Offences/Can I drive my car if the MOT has expired",
+  "Areas/Work and Employment/Your Rights at Work/Do I get paid extra for working on Christmas Day or Boxing Day",
+  "Areas/Work and Employment/Your Rights at Work/Can my employer cancel or refuse to pay my Christmas bonus",
+  "Areas/Consumer Rights/Faulty Goods and Services/My Christmas order arrived too late: can I get a refund",
+  "Areas/Health and Injury/Personal Injury/Hurt or damaged in an accident with an uninsured or hit and run driver: can I claim",
+  "Areas/Courts and Disputes/Starting a Claim/I have received a county court claim for a debt: what should I do",
+  "Areas/Neighbours and Property/Boundaries and Rights/My neighbour's tree overhangs my garden: can I cut it back",
+  "Areas/Driving and Parking/Parking and PCNs/Caught using my phone while driving: what happens now",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

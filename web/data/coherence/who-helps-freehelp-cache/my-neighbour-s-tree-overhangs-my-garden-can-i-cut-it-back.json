@@ -1,0 +1,41 @@
+{
+  "queryKeys": [
+    "My neighbour's tree overhangs my garden: can I cut it back?",
+    "My neighbour's large tree in England hangs over half my garden and blocks the light. They will not trim it. My neighbour's tree overhangs my garden, can I cut it back. Who helps.",
+    "My neighbour's tree overhangs my garden: can I cut it back"
+  ],
+  "title": "My neighbour's tree overhangs my garden: can I cut it back",
+  "wikiId": "Areas/Neighbours and Property/Boundaries and Rights/My neighbour's tree overhangs my garden: can I cut it back",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Neighbours%20and%20Property/Boundaries%20and%20Rights/My%20neighbour%27s%20tree%20overhangs%20my%20garden%3A%20can%20I%20cut%20it%20back",
+  "freeHelp": [
+    {
+      "id": "fs-gov-find-local-council",
+      "title": "Find your local council (GOV.UK)",
+      "type": "Official helpline",
+      "blurb": "Free official service to find your council, which can tell you whether a tree has a Tree Preservation Order or is in a conservation area, and handles high hedge complaints.",
+      "url": "https://www.gov.uk/find-local-council",
+      "topicKeys": [
+        "area-neighbours-boundaries"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant"
+      ],
+      "score": 96
+    }
+  ],
+  "publishedAt": "2026-12-12T20:27:52.789Z",
+  "stage": "published"
+}

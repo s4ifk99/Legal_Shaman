@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-12",
+  "status": "Approved",
+  "source": "Seven England and Wales questions for 12 Dec 2026 (bank holiday and Christmas Day pay, cancelled Christmas bonus, Christmas order delivered too late, uninsured or hit and run driver claims, responding to a county court debt claim, cutting back a neighbour's overhanging tree, using a phone while driving). Fact checked against official sources on 12 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand where the matcher returned doors that did not fit. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-working-christmas-day-bank-holiday-pay.md",
+      "title": "Do I get paid extra for working on Christmas Day or Boxing Day?",
+      "demandRef": "christmas-day-bank-holiday-work-pay",
+      "matter": "employment",
+      "why": "Seasonal search before Christmas. The existing bank holiday page does not cover Christmas Day shop closures, substitute days in 2026 or what to check in a contract.",
+      "matchFile": "matches/01-working-christmas-day-bank-holiday-pay.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-christmas-bonus-cancelled-by-employer.md",
+      "title": "Can my employer cancel or refuse to pay my Christmas bonus?",
+      "demandRef": "christmas-bonus-cancelled-employer",
+      "matter": "employment",
+      "why": "Seasonal search when bonus decisions are announced in December. The general bonus disputes page does not explain contractual versus discretionary bonuses in plain terms or the new tribunal time limit.",
+      "matchFile": "matches/02-christmas-bonus-cancelled-by-employer.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-christmas-present-delivered-too-late-refund.md",
+      "title": "My Christmas order arrived too late: can I get a refund?",
+      "demandRef": "christmas-order-arrived-too-late-refund",
+      "matter": "consumer",
+      "why": "Seasonal search after late Christmas deliveries. Existing delivery pages cover missing parcels, not the right to end the contract when delivery by a date was essential.",
+      "matchFile": "matches/03-christmas-present-delivered-too-late-refund.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-hit-by-uninsured-or-hit-and-run-driver.md",
+      "title": "Hurt or damaged in an accident with an uninsured or hit and run driver: can I claim?",
+      "demandRef": "uninsured-hit-and-run-driver-compensation",
+      "matter": "other",
+      "why": "Common search after a collision where the other driver had no insurance or drove off. No existing wiki guide or blog post covers the Motor Insurers' Bureau.",
+      "matchFile": "matches/04-hit-by-uninsured-or-hit-and-run-driver.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-received-county-court-claim-form-debt.md",
+      "title": "I have received a county court claim for a debt: what should I do?",
+      "demandRef": "county-court-claim-form-debt-respond",
+      "matter": "debt",
+      "why": "Common search when a money claim arrives. Existing pages cover CCJs after the event and starting a claim, not how and when to respond to one.",
+      "matchFile": "matches/05-received-county-court-claim-form-debt.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-neighbour-tree-overhanging-garden-cut-back.md",
+      "title": "My neighbour's tree overhangs my garden: can I cut it back?",
+      "demandRef": "neighbour-tree-overhanging-garden-cut-back",
+      "matter": "neighbours",
+      "why": "Common winter search when people prune trees. The existing tree and hedge pages focus on disputes and high hedges, not the step by step right to cut back branches and the protected tree checks.",
+      "matchFile": "matches/06-neighbour-tree-overhanging-garden-cut-back.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-caught-using-phone-while-driving-penalty.md",
+      "title": "Caught using my phone while driving: what happens now?",
+      "demandRef": "caught-using-phone-while-driving-penalty",
+      "matter": "parking",
+      "why": "Common search after being stopped by police or receiving a notice. No existing wiki guide or blog post explains the hand held phone offence and the penalties.",
+      "matchFile": "matches/07-caught-using-phone-while-driving-penalty.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

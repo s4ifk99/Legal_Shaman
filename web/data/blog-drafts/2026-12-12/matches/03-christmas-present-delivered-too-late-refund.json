@@ -1,0 +1,57 @@
+{
+  "query": "I ordered a present online in England with guaranteed delivery before Christmas and it arrived on 29 December. The shop says the courier was late and will not refund. My Christmas order arrived too late, can I get a refund. Who helps.",
+  "title": "My Christmas order arrived too late: can I get a refund",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Help with faulty goods, late deliveries, refunds, traders, contracts and consumer rights. Can pass complaints to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [
+        "area-consumer-goods-traders"
+      ],
+      "score": 100
+    },
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Ombudsman / appeals",
+      "blurb": "Free complaints service if a card provider or bank rejects a section 75 or chargeback claim, after you have complained to the firm first.",
+      "url": "https://www.financial-ombudsman.org.uk/",
+      "phone": "0800 023 4567",
+      "topicKeys": [
+        "area-insurance-financial-ombudsman",
+        "area-consumer-goods-traders"
+      ],
+      "score": 96
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "kind": "cab",
+      "blurb": "Help with faulty goods, late deliveries, refunds, traders, contracts and consumer rights. Can pass complaints to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "kind": "duty",
+      "blurb": "Free complaints service if a card provider or bank rejects a section 75 or chargeback claim, after you have complained to the firm first.",
+      "url": "https://www.financial-ombudsman.org.uk/",
+      "phone": "0800 023 4567",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "2 free doors, curated after matcher review (matcher returned: Complain about a legal adviser, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-12T20:27:10.672Z"
+}

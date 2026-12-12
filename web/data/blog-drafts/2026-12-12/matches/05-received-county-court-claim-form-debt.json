@@ -1,0 +1,102 @@
+{
+  "query": "I have had a letter from the county court in England saying a debt purchaser is claiming £1,800 for an old credit card. I am not sure the amount is right and I cannot pay it all. I have received a county court claim for a debt, what should I do. Who helps.",
+  "title": "I have received a county court claim for a debt: what should I do",
+  "matter": "debt",
+  "matterType": "debt",
+  "freeHelp": [
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "type": "Free advice · charity",
+      "blurb": "Free debt advice helpline for England and Wales, including help to respond to a county court claim and make an affordable offer.",
+      "url": "https://www.nationaldebtline.org/",
+      "phone": "0808 808 4000",
+      "topicKeys": [
+        "area-debt-bailiffs-finance"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-stepchange",
+      "title": "StepChange Debt Charity",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential debt advice including court claims, CCJs and repayment plans.",
+      "url": "https://www.stepchange.org/",
+      "phone": "0800 138 1111",
+      "topicKeys": [
+        "area-debt-bailiffs-finance"
+      ],
+      "score": 96
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper (MaPS)",
+      "type": "Free advice · charity",
+      "blurb": "Free government backed money guidance, including how to find free debt advice near you.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "phone": "0800 011 3797",
+      "topicKeys": [
+        "area-debt-bailiffs-finance"
+      ],
+      "score": 92
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant"
+      ],
+      "score": 88
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "kind": "specialist",
+      "blurb": "Free debt advice helpline for England and Wales, including help to respond to a county court claim and make an affordable offer.",
+      "url": "https://www.nationaldebtline.org/",
+      "phone": "0808 808 4000",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-stepchange",
+      "title": "StepChange Debt Charity",
+      "kind": "specialist",
+      "blurb": "Free, confidential debt advice including court claims, CCJs and repayment plans.",
+      "url": "https://www.stepchange.org/",
+      "phone": "0800 138 1111",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper (MaPS)",
+      "kind": "specialist",
+      "blurb": "Free government backed money guidance, including how to find free debt advice near you.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "phone": "0800 011 3797",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "cab",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "4 free doors, curated after matcher review (matcher returned: StepChange Debt Charity, National Debtline, MoneyHelper (MaPS), Debt Advice Foundation, Money Advice Service, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-12T20:27:10.681Z"
+}

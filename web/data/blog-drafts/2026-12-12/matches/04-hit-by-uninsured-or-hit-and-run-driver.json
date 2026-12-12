@@ -1,0 +1,103 @@
+{
+  "query": "A car hit my parked car and my leg as I was getting out in England and the driver drove off. I got part of the number plate. Hit by an uninsured or hit and run driver, can I claim compensation. Who helps.",
+  "title": "Hurt or damaged in an accident with an uninsured or hit and run driver: can I claim",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "fs-mib",
+      "title": "Motor Insurers' Bureau (MIB)",
+      "type": "Free service",
+      "blurb": "Free claims service for people injured or whose property was damaged by an uninsured or untraced (hit and run) driver or a foreign registered vehicle. You can claim online without a solicitor.",
+      "url": "https://www.mib.org.uk/making-a-claim/",
+      "phone": "0345 165 2800",
+      "topicKeys": [
+        "area-motoring-parking-rta"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-contact-police",
+      "title": "Contact the police (101 or 999)",
+      "type": "Official helpline",
+      "blurb": "Call 999 if someone is hurt or in danger. Call 101 or report online to report a hit and run or failure to stop, and get a reference number for your claim.",
+      "url": "https://www.gov.uk/contact-police",
+      "phone": "101",
+      "topicKeys": [
+        "area-crime-police-harassment",
+        "area-motoring-parking-rta"
+      ],
+      "score": 96
+    },
+    {
+      "id": "fs-victim-support",
+      "title": "Victim Support",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential support for victims of crime in England and Wales, including people hurt by a driver who failed to stop.",
+      "url": "https://www.victimsupport.org.uk/help-and-support/get-help/",
+      "phone": "0808 168 9111",
+      "topicKeys": [
+        "area-crime-police-harassment"
+      ],
+      "score": 92
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant"
+      ],
+      "score": 88
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-mib",
+      "title": "Motor Insurers' Bureau (MIB)",
+      "kind": "specialist",
+      "blurb": "Free claims service for people injured or whose property was damaged by an uninsured or untraced (hit and run) driver or a foreign registered vehicle. You can claim online without a solicitor.",
+      "url": "https://www.mib.org.uk/making-a-claim/",
+      "phone": "0345 165 2800",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-contact-police",
+      "title": "Contact the police (101 or 999)",
+      "kind": "specialist",
+      "blurb": "Call 999 if someone is hurt or in danger. Call 101 or report online to report a hit and run or failure to stop, and get a reference number for your claim.",
+      "url": "https://www.gov.uk/contact-police",
+      "phone": "101",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-victim-support",
+      "title": "Victim Support",
+      "kind": "specialist",
+      "blurb": "Free, confidential support for victims of crime in England and Wales, including people hurt by a driver who failed to stop.",
+      "url": "https://www.victimsupport.org.uk/help-and-support/get-help/",
+      "phone": "0808 168 9111",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "cab",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "4 free doors, curated after matcher review (matcher returned: Legal Aid Agency, Civil Legal Advice (legal aid gateway), Contact Defra, Get help and support for your business, Turn2Us, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-12T20:27:10.675Z"
+}

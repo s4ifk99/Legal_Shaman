@@ -1,0 +1,42 @@
+{
+  "queryKeys": [
+    "Do I get paid extra for working on Christmas Day or Boxing Day?",
+    "I work in a warehouse in England and I have been put on shift on Christmas Day and the Boxing Day bank holiday. My manager says there is no extra pay. Do I get paid extra for working on Christmas Day or a bank holiday. Who helps.",
+    "Do I get paid extra for working on Christmas Day or Boxing Day"
+  ],
+  "title": "Do I get paid extra for working on Christmas Day or Boxing Day",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/Do I get paid extra for working on Christmas Day or Boxing Day",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/Do%20I%20get%20paid%20extra%20for%20working%20on%20Christmas%20Day%20or%20Boxing%20Day",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "ACAS helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free impartial advice on employment rights, holiday, pay, time off and disciplinary issues, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [
+        "area-employment-workplace"
+      ],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-consumer-goods-traders",
+        "area-motoring-parking-rta",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant"
+      ],
+      "score": 96
+    }
+  ],
+  "publishedAt": "2026-12-12T20:27:25.949Z",
+  "stage": "published"
+}

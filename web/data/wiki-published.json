@@ -574,5 +574,33 @@
   "Areas/Driving and Parking/Motoring Offences/Can I drive my car if the MOT has expired": {
     "publishedAt": "2026-12-11T12:10:23.872Z",
     "updatedAt": "2026-12-11T12:10:23.872Z"
+  },
+  "Areas/Work and Employment/Your Rights at Work/Do I get paid extra for working on Christmas Day or Boxing Day": {
+    "publishedAt": "2026-12-12T20:27:25.816Z",
+    "updatedAt": "2026-12-12T20:27:25.816Z"
+  },
+  "Areas/Work and Employment/Your Rights at Work/Can my employer cancel or refuse to pay my Christmas bonus": {
+    "publishedAt": "2026-12-12T20:27:31.238Z",
+    "updatedAt": "2026-12-12T20:27:31.238Z"
+  },
+  "Areas/Consumer Rights/Faulty Goods and Services/My Christmas order arrived too late: can I get a refund": {
+    "publishedAt": "2026-12-12T20:27:36.508Z",
+    "updatedAt": "2026-12-12T20:27:36.508Z"
+  },
+  "Areas/Health and Injury/Personal Injury/Hurt or damaged in an accident with an uninsured or hit and run driver: can I claim": {
+    "publishedAt": "2026-12-12T20:27:41.875Z",
+    "updatedAt": "2026-12-12T20:27:41.875Z"
+  },
+  "Areas/Courts and Disputes/Starting a Claim/I have received a county court claim for a debt: what should I do": {
+    "publishedAt": "2026-12-12T20:27:47.305Z",
+    "updatedAt": "2026-12-12T20:27:47.305Z"
+  },
+  "Areas/Neighbours and Property/Boundaries and Rights/My neighbour's tree overhangs my garden: can I cut it back": {
+    "publishedAt": "2026-12-12T20:27:52.641Z",
+    "updatedAt": "2026-12-12T20:27:52.641Z"
+  },
+  "Areas/Driving and Parking/Parking and PCNs/Caught using my phone while driving: what happens now": {
+    "publishedAt": "2026-12-12T20:27:58.029Z",
+    "updatedAt": "2026-12-12T20:27:58.029Z"
   }
 }
