@@ -1,0 +1,63 @@
+{
+  "queryKeys": [
+    "Can my landlord come into my rented home without my permission?",
+    "Can my landlord come into my rented home without my permission",
+    "My landlord in England let himself into my flat with a key while I was at work to look around and gave me no notice. Can my landlord come into my rented home without my permission. Who helps."
+  ],
+  "title": "Can my landlord come into my rented home without my permission",
+  "wikiId": "Areas/Home and Housing/Renting/Can my landlord come into my rented home without my permission",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Home%20and%20Housing/Renting/Can%20my%20landlord%20come%20into%20my%20rented%20home%20without%20my%20permission",
+  "freeHelp": [
+    {
+      "id": "fs-shelter",
+      "title": "Shelter Housing Advice (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice for tenants in England, including problems with landlord access and harassment.",
+      "url": "https://england.shelter.org.uk/get_help",
+      "phone": "0808 800 4444",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-shelter-cymru",
+      "title": "Shelter Cymru (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice for tenants in Wales.",
+      "url": "https://sheltercymru.org.uk/contact-us/",
+      "phone": "0345 075 5005",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-gov-find-local-council",
+      "title": "Find your local council (GOV.UK)",
+      "type": "Official helpline",
+      "blurb": "Free official service to find your council, whose housing or environmental health team can deal with landlord harassment and illegal eviction.",
+      "url": "https://www.gov.uk/find-local-council",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 97
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 96
+    }
+  ],
+  "publishedAt": "2026-12-13T12:09:52.761Z",
+  "stage": "published"
+}

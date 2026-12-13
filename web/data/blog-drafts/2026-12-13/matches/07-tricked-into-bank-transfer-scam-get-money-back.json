@@ -1,0 +1,109 @@
+{
+  "query": "I paid 900 pounds by bank transfer in England for a puppy I found online and it was a scam. I was tricked into sending money by bank transfer, can I get it back. Who helps.",
+  "title": "I was tricked into sending money by bank transfer: can I get it back",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-report-fraud",
+      "title": "Report Fraud",
+      "type": "Official helpline",
+      "blurb": "The UK national service for reporting fraud and cyber crime in England, Wales and Northern Ireland, which replaced Action Fraud.",
+      "url": "https://www.reportfraud.police.uk/",
+      "phone": "0300 123 2040",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Ombudsman / appeals",
+      "blurb": "Free complaints service if your bank or payment firm refuses to reimburse a scam payment, after you have complained to the firm first.",
+      "url": "https://www.financial-ombudsman.org.uk/",
+      "phone": "0800 023 4567",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-victim-support",
+      "title": "Victim Support",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential support for victims of crime in England and Wales, including fraud, whether or not it was reported.",
+      "url": "https://www.victimsupport.org.uk/help-and-support/get-help/",
+      "phone": "0808 168 9111",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 97
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 96
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-report-fraud",
+      "title": "Report Fraud",
+      "kind": "specialist",
+      "blurb": "The UK national service for reporting fraud and cyber crime in England, Wales and Northern Ireland, which replaced Action Fraud.",
+      "url": "https://www.reportfraud.police.uk/",
+      "phone": "0300 123 2040",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "kind": "specialist",
+      "blurb": "Free complaints service if your bank or payment firm refuses to reimburse a scam payment, after you have complained to the firm first.",
+      "url": "https://www.financial-ombudsman.org.uk/",
+      "phone": "0800 023 4567",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-victim-support",
+      "title": "Victim Support",
+      "kind": "specialist",
+      "blurb": "Free, confidential support for victims of crime in England and Wales, including fraud, whether or not it was reported.",
+      "url": "https://www.victimsupport.org.uk/help-and-support/get-help/",
+      "phone": "0808 168 9111",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "cab",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "kind": "cab",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "5 free doors, curated after matcher review (matcher returned: Legal Aid Agency, Civil Legal Advice (legal aid gateway), Turn2Us - Advice Finder - University of Law Legal Advice Centre (London) ULLAC - London, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-13T12:06:47.128Z"
+}

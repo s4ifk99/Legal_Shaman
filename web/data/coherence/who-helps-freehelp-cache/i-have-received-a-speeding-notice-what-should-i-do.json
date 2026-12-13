@@ -1,0 +1,43 @@
+{
+  "queryKeys": [
+    "I have received a speeding notice: what should I do?",
+    "I have received a speeding notice: what should I do",
+    "I got a letter in England saying my car was caught speeding by a camera and it asks who was driving. I have received a speeding notice, what should I do. Who helps."
+  ],
+  "title": "I have received a speeding notice: what should I do",
+  "wikiId": "Areas/Driving and Parking/Parking and PCNs/I have received a speeding notice: what should I do",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/I%20have%20received%20a%20speeding%20notice%3A%20what%20should%20I%20do",
+  "freeHelp": [
+    {
+      "id": "fs-gov-view-driving-licence",
+      "title": "View your driving licence (GOV.UK)",
+      "type": "Official helpline",
+      "blurb": "Free official service to check the penalty points on your licence and when they expire.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 98
+    }
+  ],
+  "publishedAt": "2026-12-13T12:09:57.471Z",
+  "stage": "published"
+}

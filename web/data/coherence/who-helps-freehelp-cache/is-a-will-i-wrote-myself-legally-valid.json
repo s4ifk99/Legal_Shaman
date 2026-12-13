@@ -1,0 +1,43 @@
+{
+  "queryKeys": [
+    "Is a will I wrote myself legally valid?",
+    "Is a will I wrote myself legally valid",
+    "I wrote my own will by hand in England and signed it but only my neighbour watched me sign. Is a will I wrote myself legally valid. Who helps."
+  ],
+  "title": "Is a will I wrote myself legally valid",
+  "wikiId": "Areas/Wills and Planning Ahead/Probate and Inheritance/Is a will I wrote myself legally valid",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Wills%20and%20Planning%20Ahead/Probate%20and%20Inheritance/Is%20a%20will%20I%20wrote%20myself%20legally%20valid",
+  "freeHelp": [
+    {
+      "id": "curated-gov-make-will",
+      "title": "Making a will (GOV.UK)",
+      "type": "Official guidance",
+      "blurb": "Free official guide to what a valid will needs, including witnessing and signing, and how to change or store a will.",
+      "url": "https://www.gov.uk/make-will",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 98
+    }
+  ],
+  "publishedAt": "2026-12-13T12:09:47.963Z",
+  "stage": "published"
+}

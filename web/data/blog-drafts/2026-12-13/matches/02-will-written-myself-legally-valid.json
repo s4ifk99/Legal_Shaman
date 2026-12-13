@@ -1,0 +1,69 @@
+{
+  "query": "I wrote my own will by hand in England and signed it but only my neighbour watched me sign. Is a will I wrote myself legally valid. Who helps.",
+  "title": "Is a will I wrote myself legally valid",
+  "matter": "other",
+  "matterType": "housing",
+  "freeHelp": [
+    {
+      "id": "curated-gov-make-will",
+      "title": "Making a will (GOV.UK)",
+      "type": "Official guidance",
+      "blurb": "Free official guide to what a valid will needs, including witnessing and signing, and how to change or store a will.",
+      "url": "https://www.gov.uk/make-will",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 98
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-make-will",
+      "title": "Making a will (GOV.UK)",
+      "kind": "specialist",
+      "blurb": "Free official guide to what a valid will needs, including witnessing and signing, and how to change or store a will.",
+      "url": "https://www.gov.uk/make-will",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "cab",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "kind": "cab",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "3 free doors, curated after matcher review (matcher returned: Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-13T12:06:47.079Z"
+}

@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-13",
+  "status": "Approved",
+  "source": "Seven England and Wales questions for 13 Dec 2026 (Statutory Sick Pay from the first day, whether a home made will is valid, landlord entry without permission, a speeding notice, refused or cancelled booked holiday, employer changes to hours or contract, and bank transfer scam reimbursement). Fact checked against official sources on 13 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand where the matcher returned doors that did not fit. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-sick-pay-from-first-day-off-work.md",
+      "title": "Can I get sick pay from my first day off work?",
+      "demandRef": "statutory-sick-pay-first-day-2026",
+      "matter": "employment",
+      "why": "Common winter search. Since 6 April 2026 Statutory Sick Pay is payable from the first full day and the lower earnings limit has gone. Existing guides pre date the change.",
+      "matchFile": "matches/01-sick-pay-from-first-day-off-work.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-will-written-myself-legally-valid.md",
+      "title": "Is a will I wrote myself legally valid?",
+      "demandRef": "home-made-will-legally-valid",
+      "matter": "other",
+      "why": "Common search around Christmas family planning. The wiki has solicitor articles on home made wills but no plain England and Wales checklist from official sources.",
+      "matchFile": "matches/02-will-written-myself-legally-valid.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-landlord-enter-my-home-without-permission.md",
+      "title": "Can my landlord come into my rented home without my permission?",
+      "demandRef": "landlord-entry-without-permission",
+      "matter": "housing",
+      "why": "Very common tenant search, with extra visits at Christmas and for inspections. The wiki has no plain guide on notice, emergencies and harassment.",
+      "matchFile": "matches/03-landlord-enter-my-home-without-permission.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-received-speeding-notice-what-to-do.md",
+      "title": "I have received a speeding notice: what should I do?",
+      "demandRef": "speeding-notice-nip-what-to-do",
+      "matter": "parking",
+      "why": "Very common search after a speed camera. The wiki has solicitor articles but no plain guide on the Notice of Intended Prosecution, the section 172 notice and the minimum penalty.",
+      "matchFile": "matches/04-received-speeding-notice-what-to-do.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-employer-refuse-or-cancel-booked-holiday.md",
+      "title": "Can my employer refuse or cancel my annual leave after I have booked it?",
+      "demandRef": "employer-refuse-cancel-booked-holiday",
+      "matter": "employment",
+      "why": "Common search over the festive period and before booked trips. The existing guide covers an employer making staff take leave, not refusal or cancellation of leave already booked.",
+      "matchFile": "matches/05-employer-refuse-or-cancel-booked-holiday.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-employer-change-my-hours-or-contract-without-agreement.md",
+      "title": "Can my employer change my hours or contract without my agreement?",
+      "demandRef": "employer-change-contract-hours-without-agreement",
+      "matter": "employment",
+      "why": "Common search when employers change shifts, hours or pay. The wiki has a zero hours page and employer facing law firm articles but no employee facing England and Wales guide from Acas and GOV.UK.",
+      "matchFile": "matches/06-employer-change-my-hours-or-contract-without-agreement.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-tricked-into-bank-transfer-scam-get-money-back.md",
+      "title": "I was tricked into sending money by bank transfer: can I get it back?",
+      "demandRef": "app-scam-bank-transfer-reimbursement",
+      "matter": "crime",
+      "why": "Seasonal search when online shopping and delivery scams rise. The existing scam pages are general signposts and do not explain the mandatory reimbursement rules, limits and time limit.",
+      "matchFile": "matches/07-tricked-into-bank-transfer-scam-get-money-back.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

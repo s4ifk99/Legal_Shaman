@@ -155,6 +155,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Courts and Disputes/Starting a Claim/I have received a county court claim for a debt: what should I do",
   "Areas/Neighbours and Property/Boundaries and Rights/My neighbour's tree overhangs my garden: can I cut it back",
   "Areas/Driving and Parking/Parking and PCNs/Caught using my phone while driving: what happens now",
+  "Areas/Work and Employment/Your Rights at Work/Can I get sick pay from my first day off work",
+  "Areas/Wills and Planning Ahead/Probate and Inheritance/Is a will I wrote myself legally valid",
+  "Areas/Home and Housing/Renting/Can my landlord come into my rented home without my permission",
+  "Areas/Driving and Parking/Parking and PCNs/I have received a speeding notice: what should I do",
+  "Areas/Work and Employment/Your Rights at Work/Can my employer refuse or cancel my annual leave after I have booked it",
+  "Areas/Work and Employment/Your Rights at Work/Can my employer change my hours or contract without my agreement",
+  "Areas/Crime and Police/Victim Support/I was tricked into sending money by bank transfer: can I get it back",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {
