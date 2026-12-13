@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly chat-history purge for opted-in users (Sundays 23:30 UK time)
+
+[Timer]
+OnCalendar=Sun *-*-* 23:30:00 Europe/London
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

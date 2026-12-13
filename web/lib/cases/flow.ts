@@ -81,6 +81,8 @@ export type QuickReplySet = {
 };
 
 export type FlowState = {
+  /** Server chat id (accounts DB) once the first turn has been stored. */
+  chatId?: string | null;
   phase: FlowPhase;
   messages: FlowMessage[];
   answers: CaseProfileAnswers;

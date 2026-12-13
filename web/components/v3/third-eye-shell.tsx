@@ -43,6 +43,8 @@ import { validateUploadFile } from "@/lib/cases/upload-safety";
 import { resolveApiUrl } from "@/lib/site/api-url";
 import { captureProductEvent } from "@/components/analytics/posthog-provider";
 import { JOURNEY_EVENTS } from "@/lib/analytics/journey-events";
+import { ChatDisclosure } from "@/components/account/chat-disclosure";
+import { CHAT_SIGNIN_REASON } from "@/lib/privacy/chat-disclosure";
 
 const PERSIST_MS = 12_000;
 /** Loop budget is ~45s server-side; headroom for compile + network. */
@@ -449,6 +451,19 @@ export function ThirdEyeShell() {
   const lastEnrichmentKeyRef = useRef<string>("");
   const signedIn = Boolean(user);
   const wasSignedIn = useRef(false);
+  const [consentTicked, setConsentTicked] = useState(false);
+  const [consentDone, setConsentDone] = useState(false);
+  const [consentError, setConsentError] = useState<string | null>(null);
+  const serverSyncedFor = useRef<string | null>(null);
+  const needsConsent = signedIn && !user?.privacyConsented && !consentDone;
+  /** Account (and consent) required before the first message. */
+  const composerGate: "signin" | "consent" | null = loading
+    ? null
+    : !signedIn
+      ? "signin"
+      : needsConsent
+        ? "consent"
+        : null;
 
   useEffect(() => {
     flowRef.current = flow;
@@ -492,6 +507,107 @@ export function ThirdEyeShell() {
     }
     setHydrated(true);
   }, [advocateMode]);
+
+  // Signed in + consented: import a local-only chat, or resume the latest server chat on a new device.
+  useEffect(() => {
+    if (loading || !hydrated || !user || needsConsent) return;
+    if (serverSyncedFor.current === user.id) return;
+    serverSyncedFor.current = user.id;
+    void (async () => {
+      try {
+        const local = flowRef.current;
+        const localUserMsgs = local.messages.filter((m) => m.role === "you").length;
+        const res = await fetch(resolveApiUrl("/api/chats?latest=1"));
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          chat: { id: string; caseId: string | null; state: FlowState | null } | null;
+        };
+        const server = data.chat;
+        const serverState = server?.state && Array.isArray(server.state.messages) ? server.state : null;
+        const serverUserMsgs = serverState ? serverState.messages.filter((m) => m.role === "you").length : 0;
+        if (localUserMsgs === 0 && server && serverState) {
+          const resumed: FlowState = { ...serverState, chatId: server.id };
+          setFlow(resumed);
+          flowRef.current = resumed;
+          if (server.caseId) {
+            setCaseId(server.caseId);
+            caseIdRef.current = server.caseId;
+          }
+          return;
+        }
+        if (server && serverState && local.chatId === server.id && serverUserMsgs > localUserMsgs) {
+          const resumed: FlowState = { ...serverState, chatId: server.id };
+          setFlow(resumed);
+          flowRef.current = resumed;
+          return;
+        }
+        if (localUserMsgs > 0 && !local.chatId) {
+          const imp = await fetch(resolveApiUrl("/api/chats"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ state: local, caseId: caseIdRef.current }),
+          });
+          if (imp.ok) {
+            const { chatId } = (await imp.json()) as { chatId: string };
+            const withId: FlowState = { ...flowRef.current, chatId };
+            setFlow(withId);
+            flowRef.current = withId;
+          }
+        }
+      } catch {
+        /* offline: local resume still works */
+      }
+    })();
+  }, [loading, hydrated, user, needsConsent]);
+
+  // Keep the server resume snapshot current (debounced).
+  useEffect(() => {
+    if (!hydrated || !signedIn || !flow.chatId) return;
+    const chatId = flow.chatId;
+    const t = window.setTimeout(() => {
+      void fetch(resolveApiUrl("/api/chats/" + encodeURIComponent(chatId)), {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ state: flowRef.current, caseId: caseIdRef.current }),
+      }).catch(() => undefined);
+    }, 1500);
+    return () => window.clearTimeout(t);
+  }, [flow, caseId, hydrated, signedIn]);
+
+  // Turn API said 401/403: session expired or consent missing.
+  useEffect(() => {
+    const onAuth = (e: Event) => {
+      const code = (e as CustomEvent<number>).detail;
+      if (code === 403) {
+        setConsentDone(false);
+        setStatus("Please confirm how we store your chats to continue.");
+      } else {
+        setStatus("Please sign in again to continue.");
+        openAuth("case");
+      }
+    };
+    window.addEventListener("ls-auth-required", onAuth);
+    return () => window.removeEventListener("ls-auth-required", onAuth);
+  }, [openAuth]);
+
+  const acceptConsent = useCallback(async () => {
+    if (!consentTicked) {
+      setConsentError("Tick the box to continue.");
+      return;
+    }
+    setConsentError(null);
+    const res = await fetch(resolveApiUrl("/api/account/consent"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ accept: true }),
+    }).catch(() => null);
+    if (res?.ok) {
+      setConsentDone(true);
+      setStatus(null);
+    } else {
+      setConsentError("Couldn't save that. Please try again.");
+    }
+  }, [consentTicked]);
 
   // After login: keep chat, sync to server, honour “open results” intent.
   useEffect(() => {
@@ -668,6 +784,21 @@ export function ThirdEyeShell() {
     setRothkoPulse((n) => n + 1);
   }, [advocateMode]);
 
+  const deleteThisChat = useCallback(async () => {
+    const chatId = flowRef.current.chatId;
+    if (!chatId) return;
+    if (!window.confirm("Delete this chat permanently? This can't be undone.")) return;
+    const res = await fetch(resolveApiUrl("/api/chats/" + encodeURIComponent(chatId)), { method: "DELETE" }).catch(
+      () => null,
+    );
+    if (res && (res.ok || res.status === 404)) {
+      restartChat();
+      setStatus("Chat deleted.");
+    } else {
+      setStatus("Couldn't delete the chat. Please try again.");
+    }
+  }, [restartChat]);
+
   const canRestart =
     flow.messages.some((m) => m.role === "you") ||
     flow.phase !== "collect_story" ||
@@ -677,6 +808,10 @@ export function ThirdEyeShell() {
     (text: string) => {
       const trimmed = text.trim();
       if (!trimmed) return;
+      if (!signedIn) {
+        openAuth("case");
+        return;
+      }
       if (submittingRef.current) {
         pendingPromptRef.current = trimmed;
         setStatus("Got it — will take that next…");
@@ -770,7 +905,7 @@ export function ThirdEyeShell() {
         }
       })();
     },
-    [signedIn, runExplain, revealBurst, advocateMode],
+    [signedIn, runExplain, revealBurst, advocateMode, openAuth],
   );
 
   // A reload during research restores `await_explain`, but only onSubmit starts runExplain.
@@ -923,20 +1058,18 @@ export function ThirdEyeShell() {
               Restart chat
             </button>
           ) : null}
-        </header>
-
-        {!loading && !signedIn ? (
-          <div className="mb-2 shrink-0 rounded-2xl border border-white/30 bg-background/25 px-4 py-1.5 text-center text-xs text-foreground/85 backdrop-blur-[2px]">
-            Chat freely without an account. Sign in to save results and Your case.{" "}
+          {signedIn && flow.chatId ? (
             <button
               type="button"
-              onClick={() => openAuth("case")}
-              className="font-semibold text-primary underline-offset-2 hover:underline"
+              onClick={() => void deleteThisChat()}
+              className="absolute left-0 top-1 rounded-lg border border-white/40 bg-background/40 px-2.5 py-1 text-[11px] font-medium text-foreground/80 backdrop-blur-sm hover:bg-background/70 hover:text-destructive md:top-2 md:px-3 md:text-xs"
             >
-              Sign in
+              Delete this chat
             </button>
-          </div>
-        ) : null}
+          ) : null}
+        </header>
+
+
 
         {/* Responsive flex-fill chat surface: safe when mobile virtual keyboard shrinks viewport */}
         <div className="relative flex min-h-[20rem] flex-1 max-h-[54rem] h-[calc(100dvh-7.5rem)] sm:h-[calc(100dvh-9.5rem)] flex-col overflow-hidden rounded-[1.75rem] border border-white/35 bg-background/25 shadow-[0_12px_40px_rgba(20,30,20,0.12)] backdrop-blur-[2px]">
@@ -1110,6 +1243,42 @@ export function ThirdEyeShell() {
 
           {/* Pinned bottom dock: 3 preemptive quick options + Other + dynamic composer */}
           <div className="shrink-0 border-t border-white/35 bg-background/65 px-3 py-2.5 backdrop-blur-md md:px-4 md:py-3">
+            {composerGate === "signin" ? (
+              <div className="space-y-2 py-1 text-center">
+                <p className="text-sm text-foreground/85">{CHAT_SIGNIN_REASON}</p>
+                <div className="flex justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openAuth("case")}
+                    className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+                  >
+                    Create free account
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openAuth("login")}
+                    className="rounded-xl border border-border bg-background/80 px-4 py-2 text-sm font-medium text-foreground hover:border-primary/40"
+                  >
+                    Sign in
+                  </button>
+                </div>
+              </div>
+            ) : composerGate === "consent" ? (
+              <div className="space-y-2 py-1">
+                <ChatDisclosure accepted={consentTicked} onAcceptedChange={setConsentTicked} idPrefix="shell" />
+                {consentError ? <p className="text-center text-xs text-destructive">{consentError}</p> : null}
+                <div className="flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => void acceptConsent()}
+                    className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+                  >
+                    Continue
+                  </button>
+                </div>
+              </div>
+            ) : (
+            <>
             {!researching ? (
               <div
                 className="mb-2 flex flex-wrap gap-1.5"
@@ -1147,6 +1316,8 @@ export function ThirdEyeShell() {
               placeholder={customPlaceholder || shamanPromptForPhase(flow)}
               focusSignal={focusSignal}
             />
+            </>
+            )}
             {status ? (
               <p className="mt-1.5 text-center text-xs text-foreground/75">
                 {researching ? (

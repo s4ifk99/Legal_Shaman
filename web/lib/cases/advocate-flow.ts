@@ -107,6 +107,7 @@ export async function fetchAdvocateTurn(
       priorSummary: state.answers.caseSummary ?? null,
       fullStory: state.answers.disputeStory || state.summary || "",
       priorRouting: state.answers.helpRouting ?? null,
+      chatId: state.chatId ?? null,
       locationAsked: locationWasAsked(
         state.messages.filter((m) => m.role === "shaman").map((m) => m.text),
       ),
@@ -117,6 +118,14 @@ export async function fetchAdvocateTurn(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(request),
     });
+
+    if (res.status === 401 || res.status === 403) {
+      // Session expired or consent missing: let the shell swap the composer for the sign-in / consent card.
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("ls-auth-required", { detail: res.status }));
+      }
+      return null;
+    }
 
     if (!res.ok) {
       const data = (await res.json().catch(() => ({}))) as { fallback?: AdvocateTurnResponse };
@@ -192,6 +201,7 @@ export async function advanceAdvocateFlow(
 
   // Call advocate turn API
   const turnResponse = await fetchAdvocateTurn(text, next);
+  if (turnResponse?.chatId) next = { ...next, chatId: turnResponse.chatId };
 
   if (!turnResponse) {
     // Fallback to simple acknowledgement if API fails

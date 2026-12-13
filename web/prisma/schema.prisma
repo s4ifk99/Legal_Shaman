@@ -641,48 +641,56 @@ model SearchIndexBuild {
 
 /// Public user account (name + email) for saved firm bookmarks.
 model User {
-  id                String                    @id @default(cuid())
-  name              String                    @db.VarChar(255)
-  email             String                    @unique @db.VarChar(255)
-  passwordHash      String?                   @map("password_hash") @db.VarChar(255)
-  emailVerifiedAt   DateTime?                 @map("email_verified_at") @db.Timestamptz(3)
-  plan              String                    @default("free") @db.VarChar(32)
-  createdAt         DateTime                  @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt         DateTime                  @updatedAt @map("updated_at") @db.Timestamptz(3)
-  bookmarks         Bookmark[]
-  privacyUpgrades   PrivacyUpgrade[]
-  providerNotes     ProviderNote[]
-  cases             ConsumerCase[]
-  usageEvents       UsageEvent[]
-  verificationTokens EmailVerificationToken[]
-  passwordResetTokens PasswordResetToken[]
-  billingSubscription BillingSubscription?
+  id                    String                   @id @default(cuid())
+  name                  String                   @db.VarChar(255)
+  email                 String                   @unique @db.VarChar(255)
+  passwordHash          String?                  @map("password_hash") @db.VarChar(255)
+  emailVerifiedAt       DateTime?                @map("email_verified_at") @db.Timestamptz(3)
+  plan                  String                   @default("free") @db.VarChar(32)
+  createdAt             DateTime                 @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt             DateTime                 @updatedAt @map("updated_at") @db.Timestamptz(3)
+  bookmarks             Bookmark[]
+  privacyUpgrades       PrivacyUpgrade[]
+  providerNotes         ProviderNote[]
+  cases                 ConsumerCase[]
+  usageEvents           UsageEvent[]
+  verificationTokens    EmailVerificationToken[]
+  passwordResetTokens   PasswordResetToken[]
+  billingSubscription   BillingSubscription?
+  /// Opt-in weekly purge of chat history. Unticked (false) by default.
+  autoDeleteWeekly      Boolean                  @default(false) @map("auto_delete_weekly")
+  privacyConsentAt      DateTime?                @map("privacy_consent_at") @db.Timestamptz(3)
+  privacyConsentVersion String?                  @map("privacy_consent_version") @db.VarChar(32)
+  lastActiveAt          DateTime?                @map("last_active_at") @db.Timestamptz(3)
+  chats                 Chat[]
+  chatMessages          ChatMessage[]
+  deletionRequests      DataDeletionRequest[]
 
   @@map("users")
 }
 
 /// Consumer case CRM spine — one person's dispute, financing profile, and plan of action.
 model ConsumerCase {
-  id                 String   @id @default(cuid())
-  userId             String   @map("user_id")
-  title              String   @db.VarChar(512)
-  summary            String?
-  matterType         String?  @map("matter_type") @db.VarChar(128)
-  jurisdiction       String?  @db.VarChar(64)
-  locationHint       String?  @map("location_hint") @db.VarChar(255)
-  status             String   @default("open") @db.VarChar(32)
-  fundingKnowledge   String?  @map("funding_knowledge") @db.VarChar(32)
-  fundingPreference  String?  @map("funding_preference") @db.VarChar(32)
-  fundingNotes       String?  @map("funding_notes")
-  profileAnswers     Json?    @map("profile_answers")
-  actionPlan         Json?    @map("action_plan")
-  attachments        Json?
-  sessionSnapshot    Json?    @map("session_snapshot")
-  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
-  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  bookmarks          Bookmark[]
-  providerNotes      ProviderNote[]
+  id                String         @id @default(cuid())
+  userId            String         @map("user_id")
+  title             String         @db.VarChar(512)
+  summary           String?
+  matterType        String?        @map("matter_type") @db.VarChar(128)
+  jurisdiction      String?        @db.VarChar(64)
+  locationHint      String?        @map("location_hint") @db.VarChar(255)
+  status            String         @default("open") @db.VarChar(32)
+  fundingKnowledge  String?        @map("funding_knowledge") @db.VarChar(32)
+  fundingPreference String?        @map("funding_preference") @db.VarChar(32)
+  fundingNotes      String?        @map("funding_notes")
+  profileAnswers    Json?          @map("profile_answers")
+  actionPlan        Json?          @map("action_plan")
+  attachments       Json?
+  sessionSnapshot   Json?          @map("session_snapshot")
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user              User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookmarks         Bookmark[]
+  providerNotes     ProviderNote[]
 
   @@index([userId, updatedAt])
   @@index([userId, status])
@@ -737,16 +745,16 @@ model UsageEvent {
 
 /// B2C recurring subscription state mirrored from Stripe/RevenueCat webhooks.
 model BillingSubscription {
-  id                   String   @id @default(cuid())
-  userId               String   @unique @map("user_id")
-  providerCustomerId   String?  @unique @map("provider_customer_id") @db.VarChar(128)
-  providerSubscriptionId String? @unique @map("provider_subscription_id") @db.VarChar(128)
-  status               String   @db.VarChar(32)
-  currentPeriodEnd     DateTime? @map("current_period_end") @db.Timestamptz(3)
-  provider             String   @default("stripe") @db.VarChar(32)
-  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt            DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
-  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                     String    @id @default(cuid())
+  userId                 String    @unique @map("user_id")
+  providerCustomerId     String?   @unique @map("provider_customer_id") @db.VarChar(128)
+  providerSubscriptionId String?   @unique @map("provider_subscription_id") @db.VarChar(128)
+  status                 String    @db.VarChar(32)
+  currentPeriodEnd       DateTime? @map("current_period_end") @db.Timestamptz(3)
+  provider               String    @default("stripe") @db.VarChar(32)
+  createdAt              DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt              DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user                   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([status, currentPeriodEnd])
   @@map("billing_subscriptions")
@@ -754,18 +762,18 @@ model BillingSubscription {
 
 /// Saved law firm / provider bookmark for a signed-in user.
 model Bookmark {
-  id           String   @id @default(cuid())
-  userId       String   @map("user_id")
-  caseId       String?  @map("case_id")
-  entityId     String   @map("entity_id") @db.VarChar(128)
-  resultSource String   @map("result_source") @db.VarChar(32)
-  businessName String   @map("business_name") @db.VarChar(512)
-  note         String?  @db.VarChar(2000)
-  nextAction   String?  @map("next_action") @db.VarChar(500)
-  status       String   @default("not_contacted") @db.VarChar(32)
-  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id           String        @id @default(cuid())
+  userId       String        @map("user_id")
+  caseId       String?       @map("case_id")
+  entityId     String        @map("entity_id") @db.VarChar(128)
+  resultSource String        @map("result_source") @db.VarChar(32)
+  businessName String        @map("business_name") @db.VarChar(512)
+  note         String?       @db.VarChar(2000)
+  nextAction   String?       @map("next_action") @db.VarChar(500)
+  status       String        @default("not_contacted") @db.VarChar(32)
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   consumerCase ConsumerCase? @relation(fields: [caseId], references: [id], onDelete: SetNull)
 
   @@unique([userId, entityId, resultSource])
@@ -810,23 +818,23 @@ model ProviderEnquiry {
 
 /// Private contact note for one organisation in a user's research workspace.
 model ProviderNote {
-  id                String   @id @default(cuid())
-  userId            String   @map("user_id")
-  caseId            String?  @map("case_id")
-  providerKey       String   @map("provider_key") @db.VarChar(512)
-  displayName       String   @map("display_name") @db.VarChar(512)
-  url               String?  @db.VarChar(1024)
-  status            String   @default("not_contacted") @db.VarChar(32)
-  contactedOn       String?  @map("contacted_on") @db.VarChar(32)
-  contactName       String?  @map("contact_name") @db.VarChar(255)
-  whatTheySaid      String?  @map("what_they_said") @db.Text
-  feesOrEligibility String?  @map("fees_or_eligibility") @db.Text
-  followUp          String?  @map("follow_up") @db.Text
-  impression        String?  @db.Text
-  shortlisted       Boolean  @default(false)
-  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
-  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                String        @id @default(cuid())
+  userId            String        @map("user_id")
+  caseId            String?       @map("case_id")
+  providerKey       String        @map("provider_key") @db.VarChar(512)
+  displayName       String        @map("display_name") @db.VarChar(512)
+  url               String?       @db.VarChar(1024)
+  status            String        @default("not_contacted") @db.VarChar(32)
+  contactedOn       String?       @map("contacted_on") @db.VarChar(32)
+  contactName       String?       @map("contact_name") @db.VarChar(255)
+  whatTheySaid      String?       @map("what_they_said") @db.Text
+  feesOrEligibility String?       @map("fees_or_eligibility") @db.Text
+  followUp          String?       @map("follow_up") @db.Text
+  impression        String?       @db.Text
+  shortlisted       Boolean       @default(false)
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   consumerCase      ConsumerCase? @relation(fields: [caseId], references: [id], onDelete: SetNull)
 
   @@unique([userId, providerKey])
@@ -888,19 +896,19 @@ model LegalDocument {
 
 /// Searchable chunk with optional pgvector embedding.
 model LegalChunk {
-  id         String         @id @default(cuid())
-  documentId String         @map("document_id")
-  sourceUrl  String         @map("source_url") @db.VarChar(2048)
-  title      String         @db.VarChar(1024)
-  heading    String?        @db.VarChar(512)
-  chunkText  String         @map("chunk_text")
-  chunkIndex Int            @map("chunk_index")
-  tokenCount Int            @default(0) @map("token_count")
+  id         String                 @id @default(cuid())
+  documentId String                 @map("document_id")
+  sourceUrl  String                 @map("source_url") @db.VarChar(2048)
+  title      String                 @db.VarChar(1024)
+  heading    String?                @db.VarChar(512)
+  chunkText  String                 @map("chunk_text")
+  chunkIndex Int                    @map("chunk_index")
+  tokenCount Int                    @default(0) @map("token_count")
   embedding  Unsupported("vector")?
-  fetchedAt  DateTime       @default(now()) @map("fetched_at") @db.Timestamptz(3)
-  createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt  DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
-  document   LegalDocument  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  fetchedAt  DateTime               @default(now()) @map("fetched_at") @db.Timestamptz(3)
+  createdAt  DateTime               @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime               @updatedAt @map("updated_at") @db.Timestamptz(3)
+  document   LegalDocument          @relation(fields: [documentId], references: [id], onDelete: Cascade)
 
   @@index([documentId])
   @@index([sourceUrl])
@@ -926,18 +934,18 @@ model IngestionRun {
 
 /// Canonical concept node linked to a consumer wiki page.
 model KnowledgeConcept {
-  id           String    @id @default(cuid())
-  taxonomySlug String?   @map("taxonomy_slug") @db.VarChar(64)
-  wikiPageId   String    @unique @map("wiki_page_id") @db.VarChar(1024)
-  title        String    @db.VarChar(512)
-  areaPath     String?   @map("area_path") @db.VarChar(512)
-  summaryText  String?   @map("summary_text")
+  id           String                 @id @default(cuid())
+  taxonomySlug String?                @map("taxonomy_slug") @db.VarChar(64)
+  wikiPageId   String                 @unique @map("wiki_page_id") @db.VarChar(1024)
+  title        String                 @db.VarChar(512)
+  areaPath     String?                @map("area_path") @db.VarChar(512)
+  summaryText  String?                @map("summary_text")
   embedding    Unsupported("vector")?
-  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  createdAt    DateTime               @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime               @updatedAt @map("updated_at") @db.Timestamptz(3)
   claims       KnowledgeClaim[]
-  edgesFrom    KnowledgeEdge[] @relation("KnowledgeEdgeFrom")
-  edgesTo      KnowledgeEdge[] @relation("KnowledgeEdgeTo")
+  edgesFrom    KnowledgeEdge[]        @relation("KnowledgeEdgeFrom")
+  edgesTo      KnowledgeEdge[]        @relation("KnowledgeEdgeTo")
 
   @@index([taxonomySlug])
   @@index([areaPath])
@@ -946,13 +954,13 @@ model KnowledgeConcept {
 
 /// Atomic fact extracted from a source and attached to a concept.
 model KnowledgeClaim {
-  id            String   @id @default(cuid())
-  conceptId     String   @map("concept_id")
-  sourceUrl     String?  @map("source_url") @db.VarChar(2048)
-  claimText     String   @map("claim_text")
-  sectionTarget String?  @map("section_target") @db.VarChar(64)
-  extractedAt   DateTime @default(now()) @map("extracted_at") @db.Timestamptz(3)
-  concept       KnowledgeConcept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+  id              String                   @id @default(cuid())
+  conceptId       String                   @map("concept_id")
+  sourceUrl       String?                  @map("source_url") @db.VarChar(2048)
+  claimText       String                   @map("claim_text")
+  sectionTarget   String?                  @map("section_target") @db.VarChar(64)
+  extractedAt     DateTime                 @default(now()) @map("extracted_at") @db.Timestamptz(3)
+  concept         KnowledgeConcept         @relation(fields: [conceptId], references: [id], onDelete: Cascade)
   contradictionsA KnowledgeContradiction[] @relation("ContradictionClaimA")
   contradictionsB KnowledgeContradiction[] @relation("ContradictionClaimB")
 
@@ -962,10 +970,10 @@ model KnowledgeClaim {
 
 /// Graph edge between concepts (related, parent_area, sub_issue).
 model KnowledgeEdge {
-  id            String @id @default(cuid())
-  fromConceptId String @map("from_concept_id")
-  toConceptId   String @map("to_concept_id")
-  edgeType      String @map("edge_type") @db.VarChar(32)
+  id            String           @id @default(cuid())
+  fromConceptId String           @map("from_concept_id")
+  toConceptId   String           @map("to_concept_id")
+  edgeType      String           @map("edge_type") @db.VarChar(32)
   fromConcept   KnowledgeConcept @relation("KnowledgeEdgeFrom", fields: [fromConceptId], references: [id], onDelete: Cascade)
   toConcept     KnowledgeConcept @relation("KnowledgeEdgeTo", fields: [toConceptId], references: [id], onDelete: Cascade)
 
@@ -977,13 +985,13 @@ model KnowledgeEdge {
 
 /// Detected contradiction between two claims (human review gate).
 model KnowledgeContradiction {
-  id         String    @id @default(cuid())
-  claimAId   String    @map("claim_a_id")
-  claimBId   String    @map("claim_b_id")
-  status     String    @default("pending") @db.VarChar(32)
+  id         String         @id @default(cuid())
+  claimAId   String         @map("claim_a_id")
+  claimBId   String         @map("claim_b_id")
+  status     String         @default("pending") @db.VarChar(32)
   rationale  String?
-  detectedAt DateTime  @default(now()) @map("detected_at") @db.Timestamptz(3)
-  resolvedAt DateTime? @map("resolved_at") @db.Timestamptz(3)
+  detectedAt DateTime       @default(now()) @map("detected_at") @db.Timestamptz(3)
+  resolvedAt DateTime?      @map("resolved_at") @db.Timestamptz(3)
   claimA     KnowledgeClaim @relation("ContradictionClaimA", fields: [claimAId], references: [id], onDelete: Cascade)
   claimB     KnowledgeClaim @relation("ContradictionClaimB", fields: [claimBId], references: [id], onDelete: Cascade)
 
@@ -1069,27 +1077,86 @@ model LegalAidProvider {
 
 /// One row per `legal-aid:import` execution (including skipped / failed), for audit and idempotency.
 model LegalAidImportRun {
-  id              String    @id @default(cuid())
-  startedAt       DateTime  @default(now()) @map("started_at") @db.Timestamptz(3)
-  finishedAt      DateTime? @map("finished_at") @db.Timestamptz(3)
+  id             String    @id @default(cuid())
+  startedAt      DateTime  @default(now()) @map("started_at") @db.Timestamptz(3)
+  finishedAt     DateTime? @map("finished_at") @db.Timestamptz(3)
   /// "running" | "success" | "skipped_unchanged" | "failed"
-  status          String    @default("running") @db.VarChar(24)
-  sourceUrl       String?   @map("source_url")
-  sourceFilename  String?   @map("source_filename")
-  sourceSha256    String?   @map("source_sha256") @db.VarChar(64)
+  status         String    @default("running") @db.VarChar(24)
+  sourceUrl      String?   @map("source_url")
+  sourceFilename String?   @map("source_filename")
+  sourceSha256   String?   @map("source_sha256") @db.VarChar(64)
   /// Edition month (YYYY-MM) from the workbook's "Date Refreshed" cell.
-  sourceMonth     String?   @map("source_month") @db.VarChar(7)
-  rowsParsed      Int       @default(0) @map("rows_parsed")
-  added           Int       @default(0)
-  updated         Int       @default(0)
-  unchanged       Int       @default(0)
-  reactivated     Int       @default(0)
-  inactivated     Int       @default(0)
-  activeTotal     Int       @default(0) @map("active_total")
-  indexUpserted   Int       @default(0) @map("index_upserted")
-  indexDeleted    Int       @default(0) @map("index_deleted")
-  error           String?
+  sourceMonth    String?   @map("source_month") @db.VarChar(7)
+  rowsParsed     Int       @default(0) @map("rows_parsed")
+  added          Int       @default(0)
+  updated        Int       @default(0)
+  unchanged      Int       @default(0)
+  reactivated    Int       @default(0)
+  inactivated    Int       @default(0)
+  activeTotal    Int       @default(0) @map("active_total")
+  indexUpserted  Int       @default(0) @map("index_upserted")
+  indexDeleted   Int       @default(0) @map("index_deleted")
+  error          String?
 
   @@index([startedAt])
   @@map("legal_aid_import_runs")
+}
+
+/// Server-side advisor chat (accounts DB). One row per conversation.
+model Chat {
+  id            String        @id @default(cuid())
+  userId        String        @map("user_id")
+  /// Linked consumer case (cases.id), when the client has one. No FK: cases is runtime-ensured.
+  caseId        String?       @map("case_id") @db.VarChar(128)
+  title         String        @default("Your situation") @db.VarChar(512)
+  area          String?       @db.VarChar(128)
+  summary       Json?
+  routing       Json?
+  facts         Json?
+  /// Client flow snapshot so the chat resumes across devices.
+  state         Json?
+  messageCount  Int           @default(0) @map("message_count")
+  lastMessageAt DateTime?     @map("last_message_at") @db.Timestamptz(3)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages      ChatMessage[]
+
+  @@index([userId, updatedAt])
+  @@index([createdAt])
+  @@map("chats")
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  chatId    String   @map("chat_id")
+  userId    String   @map("user_id")
+  /// "user" | "assistant"
+  role      String   @db.VarChar(16)
+  content   String
+  meta      Json?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  chat      Chat     @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([chatId, createdAt])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("chat_messages")
+}
+
+/// "Ask us to delete my data" requests.
+model DataDeletionRequest {
+  id         String    @id @default(cuid())
+  userId     String?   @map("user_id")
+  email      String    @db.VarChar(255)
+  details    String?
+  status     String    @default("open") @db.VarChar(32)
+  emailedAt  DateTime? @map("emailed_at") @db.Timestamptz(3)
+  resolvedAt DateTime? @map("resolved_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  user       User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@map("data_deletion_requests")
 }

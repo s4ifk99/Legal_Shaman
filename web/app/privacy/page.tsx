@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer";
 import { LegalShamanLogo } from "@/components/legal-shaman-logo";
 import { SpiralBackground } from "@/components/spiral-decoration";
 import { ArrowLeft } from "lucide-react";
+import { CHAT_DISCLOSURE, CHAT_DISCLOSURE_LINES } from "@/lib/privacy/chat-disclosure";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Legal Shaman",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     "How Legal Shaman collects, uses, and protects your personal information, including our commitment never to share your details without your consent.",
 };
 
-const lastUpdated = "9 July 2026";
+const lastUpdated = "12 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -61,6 +62,25 @@ export default function PrivacyPage() {
             </p>
 
             <div className="mt-10 space-y-10">
+              <div id="chats" className="scroll-mt-24 rounded-xl border border-gold/30 bg-muted/20 p-5">
+                <h2 className="font-serif text-xl font-bold text-foreground md:text-2xl">
+                  {CHAT_DISCLOSURE.heading}
+                </h2>
+                <p className="mt-2 text-muted-foreground">
+                  You need a free account to use Ask the Shaman. In plain English:
+                </p>
+                <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
+                  {CHAT_DISCLOSURE_LINES.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-muted-foreground">
+                  To delete things yourself, go to{" "}
+                  <a href="/account" className="underline">Account settings</a>: you can delete a single chat,
+                  delete all your history, turn on weekly auto-delete (off by default), ask us to delete your
+                  data, or delete your account. Deleted chats are removed permanently from our database.
+                </p>
+              </div>
               <PrivacySection number="1" title="Information We Collect">
                 <p>
                   We aim to collect as little personal information as possible.

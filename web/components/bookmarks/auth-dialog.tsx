@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TurnstileField, type TurnstileHandle } from "@/components/auth/turnstile-field";
 import { resolveApiUrl } from "@/lib/site/api-url";
+import { ChatDisclosure } from "@/components/account/chat-disclosure";
 
 export type AuthDialogReason = "bookmark" | "search" | "login" | "coherence" | "case";
 
@@ -135,6 +136,7 @@ export function AuthDialog({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [acceptPrivacy, setAcceptPrivacy] = useState(false);
   const [captchaResetKey, setCaptchaResetKey] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -185,6 +187,10 @@ export function AuthDialog({
       setError("Passwords do not match");
       return;
     }
+    if (!acceptPrivacy) {
+      setError("Tick the box to agree to how we store your chats.");
+      return;
+    }
 
     const captchaToken = resolveCaptchaToken();
     if (turnstileRequired && !captchaToken) return;
@@ -198,6 +204,7 @@ export function AuthDialog({
         email,
         password,
         confirmPassword,
+        acceptPrivacy: true,
         captchaToken: captchaToken ?? undefined,
       });
       if (!ok) {
@@ -398,6 +405,7 @@ export function AuthDialog({
                 key={`register-captcha-${captchaResetKey}`}
                 resetKey={captchaResetKey}
               />
+              <ChatDisclosure accepted={acceptPrivacy} onAcceptedChange={setAcceptPrivacy} idPrefix="register" />
               {error ? <p className="text-sm text-destructive">{error}</p> : null}
               <Button type="submit" className="w-full" disabled={submitting}>
                 {submitting ? "Creating account…" : "Create free account"}

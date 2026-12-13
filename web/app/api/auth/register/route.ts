@@ -11,6 +11,7 @@ import {
 } from "@/lib/auth/turnstile";
 import { authRateLimitKey, checkAuthRateLimit } from "@/lib/auth/rate-limit";
 import { sendVerificationEmail } from "@/lib/auth/email-verification";
+import { CHAT_PRIVACY_VERSION } from "@/lib/privacy/chat-disclosure";
 
 function defaultNameFromEmail(email: string): string {
   const local = email.split("@")[0]?.trim();
@@ -66,7 +67,14 @@ export async function POST(req: Request) {
     const name = parsed.data.name?.trim() || defaultNameFromEmail(email);
 
     const user = await accountsPrisma.user.create({
-      data: { name, email, passwordHash },
+      data: {
+        name,
+        email,
+        passwordHash,
+        privacyConsentAt: new Date(),
+        privacyConsentVersion: CHAT_PRIVACY_VERSION,
+        autoDeleteWeekly: false,
+      },
       select: { id: true, name: true, email: true, emailVerifiedAt: true },
     });
 
@@ -79,6 +87,7 @@ export async function POST(req: Request) {
         name: user.name,
         email: user.email,
         emailVerified: Boolean(user.emailVerifiedAt),
+        privacyConsented: true,
       },
       verification: {
         sent: verify.sent,
