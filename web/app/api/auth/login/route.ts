@@ -49,7 +49,7 @@ export async function POST(req: Request) {
     const email = parsed.data.email.toLowerCase();
     const user = await accountsPrisma.user.findUnique({
       where: { email },
-      select: { id: true, name: true, email: true, passwordHash: true, emailVerifiedAt: true },
+      select: { id: true, name: true, email: true, passwordHash: true, emailVerifiedAt: true, privacyConsentAt: true },
     });
 
     if (!user) {
@@ -75,6 +75,7 @@ export async function POST(req: Request) {
         name: user.name,
         email: user.email,
         emailVerified: Boolean(user.emailVerifiedAt),
+        privacyConsented: Boolean(user.privacyConsentAt),
       },
     });
   } catch (err) {

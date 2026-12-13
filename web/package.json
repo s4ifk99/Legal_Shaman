@@ -151,7 +151,9 @@
     "legal-aid:import": "tsx scripts/import-legal-aid-providers.ts",
     "test:legal-aid-import": "tsx --test lib/legal-aid/__tests__/gov-directory.test.ts",
     "test:legal-aid-matching": "tsx --test lib/solicitors/__tests__/legal-aid-area.test.ts lib/solicitors/__tests__/legal-aid-matcher.test.ts lib/solicitors/__tests__/nearby.test.ts && tsx --conditions=react-server --test lib/cases/__tests__/match-solicitors-legal-aid.test.ts",
-    "test:probono-guides": "tsx --test lib/probono/__tests__/guide-dataset.test.ts"
+    "test:probono-guides": "tsx --test lib/probono/__tests__/guide-dataset.test.ts",
+    "test:accounts": "tsx --conditions=react-server --test lib/chats/__tests__/accounts-chat.test.ts",
+    "chats:weekly-purge": "tsx scripts/chats-weekly-purge.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

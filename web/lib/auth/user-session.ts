@@ -10,6 +10,8 @@ export type PublicUser = {
   email: string;
   emailVerified?: boolean;
   plan?: "free" | "paid";
+  /** Accepted the chat storage disclosure (required before using the advisor). */
+  privacyConsented?: boolean;
 };
 
 export type AuthenticatedUser = PublicUser;

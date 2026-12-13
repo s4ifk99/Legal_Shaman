@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { chatUserFromRequest } from "@/lib/auth/request-user";
+import { accountsPrisma } from "@/lib/db/accounts";
+import { getOrCreateChat, recordTurn } from "@/lib/chats/store";
 import { chat } from "@/lib/llm/client";
 import { z } from "zod";
 import type { CaseFacts, AdvocateTurnRequest, AdvocateTurnResponse, AdvocateSource } from "@/lib/cases/advocate-types";
@@ -358,7 +361,7 @@ async function attemptTurn(
   return result.data;
 }
 
-export async function POST(req: Request) {
+async function runTurn(req: Request): Promise<Response> {
   let body: AdvocateTurnRequest;
   try {
     body = (await req.json()) as AdvocateTurnRequest;
@@ -626,3 +629,70 @@ export async function POST(req: Request) {
     );
   }
 }
+
+
+/**
+ * Account required: no session → 401, no privacy consent → 403.
+ * Every successful (or fallback) turn is stored server-side against the user's chat.
+ */
+export async function POST(req: Request) {
+  const user = await chatUserFromRequest(req);
+  if (!user) {
+    return NextResponse.json({ error: "auth_required" }, { status: 401 });
+  }
+  if (!user.privacyConsentAt) {
+    return NextResponse.json({ error: "consent_required" }, { status: 403 });
+  }
+
+  const raw = await req.text();
+  let parsed: (AdvocateTurnRequest & { chatId?: string | null; caseId?: string | null }) | null = null;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  const res = await runTurn(
+    new Request(req.url, { method: "POST", headers: { "content-type": "application/json" }, body: raw }),
+  );
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown> & {
+    fallback?: AdvocateTurnResponse;
+  };
+  const turn: AdvocateTurnResponse | undefined =
+    res.ok ? (data as unknown as AdvocateTurnResponse) : data.fallback;
+
+  let chatId: string | null = null;
+  if (turn && typeof turn.reply === "string" && parsed?.userMessage?.trim()) {
+    try {
+      const chat = await getOrCreateChat(accountsPrisma, user.id, parsed.chatId ?? null, {
+        firstMessage: parsed.userMessage,
+        caseId: parsed.caseId ?? null,
+      });
+      chatId = chat.id;
+      await recordTurn(accountsPrisma, user.id, chat.id, {
+        userMessage: parsed.userMessage,
+        reply: turn.reply,
+        meta: {
+          checklist: turn.checklist ?? [],
+          quickReplies: turn.quickReplies ?? [],
+          showPlan: turn.showPlan,
+          escalatedToSummary: turn.escalatedToSummary ?? false,
+          sources: (turn.sources ?? []).map((s) => ({ title: s.title, url: s.url })),
+          fallback: !res.ok,
+        },
+        area: turn.caseSummary?.category?.area || turn.updatedFacts?.matterType || parsed.matterType || null,
+        summary: turn.caseSummary ?? null,
+        routing: turn.helpRouting ?? null,
+        facts: turn.updatedFacts ?? null,
+        headline: chat.messageCount === 0 ? null : turn.caseSummary?.headline ?? null,
+        caseId: parsed.caseId ?? null,
+      });
+    } catch (err) {
+      // Never fail the user's turn because storage failed; log without content.
+      console.error("[advocate.turn] chat persist failed:", (err as Error)?.message);
+    }
+  }
+
+  return NextResponse.json({ ...data, chatId }, { status: res.status });
+}
+

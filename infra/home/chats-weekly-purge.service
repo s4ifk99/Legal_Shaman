@@ -1,0 +1,13 @@
+[Unit]
+Description=Legal Shaman: delete chat history for users who opted in to weekly auto-delete
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Follows the live prod symlink so it always runs the deployed code (+ its .env.local / ACCOUNTS_DATABASE_URL).
+WorkingDirectory=%h/.local/lib/legal-shaman-web
+Environment=NODE_ENV=production
+ExecStart=%h/.local/lib/legal-shaman-web/node_modules/.bin/tsx scripts/chats-weekly-purge.ts
+TimeoutStartSec=15min
+Nice=10

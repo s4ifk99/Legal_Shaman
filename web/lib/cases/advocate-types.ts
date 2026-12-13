@@ -117,6 +117,10 @@ export type AdvocateTurnRequest = {
   priorRouting?: HelpRouting | null;
   /** True once any assistant turn has asked for a town, postcode or nation (whole chat, not just the 10-message window). */
   locationAsked?: boolean;
+  /** Server chat to append this turn to (created on first turn when absent). */
+  chatId?: string | null;
+  /** Linked consumer case id, when the client has one. */
+  caseId?: string | null;
 };
 
 export type AdvocateSource = {
@@ -126,6 +130,8 @@ export type AdvocateSource = {
 
 export type AdvocateTurnResponse = {
   reply: string;
+  /** Server chat id this turn was stored under (null when storage failed). */
+  chatId?: string | null;
   updatedFacts: CaseFacts;
   nextQuestion?: string;
   /** Up to 3 short preemptive answer chips for the user to click in one tap. */

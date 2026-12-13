@@ -60,6 +60,13 @@ export function SimpleHeader() {
               Account
             </button>
           ) : (
+            <>
+            <Link
+              href="/account"
+              className="inline-flex h-9 items-center rounded-xl border border-white/40 bg-background/35 px-3 text-sm font-medium text-foreground/80 hover:border-primary/40 hover:text-foreground"
+            >
+              Settings
+            </Link>
             <button
               type="button"
               onClick={() => void signOut()}
@@ -67,6 +74,7 @@ export function SimpleHeader() {
             >
               Log out
             </button>
+            </>
           )}
         </div>
       </div>

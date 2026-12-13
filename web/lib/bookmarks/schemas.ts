@@ -13,6 +13,7 @@ export const RegisterSchema = z
     password: passwordField,
     confirmPassword: z.string().min(1, "Confirm your password"),
     captchaToken: z.string().optional(),
+    acceptPrivacy: z.literal(true, { message: "Tick the box to agree to how we store your chats." }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",

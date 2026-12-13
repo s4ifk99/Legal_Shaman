@@ -82,7 +82,7 @@ export function PostHogProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!posthogReady) return;
     if (user) {
-      posthog.identify(user.id, { plan: user.plan || "free" });
+      posthog.identify(user.id, { email: user.email, plan: user.plan || "free" });
     } else {
       posthog.reset();
     }
