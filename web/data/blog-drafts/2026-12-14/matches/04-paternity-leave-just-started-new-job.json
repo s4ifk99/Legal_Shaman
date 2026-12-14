@@ -1,0 +1,90 @@
+{
+  "query": "I started a new job in England in November and our baby is due in March. My manager says I cannot have paternity leave because I have not been there 6 months. Can I get paternity leave if I have just started a new job. Who helps.",
+  "title": "Can I get paternity leave if I have just started a new job",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "ACAS helpline",
+      "type": "Official helpline",
+      "blurb": "Free, confidential advice on employment rights for employees and employers, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-hmrc-statutory-payment-disputes",
+      "title": "HMRC Statutory Payment Dispute Team",
+      "type": "Official helpline",
+      "blurb": "HMRC team to contact if your employer pays the wrong statutory pay or wrongly refuses it, after you have tried to sort it out with them.",
+      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs/contact/statutory-payment-dispute-team",
+      "phone": "0300 322 9422",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 97
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-acas",
+      "title": "ACAS helpline",
+      "kind": "specialist",
+      "blurb": "Free, confidential advice on employment rights for employees and employers, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "curated-hmrc-statutory-payment-disputes",
+      "title": "HMRC Statutory Payment Dispute Team",
+      "kind": "specialist",
+      "blurb": "HMRC team to contact if your employer pays the wrong statutory pay or wrongly refuses it, after you have tried to sort it out with them.",
+      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs/contact/statutory-payment-dispute-team",
+      "phone": "0300 322 9422",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "general",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "kind": "general",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "4 free doors, curated after matcher review (matcher returned: Rachel's Voice, BPP Law School Employment Law Telephone Advice Line (ELTAL), Working Families, Free Representation Unit, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-14T12:22:31.580Z"
+}

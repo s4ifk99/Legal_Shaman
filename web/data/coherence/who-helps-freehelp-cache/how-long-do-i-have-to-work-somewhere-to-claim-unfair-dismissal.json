@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "How long do I have to work somewhere to claim unfair dismissal?",
+    "I have worked for a shop in England for 9 months and my manager has just told me I am being let go at the end of this week with no reason. How long do I have to work somewhere to claim unfair dismissal. Who helps.",
+    "How long do I have to work somewhere to claim unfair dismissal"
+  ],
+  "title": "How long do I have to work somewhere to claim unfair dismissal",
+  "wikiId": "Areas/Work and Employment/Redundancy and Dismissal/How long do I have to work somewhere to claim unfair dismissal",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Redundancy%20and%20Dismissal/How%20long%20do%20I%20have%20to%20work%20somewhere%20to%20claim%20unfair%20dismissal",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "ACAS helpline",
+      "type": "Official helpline",
+      "blurb": "Free, confidential advice on employment rights for employees and employers, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 98
+    }
+  ],
+  "publishedAt": "2026-12-14T12:23:13.565Z",
+  "stage": "published"
+}

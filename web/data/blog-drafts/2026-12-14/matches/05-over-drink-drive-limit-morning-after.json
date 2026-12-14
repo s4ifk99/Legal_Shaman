@@ -1,0 +1,103 @@
+{
+  "query": "I had a few drinks at my work Christmas party in England and stopped at midnight, and I need to drive to work at 7am. Can I still be over the drink drive limit the morning after. Who helps.",
+  "title": "Can I still be over the drink drive limit the morning after",
+  "matter": "parking",
+  "matterType": "parking",
+  "freeHelp": [
+    {
+      "id": "curated-gov-police-station-legal-advice",
+      "title": "Free legal advice at the police station (GOV.UK)",
+      "type": "Official",
+      "blurb": "Explains your right to free legal advice if you are questioned at a police station.",
+      "url": "https://www.gov.uk/arrested-your-rights/legal-advice-at-the-police-station",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-gov-legal-aid-charged",
+      "title": "Legal aid if you are charged or go to court (GOV.UK)",
+      "type": "Official",
+      "blurb": "Explains how to speak to the court duty solicitor and check if you qualify for legal aid if you are charged.",
+      "url": "https://www.gov.uk/legal-aid/arrested-or-charged-with-a-crime",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-gov-view-driving-licence",
+      "title": "View your driving licence (GOV.UK)",
+      "type": "Official",
+      "blurb": "Check the penalty points, endorsements and bans on your driving licence online.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 97
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 96
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-police-station-legal-advice",
+      "title": "Free legal advice at the police station (GOV.UK)",
+      "kind": "specialist",
+      "blurb": "Explains your right to free legal advice if you are questioned at a police station.",
+      "url": "https://www.gov.uk/arrested-your-rights/legal-advice-at-the-police-station",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "curated-gov-legal-aid-charged",
+      "title": "Legal aid if you are charged or go to court (GOV.UK)",
+      "kind": "specialist",
+      "blurb": "Explains how to speak to the court duty solicitor and check if you qualify for legal aid if you are charged.",
+      "url": "https://www.gov.uk/legal-aid/arrested-or-charged-with-a-crime",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-gov-view-driving-licence",
+      "title": "View your driving licence (GOV.UK)",
+      "kind": "specialist",
+      "blurb": "Check the penalty points, endorsements and bans on your driving licence online.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "general",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "kind": "general",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "5 free doors, curated after matcher review (matcher returned: Financial Ombudsman Service, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-14T12:22:31.591Z"
+}

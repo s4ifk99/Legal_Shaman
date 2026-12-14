@@ -630,5 +630,33 @@
   "Areas/Crime and Police/Victim Support/I was tricked into sending money by bank transfer: can I get it back": {
     "publishedAt": "2026-12-13T12:10:12.174Z",
     "updatedAt": "2026-12-13T12:10:12.174Z"
+  },
+  "Areas/Home and Housing/Renting/My landlord has given me a section 21 notice: is it still valid": {
+    "publishedAt": "2026-12-14T12:23:03.398Z",
+    "updatedAt": "2026-12-14T12:23:03.398Z"
+  },
+  "Areas/Home and Housing/Renting/How often can my landlord put my rent up": {
+    "publishedAt": "2026-12-14T12:23:08.506Z",
+    "updatedAt": "2026-12-14T12:23:08.506Z"
+  },
+  "Areas/Work and Employment/Redundancy and Dismissal/How long do I have to work somewhere to claim unfair dismissal": {
+    "publishedAt": "2026-12-14T12:23:13.447Z",
+    "updatedAt": "2026-12-14T12:23:13.447Z"
+  },
+  "Areas/Work and Employment/Your Rights at Work/Can I get paternity leave if I have just started a new job": {
+    "publishedAt": "2026-12-14T12:23:18.532Z",
+    "updatedAt": "2026-12-14T12:23:18.532Z"
+  },
+  "Areas/Driving and Parking/Parking and PCNs/Can I still be over the drink drive limit the morning after": {
+    "publishedAt": "2026-12-14T12:23:23.564Z",
+    "updatedAt": "2026-12-14T12:23:23.564Z"
+  },
+  "Areas/Driving and Parking/Parking and PCNs/Can I be fined for driving with snow or ice on my car": {
+    "publishedAt": "2026-12-14T12:23:28.504Z",
+    "updatedAt": "2026-12-14T12:23:28.504Z"
+  },
+  "Areas/Consumer Rights/Faulty Goods and Services/A parcel I did not order has arrived: can I keep it": {
+    "publishedAt": "2026-12-14T12:23:33.620Z",
+    "updatedAt": "2026-12-14T12:23:33.620Z"
   }
 }

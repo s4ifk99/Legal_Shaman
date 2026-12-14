@@ -1,0 +1,86 @@
+{
+  "query": "It snowed overnight in England and I am running late. I only want to clear a patch on the windscreen and leave the snow on the roof. Can I be fined for driving with snow or ice on my car. Who helps.",
+  "title": "Can I be fined for driving with snow or ice on my car",
+  "matter": "parking",
+  "matterType": "parking",
+  "freeHelp": [
+    {
+      "id": "curated-met-office-warnings",
+      "title": "Met Office weather warnings",
+      "type": "Official",
+      "blurb": "Official UK weather warnings for snow and ice.",
+      "url": "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-national-highways",
+      "title": "National Highways (England)",
+      "type": "Official",
+      "blurb": "Runs motorways and major A roads in England, with a 24 hour contact centre.",
+      "url": "https://nationalhighways.co.uk/support-and-contact/",
+      "phone": "0300 123 5000",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-traffic-wales",
+      "title": "Traffic Wales",
+      "type": "Official",
+      "blurb": "Live traffic alerts, roadworks, cameras and winter travel advice for its roads in Wales.",
+      "url": "https://traffic.wales/",
+      "phone": "0300 123 1213",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-gov-view-driving-licence",
+      "title": "View your driving licence (GOV.UK)",
+      "type": "Official",
+      "blurb": "Check the penalty points, endorsements and bans on your driving licence online.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "topicKeys": [],
+      "score": 97
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-met-office-warnings",
+      "title": "Met Office weather warnings",
+      "kind": "specialist",
+      "blurb": "Official UK weather warnings for snow and ice.",
+      "url": "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-national-highways",
+      "title": "National Highways (England)",
+      "kind": "specialist",
+      "blurb": "Runs motorways and major A roads in England, with a 24 hour contact centre.",
+      "url": "https://nationalhighways.co.uk/support-and-contact/",
+      "phone": "0300 123 5000",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-traffic-wales",
+      "title": "Traffic Wales",
+      "kind": "specialist",
+      "blurb": "Live traffic alerts, roadworks, cameras and winter travel advice for its roads in Wales.",
+      "url": "https://traffic.wales/",
+      "phone": "0300 123 1213",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-gov-view-driving-licence",
+      "title": "View your driving licence (GOV.UK)",
+      "kind": "specialist",
+      "blurb": "Check the penalty points, endorsements and bans on your driving licence online.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "4 free doors, curated after matcher review (matcher returned: Complain about a legal adviser - GOV.UK, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-14T12:22:31.603Z"
+}

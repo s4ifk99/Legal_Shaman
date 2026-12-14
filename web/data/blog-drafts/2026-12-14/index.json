@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-14",
+  "status": "Approved",
+  "source": "Seven England and Wales questions for 14 Dec 2026 (section 21 notices after the Renters' Rights Act, how often rent can go up, the unfair dismissal qualifying period, paternity leave in a new job, drink driving the morning after, snow and ice on a car, and parcels you did not order). Fact checked against official sources on 14 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand where the matcher returned doors that did not fit. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-section-21-notice-still-valid-renters-rights-act.md",
+      "title": "My landlord has given me a section 21 notice: is it still valid?",
+      "demandRef": "section-21-notice-after-renters-rights-act",
+      "matter": "housing",
+      "why": "Very common renter search. Section 21 ended in England on 1 May 2026 and the deadline for using older notices passed on 31 July 2026. Existing wiki guides on section 21 pre date the change.",
+      "matchFile": "matches/01-section-21-notice-still-valid-renters-rights-act.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-how-often-can-landlord-put-rent-up.md",
+      "title": "How often can my landlord put my rent up?",
+      "demandRef": "how-often-landlord-increase-rent-2026",
+      "matter": "housing",
+      "why": "Common renter search, especially around new year rent reviews. The section 13 rules changed on 1 May 2026 and rent review clauses stopped working. Existing wiki guides on rent increases pre date the change.",
+      "matchFile": "matches/02-how-often-can-landlord-put-rent-up.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-how-long-work-to-claim-unfair-dismissal.md",
+      "title": "How long do I have to work somewhere to claim unfair dismissal?",
+      "demandRef": "unfair-dismissal-qualifying-period-six-months-2027",
+      "matter": "employment",
+      "why": "Very common employment search, and the answer changes on 1 January 2027 when the qualifying period falls from 2 years to 6 months. The wiki has no plain employee guide on the change or the transitional rule.",
+      "matchFile": "matches/03-how-long-work-to-claim-unfair-dismissal.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-paternity-leave-just-started-new-job.md",
+      "title": "Can I get paternity leave if I have just started a new job?",
+      "demandRef": "paternity-leave-day-one-new-job-2026",
+      "matter": "employment",
+      "why": "Common search from new fathers and partners. Paternity leave became a day one right on 6 April 2026, but pay still needs 26 weeks' service. Existing wiki pages cover paternity discrimination, not the new eligibility rules.",
+      "matchFile": "matches/04-paternity-leave-just-started-new-job.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-over-drink-drive-limit-morning-after.md",
+      "title": "Can I still be over the drink drive limit the morning after?",
+      "demandRef": "drink-drive-limit-morning-after",
+      "matter": "parking",
+      "why": "Strong seasonal search during the Christmas party period and police drink drive campaigns. The wiki has only magistrates sentencing extracts and no plain guide on limits, the morning after and penalties.",
+      "matchFile": "matches/05-over-drink-drive-limit-morning-after.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-fined-for-driving-with-snow-or-ice-on-car.md",
+      "title": "Can I be fined for driving with snow or ice on my car?",
+      "demandRef": "driving-snow-ice-on-car-law",
+      "matter": "parking",
+      "why": "Strong seasonal search on the first frosty and snowy mornings. The wiki covers snow and work but has no guide on clearing a car, the Highway Code and the offences involved.",
+      "matchFile": "matches/06-fined-for-driving-with-snow-or-ice-on-car.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-parcel-i-did-not-order-can-i-keep-it.md",
+      "title": "A parcel I did not order has arrived: can I keep it?",
+      "demandRef": "unsolicited-parcel-can-i-keep-it",
+      "matter": "consumer",
+      "why": "Seasonal search as parcel volumes and brushing scams peak before Christmas. The wiki has lost and stolen parcel guides but nothing on unsolicited goods, which moved into the Digital Markets, Competition and Consumers Act 2024 in April 2025.",
+      "matchFile": "matches/07-parcel-i-did-not-order-can-i-keep-it.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "queryKeys": [
+    "How often can my landlord put my rent up?",
+    "My landlord in England says my rent is going up by 150 pounds a month from February using a clause in my tenancy, only 8 months after the last rise. How often can my landlord put my rent up. Who helps.",
+    "How often can my landlord put my rent up"
+  ],
+  "title": "How often can my landlord put my rent up",
+  "wikiId": "Areas/Home and Housing/Renting/How often can my landlord put my rent up",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Home%20and%20Housing/Renting/How%20often%20can%20my%20landlord%20put%20my%20rent%20up",
+  "freeHelp": [
+    {
+      "id": "curated-ftt-rent-determination",
+      "title": "First-tier Tribunal (Property Chamber) rent application (GOV.UK)",
+      "type": "Tribunal",
+      "blurb": "Apply to the tribunal to decide the open market rent if you think a rent increase in England is too high. The fee is £47.",
+      "url": "https://www.gov.uk/guidance/apply-for-an-open-market-rent-determination",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-shelter",
+      "title": "Shelter housing advice (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free online housing advice for private tenants in England, including rent increases.",
+      "url": "https://england.shelter.org.uk/housing_advice/private_renting/rent_increases",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "curated-shelter-cymru",
+      "title": "Shelter Cymru (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, independent housing advice in Wales through advice pages and webchat for non urgent problems.",
+      "url": "https://sheltercymru.org.uk/housing-advice/telephone-advice/",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 97
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 96
+    }
+  ],
+  "publishedAt": "2026-12-14T12:23:08.633Z",
+  "stage": "published"
+}

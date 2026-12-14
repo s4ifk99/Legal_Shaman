@@ -162,6 +162,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Work and Employment/Your Rights at Work/Can my employer refuse or cancel my annual leave after I have booked it",
   "Areas/Work and Employment/Your Rights at Work/Can my employer change my hours or contract without my agreement",
   "Areas/Crime and Police/Victim Support/I was tricked into sending money by bank transfer: can I get it back",
+  "Areas/Home and Housing/Renting/My landlord has given me a section 21 notice: is it still valid",
+  "Areas/Home and Housing/Renting/How often can my landlord put my rent up",
+  "Areas/Work and Employment/Redundancy and Dismissal/How long do I have to work somewhere to claim unfair dismissal",
+  "Areas/Work and Employment/Your Rights at Work/Can I get paternity leave if I have just started a new job",
+  "Areas/Driving and Parking/Parking and PCNs/Can I still be over the drink drive limit the morning after",
+  "Areas/Driving and Parking/Parking and PCNs/Can I be fined for driving with snow or ice on my car",
+  "Areas/Consumer Rights/Faulty Goods and Services/A parcel I did not order has arrived: can I keep it",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

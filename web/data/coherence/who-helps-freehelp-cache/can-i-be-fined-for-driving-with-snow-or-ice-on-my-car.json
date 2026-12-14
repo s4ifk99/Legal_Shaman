@@ -1,0 +1,52 @@
+{
+  "queryKeys": [
+    "Can I be fined for driving with snow or ice on my car?",
+    "It snowed overnight in England and I am running late. I only want to clear a patch on the windscreen and leave the snow on the roof. Can I be fined for driving with snow or ice on my car. Who helps.",
+    "Can I be fined for driving with snow or ice on my car"
+  ],
+  "title": "Can I be fined for driving with snow or ice on my car",
+  "wikiId": "Areas/Driving and Parking/Parking and PCNs/Can I be fined for driving with snow or ice on my car",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/Can%20I%20be%20fined%20for%20driving%20with%20snow%20or%20ice%20on%20my%20car",
+  "freeHelp": [
+    {
+      "id": "curated-met-office-warnings",
+      "title": "Met Office weather warnings",
+      "type": "Official",
+      "blurb": "Official UK weather warnings for snow and ice.",
+      "url": "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-national-highways",
+      "title": "National Highways (England)",
+      "type": "Official",
+      "blurb": "Runs motorways and major A roads in England, with a 24 hour contact centre.",
+      "url": "https://nationalhighways.co.uk/support-and-contact/",
+      "phone": "0300 123 5000",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-traffic-wales",
+      "title": "Traffic Wales",
+      "type": "Official",
+      "blurb": "Live traffic alerts, roadworks, cameras and winter travel advice for its roads in Wales.",
+      "url": "https://traffic.wales/",
+      "phone": "0300 123 1213",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-gov-view-driving-licence",
+      "title": "View your driving licence (GOV.UK)",
+      "type": "Official",
+      "blurb": "Check the penalty points, endorsements and bans on your driving licence online.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "topicKeys": [],
+      "score": 97
+    }
+  ],
+  "publishedAt": "2026-12-14T12:23:28.628Z",
+  "stage": "published"
+}

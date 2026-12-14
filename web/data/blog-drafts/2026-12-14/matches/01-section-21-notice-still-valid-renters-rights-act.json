@@ -1,0 +1,126 @@
+{
+  "query": "My landlord in England gave me a section 21 notice in March 2026 saying I have to leave, but nothing has happened since. My landlord has given me a section 21 notice, is it still valid. Who helps.",
+  "title": "My landlord has given me a section 21 notice: is it still valid",
+  "matter": "housing",
+  "matterType": "housing",
+  "freeHelp": [
+    {
+      "id": "fs-shelter",
+      "title": "Shelter emergency helpline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free emergency housing advice for people in England who are homeless or worried about losing their home in the next 2 months.",
+      "url": "https://england.shelter.org.uk/get_help/helpline",
+      "phone": "0808 800 4444",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-shelter-cymru",
+      "title": "Shelter Cymru (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, independent housing advice in Wales, with an urgent helpline for people being evicted or facing court.",
+      "url": "https://sheltercymru.org.uk/housing-advice/telephone-advice/",
+      "phone": "08000 495 495",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cla",
+      "title": "Civil Legal Advice (legal aid gateway)",
+      "type": "Official helpline",
+      "blurb": "Free legal aid advice in England and Wales for people who qualify, including if you are at risk of being evicted.",
+      "url": "https://www.gov.uk/civil-legal-advice",
+      "phone": "0345 345 4345",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-gov-find-local-council",
+      "title": "Find your local council (GOV.UK)",
+      "type": "Official",
+      "blurb": "Find your local council, whose housing team can help if you are at risk of losing your home.",
+      "url": "https://www.gov.uk/find-local-council",
+      "topicKeys": [],
+      "score": 97
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 96
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 95
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-shelter",
+      "title": "Shelter emergency helpline (England)",
+      "kind": "specialist",
+      "blurb": "Free emergency housing advice for people in England who are homeless or worried about losing their home in the next 2 months.",
+      "url": "https://england.shelter.org.uk/get_help/helpline",
+      "phone": "0808 800 4444",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "curated-shelter-cymru",
+      "title": "Shelter Cymru (Wales)",
+      "kind": "specialist",
+      "blurb": "Free, independent housing advice in Wales, with an urgent helpline for people being evicted or facing court.",
+      "url": "https://sheltercymru.org.uk/housing-advice/telephone-advice/",
+      "phone": "08000 495 495",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cla",
+      "title": "Civil Legal Advice (legal aid gateway)",
+      "kind": "specialist",
+      "blurb": "Free legal aid advice in England and Wales for people who qualify, including if you are at risk of being evicted.",
+      "url": "https://www.gov.uk/civil-legal-advice",
+      "phone": "0345 345 4345",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-gov-find-local-council",
+      "title": "Find your local council (GOV.UK)",
+      "kind": "specialist",
+      "blurb": "Find your local council, whose housing team can help if you are at risk of losing your home.",
+      "url": "https://www.gov.uk/find-local-council",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "general",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Cymru Adviceline (Wales)",
+      "kind": "general",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment and more, and routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "6 free doors, curated after matcher review (matcher returned: Shelter Housing Advice, Civil Legal Advice (legal aid gateway), Justice for Tenants, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-14T12:22:31.520Z"
+}

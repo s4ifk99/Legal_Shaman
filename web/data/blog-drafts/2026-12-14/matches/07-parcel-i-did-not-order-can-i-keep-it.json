@@ -1,0 +1,52 @@
+{
+  "query": "A parcel with a phone case and a letter asking me to pay 20 pounds or send it back arrived at my home in England, but I never ordered it. A parcel I did not order has arrived, can I keep it. Who helps.",
+  "title": "A parcel I did not order has arrived: can I keep it",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer advice in England and Wales, and the route for passing problems to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-report-fraud",
+      "title": "Report Fraud",
+      "type": "Official helpline",
+      "blurb": "The UK national service for reporting fraud and cyber crime in England, Wales and Northern Ireland, which replaced Action Fraud.",
+      "url": "https://www.reportfraud.police.uk/",
+      "phone": "0300 123 2040",
+      "topicKeys": [],
+      "score": 99
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "kind": "general",
+      "blurb": "Free consumer advice in England and Wales, and the route for passing problems to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "curated-report-fraud",
+      "title": "Report Fraud",
+      "kind": "specialist",
+      "blurb": "The UK national service for reporting fraud and cyber crime in England, Wales and Northern Ireland, which replaced Action Fraud.",
+      "url": "https://www.reportfraud.police.uk/",
+      "phone": "0300 123 2040",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "2 free doors, curated after matcher review (matcher returned: Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-14T12:22:31.617Z"
+}
