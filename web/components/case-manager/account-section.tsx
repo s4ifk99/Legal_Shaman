@@ -3,16 +3,26 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-type Status = { signedIn: boolean; active: boolean; status: string | null; cancelAtPeriodEnd: boolean; hasCustomer: boolean; cases: { id: string }[] };
+type Status = { visible?: boolean; signedIn: boolean; active: boolean; status: string | null; cancelAtPeriodEnd: boolean; hasCustomer: boolean; cases: { id: string }[] };
 
 /** Account page entry point for Case Manager (£9.49/month). */
 export function CaseManagerAccountSection() {
   const [s, setS] = useState<Status | null>(null);
-  const [msg, setMsg] = useState<string | null>(null);
   useEffect(() => {
     fetch("/api/case-manager/status", { credentials: "include" }).then((r) => r.json()).then(setS).catch(() => setS(null));
   }, []);
 
+  if (!s || !s.visible) return null;
+  return (
+    <section className="rounded-2xl border border-border/70 bg-background/80 p-5 shadow-sm">
+      <h2 className="mb-2 font-semibold">Case Manager</h2>
+      <CaseManagerAccountBody s={s} />
+    </section>
+  );
+}
+
+function CaseManagerAccountBody({ s }: { s: Status }) {
+  const [msg, setMsg] = useState<string | null>(null);
   async function portal() {
     const r = await fetch("/api/case-manager/portal", { method: "POST", credentials: "include" });
     const j = await r.json().catch(() => ({}));
@@ -20,7 +30,6 @@ export function CaseManagerAccountSection() {
     else setMsg("Couldn't open subscription management.");
   }
 
-  if (!s) return <p className="text-sm">Loading…</p>;
   if (!s.active) {
     return (
       <div className="text-sm">

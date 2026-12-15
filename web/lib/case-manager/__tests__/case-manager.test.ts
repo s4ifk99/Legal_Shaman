@@ -435,3 +435,26 @@ describe("website How to book reader (fixture HTML, no live fetches)", () => {
     assert.equal(profileIsFresh(null, now), false);
   });
 });
+
+describe("visibility gate", () => {
+  it("is hidden by default, public when CASE_MANAGER_PUBLIC=true, and open to preview emails", async () => {
+    const { caseManagerVisibleFor } = await import("@/lib/case-manager/visibility");
+    const pub = process.env.CASE_MANAGER_PUBLIC;
+    const prev = process.env.CASE_MANAGER_PREVIEW_EMAILS;
+    try {
+      delete process.env.CASE_MANAGER_PUBLIC;
+      process.env.CASE_MANAGER_PREVIEW_EMAILS = " Preview@Example.com , second@example.com";
+      assert.equal(caseManagerVisibleFor(null), false);
+      assert.equal(caseManagerVisibleFor("someone@example.com"), false);
+      assert.equal(caseManagerVisibleFor("preview@example.com"), true);
+      assert.equal(caseManagerVisibleFor("SECOND@example.com"), true);
+      process.env.CASE_MANAGER_PREVIEW_EMAILS = "";
+      assert.equal(caseManagerVisibleFor("preview@example.com"), false);
+      process.env.CASE_MANAGER_PUBLIC = "true";
+      assert.equal(caseManagerVisibleFor(null), true);
+    } finally {
+      if (pub === undefined) delete process.env.CASE_MANAGER_PUBLIC; else process.env.CASE_MANAGER_PUBLIC = pub;
+      if (prev === undefined) delete process.env.CASE_MANAGER_PREVIEW_EMAILS; else process.env.CASE_MANAGER_PREVIEW_EMAILS = prev;
+    }
+  });
+});

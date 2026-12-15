@@ -116,10 +116,7 @@ export function AccountSettingsClient() {
       </div>
       {msg ? <p className="rounded-lg bg-muted px-3 py-2 text-sm" role="status">{msg}</p> : null}
 
-      <section className={card}>
-        <h2 className="mb-2 font-semibold">Case Manager</h2>
-        <CaseManagerAccountSection />
-      </section>
+      <CaseManagerAccountSection />
 
       <section className={card}>
         <h2 className="mb-2 font-semibold">Your chats</h2>

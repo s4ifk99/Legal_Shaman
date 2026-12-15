@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-type Status = { signedIn: boolean; active: boolean; cases?: { id: string; chatId?: string | null }[] };
+type Status = { visible?: boolean; signedIn: boolean; active: boolean; cases?: { id: string; chatId?: string | null }[] };
 
 /** Upgrade entry point: "Want us to contact these services for you? Case Manager, £9.49/month, cancel anytime." */
 export function CaseManagerUpgradeCard({ chatId, compact }: { chatId?: string | null; compact?: boolean }) {
@@ -15,6 +15,7 @@ export function CaseManagerUpgradeCard({ chatId, compact }: { chatId?: string | 
       .catch(() => setStatus(null));
   }, []);
 
+  if (!status?.visible) return null;
   const href = status?.active
     ? "/case-manager" + (chatId ? "?chatId=" + encodeURIComponent(chatId) : "")
     : "/case-manager/upgrade" + (chatId ? "?chatId=" + encodeURIComponent(chatId) : "");

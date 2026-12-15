@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth/get-current-user";
 import { caseManagerBillingConfigured, createCaseManagerCheckout, getCaseManagerAccess } from "@/lib/case-manager/billing";
 
+import { caseManagerVisibleFor } from "@/lib/case-manager/visibility";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -9,6 +11,7 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "auth_required" }, { status: 401 });
+  if (!caseManagerVisibleFor(user.email)) return NextResponse.json({ error: "not_found" }, { status: 404 });
   const body = (await req.json().catch(() => ({}))) as { chatId?: string; immediateStart?: boolean };
   if (body.immediateStart !== true) return NextResponse.json({ error: "immediate_start_consent_required" }, { status: 400 });
   if ((await getCaseManagerAccess(user.id)).active) return NextResponse.json({ error: "already_subscribed" }, { status: 409 });
