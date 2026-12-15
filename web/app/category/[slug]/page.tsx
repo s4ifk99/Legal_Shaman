@@ -21,13 +21,51 @@ type PageProps = {
   searchParams?: Promise<{ q?: string; page?: string }>;
 };
 
+const CATEGORY_INTROS: Record<string, string> = {
+  "shelter-housing":
+    "Housing advice and Shelter-related help across the UK, including homelessness, eviction, and repairs. Free national and local services are listed first.",
+  "drink-driving":
+    "Drink driving and related motoring defence contacts. Use this directory to find solicitors and support services for police station and court work.",
+  appeals:
+    "Criminal and civil appeal support, including conviction, sentence, and specialist appeal organisations.",
+  "personal-injury":
+    "Personal injury advice and representation, from accidents at work to public liability and specialist injury charities.",
+  "human-rights":
+    "Human rights organisations, advice lines, and specialist firms for discrimination, liberty, and public-law issues.",
+  "judicial-review":
+    "Judicial review and public-law contacts for challenging decisions by public bodies.",
+  "mental-health-law":
+    "Mental health law advice, advocacy, and specialist organisations for detention, aftercare, and community treatment.",
+  "immigration-asylum":
+    "Immigration and asylum advice organisations, including regulated advisers and specialist charities.",
+  discrimination:
+    "Discrimination advice and representation under the Equality Act, including work, services, and education.",
+  "modern-slavery":
+    "Modern slavery and trafficking support organisations, including specialist advice and victim services.",
+  "family-law":
+    "Family law contacts for children, divorce, domestic abuse, and related court applications.",
+  "family-mediation":
+    "Family mediation services and accredited mediators for child arrangements and related family disputes.",
+  "consumer-disputes":
+    "Consumer dispute help, including ombudsman schemes, Trading Standards routes, and advice organisations.",
+};
+
+function categoryIntro(slug: string, name: string): string {
+  return (
+    CATEGORY_INTROS[slug] ??
+    `Find ${name.toLowerCase()} services across the United Kingdom, with free advice listed first where it is available.`
+  );
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const info = getCategoryInfo(slug);
   if (!info) return {};
   const empty = getCategoryListings(slug).length === 0;
   return {
-    title: `${info.name} | Legal Shaman`,
+    title: info.name,
+    description: categoryIntro(slug, info.name),
+    alternates: { canonical: `/category/${slug}` },
     // Empty categories are hidden from navigation and the sitemap; keep them out of search engines too.
     ...(empty ? { robots: { index: false, follow: true } } : {}),
   };
@@ -109,7 +147,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
             </Badge>
           )}
           <p className="mt-4 text-muted-foreground">
-            Find trusted {categoryInfo.name.toLowerCase()} services across the United Kingdom. 
+            {categoryIntro(slug, categoryInfo.name)}
             {totalFree > 0 && ` ${totalFree} free services available.`}
             {paged.total > paged.pageSize && ` Showing ${(paged.page - 1) * paged.pageSize + 1}–${Math.min(paged.page * paged.pageSize, paged.total)} of ${paged.total}.`}
           </p>

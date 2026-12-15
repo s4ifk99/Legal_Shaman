@@ -18,6 +18,24 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
 };
 
+/** Blog cards are already links, so summaries show plain labels rather than markdown. */
+function plainWikiSummary(summary: string): string {
+  return summary
+    .replace(/\*\*/g, "")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, "$1")
+    .replace(/\[\[([^\]]+)\]\]/g, "$1")
+    .replace(/^\s*[*•-]\s+/gm, "")
+    .replace(/\s+\*\s+/g, " ")
+    .replace(/\|/g, " ")
+    .replace(/-{3,}/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function isPublicBlogCategory(category: string): boolean {
+  return !/\.md$/i.test(category);
+}
+
 type PageProps = {
   searchParams: Promise<{ q?: string; category?: string }>;
 };
@@ -28,7 +46,9 @@ export default async function BlogHubPage({ searchParams }: PageProps) {
   const categoryFilter = (sp.category || "").trim().toLowerCase();
 
   const index = getWikiIndex();
-  const categories = listWikiCategories();
+  const categories = listWikiCategories().filter(({ category }) =>
+    isPublicBlogCategory(category),
+  );
   const featured = listFeaturedWikiPages(8);
   const whoHelps = listGuidesNewestFirst().slice(0, 12);
 
@@ -134,7 +154,7 @@ export default async function BlogHubPage({ searchParams }: PageProps) {
                     <span className="mt-1 block font-medium text-foreground">{page.title}</span>
                     {page.summary ? (
                       <span className="mt-1 block line-clamp-2 text-sm text-muted-foreground">
-                        {page.summary.replace(/\*\*/g, "")}
+                        {plainWikiSummary(page.summary)}
                       </span>
                     ) : null}
                   </Link>
@@ -159,7 +179,7 @@ export default async function BlogHubPage({ searchParams }: PageProps) {
                       <span className="mt-1 block font-medium text-foreground">{page.title}</span>
                       {page.summary ? (
                         <span className="mt-1 block line-clamp-2 text-sm text-muted-foreground">
-                          {page.summary.replace(/\*\*/g, "")}
+                          {plainWikiSummary(page.summary)}
                         </span>
                       ) : null}
                     </Link>

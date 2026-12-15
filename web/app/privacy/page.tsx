@@ -7,9 +7,10 @@ import { ArrowLeft } from "lucide-react";
 import { CHAT_DISCLOSURE, CHAT_DISCLOSURE_LINES } from "@/lib/privacy/chat-disclosure";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Legal Shaman",
+  title: "Privacy Policy",
   description:
     "How Legal Shaman collects, uses, and protects your personal information, including our commitment never to share your details without your consent.",
+  alternates: { canonical: "/privacy" },
 };
 
 const lastUpdated = "12 December 2026";

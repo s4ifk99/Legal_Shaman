@@ -43,7 +43,10 @@ export function WikiHubView({ hub }: { hub: WikiHub }) {
                     <span className="block font-medium text-foreground">{guide.title}</span>
                     {guide.summary ? (
                       <span className="mt-1 block line-clamp-2 text-sm text-muted-foreground">
-                        {guide.summary.replace(/\*\*/g, "")}
+                        {guide.summary
+                          .replace(/\*\*/g, "")
+                          .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, "$1")
+                          .replace(/\[\[([^\]]+)\]\]/g, "$1")}
                       </span>
                     ) : null}
                     {guide.publishedAt ? (

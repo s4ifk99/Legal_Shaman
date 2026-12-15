@@ -27,7 +27,7 @@ This section explains the general law. It is not advice on your situation.
 - If you cancelled in line with the contract, the business has no right to keep taking money. Payments taken after a valid cancellation can be claimed back.
 - Recurring card payments are a continuous payment authority. Under the **Payment Services Regulations 2017** you can tell your card issuer to stop it, and the bank must do so.
 - For most online sign ups, the **Consumer Contracts Regulations 2013** give a 14 day cooling off period, with some limits for digital content you have started using.
-- New subscription contract rules under the **Digital Markets, Competition and Consumers Act 2024** are being brought in. Check GOV.UK for which parts apply yet.
+- New subscription contract rules under the **Digital Markets, Competition and Consumers Act 2024** are not yet in force. Draft regulations laid in October 2026 are planned to apply to subscription contracts entered into on or after **1 January 2027**, if Parliament approves them and the Act’s subscription chapter is commenced. Until then, the current contract, card and cooling-off rules above still apply. Check GOV.UK for the latest position.
 
 ## How Legal Shaman helps
 

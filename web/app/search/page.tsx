@@ -26,6 +26,14 @@ import { Footer } from "@/components/footer";
 import { SearchResultsGate } from "@/components/search/search-results-gate";
 import { requireSearchAuthEnabled } from "@/lib/auth/search-auth-config";
 import { compareParamEnabled } from "@/lib/search/compare-flag";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Search directory",
+  description:
+    "Search the Legal Shaman UK legal directory for free advice, legal aid, and solicitors by issue, city, and service type. Signposting only, not legal advice.",
+  alternates: { canonical: "/search" },
+};
 
 type PageProps = {
   searchParams: Promise<{
