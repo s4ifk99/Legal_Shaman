@@ -13,9 +13,12 @@ export const JOURNEY_EVENTS = {
   landingViewed: "landing_viewed",
   landingCtaAsk: "landing_cta_ask_shaman",
   landingDirectoryClick: "landing_directory_click",
+  landingBlogClick: "landing_blog_click",
 
   /** Ask the Shaman V3 agent (`/ask-the-shaman`) */
   shamanOpened: "shaman_opened",
+  /** First real question/story submit (matches PostHog goal `b2c_search_started`). */
+  b2cSearchStarted: "b2c_search_started",
   shamanMessageSent: "shaman_message_sent",
   shamanPhaseChanged: "shaman_phase_changed",
   shamanDocumentUploaded: "shaman_document_uploaded",

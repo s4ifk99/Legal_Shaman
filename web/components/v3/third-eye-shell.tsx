@@ -825,6 +825,15 @@ export function ThirdEyeShell() {
       setUploadNote(null);
       setStatus(null);
       const fromPhase = flowRef.current.phase;
+      const isFirstSearch =
+        !flowRef.current.messages.some((m) => m.role === "you");
+      if (isFirstSearch) {
+        // PostHog goal `b2c_search_started` (also fired from legacy CoherenceApp).
+        captureProductEvent(JOURNEY_EVENTS.b2cSearchStarted, {
+          search_mode: advocateMode ? "advocate" : "v3",
+          path: "/ask-the-shaman",
+        });
+      }
       captureProductEvent(JOURNEY_EVENTS.shamanMessageSent, {
         phase: fromPhase,
         dispute_kind: flowRef.current.disputeKind || flowRef.current.answers.disputeKind || null,

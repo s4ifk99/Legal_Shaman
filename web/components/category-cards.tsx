@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { ResourceAnchor } from "@/components/signpost/resource-link";
+import { captureProductEvent } from "@/components/analytics/posthog-provider";
+import { JOURNEY_EVENTS } from "@/lib/analytics/journey-events";
 
 export type ResourceLink = { text: string; url: string };
 
@@ -26,7 +28,13 @@ function AccordionRow({ section }: { section: CategorySection }) {
     <div className="border-b border-teal/40">
       <button
         type="button"
-        onClick={() => setIsOpen((v) => !v)}
+        onClick={() => {
+          captureProductEvent(JOURNEY_EVENTS.landingDirectoryClick, {
+            path: "/",
+            category: section.title,
+          });
+          setIsOpen((v) => !v);
+        }}
         aria-expanded={isOpen}
         className="flex w-full items-center justify-between py-5 text-left"
       >
