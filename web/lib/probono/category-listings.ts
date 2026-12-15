@@ -17,6 +17,12 @@ import {
   type GuideResource,
 } from "@/lib/probono/guide-dataset";
 
+/** Drop PDF-extraction leftovers such as "Contact: o o." Phone numbers stay on the listing. */
+function publicGuideBlurb(blurb: string): string {
+  const cleaned = blurb.replace(/\s*Contact:\s*o[\s\S]*$/i, "").trim();
+  return cleaned || blurb;
+}
+
 function guideResourceToListing(r: GuideResource, slug: string, parentCategory: string): Listing {
   return {
     id: `guide:${r.id}`,
@@ -29,7 +35,7 @@ function guideResourceToListing(r: GuideResource, slug: string, parentCategory: 
     postcode: "",
     category: parentCategory,
     subcategory: slug,
-    description: r.blurb,
+    description: publicGuideBlurb(r.blurb),
     website: r.url,
     isFree: true,
     isSponsored: false,

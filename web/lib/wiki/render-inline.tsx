@@ -12,7 +12,13 @@ const TOKEN =
  * Also strips a leftover leading list marker if the index left one on.
  */
 export function renderWikiInline(raw: string): ReactNode {
-  const text = raw.replace(/^\s*[-*•]\s+/, "").trim();
+  // Unwrap **bold** before tokenising so a bold-wrapped link still renders.
+  // Do this in one pass: TOKEN is global, so recursive renderWikiInline calls
+  // would reset lastIndex and loop.
+  const text = raw
+    .replace(/^\s*[-*•]\s+/, "")
+    .trim()
+    .replace(/\*\*([^*]+)\*\*/g, "$1");
   if (!text) return null;
 
   const nodes: ReactNode[] = [];

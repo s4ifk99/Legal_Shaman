@@ -6,9 +6,10 @@ import { SpiralBackground } from "@/components/spiral-decoration";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | Legal Shaman",
+  title: "Terms and Conditions",
   description:
     "The terms and conditions governing your use of Legal Shaman, including how we handle your data, consent, and affiliate relationships.",
+  alternates: { canonical: "/terms" },
 };
 
 const lastUpdated = "15 June 2026";

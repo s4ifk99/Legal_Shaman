@@ -1096,7 +1096,7 @@
    "name": "Children’s Commissioner for Wales",
    "url": "https://childcomwales.org.uk/",
    "phone": "0808 801 1000",
-   "blurb": "Children’s Commissioner for Wales is free. The Commissioner is there to advise and support children and young people or those who care for them if they feel that a child has been treated unfairly. Contact: o.",
+   "blurb": "Children’s Commissioner for Wales is free. The Commissioner is there to advise and support children and young people or those who care for them if they feel that a child has been treated unfairly.",
    "topics": [
     "children",
     "family",
@@ -3109,9 +3109,9 @@
   {
    "id": "pb-shelter",
    "name": "Shelter",
-   "url": "https://shelter.org.uk/housing_advice",
-   "phone": "0344 515 2000",
-   "blurb": "Shelter support to eligible professionals who help clients with debt problems.",
+   "url": "https://england.shelter.org.uk/get_help",
+   "phone": "0808 800 4444",
+   "blurb": "Shelter England’s free emergency housing helpline is 0808 800 4444 for people who are homeless, at risk of losing their home, or at risk of harm at home. Online housing advice covers eviction, repairs and deposits.",
    "topics": [
     "housing"
    ],
@@ -3185,7 +3185,7 @@
    "name": "Shelter England",
    "url": "https://england.shelter.org.uk/professional_resources/debt_advice",
    "phone": "03300 580 404",
-   "blurb": "Shelter England support to eligible professionals who help clients with debt problems.",
+   "blurb": "Shelter’s Specialist Debt Advice Service is for professionals and volunteers who advise clients on debt. Members of the public cannot use this line.",
    "topics": [
     "debt",
     "housing"
@@ -3265,8 +3265,8 @@
   {
    "id": "pb-speakeasy-law-centre",
    "name": "Speakeasy Law Centre",
-   "url": "https://speakeasy.cymru/",
-   "blurb": "Speakeasy Law Centre is open to anyone in South Wales. Contact: o o.",
+   "url": "https://www.speakeasy.cymru/",
+   "blurb": "Speakeasy Law Centre gives free legal advice in Cardiff and the Vale of Glamorgan on welfare benefits, debt, housing and employment. Call 029 2045 3111 or email info@speakeasy.cymru.",
    "topics": [
     "general",
     "housing",
@@ -3301,7 +3301,8 @@
    "existing": {
     "free": false,
     "results": false
-   }
+   },
+   "phone": "029 2045 3111"
   },
   {
    "id": "pb-stepchange-debt-charity",
@@ -3880,7 +3881,7 @@
    "name": "AdviceLink Cymru",
    "url": "https://advicelinkcymru.org.uk/",
    "phone": "0800 702 2020",
-   "blurb": "AdviceLink Cymru is a Citizens Advice Cymru service funded by Welsh Government, offering advice on housing, as well as welfare benefits, debt, employment, education, immigration and discrimination. Contact: o General advice line. o Advice around…",
+   "blurb": "AdviceLink Cymru is a Citizens Advice Cymru service funded by Welsh Government, offering advice on housing, as well as welfare benefits, debt, employment, education, immigration and discrimination.",
    "topics": [
     "general"
    ],
@@ -4459,7 +4460,7 @@
    "name": "Centrepoint",
    "url": "https://centrepoint.org.uk/",
    "phone": "0808 800 0661",
-   "blurb": "Centrepoint supports young (16-25) homeless people in London, Sunderland, Manchester, Bradford and Barnsley.. They can also facilitate legal advice for young people on a range of issues.",
+   "blurb": "Centrepoint supports young (16-25) homeless people in London, Sunderland, Manchester, Bradford and Barnsley. They can also facilitate legal advice for young people on a range of issues.",
    "topics": [
     "housing"
    ],
@@ -4634,7 +4635,7 @@
    "name": "Citizens Advice Caerphilly",
    "url": "https://citizensadvicecbg.org.uk/",
    "phone": "0800 702 2020",
-   "blurb": "Citizens Advice Caerphilly Provides specialist casework on welfare benefits and debt; guidance on money issues; and information on employment, housing, immigration and discrimination. Contact: o.",
+   "blurb": "Citizens Advice Caerphilly Provides specialist casework on welfare benefits and debt; guidance on money issues; and information on employment, housing, immigration and discrimination.",
    "topics": [
     "general"
    ],
@@ -4671,7 +4672,7 @@
    "name": "Citizens Advice Cardiff and Vale",
    "url": "https://cacv.org.uk/",
    "phone": "0800 702 2020",
-   "blurb": "Citizens Advice Cardiff and Vale Provides advice on benefits, employment, debt, immigration (OISC Level 1 only), consumer, family (including child maintenance) and housing. Contact: o Advicelink service.",
+   "blurb": "Citizens Advice Cardiff and Vale Provides advice on benefits, employment, debt, immigration (OISC Level 1 only), consumer, family (including child maintenance) and housing.",
    "topics": [
     "general"
    ],
@@ -4708,7 +4709,7 @@
    "name": "Citizens Advice Carmarthenshire",
    "url": "https://carmarthenshire-ca.org.uk/",
    "phone": "01269 592267",
-   "blurb": "Citizens Advice Carmarthenshire Provides specialist support with welfare benefits and debt, as well as advice on energy efficiency, and support with claiming Universal Credit. Contact: o Generalist advice telephone service.",
+   "blurb": "Citizens Advice Carmarthenshire Provides specialist support with welfare benefits and debt, as well as advice on energy efficiency, and support with claiming Universal Credit.",
    "topics": [
     "general"
    ],
@@ -4782,7 +4783,7 @@
    "name": "Citizens Advice Conwy-Gwynedd",
    "url": "https://caconwygwynedd.wales/english",
    "phone": "01745 828705",
-   "blurb": "Citizens Advice Conwy-Gwynedd Provides specialist casework in welfare benefits and debt; and advice on employment, housing, immigration, discrimination, and money. Contact: o Conwy o Bangor o Caernarfon.",
+   "blurb": "Citizens Advice Conwy-Gwynedd Provides specialist casework in welfare benefits and debt; and advice on employment, housing, immigration, discrimination, and money.",
    "topics": [
     "general"
    ],
@@ -4855,7 +4856,7 @@
    "name": "Citizens Advice Flintshire",
    "url": "https://flintshirecab.org.uk/",
    "phone": "01352 706840",
-   "blurb": "Citizens Advice Flintshire Provides assistance regarding debt & money, benefits advice, energy advice, and work & discrimination, mental health, EU citizens advice, as well as specialist employment advice. Contact: o.",
+   "blurb": "Citizens Advice Flintshire Provides assistance regarding debt & money, benefits advice, energy advice, and work & discrimination, mental health, EU citizens advice, as well as specialist employment advice.",
    "topics": [
     "general"
    ],
@@ -4892,7 +4893,7 @@
    "name": "Citizens Advice Newport",
    "url": "https://newportca.org.uk/",
    "phone": "01633 222622",
-   "blurb": "Citizens Advice Newport Provides advice on a wide variety of issues and specialist support with employment issues. Contact: o.",
+   "blurb": "Citizens Advice Newport Provides advice on a wide variety of issues and specialist support with employment issues.",
    "topics": [
     "general"
    ],
@@ -4929,7 +4930,7 @@
    "name": "Citizens Advice Pembrokeshire",
    "url": "https://pembscab.org/",
    "phone": "01437 806070",
-   "blurb": "Citizens Advice Pembrokeshire Provides specialist casework in welfare benefits and debt; advice with casework in employment; and advice on housing. Contact: o o.",
+   "blurb": "Citizens Advice Pembrokeshire Provides specialist casework in welfare benefits and debt; advice with casework in employment; and advice on housing.",
    "topics": [
     "general"
    ],
@@ -5040,7 +5041,7 @@
    "name": "Citizens Advice Swansea Neath Port Talbot",
    "url": "https://citizensadvicesnpt.org.uk/",
    "phone": "0808 278 7926",
-   "blurb": "Citizens Advice Swansea Neath Port Talbot Provides specialist casework on welfare benefits and debt; and advice on employment, housing, immigration, discrimination, and money. Contact: o.",
+   "blurb": "Citizens Advice Swansea Neath Port Talbot Provides specialist casework on welfare benefits and debt; and advice on employment, housing, immigration, discrimination, and money.",
    "topics": [
     "general"
    ],
@@ -5077,7 +5078,7 @@
    "name": "Citizens Advice Torfaen",
    "url": "https://catorfaen.org.uk/",
    "phone": "01633 876121",
-   "blurb": "Citizens Advice Torfaen Provides advice and casework on welfare benefits, debt, consumer advice, employment, housing and money; and information on immigration. Offices in Pontypool, Cwmbran and at outreaches in Blaenavon and Trevethin. Contact: o.",
+   "blurb": "Citizens Advice Torfaen Provides advice and casework on welfare benefits, debt, consumer advice, employment, housing and money; and information on immigration. Offices in Pontypool, Cwmbran and at outreaches in Blaenavon and Trevethin.",
    "topics": [
     "general"
    ],
@@ -5589,7 +5590,7 @@
    "name": "Disability Advice Project (DAP Wales)",
    "url": "https://dapwales.org.uk/",
    "phone": "01633 485 865",
-   "blurb": "Disability Advice Project provides independent advice and support for people with disabilities and their carers. Available to the communities in Torfaen, Newport, Monmouthshire and Blaenau Gwent. Contact: o o.",
+   "blurb": "Disability Advice Project provides independent advice and support for people with disabilities and their carers. Available to the communities in Torfaen, Newport, Monmouthshire and Blaenau Gwent.",
    "topics": [
     "disability",
     "benefits"
@@ -5622,7 +5623,7 @@
    "name": "Disability Law Service",
    "url": "https://dls.org.uk/our-services",
    "phone": "020 7791 9800",
-   "blurb": "Disability Law Service support from lawyers? pro bono lawyers from commercial law firms. How to See access Employment and discrimination at work: advice or email.",
+   "blurb": "Disability Law Service gives free telephone and email advice to disabled people, their carers and families on community care, employment, housing and welfare benefits. Call 020 7791 9800.",
    "topics": [
     "housing",
     "disability"
@@ -8228,7 +8229,7 @@
    "name": "Public Services Ombudsman for Wales",
    "url": "https://www.ombudsman.wales/",
    "phone": "0300 790 0203",
-   "blurb": "Public Services Ombudsman for Wales can investigate complaints about social landlords in Wales. Contact: o (10am-12:30pm, 1:30pm-4pm) o.",
+   "blurb": "Public Services Ombudsman for Wales can investigate complaints about social landlords in Wales.",
    "topics": [
     "planning",
     "neighbour",
@@ -10456,7 +10457,7 @@
    "id": "pb-citizens-advice-gwynedd",
    "name": "Citizens Advice Gwynedd",
    "url": "https://cabgwynedd.wales/",
-   "blurb": "Citizens Advice Gwynedd Offers specialist casework on welfare benefits, money and debt; advice with casework on employment and housing; and advice on immigration and discrimination. Contact: o.",
+   "blurb": "Citizens Advice Gwynedd Offers specialist casework on welfare benefits, money and debt; advice with casework on employment and housing; and advice on immigration and discrimination.",
    "topics": [
     "general"
    ],
@@ -10488,7 +10489,7 @@
    "id": "pb-citizens-advice-merthyr-tydfil",
    "name": "Citizens Advice Merthyr Tydfil",
    "url": "https://citizensadvicemt.org.uk/",
-   "blurb": "Citizens Advice Merthyr Tydfil Provides specialist casework in welfare benefits and debt; and advice on employment, housing, immigration, discrimination and money. Contact: o.",
+   "blurb": "Citizens Advice Merthyr Tydfil Provides specialist casework in welfare benefits and debt; and advice on employment, housing, immigration, discrimination and money.",
    "topics": [
     "general"
    ],
@@ -10523,7 +10524,7 @@
   {
    "id": "pb-citizens-advice-northumberland-post-office-convictions",
    "name": "Citizens Advice Northumberland — Post Office convictions",
-   "url": "https://www.citizensadvicenorthumberland.org.uk/post-office",
+   "url": "https://www.citizensadvicenorthumberland.org.uk/",
    "blurb": "Local Citizens Advice: free, confidential advice on benefits, debt, housing, work, consumer and family problems.",
    "topics": [
     "crime"
@@ -11549,7 +11550,7 @@
    "id": "pb-gov-uk-find-your-local-council",
    "name": "GOV.UK — find your local council",
    "url": "https://gov.uk/find-local-council",
-   "blurb": "GOV.UK support from the local authority: or see which has contact details for local housing offices.",
+   "blurb": "GOV.UK tool to find your local council’s website, including contact details for housing and homelessness help.",
    "topics": [
     "housing",
     "general"
@@ -12249,7 +12250,7 @@
    "id": "pb-leasehold-advisory-service",
    "name": "Leasehold Advisory Service (LEASE)",
    "url": "https://lease-advice.org/",
-   "blurb": "Leasehold Advisory Service Support is exclusively for: long leaseholders; shared owners; commonhold unit owners; park home owners. Additional Online guides, FAQs and tools: resources & tools Lease Length Checker help? Lease Extension Calculator.",
+   "blurb": "LEASE gives free government-funded advice and tools for long leaseholders, shared owners, commonhold unit owners and park home owners, including service charges, Section 20 consultation, lease length and extensions.",
    "topics": [
     "housing"
    ],
@@ -13418,7 +13419,7 @@
   {
    "id": "pb-rent-smart-wales-resource-library",
    "name": "Rent Smart Wales Resource Library",
-   "url": "https://rentsmart.gov.wales/en/resource-library",
+   "url": "https://rentsmart.gov.wales/en/home/",
    "blurb": "Rent Smart Wales guides for tenants and landlords on renting rules in Wales (occupation contracts under the Renting Homes (Wales) Act).",
    "topics": [
     "housing",
@@ -14758,7 +14759,7 @@
    "id": "pb-welsh-government-help-if-you-are-homeless",
    "name": "Welsh Government — help if you are homeless",
    "url": "https://gov.wales/support-if-you-are-homeless-or-about-become-homeless",
-   "blurb": "Welsh Government provide support to those who are, or about to become, homeless. Locate.",
+   "blurb": "Welsh Government guidance if you are homeless or about to become homeless. Local authorities in Wales must help people who could lose their home.",
    "topics": [
     "housing"
    ],
