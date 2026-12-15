@@ -35,3 +35,15 @@ Stripe setup: enable "customer portal" in Stripe, and set the terms URL in Check
 
 ## Tests
 TEST_ACCOUNTS_DATABASE_URL=<throwaway> npm run test:case-manager
+
+## Worker timer (install only as part of an approved deploy)
+
+Unit files: deploy/systemd/case-manager-tick.service and deploy/systemd/case-manager-tick.timer (every 5 minutes).
+The service runs scripts/case-manager-tick.sh, which POSTs to http://127.0.0.1:3000/api/case-manager/tick with Authorization: Bearer $CASE_MANAGER_CRON_SECRET (read from .env.local in the live tree; override the URL with CASE_MANAGER_TICK_URL). Manual run: npm run case-manager:tick.
+
+Install (needs Saif's deploy approval; not installed yet):
+
+    cp web/deploy/systemd/case-manager-tick.service web/deploy/systemd/case-manager-tick.timer ~/.config/systemd/user/
+    systemctl --user daemon-reload
+    systemctl --user enable --now case-manager-tick.timer
+    systemctl --user list-timers case-manager-tick.timer
