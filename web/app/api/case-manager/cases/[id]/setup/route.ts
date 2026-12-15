@@ -13,6 +13,7 @@ import {
 } from "@/lib/case-manager/config";
 import { canChooseMode } from "@/lib/case-manager/rules";
 import { draftEnquiries, runOutboundTick } from "@/lib/case-manager/outbound";
+import { refreshCaseProfiles } from "@/lib/case-manager/site-reader";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -109,6 +110,8 @@ export async function POST(req: Request, ctx: Ctx) {
       ...(typeof b.availability === "string" ? { availability: b.availability.slice(0, 1000) } : {}),
     },
   });
+  // Read service websites for "How to book" details (bounded; failures are ignored).
+  await Promise.race([refreshCaseProfiles(id), new Promise((r) => setTimeout(r, 25_000))]).catch(() => undefined);
   const drafts = await draftEnquiries(id);
   if (mode === "self_driving") await runOutboundTick();
   return NextResponse.json({ ok: true, ...drafts });

@@ -378,3 +378,60 @@ describe("reply threading DB", { skip: !TEST_DB }, () => {
     assert.equal(fwd?.caseServiceId, b.id);
   });
 });
+
+describe("website How to book reader (fixture HTML, no live fetches)", () => {
+  const home = '<html><body><a href="/about">About</a><a href="/contact-us">Contact us</a><a href="https://other.example.com/book">Book elsewhere</a><a href="/book-an-appointment">Book an appointment</a></body></html>';
+  const contact = '<html><body><p>Call us on 01424 123456 or email <a href="mailto:advice@example.org">us</a>.</p><p>Monday to Friday 9am to 5pm</p><p>Our advice is free.</p><p>We help residents of Hastings.</p><form><input name="email"><textarea name="message"></textarea></form></body></html>';
+  const pages: Record<string, string> = {
+    "https://lawcentre.example.org/robots.txt": "User-agent: *\nDisallow: /private\n",
+    "https://lawcentre.example.org/": home,
+    "https://lawcentre.example.org/contact-us": contact,
+    "https://lawcentre.example.org/book-an-appointment": "<html><body><h1>Appointments</h1><a href='/booking-form'>Book online</a></body></html>",
+  };
+  const calls: string[] = [];
+  const fetcher = async (url: string) => {
+    calls.push(url);
+    const text = pages[url];
+    return { ok: text !== undefined, status: text !== undefined ? 200 : 404, text: text || "", contentType: url.endsWith("robots.txt") ? "text/plain" : "text/html" };
+  };
+
+  it("finds same-site contact and booking links only", async () => {
+    const { findCandidateLinks } = await import("@/lib/case-manager/site-reader");
+    assert.deepEqual(findCandidateLinks(home, "https://lawcentre.example.org/"), ["https://lawcentre.example.org/book-an-appointment", "https://lawcentre.example.org/contact-us"]);
+  });
+  it("respects robots.txt rules", async () => {
+    const { robotsAllows } = await import("@/lib/case-manager/site-reader");
+    assert.equal(robotsAllows("User-agent: *\nDisallow: /private", "/private/x"), false);
+    assert.equal(robotsAllows("User-agent: *\nDisallow: /", "/contact"), false);
+    assert.equal(robotsAllows("User-agent: *\nDisallow: /\nAllow: /contact", "/contact"), true);
+    assert.equal(robotsAllows("", "/anything"), true);
+  });
+  it("extracts booking details from fixtures", async () => {
+    const { readServiceWebsite } = await import("@/lib/case-manager/site-reader");
+    calls.length = 0;
+    const info = await readServiceWebsite("lawcentre.example.org", fetcher, false);
+    assert.ok(info);
+    assert.equal(info!.phone, "01424 123456");
+    assert.equal(info!.email, "advice@example.org");
+    assert.equal(info!.bookingMethod, "online_form");
+    assert.match(info!.hours || "", /Monday to Friday/);
+    assert.match(info!.costsText || "", /free/);
+    assert.match(info!.eligibility || "", /residents of Hastings/);
+    assert.ok(info!.sourceUrls.includes("https://lawcentre.example.org/contact-us"));
+    assert.ok(calls.includes("https://lawcentre.example.org/robots.txt"));
+  });
+  it("fails gracefully when the site can't be read or robots blocks it", async () => {
+    const { readServiceWebsite } = await import("@/lib/case-manager/site-reader");
+    assert.equal(await readServiceWebsite("https://down.example.org", fetcher, false), null);
+    assert.equal(await readServiceWebsite("not a url http://", fetcher, false), null);
+    const blocked = async (url: string) => ({ ok: true, status: 200, text: url.endsWith("robots.txt") ? "User-agent: *\nDisallow: /" : home, contentType: url.endsWith("robots.txt") ? "text/plain" : "text/html" });
+    assert.equal(await readServiceWebsite("https://lawcentre.example.org/", blocked, false), null);
+  });
+  it("profiles are fresh for 30 days", async () => {
+    const { profileIsFresh } = await import("@/lib/case-manager/site-reader");
+    const now = new Date("2026-12-15T00:00:00Z");
+    assert.equal(profileIsFresh(new Date("2026-12-01T00:00:00Z"), now), true);
+    assert.equal(profileIsFresh(new Date("2026-11-01T00:00:00Z"), now), false);
+    assert.equal(profileIsFresh(null, now), false);
+  });
+});

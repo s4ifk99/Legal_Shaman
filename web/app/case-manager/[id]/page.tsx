@@ -11,13 +11,14 @@ type Message = {
   id: string; caseServiceId: string | null; direction: string; kind: string; status: string; approvalStatus: string; subject: string; body: string;
   sendAfter: string | null; aiSummary: string | null; classification: string | null; needsReview: boolean; createdAt: string; error: string | null;
 };
-type Profile = { providerRef: string; bookingUrl: string | null; bookingMethod: string | null; phone: string | null; hours: string | null; costsText: string | null; eligibility: string | null };
+type Profile = { providerRef: string; bookingUrl: string | null; bookingMethod: string | null; phone: string | null; hours: string | null; costsText: string | null; eligibility: string | null; website: string | null; sourceUrls: string[] | null; lastCrawledAt: string | null };
 type CaseData = {
   id: string; title: string; status: string; mode: "approval" | "self_driving"; agentPaused: boolean; agentPausedReason: string | null;
   caseSummaryText: string; availability: string | null; contactPreference: string; inboxAddress: string;
   services: Service[]; messages: Message[]; authorities: { signedAt: string; signedName: string }[];
 };
 
+const BOOKING_LABELS: Record<string, string> = { online_form: "online form", phone: "phone", email: "email", walk_in: "drop-in" };
 const TIER_LABEL: Record<string, string> = { free: "Free advice", legal_aid: "Legal aid", mediator: "Mediator", solicitor: "Solicitor (paid unless legal aid)", custom: "Added by you" };
 const btn = "rounded-lg border border-primary/40 px-3 py-1 text-xs font-semibold text-primary disabled:opacity-50";
 const primary = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground disabled:opacity-50";
@@ -270,7 +271,11 @@ function Dashboard({ c, profiles, reload, setMsg }: { c: CaseData; profiles: Pro
                   {(p?.phone || s.phone) ? " · Phone: " + (p?.phone || s.phone) : ""}
                   {p?.hours ? " · Hours: " + p.hours : ""}
                 </p>
+                {p?.bookingMethod ? <p className="text-xs">How to book: {BOOKING_LABELS[p.bookingMethod] || "check on their site"}</p> : null}
+                {p?.hours ? <p className="text-xs">Opening hours: {p.hours}</p> : null}
                 {p?.costsText ? <p className="text-xs">Costs: {p.costsText}</p> : null}
+                {p?.eligibility ? <p className="text-xs">Who they help: {p.eligibility}</p> : null}
+                {p?.lastCrawledAt ? <p className="text-xs text-foreground/60">Source: <a className="underline" href={(p.sourceUrls && p.sourceUrls[0]) || p.website || s.website || "#"} target="_blank" rel="noreferrer">their website</a> · last checked {new Date(p.lastCrawledAt).toLocaleDateString("en-GB")}{!p.bookingMethod && !p.phone ? " · check on their site" : ""}</p> : null}
               </div>
             );
           })}

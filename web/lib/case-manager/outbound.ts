@@ -39,9 +39,12 @@ export async function draftEnquiries(caseId: string, db: Db = accountsPrisma): P
   const now = new Date();
   let drafted = 0;
   let howToBook = 0;
+  const profiles = await db.serviceProfile.findMany({ where: { providerRef: { in: mc.services.map((s) => s.providerRef) } } });
   for (const s of mc.services) {
     if (!s.approved) continue;
-    if (!s.email || s.bookingMethod === "phone" || s.bookingMethod === "online_form" || s.bookingMethod === "walk_in") {
+    const prof = profiles.find((x) => x.providerRef === s.providerRef);
+    const profileSaysNoEmail = Boolean(prof && (prof.acceptsEmail === false || ((prof.bookingMethod === "online_form" || prof.bookingMethod === "phone" || prof.bookingMethod === "walk_in") && !prof.email)));
+    if (!s.email || profileSaysNoEmail || s.bookingMethod === "phone" || s.bookingMethod === "online_form" || s.bookingMethod === "walk_in") {
       if (s.status === "queued") {
         await db.caseService.update({ where: { id: s.id }, data: { status: "how_to_book" } });
         howToBook++;
