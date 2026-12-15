@@ -150,7 +150,7 @@ export function LandingShell({ sections, latest }: Props) {
               <Link
                 href="/blog"
                 onClick={() =>
-                  captureProductEvent(JOURNEY_EVENTS.landingDirectoryClick, {
+                  captureProductEvent(JOURNEY_EVENTS.landingBlogClick, {
                     path: "/",
                     target: "/blog",
                   })

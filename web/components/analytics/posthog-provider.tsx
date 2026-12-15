@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import posthog from "posthog-js";
 import { useBookmarks } from "@/components/bookmarks/bookmarks-provider";
@@ -9,8 +9,27 @@ import {
   JOURNEY_STORAGE,
 } from "@/lib/analytics/journey-events";
 import { FUNNEL_STORAGE, readUtmFromSearch } from "@/lib/analytics/funnel-events";
+import { shouldResetPosthogIdentity } from "@/lib/analytics/posthog-identity";
 
 let posthogReady = false;
+const readyListeners = new Set<() => void>();
+
+function subscribeReady(onStoreChange: () => void) {
+  readyListeners.add(onStoreChange);
+  return () => {
+    readyListeners.delete(onStoreChange);
+  };
+}
+
+function getReadySnapshot() {
+  return posthogReady;
+}
+
+function markPosthogReady() {
+  if (posthogReady) return;
+  posthogReady = true;
+  readyListeners.forEach((listener) => listener());
+}
 
 export function captureProductEvent(
   event: string,
@@ -59,7 +78,9 @@ function markVisit() {
 }
 
 export function PostHogProvider({ children }: { children: ReactNode }) {
-  const { user } = useBookmarks();
+  const { user, loading } = useBookmarks();
+  const ready = useSyncExternalStore(subscribeReady, getReadySnapshot, () => false);
+  const wasIdentifiedRef = useRef(false);
 
   useEffect(() => {
     const key = process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim();
@@ -67,40 +88,53 @@ export function PostHogProvider({ children }: { children: ReactNode }) {
 
     posthog.init(key, {
       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com",
-      // App Router SPA navigations — cover every page without per-route wiring.
-      capture_pageview: "history_change",
+      // Manual $pageview via PostHogPageView (App Router). Automatic history
+      // capture would double-count alongside that component.
+      capture_pageview: false,
       capture_pageleave: true,
       // Explicit journey events only (see journey-events.ts / funnel-events.ts).
       autocapture: false,
       persistence: "localStorage+cookie",
       person_profiles: "identified_only",
     });
-    posthogReady = true;
+    markPosthogReady();
     markVisit();
   }, []);
 
   useEffect(() => {
-    if (!posthogReady) return;
+    if (!ready) return;
     if (user) {
+      if (loading) return;
       posthog.identify(user.id, { email: user.email, plan: user.plan || "free" });
-    } else {
-      posthog.reset();
+      wasIdentifiedRef.current = true;
+      return;
     }
-  }, [user]);
+    if (
+      shouldResetPosthogIdentity({
+        authLoading: loading,
+        userPresent: false,
+        wasIdentified: wasIdentifiedRef.current,
+      })
+    ) {
+      posthog.reset();
+      wasIdentifiedRef.current = false;
+    }
+  }, [ready, user, loading]);
 
   return children;
 }
 
 /**
- * Extra App Router pageview + path props for every route change.
+ * Single App Router $pageview + path props for every route change.
  * Works with Suspense boundaries when search params are used.
  */
 export function PostHogPageView() {
+  const ready = useSyncExternalStore(subscribeReady, getReadySnapshot, () => false);
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    if (!posthogReady || !pathname) return;
+    if (!ready || !pathname) return;
     const search = searchParams?.toString();
     const url = search ? `${pathname}?${search}` : pathname;
     posthog.capture("$pageview", {
@@ -108,7 +142,7 @@ export function PostHogPageView() {
       path: pathname,
       search: search || "",
     });
-  }, [pathname, searchParams]);
+  }, [ready, pathname, searchParams]);
 
   return null;
 }
