@@ -26,6 +26,7 @@ import { detectLegalAidAreas } from "@/lib/solicitors/legal-aid-area";
 import { resolveApiUrl } from "@/lib/site/api-url";
 import { NationNotice } from "@/components/v3/nation-notice";
 import { CaseSummaryCard } from "@/components/v3/case-summary-card";
+import { CaseManagerUpgradeCard } from "@/components/case-manager/upgrade-card";
 import { hashChecklistItem, shouldShowCaseSummary } from "@/lib/cases/advisor-rules";
 import {
   directoriesCoverNation,
@@ -1570,6 +1571,7 @@ export function ActionPlanView({
       {showSummaryCard && caseSummary ? (
         <CaseSummaryCard summary={caseSummary} brief={costBrief} />
       ) : null}
+      {showSummaryCard && caseSummary ? <CaseManagerUpgradeCard /> : null}
 
       {compact && !showDetails ? (
         <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-gold/20 pt-4">

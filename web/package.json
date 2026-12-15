@@ -153,7 +153,9 @@
     "test:legal-aid-matching": "tsx --test lib/solicitors/__tests__/legal-aid-area.test.ts lib/solicitors/__tests__/legal-aid-matcher.test.ts lib/solicitors/__tests__/nearby.test.ts && tsx --conditions=react-server --test lib/cases/__tests__/match-solicitors-legal-aid.test.ts",
     "test:probono-guides": "tsx --test lib/probono/__tests__/guide-dataset.test.ts",
     "test:accounts": "tsx --conditions=react-server --test lib/chats/__tests__/accounts-chat.test.ts",
-    "chats:weekly-purge": "tsx scripts/chats-weekly-purge.ts"
+    "chats:weekly-purge": "tsx scripts/chats-weekly-purge.ts",
+    "test:case-manager": "tsx --conditions=react-server --test lib/case-manager/__tests__/case-manager.test.ts",
+    "case-manager:tick": "bash scripts/case-manager-tick.sh"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

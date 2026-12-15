@@ -1,0 +1,13 @@
+[Unit]
+Description=Legal Shaman Case Manager: worker tick (due sends, 15-minute holds, follow-ups, approval reminders)
+After=network-online.target legal-shaman-web.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Follows the live prod symlink so it reads the deployed .env.local (CASE_MANAGER_CRON_SECRET).
+WorkingDirectory=%h/.local/lib/legal-shaman-web
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/env bash %h/.local/lib/legal-shaman-web/scripts/case-manager-tick.sh
+TimeoutStartSec=5min
+Nice=10

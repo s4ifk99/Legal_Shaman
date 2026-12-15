@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CaseManagerAccountSection } from "@/components/case-manager/account-section";
 import { useCallback, useEffect, useState } from "react";
 import { useBookmarks } from "@/components/bookmarks/bookmarks-provider";
 import { resolveApiUrl } from "@/lib/site/api-url";
@@ -114,6 +115,8 @@ export function AccountSettingsClient() {
         <p className="text-sm text-foreground/70">Signed in as {user.email}</p>
       </div>
       {msg ? <p className="rounded-lg bg-muted px-3 py-2 text-sm" role="status">{msg}</p> : null}
+
+      <CaseManagerAccountSection />
 
       <section className={card}>
         <h2 className="mb-2 font-semibold">Your chats</h2>
