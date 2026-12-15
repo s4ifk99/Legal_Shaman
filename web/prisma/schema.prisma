@@ -665,6 +665,8 @@ model User {
   chats                 Chat[]
   chatMessages          ChatMessage[]
   deletionRequests      DataDeletionRequest[]
+  caseManagerSubscription CaseManagerSubscription?
+  managedCases          ManagedCase[]
 
   @@map("users")
 }
@@ -1159,4 +1161,188 @@ model DataDeletionRequest {
 
   @@index([status, createdAt])
   @@map("data_deletion_requests")
+}
+// ─── Case Manager (£9.49/month) ───────────────────────────────────────────────
+// Accounts DB. Separate from billing_subscriptions (the older paid-search plan),
+// so Case Manager webhooks never change users.plan.
+
+/// Case Manager Stripe subscription mirror. One row per user.
+model CaseManagerSubscription {
+  id                      String    @id @default(cuid())
+  userId                  String    @unique @map("user_id")
+  stripeCustomerId        String?   @map("stripe_customer_id") @db.VarChar(128)
+  stripeSubscriptionId    String?   @unique @map("stripe_subscription_id") @db.VarChar(128)
+  status                  String    @db.VarChar(32)
+  currentPeriodEnd        DateTime? @map("current_period_end") @db.Timestamptz(3)
+  cancelAtPeriodEnd       Boolean   @default(false) @map("cancel_at_period_end")
+  plan                    String    @default("case_manager_949") @db.VarChar(32)
+  /// Consumer Contracts Regulations: client expressly asked for the service to start now.
+  immediateStartConsentAt DateTime? @map("immediate_start_consent_at") @db.Timestamptz(3)
+  createdAt               DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt               DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user                    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([stripeCustomerId])
+  @@index([status, currentPeriodEnd])
+  @@map("subscriptions")
+}
+
+model ManagedCase {
+  id                String        @id @default(cuid())
+  /// Short public id used in the inbox address case-<shortId>@cases.legalshaman.com
+  shortId           String        @unique @map("short_id") @db.VarChar(16)
+  userId            String        @map("user_id")
+  chatId            String?       @map("chat_id") @db.VarChar(128)
+  /// draft | awaiting_approval | active | waiting_client | closed
+  status            String        @default("draft") @db.VarChar(32)
+  /// self_driving | approval (Approval preselected)
+  mode              String        @default("approval") @db.VarChar(16)
+  modeChangedAt     DateTime?     @map("mode_changed_at") @db.Timestamptz(3)
+  agentPaused       Boolean       @default(false) @map("agent_paused")
+  agentPausedReason String?       @map("agent_paused_reason") @db.VarChar(255)
+  title             String        @default("Your case") @db.VarChar(512)
+  area              String?       @db.VarChar(128)
+  town              String?       @db.VarChar(255)
+  caseSummary       Json?         @map("case_summary")
+  caseSummaryText   String        @map("case_summary_text")
+  availability      String?
+  /// inbox_only | direct
+  contactPreference String        @default("inbox_only") @map("contact_preference") @db.VarChar(16)
+  inboxAddress      String        @unique @map("inbox_address") @db.VarChar(255)
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  authorities       Authority[]
+  services          CaseService[]
+  messages          CaseMessage[]
+
+  @@index([userId, updatedAt])
+  @@index([status])
+  @@map("managed_cases")
+}
+
+/// Signed letter of authority + consent to share, with the mode choice recorded.
+model Authority {
+  id                    String      @id @default(cuid())
+  managedCaseId         String      @map("managed_case_id")
+  version               String      @db.VarChar(32)
+  consentTextVersion    String      @map("consent_text_version") @db.VarChar(32)
+  authorityText         String      @map("authority_text")
+  textHash              String      @map("text_hash") @db.VarChar(128)
+  signedName            String      @map("signed_name") @db.VarChar(255)
+  signedAt              DateTime    @default(now()) @map("signed_at") @db.Timestamptz(3)
+  ip                    String?     @db.VarChar(64)
+  servicesConsented     Json        @map("services_consented")
+  contactPreference     String      @map("contact_preference") @db.VarChar(16)
+  mode                  String      @db.VarChar(16)
+  /// Extra Self Driving tick box (false when Approval chosen).
+  selfDrivingAck        Boolean     @default(false) @map("self_driving_ack")
+  selfDrivingAckAt      DateTime?   @map("self_driving_ack_at") @db.Timestamptz(3)
+  selfDrivingAckVersion String?     @map("self_driving_ack_version") @db.VarChar(32)
+  managedCase           ManagedCase @relation(fields: [managedCaseId], references: [id], onDelete: Cascade)
+
+  @@index([managedCaseId, signedAt])
+  @@map("authorities")
+}
+
+model CaseService {
+  id              String        @id @default(cuid())
+  managedCaseId   String        @map("managed_case_id")
+  /// "<source>:<id>", e.g. free:citizens-advice, solicitor:<id>
+  providerRef     String        @map("provider_ref") @db.VarChar(255)
+  /// free | legal_aid | mediator | solicitor | custom
+  tier            String        @db.VarChar(16)
+  name            String        @db.VarChar(512)
+  email           String?       @db.VarChar(255)
+  phone           String?       @db.VarChar(64)
+  website         String?
+  reason          String?
+  /// email | online_form | phone | walk_in | unknown
+  bookingMethod   String        @default("unknown") @map("booking_method") @db.VarChar(16)
+  approved        Boolean       @default(false)
+  approvedAt      DateTime?     @map("approved_at") @db.Timestamptz(3)
+  /// queued | sent | replied | appointment_offered | booked | declined | unresponsive | how_to_book
+  status          String        @default("queued") @db.VarChar(32)
+  costQuote       String?       @map("cost_quote")
+  appointmentAt   DateTime?     @map("appointment_at") @db.Timestamptz(3)
+  appointmentText String?       @map("appointment_text")
+  lastContactAt   DateTime?     @map("last_contact_at") @db.Timestamptz(3)
+  followUpsSent   Int           @default(0) @map("follow_ups_sent")
+  sortOrder       Int           @default(0) @map("sort_order")
+  createdAt       DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  managedCase     ManagedCase   @relation(fields: [managedCaseId], references: [id], onDelete: Cascade)
+  messages        CaseMessage[]
+
+  @@unique([managedCaseId, providerRef])
+  @@index([email, lastContactAt])
+  @@map("case_services")
+}
+
+model CaseMessage {
+  id              String       @id @default(cuid())
+  managedCaseId   String       @map("managed_case_id")
+  caseServiceId   String?      @map("case_service_id")
+  /// out | in | to_client | from_client
+  direction       String       @db.VarChar(16)
+  /// enquiry | follow_up | reply_to_service | relay | agent_copy | approval_request | system
+  kind            String       @default("enquiry") @db.VarChar(32)
+  /// draft | held | sending | sent | cancelled | failed | blocked | received
+  status          String       @default("draft") @db.VarChar(16)
+  /// pending | approved | edited | rejected | auto
+  approvalStatus  String       @default("pending") @map("approval_status") @db.VarChar(16)
+  approvedAt      DateTime?    @map("approved_at") @db.Timestamptz(3)
+  /// Self Driving first-contact hold: not before this time.
+  sendAfter       DateTime?    @map("send_after") @db.Timestamptz(3)
+  reminderSentAt  DateTime?    @map("reminder_sent_at") @db.Timestamptz(3)
+  fromAddress     String?      @map("from_address") @db.VarChar(320)
+  toAddress       String?      @map("to_address") @db.VarChar(320)
+  subject         String       @db.VarChar(998)
+  body            String
+  originalBody    String?      @map("original_body")
+  rawRef          String?      @map("raw_ref")
+  messageId       String?      @map("message_id") @db.VarChar(998)
+  inReplyTo       String?      @map("in_reply_to") @db.VarChar(998)
+  providerEmailId String?      @map("provider_email_id") @db.VarChar(255)
+  aiSummary       String?      @map("ai_summary")
+  classification  String?      @db.VarChar(32)
+  confidence      Float?
+  extracted       Json?
+  needsReview     Boolean      @default(false) @map("needs_review")
+  reviewReasons   Json?        @map("review_reasons")
+  reviewedAt      DateTime?    @map("reviewed_at") @db.Timestamptz(3)
+  error           String?
+  sentAt          DateTime?    @map("sent_at") @db.Timestamptz(3)
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+  managedCase     ManagedCase  @relation(fields: [managedCaseId], references: [id], onDelete: Cascade)
+  caseService     CaseService? @relation(fields: [caseServiceId], references: [id], onDelete: SetNull)
+
+  @@index([managedCaseId, createdAt])
+  @@index([status, sendAfter])
+  @@index([needsReview, reviewedAt])
+  @@index([messageId])
+  @@map("case_messages")
+}
+
+/// Shared cache of what a service's website says about booking (across clients).
+model ServiceProfile {
+  id            String    @id @default(cuid())
+  providerRef   String    @unique @map("provider_ref") @db.VarChar(255)
+  website       String?
+  bookingUrl    String?   @map("booking_url")
+  bookingMethod String?   @map("booking_method") @db.VarChar(16)
+  phone         String?   @db.VarChar(64)
+  email         String?   @db.VarChar(255)
+  hours         String?
+  costsText     String?   @map("costs_text")
+  eligibility   String?
+  whatToBring   Json?     @map("what_to_bring")
+  acceptsEmail  Boolean?  @map("accepts_email")
+  sourceUrls    Json?     @map("source_urls")
+  lastCrawledAt DateTime? @map("last_crawled_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("service_profiles")
 }
