@@ -1,8 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 /** Signed one-click links in client emails (pause agent, review a draft). */
-export type LinkAction = "pause" | "review" | "resume";
-export type LinkPayload = { a: LinkAction; c: string; m?: string; exp: number };
+export type LinkAction = "pause" | "review" | "resume" | "route";
+export type LinkPayload = { a: LinkAction; c: string; m?: string; s?: string; exp: number };
 
 function secret(): string {
   const s = process.env.CASE_MANAGER_LINK_SECRET?.trim() || process.env.USER_SESSION_SECRET?.trim();

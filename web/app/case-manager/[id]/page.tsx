@@ -218,6 +218,24 @@ function Dashboard({ c, profiles, reload, setMsg }: { c: CaseData; profiles: Pro
         </section>
       ) : null}
 
+      {c.messages.some((m) => m.direction === "from_client" && m.status === "unmatched") ? (
+        <section className="rounded-2xl border border-amber-400 p-4 text-sm">
+          <h2 className="mb-2 font-semibold">Which service is your reply for?</h2>
+          <p className="mb-2 text-xs text-foreground/70">We couldn&apos;t tell which service these replies were meant for, so they haven&apos;t been sent.</p>
+          {c.messages.filter((m) => m.direction === "from_client" && m.status === "unmatched").map((m) => (
+            <div key={m.id} className="mb-2 rounded-xl border border-border/60 p-2">
+              <p className="font-medium">{m.subject}</p>
+              <p className="whitespace-pre-wrap text-xs">{m.body.slice(0, 600)}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {c.services.filter((s) => s.approved).map((s) => (
+                  <button key={s.id} type="button" className={btn} onClick={() => void post("/api/case-manager/messages/" + m.id + "/route-service", { caseId: c.id, serviceId: s.id })}>Send to {s.name}</button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      ) : null}
+
       <section className="rounded-2xl border border-border p-4 text-sm">
         <h2 className="mb-2 font-semibold">Services</h2>
         <ul className="divide-y divide-border/60">

@@ -39,6 +39,18 @@ export function inboxAddressFor(shortId: string): string {
 }
 
 /** Extract the short id from any recipient like "Name <case-abc123@cases.legalshaman.com>". */
+/** Per-service reply address: case-<shortId>.<serviceKey>@domain */
+export function serviceReplyAddress(shortId: string, serviceId: string): string {
+  return "case-" + shortId + "." + serviceId.toLowerCase().replace(/^c/, "") + "@" + caseManagerDomain();
+}
+
+/** Parse case-<shortId>[.<serviceKey>]@domain from a recipient. */
+export function parseCaseAddress(address: string): { shortId: string; serviceKey: string | null } | null {
+  const re = new RegExp("case-([a-z0-9]{6,16})(?:\.([a-z0-9]{6,40}))?@" + caseManagerDomain().replace(/\./g, "\\."), "i");
+  const m = address.match(re);
+  return m ? { shortId: m[1].toLowerCase(), serviceKey: m[2] ? m[2].toLowerCase() : null } : null;
+}
+
 export function shortIdFromAddress(address: string): string | null {
   const re = new RegExp("case-([a-z0-9]{6,16})@" + caseManagerDomain().replace(/\./g, "\\."), "i");
   const m = address.match(re);

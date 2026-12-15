@@ -286,3 +286,95 @@ describe("DB flows", { skip: !TEST_DB }, () => {
     assert.equal(flagged, 1);
   });
 });
+
+describe("reply threading", () => {
+  it("builds and parses per-service reply addresses, and still accepts the plain case address", async () => {
+    const { serviceReplyAddress, parseCaseAddress } = await import("@/lib/case-manager/config");
+    const addr = serviceReplyAddress("abc123def4", "clxyz123456789");
+    assert.equal(addr, "case-abc123def4.lxyz123456789@cases.legalshaman.com");
+    assert.deepEqual(parseCaseAddress("Case <" + addr + ">"), { shortId: "abc123def4", serviceKey: "lxyz123456789" });
+    assert.deepEqual(parseCaseAddress("case-abc123def4@cases.legalshaman.com"), { shortId: "abc123def4", serviceKey: null });
+    assert.equal(parseCaseAddress("other@example.com"), null);
+  });
+  it("finds a service by its key only when unambiguous", async () => {
+    const { findServiceByKey } = await import("@/lib/case-manager/inbound");
+    const svcs = [{ id: "caaa111" }, { id: "cbbb222" }];
+    assert.equal(findServiceByKey(svcs, "aaa111")?.id, "caaa111");
+    assert.equal(findServiceByKey(svcs, "ccc333"), null);
+  });
+});
+
+describe("reply threading DB", { skip: !TEST_DB }, () => {
+  let db: typeof import("@/lib/db/accounts").accountsPrisma;
+  let userId = "";
+  const email = "cm-thread-" + Date.now() + "@example.com";
+  before(async () => {
+    db = (await import("@/lib/db/accounts")).accountsPrisma;
+    userId = (await db.user.create({ data: { name: "Thread Client", email } })).id;
+    await db.caseManagerSubscription.create({ data: { userId, status: "active" } });
+  });
+  after(async () => {
+    if (userId) await db.user.delete({ where: { id: userId } }).catch(() => undefined);
+  });
+
+  async function twoServiceCase() {
+    const { newShortId } = await import("@/lib/case-manager/outbound");
+    const shortId = newShortId();
+    return db.managedCase.create({
+      data: {
+        shortId, userId, status: "active", mode: "approval", caseSummaryText: "- t", inboxAddress: inboxAddressFor(shortId),
+        services: { create: [
+          { providerRef: "free:a", tier: "free", name: "Advice A", email: "ta-" + shortId + "@example.org", bookingMethod: "email", approved: true },
+          { providerRef: "free:b", tier: "free", name: "Advice B", email: "tb-" + shortId + "@example.org", bookingMethod: "email", approved: true },
+        ] },
+      },
+      include: { services: { orderBy: { providerRef: "asc" } } },
+    });
+  }
+
+  it("routes a client reply on the per-service address to exactly that service, and relays use it as Reply-To", async () => {
+    const { handleInboundEmail } = await import("@/lib/case-manager/inbound");
+    const { serviceReplyAddress } = await import("@/lib/case-manager/config");
+    const { dryRunOutbox } = await import("@/lib/case-manager/mailer");
+    const mc = await twoServiceCase();
+    const [a, b] = mc.services;
+    await handleInboundEmail({ from: a.email!, to: [mc.inboxAddress], subject: "Re", text: "Hello from A", messageId: "<sa-" + mc.shortId + ">", inReplyTo: null, providerId: null, attachments: [] });
+    const relay = dryRunOutbox.filter((x) => x.to === email && x.subject.startsWith("Advice A replied")).pop();
+    assert.equal(relay?.replyTo, serviceReplyAddress(mc.shortId, a.id));
+    const out = await handleInboundEmail({ from: email, to: [serviceReplyAddress(mc.shortId, b.id)], subject: "Re: Advice A replied", text: "Please ask B about Tuesday", messageId: "<cr1-" + mc.shortId + ">", inReplyTo: null, providerId: null, attachments: [] });
+    assert.equal(out.result, "client_reply_queued");
+    const fwd = await db.caseMessage.findFirst({ where: { managedCaseId: mc.id, direction: "out", kind: "reply_to_service" } });
+    assert.equal(fwd?.caseServiceId, b.id);
+    assert.equal(fwd?.approvalStatus, "pending");
+  });
+
+  it("plain case address with several services: stores, does not forward, asks the client; picking routes it once", async () => {
+    const { handleInboundEmail, routeClientReply } = await import("@/lib/case-manager/inbound");
+    const mc = await twoServiceCase();
+    const out = await handleInboundEmail({ from: email, to: [mc.inboxAddress], subject: "Re", text: "Yes please", messageId: "<cr2-" + mc.shortId + ">", inReplyTo: null, providerId: null, attachments: [] });
+    assert.equal(out.result, "client_reply_needs_service");
+    const stored = await db.caseMessage.findUnique({ where: { id: out.messageId! } });
+    assert.equal(stored?.status, "unmatched");
+    assert.equal(await db.caseMessage.count({ where: { managedCaseId: mc.id, direction: "out" } }), 0);
+    const ask = await db.caseMessage.findFirst({ where: { managedCaseId: mc.id, direction: "to_client", subject: "Which service is your reply for?" } });
+    assert.ok(ask && ask.body.includes("/api/case-manager/link?t="));
+    assert.equal(await routeClientReply(mc.id, stored!.id, mc.services[1].id, db, userId), "routed");
+    assert.equal(await routeClientReply(mc.id, stored!.id, mc.services[0].id, db, userId), "not_found");
+    const fwd = await db.caseMessage.findMany({ where: { managedCaseId: mc.id, direction: "out", kind: "reply_to_service" } });
+    assert.equal(fwd.length, 1);
+    assert.equal(fwd[0].caseServiceId, mc.services[1].id);
+  });
+
+  it("plain case address threaded to a relay goes to that relay's service", async () => {
+    const { handleInboundEmail } = await import("@/lib/case-manager/inbound");
+    const mc = await twoServiceCase();
+    const b = mc.services[1];
+    await handleInboundEmail({ from: b.email!, to: [mc.inboxAddress], subject: "Re", text: "Hello from B", messageId: "<sb-" + mc.shortId + ">", inReplyTo: null, providerId: null, attachments: [] });
+    const relay = await db.caseMessage.findFirst({ where: { managedCaseId: mc.id, kind: "relay" } });
+    assert.ok(relay?.messageId);
+    const out = await handleInboundEmail({ from: email, to: [mc.inboxAddress], subject: "Re", text: "Thanks B", messageId: "<cr3-" + mc.shortId + ">", inReplyTo: relay!.messageId, providerId: null, attachments: [] });
+    assert.equal(out.result, "client_reply_queued");
+    const fwd = await db.caseMessage.findFirst({ where: { managedCaseId: mc.id, direction: "out", kind: "reply_to_service" } });
+    assert.equal(fwd?.caseServiceId, b.id);
+  });
+});

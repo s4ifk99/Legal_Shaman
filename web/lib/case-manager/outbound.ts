@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 import { accountsPrisma } from "@/lib/db/accounts";
 import { sanitiseMeritsLanguage } from "@/lib/safety/reply-safety";
 import { hasCaseManagerAccess } from "@/lib/case-manager/billing";
-import { inboxAddressFor, siteUrl, type CaseMode } from "@/lib/case-manager/config";
+import { inboxAddressFor, serviceReplyAddress, siteUrl, type CaseMode } from "@/lib/case-manager/config";
 import { checkSend, initialDraftState, type OutboundKind } from "@/lib/case-manager/rules";
 import { agentCopyEmail, approvalRequestEmail, clientShortName, enquiryEmail, followUpEmail, relayEmail, SAFEGUARDING_NOTE } from "@/lib/case-manager/templates";
 import { sendCaseMail } from "@/lib/case-manager/mailer";
@@ -300,13 +300,15 @@ export async function relayToClient(
   if (!mc) return;
   const mail = relayEmail({ serviceName, summary: analysis.summary, original, caseUrl: caseUrl(mc.id), flagged: analysis.needsReview });
   const text = analysis.safeguarding ? SAFEGUARDING_NOTE + "\n\n" + mail.text : mail.text;
-  const res = await sendCaseMail({ from: "Legal Shaman Case Manager <" + mc.inboxAddress + ">", to: mc.user.email, subject: mail.subject, text, replyTo: mc.inboxAddress });
+  const relayMessageId = "<relay-" + caseId + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8) + "@" + mc.inboxAddress.split("@")[1] + ">";
+  const res = await sendCaseMail({ from: "Legal Shaman Case Manager <" + mc.inboxAddress + ">", to: mc.user.email, subject: mail.subject, text, replyTo: serviceId ? serviceReplyAddress(mc.shortId, serviceId) : mc.inboxAddress, headers: { "Message-ID": relayMessageId } });
   await db.caseMessage.create({
     data: {
       managedCaseId: mc.id,
       caseServiceId: serviceId,
       direction: "to_client",
       kind: "relay",
+      messageId: relayMessageId,
       status: res.ok ? "sent" : "blocked",
       approvalStatus: "auto",
       toAddress: mc.user.email,
