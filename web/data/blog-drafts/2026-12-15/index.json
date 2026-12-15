@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-15",
+  "status": "Approved",
+  "source": "Seven England and Wales questions for 15 Dec 2026 (the New Year's Eve fireworks curfew, riding a privately owned e-scooter, registering a drone, when you need a fit note, TV licences and streaming, taking a child abroad without the other parent's consent, and money paid into your account by mistake). Fact checked against official sources on 15 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand where the matcher returned doors that did not fit. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-fireworks-new-years-eve-what-time-stop.md",
+      "title": "Fireworks on New Year's Eve: what time do they have to stop?",
+      "demandRef": "fireworks-curfew-new-years-eve",
+      "matter": "neighbours",
+      "why": "Strong seasonal search in late December. The Fireworks Regulations 2004 allow fireworks until 1am on New Year's Eve instead of the usual 11pm. The wiki has general noise guides but nothing on the fireworks curfew.",
+      "matchFile": "matches/01-fireworks-new-years-eve-what-time-stop.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-e-scooter-christmas-present-ride-on-road.md",
+      "title": "I got an e-scooter for Christmas: can I ride it on the road?",
+      "demandRef": "private-e-scooter-legal-on-road",
+      "matter": "parking",
+      "why": "Seasonal search around Christmas, when e-scooters are popular presents. Privately owned e-scooters are still illegal in public, and only rental trial scooters can use roads. The wiki has no e-scooter guide.",
+      "matchFile": "matches/02-e-scooter-christmas-present-ride-on-road.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-drone-christmas-present-register.md",
+      "title": "Do I need to register a drone I got for Christmas?",
+      "demandRef": "drone-flyer-id-operator-id-2026",
+      "matter": "neighbours",
+      "why": "Seasonal search around Christmas. The CAA lowered the Flyer ID threshold to 100g on 1 January 2026, so many new owners now need to register. The wiki only covers someone else's drone over your garden.",
+      "matchFile": "matches/03-drone-christmas-present-register.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-when-do-i-need-fit-note-off-sick.md",
+      "title": "When do I need a fit note for time off sick?",
+      "demandRef": "fit-note-7-days-self-certification",
+      "matter": "employment",
+      "why": "Common winter search in flu season. Fit notes are needed after more than 7 days in a row and can now come from nurses, pharmacists and others. The wiki has no plain guide on fit notes or self certification.",
+      "matchFile": "matches/04-when-do-i-need-fit-note-off-sick.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-tv-licence-netflix-youtube.md",
+      "title": "Do I need a TV licence to watch Netflix or YouTube?",
+      "demandRef": "tv-licence-streaming-netflix-youtube",
+      "matter": "consumer",
+      "why": "Evergreen search that rises over Christmas. GOV.UK says streaming and YouTube videos do not need a licence but live TV and BBC iPlayer do, and the fee is now £180. The wiki only has a sentencing reference page.",
+      "matchFile": "matches/05-tv-licence-netflix-youtube.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-take-child-abroad-holiday-other-parent-permission.md",
+      "title": "Can I take my child on holiday abroad without the other parent's permission?",
+      "demandRef": "take-child-abroad-without-consent",
+      "matter": "family",
+      "why": "Common search from separated parents booking winter and half term trips. The Child Abduction Act gained a new detention offence on 6 November 2026. The wiki has no guide on consent to take a child abroad.",
+      "matchFile": "matches/06-take-child-abroad-holiday-other-parent-permission.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-money-paid-into-account-by-mistake.md",
+      "title": "Money was paid into my bank account by mistake: can I keep it?",
+      "demandRef": "mistaken-payment-into-bank-account",
+      "matter": "consumer",
+      "why": "Common evergreen search. The wiki covers sending money to a scammer but nothing for the person who receives a mistaken payment, where the Theft Act and the banks' payment recovery process apply.",
+      "matchFile": "matches/07-money-paid-into-account-by-mistake.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

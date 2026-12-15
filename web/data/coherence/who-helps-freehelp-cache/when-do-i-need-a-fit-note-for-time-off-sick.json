@@ -1,0 +1,54 @@
+{
+  "queryKeys": [
+    "When do I need a fit note for time off sick?",
+    "I have had flu since last Thursday and I work in an office in England. My manager says I need a note from my GP but I cannot get an appointment. When do I need a fit note for time off sick. Who helps.",
+    "When do I need a fit note for time off sick"
+  ],
+  "title": "When do I need a fit note for time off sick",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/When do I need a fit note for time off sick",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/When%20do%20I%20need%20a%20fit%20note%20for%20time%20off%20sick",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "ACAS helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice on sickness absence, sick pay and other workplace rights.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-hmrc-statutory-payment-disputes",
+      "title": "HMRC Statutory Payment Dispute Team",
+      "type": "Official helpline",
+      "blurb": "Free official team that looks at disputes where an employer refuses Statutory Sick Pay or pays the wrong amount.",
+      "url": "https://www.gov.uk/find-hmrc-contacts/statutory-payment-dispute-team",
+      "phone": "0300 322 9422",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment, family and more, with routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment, family and more.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 97
+    }
+  ],
+  "publishedAt": "2026-12-15T12:15:03.722Z",
+  "stage": "published"
+}

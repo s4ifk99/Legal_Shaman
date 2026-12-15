@@ -1,0 +1,88 @@
+{
+  "query": "I have just moved into a flat in England and I only watch Netflix and YouTube on my laptop. Do I need a TV licence to watch Netflix or YouTube. Who helps.",
+  "title": "Do I need a TV licence to watch Netflix or YouTube",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "curated-tv-licensing",
+      "title": "TV Licensing",
+      "type": "Official",
+      "blurb": "Sells and manages TV Licences, takes no licence needed declarations and handles refunds.",
+      "url": "https://www.tvlicensing.co.uk/contact-us",
+      "phone": "0300 790 6071",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-gov-free-discount-tv-licence",
+      "title": "Get a free or discounted TV licence (GOV.UK)",
+      "type": "Official",
+      "blurb": "Explains who can get a free or discounted TV Licence and how to apply.",
+      "url": "https://www.gov.uk/free-discount-tv-licence",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment, family and more, with routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment, family and more.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 97
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-tv-licensing",
+      "title": "TV Licensing",
+      "kind": "specialist",
+      "blurb": "Sells and manages TV Licences, takes no licence needed declarations and handles refunds.",
+      "url": "https://www.tvlicensing.co.uk/contact-us",
+      "phone": "0300 790 6071",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "curated-gov-free-discount-tv-licence",
+      "title": "Get a free or discounted TV licence (GOV.UK)",
+      "kind": "specialist",
+      "blurb": "Explains who can get a free or discounted TV Licence and how to apply.",
+      "url": "https://www.gov.uk/free-discount-tv-licence",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "specialist",
+      "blurb": "Free phone advice on consumer, debt, housing, employment, family and more, with routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "kind": "specialist",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment, family and more.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "4 free doors, curated after matcher review (matcher returned: Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-15T12:14:15.000Z"
+}

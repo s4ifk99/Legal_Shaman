@@ -1,0 +1,90 @@
+{
+  "query": "I checked my bank account in England and found £2,400 from a company I have never heard of with a reference I do not recognise. Money was paid into my bank account by mistake: can I keep it. Who helps.",
+  "title": "Money was paid into my bank account by mistake: can I keep it",
+  "matter": "consumer",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Ombudsman / appeals",
+      "blurb": "Free service that decides complaints about banks and other financial firms after you have complained to the firm.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper",
+      "type": "Free advice · charity",
+      "blurb": "Free, impartial government backed guidance on banking problems, payments and complaints.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "phone": "0800 011 3797",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment, family and more, with routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment, family and more.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 97
+    }
+  ],
+  "doors": [
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "kind": "specialist",
+      "blurb": "Free service that decides complaints about banks and other financial firms after you have complained to the firm.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper",
+      "kind": "specialist",
+      "blurb": "Free, impartial government backed guidance on banking problems, payments and complaints.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "phone": "0800 011 3797",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "specialist",
+      "blurb": "Free phone advice on consumer, debt, housing, employment, family and more, with routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "kind": "specialist",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment, family and more.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "4 free doors, curated after matcher review (matcher returned: Legal Aid Agency, Rachel's Voice, HMRC Tax and Benefits Confidential Helpline, Debt Advice Foundation, Get help and support for your business - GOV.UK, Turn2Us - Advice Finder - University of Law Legal Advice Centre (London) ULLAC - London, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-15T12:14:15.000Z"
+}

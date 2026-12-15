@@ -1,0 +1,51 @@
+{
+  "queryKeys": [
+    "I got an e-scooter for Christmas: can I ride it on the road?",
+    "My parents are buying me an e-scooter for Christmas and I want to ride it to college on the roads in England. I got an e-scooter for Christmas: can I ride it on the road. Who helps.",
+    "I got an e-scooter for Christmas: can I ride it on the road"
+  ],
+  "title": "I got an e-scooter for Christmas: can I ride it on the road",
+  "wikiId": "Areas/Driving and Parking/Parking and PCNs/I got an e-scooter for Christmas: can I ride it on the road",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/I%20got%20an%20e-scooter%20for%20Christmas%3A%20can%20I%20ride%20it%20on%20the%20road",
+  "freeHelp": [
+    {
+      "id": "curated-policeuk-e-scooter-advice",
+      "title": "Police.uk e-scooter advice",
+      "type": "Official",
+      "blurb": "Official police guidance on where e-scooters can be ridden and the fines, points and seizure rules.",
+      "url": "https://www.police.uk/advice/advice-and-information/rs/road-safety/advice-escooters/",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-gov-rental-e-scooter",
+      "title": "Using a rental e-scooter (GOV.UK)",
+      "type": "Official",
+      "blurb": "Lists the official rental e-scooter trial areas and the rules for riding a rental e-scooter.",
+      "url": "https://www.gov.uk/guidance/e-scooter-trials-guidance-for-users",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-gov-view-driving-licence",
+      "title": "View your driving licence (GOV.UK)",
+      "type": "Official helpline",
+      "blurb": "Free official service to check the penalty points, endorsements and bans on your driving licence.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer advice on refunds, returns and traders. Can pass reports, such as illegal fireworks sales, to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 97
+    }
+  ],
+  "publishedAt": "2026-12-15T12:14:54.540Z",
+  "stage": "published"
+}

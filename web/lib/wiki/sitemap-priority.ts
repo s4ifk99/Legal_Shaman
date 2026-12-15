@@ -169,6 +169,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Driving and Parking/Parking and PCNs/Can I still be over the drink drive limit the morning after",
   "Areas/Driving and Parking/Parking and PCNs/Can I be fined for driving with snow or ice on my car",
   "Areas/Consumer Rights/Faulty Goods and Services/A parcel I did not order has arrived: can I keep it",
+  "Areas/Neighbours and Property/Boundaries and Rights/Fireworks on New Year's Eve: what time do they have to stop",
+  "Areas/Driving and Parking/Parking and PCNs/I got an e-scooter for Christmas: can I ride it on the road",
+  "Areas/Neighbours and Property/Boundaries and Rights/Do I need to register a drone I got for Christmas",
+  "Areas/Work and Employment/Your Rights at Work/When do I need a fit note for time off sick",
+  "Areas/Consumer Rights/Faulty Goods and Services/Do I need a TV licence to watch Netflix or YouTube",
+  "Areas/Consumer Rights/Travel and Holidays/Can I take my child on holiday abroad without the other parent's permission",
+  "Areas/Consumer Rights/Faulty Goods and Services/Money was paid into my bank account by mistake: can I keep it",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

@@ -1,0 +1,84 @@
+{
+  "query": "My parents are buying me an e-scooter for Christmas and I want to ride it to college on the roads in England. I got an e-scooter for Christmas: can I ride it on the road. Who helps.",
+  "title": "I got an e-scooter for Christmas: can I ride it on the road",
+  "matter": "parking",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-policeuk-e-scooter-advice",
+      "title": "Police.uk e-scooter advice",
+      "type": "Official",
+      "blurb": "Official police guidance on where e-scooters can be ridden and the fines, points and seizure rules.",
+      "url": "https://www.police.uk/advice/advice-and-information/rs/road-safety/advice-escooters/",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-gov-rental-e-scooter",
+      "title": "Using a rental e-scooter (GOV.UK)",
+      "type": "Official",
+      "blurb": "Lists the official rental e-scooter trial areas and the rules for riding a rental e-scooter.",
+      "url": "https://www.gov.uk/guidance/e-scooter-trials-guidance-for-users",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-gov-view-driving-licence",
+      "title": "View your driving licence (GOV.UK)",
+      "type": "Official helpline",
+      "blurb": "Free official service to check the penalty points, endorsements and bans on your driving licence.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer advice on refunds, returns and traders. Can pass reports, such as illegal fireworks sales, to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 97
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-policeuk-e-scooter-advice",
+      "title": "Police.uk e-scooter advice",
+      "kind": "specialist",
+      "blurb": "Official police guidance on where e-scooters can be ridden and the fines, points and seizure rules.",
+      "url": "https://www.police.uk/advice/advice-and-information/rs/road-safety/advice-escooters/",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "curated-gov-rental-e-scooter",
+      "title": "Using a rental e-scooter (GOV.UK)",
+      "kind": "specialist",
+      "blurb": "Lists the official rental e-scooter trial areas and the rules for riding a rental e-scooter.",
+      "url": "https://www.gov.uk/guidance/e-scooter-trials-guidance-for-users",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-gov-view-driving-licence",
+      "title": "View your driving licence (GOV.UK)",
+      "kind": "specialist",
+      "blurb": "Free official service to check the penalty points, endorsements and bans on your driving licence.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "kind": "specialist",
+      "blurb": "Free consumer advice on refunds, returns and traders. Can pass reports, such as illegal fireworks sales, to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "4 free doors, curated after matcher review (matcher returned: Legal Aid Agency, Turn2Us - Advice Finder - IPSEA - Independent Parental Special Education Advice -, Supportive Parents (SEND and You), Turn2Us - Advice Finder - University of Law Legal Advice Centre (London) ULLAC - London, Civil Legal Advice (legal aid gateway), National Debtline, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-15T12:14:15.000Z"
+}

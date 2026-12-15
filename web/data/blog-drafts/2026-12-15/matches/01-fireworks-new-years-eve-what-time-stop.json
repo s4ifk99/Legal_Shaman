@@ -1,0 +1,69 @@
+{
+  "query": "My neighbours in England are planning a big New Year's Eve party with fireworks and last year they were still setting them off at 2am. Fireworks on New Year's Eve: what time do they have to stop. Who helps.",
+  "title": "Fireworks on New Year's Eve: what time do they have to stop",
+  "matter": "neighbours",
+  "matterType": "housing",
+  "freeHelp": [
+    {
+      "id": "fs-contact-police",
+      "title": "Contact the police (GOV.UK)",
+      "type": "Official helpline",
+      "blurb": "Call 999 if someone is in danger or a crime is happening now. Call 101 to report late or illegal fireworks and other non emergencies.",
+      "url": "https://www.gov.uk/contact-police",
+      "phone": "101",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-gov-find-local-council",
+      "title": "Find your local council (GOV.UK)",
+      "type": "Official helpline",
+      "blurb": "Find the council whose environmental health team looks into noise that could be a statutory nuisance.",
+      "url": "https://www.gov.uk/find-local-council",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer advice on refunds, returns and traders. Can pass reports, such as illegal fireworks sales, to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 98
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-contact-police",
+      "title": "Contact the police (GOV.UK)",
+      "kind": "specialist",
+      "blurb": "Call 999 if someone is in danger or a crime is happening now. Call 101 to report late or illegal fireworks and other non emergencies.",
+      "url": "https://www.gov.uk/contact-police",
+      "phone": "101",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-gov-find-local-council",
+      "title": "Find your local council (GOV.UK)",
+      "kind": "specialist",
+      "blurb": "Find the council whose environmental health team looks into noise that could be a statutory nuisance.",
+      "url": "https://www.gov.uk/find-local-council",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "kind": "specialist",
+      "blurb": "Free consumer advice on refunds, returns and traders. Can pass reports, such as illegal fireworks sales, to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "3 free doors, curated after matcher review (matcher returned: Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-15T12:14:15.000Z"
+}

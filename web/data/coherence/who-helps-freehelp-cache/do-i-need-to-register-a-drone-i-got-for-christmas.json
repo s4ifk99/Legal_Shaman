@@ -1,0 +1,41 @@
+{
+  "queryKeys": [
+    "Do I need to register a drone I got for Christmas?",
+    "I have bought my 14 year old son a 249g camera drone for Christmas and we live in England. Do I need to register a drone I got for Christmas. Who helps.",
+    "Do I need to register a drone I got for Christmas"
+  ],
+  "title": "Do I need to register a drone I got for Christmas",
+  "wikiId": "Areas/Neighbours and Property/Boundaries and Rights/Do I need to register a drone I got for Christmas",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Neighbours%20and%20Property/Boundaries%20and%20Rights/Do%20I%20need%20to%20register%20a%20drone%20I%20got%20for%20Christmas",
+  "freeHelp": [
+    {
+      "id": "curated-caa-drone-registration",
+      "title": "CAA drone registration",
+      "type": "Official",
+      "blurb": "Free Flyer ID theory test and Operator ID registration for drones and model aircraft from the Civil Aviation Authority.",
+      "url": "https://www.caa.co.uk/drones/open-category/getting-started-with-drones-and-model-aircraft/registering-to-fly-drones-and-model-aircraft/",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-caa-drone-code",
+      "title": "CAA Drone and Model Aircraft Code",
+      "type": "Official",
+      "blurb": "The official rules on height, distance from people and where you can fly a drone.",
+      "url": "https://www.caa.co.uk/drones/open-category/drone-code/getting-what-you-need-to-fly-legally/",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "curated-nats-airspace-map",
+      "title": "NATS airspace restrictions map",
+      "type": "Official",
+      "blurb": "Map of airport flight restriction zones and other airspace restrictions for drone flyers.",
+      "url": "https://nats-uk.ead-it.com/cms-nats/opencms/en/uas-restriction-zones/",
+      "topicKeys": [],
+      "score": 98
+    }
+  ],
+  "publishedAt": "2026-12-15T12:14:59.104Z",
+  "stage": "published"
+}

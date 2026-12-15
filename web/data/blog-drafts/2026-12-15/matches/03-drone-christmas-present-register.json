@@ -1,0 +1,65 @@
+{
+  "query": "I have bought my 14 year old son a 249g camera drone for Christmas and we live in England. Do I need to register a drone I got for Christmas. Who helps.",
+  "title": "Do I need to register a drone I got for Christmas",
+  "matter": "neighbours",
+  "matterType": "housing",
+  "freeHelp": [
+    {
+      "id": "curated-caa-drone-registration",
+      "title": "CAA drone registration",
+      "type": "Official",
+      "blurb": "Free Flyer ID theory test and Operator ID registration for drones and model aircraft from the Civil Aviation Authority.",
+      "url": "https://www.caa.co.uk/drones/open-category/getting-started-with-drones-and-model-aircraft/registering-to-fly-drones-and-model-aircraft/",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-caa-drone-code",
+      "title": "CAA Drone and Model Aircraft Code",
+      "type": "Official",
+      "blurb": "The official rules on height, distance from people and where you can fly a drone.",
+      "url": "https://www.caa.co.uk/drones/open-category/drone-code/getting-what-you-need-to-fly-legally/",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "curated-nats-airspace-map",
+      "title": "NATS airspace restrictions map",
+      "type": "Official",
+      "blurb": "Map of airport flight restriction zones and other airspace restrictions for drone flyers.",
+      "url": "https://nats-uk.ead-it.com/cms-nats/opencms/en/uas-restriction-zones/",
+      "topicKeys": [],
+      "score": 98
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-caa-drone-registration",
+      "title": "CAA drone registration",
+      "kind": "specialist",
+      "blurb": "Free Flyer ID theory test and Operator ID registration for drones and model aircraft from the Civil Aviation Authority.",
+      "url": "https://www.caa.co.uk/drones/open-category/getting-started-with-drones-and-model-aircraft/registering-to-fly-drones-and-model-aircraft/",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "curated-caa-drone-code",
+      "title": "CAA Drone and Model Aircraft Code",
+      "kind": "specialist",
+      "blurb": "The official rules on height, distance from people and where you can fly a drone.",
+      "url": "https://www.caa.co.uk/drones/open-category/drone-code/getting-what-you-need-to-fly-legally/",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "curated-nats-airspace-map",
+      "title": "NATS airspace restrictions map",
+      "kind": "specialist",
+      "blurb": "Map of airport flight restriction zones and other airspace restrictions for drone flyers.",
+      "url": "https://nats-uk.ead-it.com/cms-nats/opencms/en/uas-restriction-zones/",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "3 free doors, curated after matcher review (matcher returned: Shelter Housing Advice, Civil Legal Advice (legal aid gateway), Justice for Tenants, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-15T12:14:15.000Z"
+}

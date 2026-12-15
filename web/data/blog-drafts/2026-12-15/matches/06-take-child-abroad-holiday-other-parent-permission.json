@@ -1,0 +1,105 @@
+{
+  "query": "I am separated from my children's father in England and want to take our two children to Spain for a week over New Year but he will not agree. Can I take my child on holiday abroad without the other parent's permission. Who helps.",
+  "title": "Can I take my child on holiday abroad without the other parent's permission",
+  "matter": "family",
+  "matterType": "unknown",
+  "freeHelp": [
+    {
+      "id": "curated-reunite-advice-line",
+      "title": "Reunite International advice line",
+      "type": "Charity",
+      "blurb": "Charity advice line for parents on international travel disputes and preventing international child abduction.",
+      "url": "https://www.reunite.org/",
+      "phone": "0116 2556 234",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-fmc-find-mediator",
+      "title": "Find a family mediator (Family Mediation Council)",
+      "type": "Regulator register",
+      "blurb": "Register of accredited family mediators for a MIAM, with details of the mediation voucher scheme. Mediators usually charge unless a voucher or legal aid applies.",
+      "url": "https://www.familymediationcouncil.org.uk/find-local-mediator/",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "curated-support-through-court",
+      "title": "Support Through Court",
+      "type": "Free advice · charity",
+      "blurb": "Free volunteer help for people facing the family or civil courts without a lawyer, including court forms.",
+      "url": "https://www.supportthroughcourt.org/",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment, family and more, with routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 97
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment, family and more.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 96
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-reunite-advice-line",
+      "title": "Reunite International advice line",
+      "kind": "specialist",
+      "blurb": "Charity advice line for parents on international travel disputes and preventing international child abduction.",
+      "url": "https://www.reunite.org/",
+      "phone": "0116 2556 234",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "curated-fmc-find-mediator",
+      "title": "Find a family mediator (Family Mediation Council)",
+      "kind": "specialist",
+      "blurb": "Register of accredited family mediators for a MIAM, with details of the mediation voucher scheme. Mediators usually charge unless a voucher or legal aid applies.",
+      "url": "https://www.familymediationcouncil.org.uk/find-local-mediator/",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "curated-support-through-court",
+      "title": "Support Through Court",
+      "kind": "specialist",
+      "blurb": "Free volunteer help for people facing the family or civil courts without a lawyer, including court forms.",
+      "url": "https://www.supportthroughcourt.org/",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "specialist",
+      "blurb": "Free phone advice on consumer, debt, housing, employment, family and more, with routes to local help.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "kind": "specialist",
+      "blurb": "Free phone advice in Wales on consumer, debt, housing, employment, family and more.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "5 free doors, curated after matcher review (matcher returned: Supportive Parents (SEND and You), Turn2Us - Advice Finder - University of Law Legal Advice Centre (London) ULLAC - London, Legal Aid Agency, Families Need Fathers, Coram Children's Legal Centre's Child Law Advice Service, Turn2Us - Advice Finder - IPSEA - Independent Parental Special Education Advice -, Citizens Advice Adviceline (England))",
+  "generatedAt": "2026-12-15T12:14:15.000Z"
+}
