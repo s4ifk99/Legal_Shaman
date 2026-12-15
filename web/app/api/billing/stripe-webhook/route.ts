@@ -3,6 +3,12 @@ import type Stripe from "stripe";
 
 import { stripeClient } from "@/lib/billing/stripe";
 import { syncStripeSubscription } from "@/lib/billing/subscriptions";
+import {
+  handleCaseManagerCheckoutCompleted,
+  isCaseManagerSubscription,
+  syncCaseManagerSubscription,
+} from "@/lib/case-manager/billing";
+import { CASE_MANAGER_PLAN } from "@/lib/case-manager/config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,6 +34,10 @@ export async function POST(req: Request) {
   try {
     if (event.type === "checkout.session.completed") {
       const session = event.data.object as Stripe.Checkout.Session;
+      if (session.metadata?.product === CASE_MANAGER_PLAN) {
+        await handleCaseManagerCheckoutCompleted(session);
+        return NextResponse.json({ received: true });
+      }
       const subscriptionId =
         typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
       if (subscriptionId) {
@@ -39,7 +49,9 @@ export async function POST(req: Request) {
       event.type === "customer.subscription.updated" ||
       event.type === "customer.subscription.deleted"
     ) {
-      await syncStripeSubscription(event.data.object as Stripe.Subscription);
+      const sub = event.data.object as Stripe.Subscription;
+      if (isCaseManagerSubscription(sub)) await syncCaseManagerSubscription(sub);
+      else await syncStripeSubscription(sub);
     }
   } catch (error) {
     console.error("[billing] Stripe webhook sync failed:", error);
