@@ -266,6 +266,56 @@ function inferHousingGoal(t: string): string {
   return "Resolve the housing problem with the landlord";
 }
 
+/** True when the story's main employment event is being sacked / fired / made redundant. */
+function employmentDismissalPrimary(t: string): boolean {
+  return /\b(dismiss\w*|sacked|sack(?:ed|ing)?|fired|redundan\w*)\b/.test(t);
+}
+
+/**
+ * Infer goal from what happened in the user's words, not a subtype default.
+ * Dismissal wins over a side mention of pay (e.g. sacked after asking about overtime).
+ */
+function inferEmploymentGoal(t: string): string {
+  if (employmentDismissalPrimary(t)) {
+    if (/\b(ask(?:ed)?|rais(?:ed|ing)|complain(?:ed|ing)?)\b.{0,48}\b(overtime|pay|wage|hours|holiday)\b/.test(t)) {
+      return "Understand options after being dismissed for raising a pay concern";
+    }
+    return "Understand options after being dismissed";
+  }
+  if (
+    /\b(unpaid|hasn't paid|has not paid|not been paid|owes?(?:\s+me)?\s+(?:pay|wages?|holiday)|holiday pay)\b/.test(
+      t,
+    ) ||
+    (/\b(wages?|holiday pay)\b/.test(t) && /\b(not|owe|owed|missing|late)\b/.test(t))
+  ) {
+    return "Recover unpaid wages or holiday pay";
+  }
+  if (/\b(grievance|harass|discriminat|bullied)\b/.test(t)) {
+    return "Challenge the workplace treatment";
+  }
+  return "Resolve the workplace dispute";
+}
+
+function inferDebtGoal(t: string): string {
+  if (/\bbailiff|enforcement agent\b/.test(t)) {
+    return "Stop harmful bailiff action and get a handle on the debt";
+  }
+  if (/\bcollector|debt collect\b/.test(t)) {
+    return "Stop harmful collection and get a handle on the debt";
+  }
+  return "Get control of the debt and stop harmful collection";
+}
+
+function inferBenefitsGoal(t: string): string {
+  if (/\bsanction\b/.test(t)) {
+    return "Challenge the benefits sanction and restore payments";
+  }
+  if (/\b(refused|refusal|stopped|cut|overpayment)\b/.test(t)) {
+    return "Challenge or fix the benefits decision";
+  }
+  return "Challenge or fix the benefits decision";
+}
+
 function inferGoal(area: CaseArea, kind: DisputeKind, t: string): string {
   const explicit = t.match(
     /\b(?:i want(?: to)?|i need(?: to)?|trying to|goal is to|so i can)\s+([^.!?]{5,90})/i,
@@ -274,13 +324,9 @@ function inferGoal(area: CaseArea, kind: DisputeKind, t: string): string {
     return explicit[1].trim().replace(/^to\s+/i, "");
   }
   if (area === "housing" || kind === "housing") return inferHousingGoal(t);
-  if (area === "employment" || kind === "employment") {
-    if (/\b(wages?|pay|holiday pay)\b/.test(t)) return "Recover unpaid wages or holiday pay";
-    if (/\b(dismiss|fired|redundan|sacked)\b/.test(t)) return "Challenge the dismissal or redundancy";
-    return "Resolve the workplace dispute";
-  }
-  if (area === "debt" || kind === "debt") return "Get control of the debt and stop harmful collection";
-  if (area === "benefits" || kind === "benefits") return "Challenge or fix the benefits decision";
+  if (area === "employment" || kind === "employment") return inferEmploymentGoal(t);
+  if (area === "debt" || kind === "debt") return inferDebtGoal(t);
+  if (area === "benefits" || kind === "benefits") return inferBenefitsGoal(t);
   if (area === "consumer" || kind === "consumer") return "Get a refund, repair, or trader response";
   if (area === "family" || kind === "divorce") return "Sort out the family or separation issue";
   if (area === "wills-probate") return "Clarify the estate and next probate steps";
@@ -412,16 +458,46 @@ function buildHousingUnknowns(signals: MatterSignals, t: string): string[] {
   return out;
 }
 
+function bailiffsAlreadyMentioned(t: string): boolean {
+  return /\bbailiff|enforcement agent\b/.test(t);
+}
+
 function buildUnknowns(area: CaseArea, signals: MatterSignals, t: string): string[] {
   if (area === "housing") return buildHousingUnknowns(signals, t);
   if (area === "employment") {
-    return ["Employment status (employee, worker, or self-employed)", "Whether ACAS Early Conciliation has started"];
+    const out: string[] = [];
+    if (!/\b(employee|worker|self[- ]employed|zero[\s-]?hours)\b/.test(t)) {
+      out.push("Whether they are an employee, a worker, or self-employed");
+    }
+    if (!/\bacas|early conciliation\b/.test(t)) {
+      out.push("Whether ACAS Early Conciliation has started");
+    }
+    return out;
   }
   if (area === "debt") {
-    return ["Which debts are priority", "Whether bailiffs or court action have started"];
+    const out: string[] = [];
+    // Do not re-ask what the user already said (bailiffs calling).
+    if (!bailiffsAlreadyMentioned(t) && !/\bcourt (?:claim|action|judgment)|\bccj\b/.test(t)) {
+      out.push("Whether bailiffs or court action have started");
+    } else if (bailiffsAlreadyMentioned(t) && !/\b(visited|came round|took|warrant|enforcement)\b/.test(t)) {
+      out.push("Whether bailiffs have only called so far, or have visited / taken goods");
+    }
+    if (!/\b(rent|council tax|gas|electric|energy|priority)\b/.test(t)) {
+      out.push("Whether any priority debts (rent, council tax, energy) are also overdue");
+    }
+    return out;
   }
   if (area === "benefits") {
-    return ["Which benefit and decision is wrong", "Whether a mandatory reconsideration deadline is running"];
+    const out: string[] = [];
+    if (!/\b(universal credit|\buc\b|pip\b|esa\b|dwp)\b/.test(t) || !/\b(sanction|refused|stopped|decision|appeal)\b/.test(t)) {
+      out.push("Which benefit and which decision is wrong");
+    } else if (/\bsanction\b/.test(t) && !/\bmandatory reconsideration|\bmr\b|appeal\b/.test(t)) {
+      out.push("Whether a mandatory reconsideration has been requested");
+    }
+    if (!/\b(deadline|how long|weeks?|months?|started)\b/.test(t)) {
+      out.push("When the decision or sanction started and how long it lasts");
+    }
+    return out;
   }
   if (area === "consumer") {
     return ["How the purchase was paid (card, cash, finance)", "What the trader has already offered"];
@@ -429,21 +505,48 @@ function buildUnknowns(area: CaseArea, signals: MatterSignals, t: string): strin
   return ["What outcome the person wants", "Which nation of the UK this is in"];
 }
 
-function buildQualifyingQuestions(area: CaseArea, signals: MatterSignals, unknowns: string[]): string[] {
+/**
+ * Plain questions a real adviser would ask. Never "Can you tell me: <label>?".
+ * Skip points the story already answered.
+ */
+function buildQualifyingQuestions(area: CaseArea, signals: MatterSignals, t: string): string[] {
   const qs: string[] = [];
   if (area === "housing") {
     if (signals.landlordType === "unknown") {
       qs.push("Is your landlord private, the council, or a housing association?");
     }
-    if (signals.repairIssue) {
+    if (signals.repairIssue && !/\b(lock|locks|secure|security)\b/.test(t)) {
       qs.push("Does the door still lock, or is the home insecure right now?");
     }
-  } else if (unknowns[0]) {
-    qs.push(
-      unknowns[0].endsWith("?")
-        ? unknowns[0]
-        : `Can you tell me: ${unknowns[0].replace(/^Whether\b/i, "whether")}?`,
-    );
+  } else if (area === "employment") {
+    if (!/\b(employee|worker|self[- ]employed|zero[\s-]?hours)\b/.test(t)) {
+      qs.push("Are you an employee, a worker, or self-employed?");
+    }
+    if (!/\bacas|early conciliation\b/.test(t)) {
+      qs.push("Have you started ACAS Early Conciliation yet?");
+    }
+  } else if (area === "debt") {
+    if (bailiffsAlreadyMentioned(t)) {
+      qs.push("Have the bailiffs visited, or are they only calling and writing so far?");
+      if (!/\b(only debt|other debts?|just (?:the |this )?credit card)\b/.test(t)) {
+        qs.push("Is this the only debt, or are there others as well?");
+      }
+    } else {
+      qs.push("Have bailiffs or court action started yet?");
+      qs.push("Are any priority bills like rent or council tax also overdue?");
+    }
+  } else if (area === "benefits") {
+    if (/\b(universal credit|\buc\b)\b/.test(t) && /\bsanction\b/.test(t)) {
+      qs.push("Have you asked for a mandatory reconsideration yet?");
+      qs.push("When did the sanction start, and how long is it meant to last?");
+    } else {
+      qs.push("Which benefit is this about, and what decision are you challenging?");
+      qs.push("Have you asked for a mandatory reconsideration yet?");
+    }
+  } else if (area === "consumer") {
+    qs.push("How did you pay: card, cash, or finance?");
+  } else {
+    qs.push("What outcome are you hoping for?");
   }
   return qs.slice(0, 2);
 }
@@ -474,7 +577,78 @@ function matterLabelFor(area: CaseArea, kind: DisputeKind, subtype?: string): st
   return "general";
 }
 
-/** Short, clean fact lines derived from understanding (never raw user echo). */
+/**
+ * Neutral headline built from the story's specifics (same shape as the front-door
+ * "Landlord has not repaired the front door"), not a bare area label.
+ */
+export function inferSpecificHeadline(understood: MatterUnderstanding): string {
+  const t = understood.normalisedStory.toLowerCase();
+  if (understood.caseArea === "housing" && understood.signals.repairIssue) {
+    if (/\bfront door\b/.test(t)) return "Landlord has not repaired the front door";
+    if (/\bback door\b/.test(t)) return "Landlord has not repaired the back door";
+    if (/\b(damp|mould|mold)\b/.test(t)) return "Landlord has not fixed damp or mould";
+    if (/\b(boiler|heating)\b/.test(t)) return "Landlord has not fixed the heating";
+    return "Landlord has not carried out the repair";
+  }
+  if (understood.caseArea === "housing" && understood.signals.evictionRisk) {
+    return "Landlord is taking eviction or possession steps";
+  }
+  if (understood.caseArea === "employment") {
+    if (employmentDismissalPrimary(t)) {
+      if (/\b(ask(?:ed)?|rais(?:ed|ing)|complain(?:ed|ing)?)\b.{0,48}\b(overtime|pay|wage|hours|holiday)\b/.test(t)) {
+        return "Dismissed after raising a pay concern";
+      }
+      if (/\bredundan\w*\b/.test(t)) return "Made redundant at work";
+      return "Dismissed from work";
+    }
+    if (/\b(unpaid|hasn't paid|has not paid|not been paid|owes?(?:\s+me)?\s+(?:pay|wages?))\b/.test(t)) {
+      return "Employer has not paid wages owed";
+    }
+    return "Workplace dispute with the employer";
+  }
+  if (understood.caseArea === "debt") {
+    if (bailiffsAlreadyMentioned(t) && /\bcredit card\b/.test(t)) {
+      return "Bailiffs calling about a credit card debt";
+    }
+    if (bailiffsAlreadyMentioned(t)) return "Bailiffs are contacting about a debt";
+    if (/\bcollector|debt collect\b/.test(t) && /\bcredit card\b/.test(t)) {
+      return "Debt collectors chasing a credit card debt";
+    }
+    if (/\bcollector|debt collect\b/.test(t)) return "Debt collectors are chasing payment";
+    return "Being chased about debt";
+  }
+  if (understood.caseArea === "benefits") {
+    if (/\b(universal credit|\buc\b)\b/.test(t) && /\bsanction\b/.test(t)) {
+      if (/\bmiss(?:ed|ing) appointment\b/.test(t)) {
+        return "Universal Credit sanction after a missed appointment";
+      }
+      return "Universal Credit has been sanctioned";
+    }
+    if (/\bpip\b/.test(t) && /\b(refused|refusal|stopped)\b/.test(t)) {
+      return "PIP decision refused or stopped";
+    }
+    return "Benefits decision is being challenged";
+  }
+  if (understood.caseArea === "consumer") {
+    if (/\bbroken|faulty\b/.test(t)) return "Bought goods arrived faulty or broken";
+    return "Consumer problem with a trader";
+  }
+  if (understood.caseArea === "family" || understood.disputeKind === "divorce") {
+    if (/\b(kids?|children|contact|custody)\b/.test(t)) return "Dispute over seeing the children";
+    return "Family or separation dispute";
+  }
+  if (understood.caseArea !== "other") {
+    return `${understood.caseArea.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase())}${
+      understood.subtype ? `: ${understood.subtype}` : ""
+    }`;
+  }
+  if (understood.disputeKind !== "general") {
+    return understood.disputeKind.replace(/^\w/, (c) => c.toUpperCase()) + " dispute";
+  }
+  return understood.goal;
+}
+
+/** Short, clean fact lines derived from the story's specifics (never raw user echo). */
 export function structuredFactsFromUnderstanding(understood: MatterUnderstanding): string[] {
   const t = understood.normalisedStory.toLowerCase();
   const facts: string[] = [];
@@ -493,17 +667,43 @@ export function structuredFactsFromUnderstanding(understood: MatterUnderstanding
     facts.push("Landlord appears to be a private landlord");
   }
   if (understood.caseArea === "employment") {
-    if (understood.subtype === "dismissal or redundancy") {
-      facts.push("Employment ended after a dismissal or redundancy");
-    } else if (understood.subtype === "unpaid wages") {
+    if (employmentDismissalPrimary(t)) {
+      if (/\b(ask(?:ed)?|rais(?:ed|ing)|complain(?:ed|ing)?)\b.{0,48}\b(overtime|pay|wage|hours|holiday)\b/.test(t)) {
+        facts.push("Dismissed after asking about overtime or pay");
+      } else if (/\bredundan\w*\b/.test(t)) {
+        facts.push("Made redundant at work");
+      } else {
+        facts.push("Dismissed from the job");
+      }
+    } else if (/\b(unpaid|hasn't paid|has not paid|not been paid|owes?(?:\s+me)?\s+(?:pay|wages?))\b/.test(t)) {
       facts.push("Employer has not paid wages or holiday pay owed");
     }
   }
   if (understood.caseArea === "debt") {
-    facts.push("Person is being chased about debt");
+    if (bailiffsAlreadyMentioned(t) && /\bcredit card\b/.test(t)) {
+      facts.push("Bailiffs keep calling about a credit card debt");
+    } else if (bailiffsAlreadyMentioned(t)) {
+      facts.push("Bailiffs are contacting about a debt");
+    } else if (/\bcollector|debt collect\b/.test(t) && /\bcredit card\b/.test(t)) {
+      facts.push("Debt collectors calling about a credit card debt");
+    } else if (/\bcollector|debt collect\b/.test(t)) {
+      facts.push("Debt collectors are calling about money owed");
+    } else {
+      facts.push("Being chased about debt");
+    }
   }
   if (understood.caseArea === "benefits") {
-    facts.push("A benefits decision or payment is in dispute");
+    if (/\b(universal credit|\buc\b)\b/.test(t) && /\bsanction\b/.test(t)) {
+      if (/\bmiss(?:ed|ing) appointment\b/.test(t)) {
+        facts.push("Universal Credit sanctioned after a missed appointment");
+      } else {
+        facts.push("Universal Credit has been sanctioned");
+      }
+    } else if (/\bpip\b/.test(t)) {
+      facts.push("A PIP decision is in dispute");
+    } else {
+      facts.push("A benefits decision is being challenged");
+    }
   }
   return facts;
 }
@@ -558,7 +758,7 @@ export function understandMatter(story: string): MatterUnderstanding {
   const subtype = inferSubtype(caseArea, t, signals);
   const goal = inferGoal(caseArea, disputeKind, t);
   const unknowns = buildUnknowns(caseArea, signals, t);
-  const qualifyingQuestions = buildQualifyingQuestions(caseArea, signals, unknowns);
+  const qualifyingQuestions = buildQualifyingQuestions(caseArea, signals, t);
   const urgency = detectUrgency(t, signals);
 
   return {
@@ -584,26 +784,27 @@ export function preferOutcomeGoal(modelGoal: string | null | undefined, understo
   return model;
 }
 
-/** Prefer a neutral outcome headline over a "documenting requests" style title. */
+function isVagueOrGenericHeadline(headline: string): boolean {
+  const h = headline.trim();
+  if (!h) return true;
+  if (/^clarify options\b/i.test(h)) return true;
+  if (looksLikeNextStepGoal(h) || /\bdocument(?:ing|ation)?\b/i.test(h)) return true;
+  // Bare area / subtype labels: "Employment", "Employment: dismissal or redundancy".
+  if (/^(housing|employment|debt|benefits|consumer|family|wills[-\s]?probate|general|other)\b/i.test(h)) {
+    return true;
+  }
+  return false;
+}
+
+/** Prefer a neutral, story-specific headline over vague model titles like "Clarify options". */
 export function preferOutcomeHeadline(
   modelHeadline: string | null | undefined,
   understood: MatterUnderstanding,
 ): string {
   const model = (modelHeadline || "").trim();
-  if (!model || looksLikeNextStepGoal(model) || /\bdocument(?:ing|ation)?\b/i.test(model)) {
-    if (understood.caseArea === "housing" && understood.signals.repairIssue) {
-      const t = understood.normalisedStory.toLowerCase();
-      if (/\bfront door\b/.test(t)) return "Landlord has not repaired the front door";
-      if (/\b(damp|mould|mold)\b/.test(t)) return "Landlord has not fixed damp or mould";
-      return "Landlord has not carried out the repair";
-    }
-    if (understood.caseArea !== "other") {
-      return `${understood.caseArea.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase())}${
-        understood.subtype ? `: ${understood.subtype}` : ""
-      }`;
-    }
-  }
-  return model || understood.goal;
+  const specific = inferSpecificHeadline(understood);
+  if (!model || isVagueOrGenericHeadline(model)) return specific;
+  return model;
 }
 
 /** Deduplicate open questions that ask the same thing in different words. */

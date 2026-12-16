@@ -176,19 +176,19 @@ describe("messy messages across areas (fuzzy, no typo map)", () => {
       msg: "boss sacked me after i asked about overtime pay",
       kind: "employment",
       area: "employment",
-      goalRe: /dismiss|redundan|workplace|wages|pay/i,
+      goalRe: /dismiss/i,
     },
     {
       msg: "uc sanction for missing appointment, what do i do",
       kind: "benefits",
       area: "benefits",
-      goalRe: /benefit/i,
+      goalRe: /sanction|benefit/i,
     },
     {
       msg: "debt collectors calling every day about credit card",
       kind: "debt",
       area: "debt",
-      goalRe: /debt/i,
+      goalRe: /debt|collection/i,
     },
     {
       msg: "bought a phone online, arrived broken, seller ghosting me",
@@ -250,6 +250,106 @@ describe("messy messages across areas (fuzzy, no typo map)", () => {
     const names = services.map((s) => s.name).join(", ");
     assert.ok(/acas/i.test(names), names);
     assert.ok(!/centrepoint|housing ombudsman/i.test(names), names);
+  });
+});
+
+describe("story-specific goals, headlines, facts, and natural questions", () => {
+  const routing: HelpRouting = {
+    needsFreeAdvice: true,
+    needsMediator: false,
+    needsSolicitor: false,
+    urgency: "standard",
+    reasons: [],
+  };
+
+  function summaryFor(story: string, area: "employment" | "debt" | "benefits" | "housing") {
+    return buildNeutralCaseSummary({
+      modelSummary: {
+        headline: "Clarify options",
+        category: { area, nation: "England" },
+        parties: [],
+        keyFacts: [],
+        timeline: [],
+        documents: { have: [], missing: [] },
+        unknowns: [],
+        userGoal: "",
+        urgency: "standard",
+        deadlines: [],
+        stepsAlreadyTaken: [],
+        suggestedHelp: ["free-advice"],
+      },
+      facts: { matterType: "general", goal: "" },
+      area,
+      nation: "england",
+      story,
+      routing,
+    });
+  }
+
+  test("employment: dismissal is the goal, not unpaid wages, when sacked after asking about pay", () => {
+    const story = "boss sacked me after i asked about overtime pay";
+    const u = understandMatter(story);
+    assert.match(u.goal, /dismiss/i);
+    assert.ok(!/^recover unpaid wages/i.test(u.goal), u.goal);
+    assert.match(u.qualifyingQuestions.join(" | "), /employee|worker|self-employed/i);
+    assert.ok(!u.qualifyingQuestions.some((q) => /^can you tell me:/i.test(q)), JSON.stringify(u.qualifyingQuestions));
+    const summary = summaryFor(story, "employment");
+    assert.match(summary.headline, /dismiss/i);
+    assert.ok(!/^clarify options$/i.test(summary.headline), summary.headline);
+    assert.ok(summary.keyFacts.some((f) => /dismiss|sacked|overtime|pay/i.test(f)), JSON.stringify(summary.keyFacts));
+    assert.ok(!summary.keyFacts.some((f) => /^employment ended after a dismissal/i.test(f)));
+  });
+
+  test("debt: specific headline/facts; questions respect bailiffs already mentioned", () => {
+    const story = "bailifs keep calling about my credit card, cant sleep";
+    const u = understandMatter(story);
+    assert.match(u.normalisedStory, /bailiff/i);
+    assert.ok(
+      !u.unknowns.some((x) => /whether bailiffs or court action have started/i.test(x)),
+      JSON.stringify(u.unknowns),
+    );
+    assert.ok(
+      u.qualifyingQuestions.some((q) => /visited|calling/i.test(q)),
+      JSON.stringify(u.qualifyingQuestions),
+    );
+    assert.ok(!u.qualifyingQuestions.some((q) => /^can you tell me:/i.test(q)));
+    const summary = summaryFor(story, "debt");
+    assert.match(summary.headline, /bailiff|credit card/i);
+    assert.ok(!/^clarify options$/i.test(summary.headline), summary.headline);
+    assert.ok(
+      summary.keyFacts.some((f) => /bailiff/i.test(f) && /credit card/i.test(f)),
+      JSON.stringify(summary.keyFacts),
+    );
+    assert.ok(!summary.keyFacts.some((f) => /^person is being chased about debt$/i.test(f)));
+  });
+
+  test("benefits: UC sanction specifics in headline and facts; natural questions", () => {
+    const story = "uc sanction for missing appointment, what do i do";
+    const u = understandMatter(story);
+    assert.match(u.goal, /sanction/i);
+    assert.ok(
+      u.qualifyingQuestions.some((q) => /mandatory reconsideration|how long|when did/i.test(q)),
+      JSON.stringify(u.qualifyingQuestions),
+    );
+    assert.ok(!u.qualifyingQuestions.some((q) => /^can you tell me:/i.test(q)));
+    const summary = summaryFor(story, "benefits");
+    assert.match(summary.headline, /universal credit|sanction|appointment/i);
+    assert.ok(!/^clarify options$/i.test(summary.headline), summary.headline);
+    assert.ok(
+      summary.keyFacts.some((f) => /universal credit|sanction/i.test(f) && /appointment/i.test(f)),
+      JSON.stringify(summary.keyFacts),
+    );
+    assert.ok(!summary.keyFacts.some((f) => /^a benefits decision or payment is in dispute$/i.test(f)));
+  });
+
+  test("front door still: specific repair fact, housing questions, no Clarify options", () => {
+    const story = "Landlod wont fix my front door";
+    const summary = frontDoorSummary(story);
+    assert.match(summary.headline, /front door/i);
+    assert.match(summary.userGoal, /repair/i);
+    assert.equal(summary.keyFacts.filter((f) => /landlord|fix|door/i.test(f)).length, 1);
+    const u = understandMatter(story);
+    assert.ok(u.qualifyingQuestions.every((q) => q.endsWith("?") && !/^can you tell me:/i.test(q)));
   });
 });
 
