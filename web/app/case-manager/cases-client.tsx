@@ -16,7 +16,7 @@ export function CasesClient() {
   const [chats, setChats] = useState<Chat[]>([]);
   const [msg, setMsg] = useState<string | null>(
     params.get("checkout") === "success"
-      ? "Thanks, your subscription is being set up. If " + CASE_MANAGER_DISPLAY_NAME + " doesn't show yet, refresh in a minute."
+      ? "Thanks, your subscription is being set up. If " + CASE_MANAGER_DISPLAY_NAME + " is not ready yet, refresh in a minute."
       : null,
   );
 
@@ -29,7 +29,7 @@ export function CasesClient() {
     const r = await fetch("/api/case-manager/cases", { method: "POST", headers: { "content-type": "application/json" }, credentials: "include", body: JSON.stringify({ chatId: id }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok) window.location.href = "/case-manager/" + j.caseId;
-    else setMsg(j.error === "subscription_required" ? CASE_MANAGER_DISPLAY_NAME + " needs an active subscription." : "Couldn't start a case from that chat.");
+    else setMsg(j.error === "subscription_required" ? "You need an active " + CASE_MANAGER_DISPLAY_NAME + " subscription to start a case." : "Couldn't start a case from that chat.");
   }
 
   async function portal() {
@@ -52,9 +52,9 @@ export function CasesClient() {
       {msg ? <p className="rounded-lg bg-muted px-3 py-2 text-sm" role="status">{msg}</p> : null}
       {!status.active ? (
         <p className="text-sm">
-          You don&apos;t have an active {CASE_MANAGER_DISPLAY_NAME} subscription.{" "}
+          You need an active {CASE_MANAGER_DISPLAY_NAME} subscription to start a case.{" "}
           <Link className="underline" href="/case-manager/upgrade">
-            See {CASE_MANAGER_DISPLAY_NAME} (£9.49/month)
+            Learn about {CASE_MANAGER_DISPLAY_NAME} (£9.49/month)
           </Link>
           .
         </p>

@@ -23,14 +23,14 @@ export function CaseManagerUpgradeCard({ chatId, compact }: { chatId?: string | 
 
   return (
     <section className={"mt-5 rounded-2xl border border-gold/30 bg-background/70 p-4 " + (compact ? "text-sm" : "")} aria-label={CASE_MANAGER_DISPLAY_NAME}>
-      <h3 className="font-semibold">Want us to contact these services for you?</h3>
+      <h3 className="font-semibold">Do I have a case?</h3>
       <p className="mt-1 text-sm text-foreground/75">
-        {CASE_MANAGER_DISPLAY_NAME}, {CASE_MANAGER_PRICE_LABEL}, cancel anytime. We email the services you approve, collect their replies in one place and
-        tell you how to book. You choose: approve each email, or let your Personal Agent handle it.
+        {CASE_MANAGER_DISPLAY_NAME} can enquire with these services on your behalf, {CASE_MANAGER_PRICE_LABEL}, cancel anytime. We email the ones you
+        approve, collect their replies in one place and tell you how to book. You choose: approve each email, or let your Personal Agent handle it.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Link href={href} className="inline-flex h-9 items-center rounded-xl bg-primary px-3.5 text-xs font-semibold text-primary-foreground hover:opacity-90">
-          {status?.active ? "Open " + CASE_MANAGER_DISPLAY_NAME : "See " + CASE_MANAGER_DISPLAY_NAME}
+          {status?.active ? "Open " + CASE_MANAGER_DISPLAY_NAME : "Learn about " + CASE_MANAGER_DISPLAY_NAME}
         </Link>
         {status?.active ? (
           <Link href="/case-manager" className="inline-flex h-9 items-center rounded-xl border border-primary/40 px-3.5 text-xs font-semibold text-primary">

@@ -18,8 +18,8 @@ async function main() {
   let product = products?.data[0];
   if (!product) {
     product = await stripe.products.create({
-      name: "Legal Shaman Do I have a case?",
-      description: "We contact the services you approve on your behalf and pass their replies back to you. £9.49/month, cancel anytime.",
+      name: "Legal Shaman SIA",
+      description: "Shaman Interactive Agent: we enquire with the services you approve on your behalf to help find out whether you have a case, and pass their replies back to you. £9.49/month, cancel anytime.",
       metadata: { product: "case_manager_949" },
     });
   }

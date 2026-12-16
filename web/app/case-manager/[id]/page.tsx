@@ -50,7 +50,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
       {msg ? <p className="rounded-lg bg-muted px-3 py-2 text-sm" role="status">{msg}</p> : null}
       {!data.subscriptionActive ? (
         <p className="rounded-lg bg-muted px-3 py-2 text-sm">
-          Your {CASE_MANAGER_DISPLAY_NAME} subscription isn&apos;t active, so no emails will be sent.
+          Your {CASE_MANAGER_DISPLAY_NAME} subscription is not active, so no emails will be sent.
         </p>
       ) : null}
       {setup ? <Setup c={c} onDone={load} setMsg={setMsg} /> : <Dashboard c={c} profiles={data.profiles} reload={load} setMsg={setMsg} />}
