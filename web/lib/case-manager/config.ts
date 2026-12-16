@@ -2,6 +2,15 @@
 
 export const CASE_MANAGER_PLAN = "case_manager_949";
 export const CASE_MANAGER_PRICE_LABEL = "£9.49/month";
+/** Short user-facing product name (running text, buttons, emails). */
+export const CASE_MANAGER_DISPLAY_NAME = "SIA";
+/** Fuller intro form for headings: SIA (Shaman Interactive Agent). */
+export const CASE_MANAGER_DISPLAY_NAME_FULL = "SIA (Shaman Interactive Agent)";
+
+/** From display for client-facing SIA mail. */
+export function caseManagerFromHeader(inboxAddress: string): string {
+  return "Legal Shaman SIA <" + inboxAddress + ">";
+}
 
 export const CAPS = {
   servicesPerCasePerMonth: 10,

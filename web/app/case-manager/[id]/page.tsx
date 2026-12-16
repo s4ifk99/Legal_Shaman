@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { use, useCallback, useEffect, useState } from "react";
+import { CASE_MANAGER_DISPLAY_NAME } from "@/lib/case-manager/config";
 
 type Service = {
   id: string; providerRef: string; tier: string; name: string; email: string | null; phone: string | null; website: string | null;
@@ -47,7 +48,11 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
       <p className="text-xs"><Link href="/case-manager" className="underline">← Your cases</Link></p>
       <h1 className="font-serif text-2xl font-bold">{c.title}</h1>
       {msg ? <p className="rounded-lg bg-muted px-3 py-2 text-sm" role="status">{msg}</p> : null}
-      {!data.subscriptionActive ? <p className="rounded-lg bg-muted px-3 py-2 text-sm">Your Case Manager subscription isn&apos;t active, so no emails will be sent.</p> : null}
+      {!data.subscriptionActive ? (
+        <p className="rounded-lg bg-muted px-3 py-2 text-sm">
+          Your {CASE_MANAGER_DISPLAY_NAME} subscription is not active, so no emails will be sent.
+        </p>
+      ) : null}
       {setup ? <Setup c={c} onDone={load} setMsg={setMsg} /> : <Dashboard c={c} profiles={data.profiles} reload={load} setMsg={setMsg} />}
     </main>
   );

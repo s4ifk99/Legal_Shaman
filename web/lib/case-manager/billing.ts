@@ -14,7 +14,7 @@ export function caseManagerBillingConfigured(): boolean {
 }
 
 export const CCR_TEXT =
-  "You have 14 days to cancel and get a refund. By ticking the box you ask us to start Case Manager straight away, and you accept that you lose the right to cancel once the service has been fully performed.";
+  "You have 14 days to cancel and get a refund. By ticking the box you ask us to start SIA straight away, and you accept that you lose the right to cancel once the service has been fully performed.";
 
 export async function createCaseManagerCheckout(input: {
   userId: string;

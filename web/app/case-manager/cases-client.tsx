@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { CASE_MANAGER_DISPLAY_NAME } from "@/lib/case-manager/config";
 
 type CaseRow = { id: string; title: string; status: string; mode: string; updatedAt: string };
 type Status = { signedIn: boolean; active: boolean; cancelAtPeriodEnd: boolean; currentPeriodEnd: string | null; hasCustomer: boolean; cases: CaseRow[] };
@@ -13,7 +14,11 @@ export function CasesClient() {
   const chatId = params.get("chatId");
   const [status, setStatus] = useState<Status | null>(null);
   const [chats, setChats] = useState<Chat[]>([]);
-  const [msg, setMsg] = useState<string | null>(params.get("checkout") === "success" ? "Thanks, your subscription is being set up. If Case Manager doesn't show yet, refresh in a minute." : null);
+  const [msg, setMsg] = useState<string | null>(
+    params.get("checkout") === "success"
+      ? "Thanks, your subscription is being set up. If " + CASE_MANAGER_DISPLAY_NAME + " is not ready yet, refresh in a minute."
+      : null,
+  );
 
   useEffect(() => {
     fetch("/api/case-manager/status", { credentials: "include" }).then((r) => r.json()).then(setStatus).catch(() => setStatus(null));
@@ -24,7 +29,7 @@ export function CasesClient() {
     const r = await fetch("/api/case-manager/cases", { method: "POST", headers: { "content-type": "application/json" }, credentials: "include", body: JSON.stringify({ chatId: id }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok) window.location.href = "/case-manager/" + j.caseId;
-    else setMsg(j.error === "subscription_required" ? "Case Manager needs an active subscription." : "Couldn't start a case from that chat.");
+    else setMsg(j.error === "subscription_required" ? "You need an active " + CASE_MANAGER_DISPLAY_NAME + " subscription to start a case." : "Couldn't start a case from that chat.");
   }
 
   async function portal() {
@@ -43,11 +48,15 @@ export function CasesClient() {
 
   return (
     <main className="mx-auto max-w-2xl space-y-5 p-6">
-      <h1 className="font-serif text-2xl font-bold">Case Manager</h1>
+      <h1 className="font-serif text-2xl font-bold">{CASE_MANAGER_DISPLAY_NAME}</h1>
       {msg ? <p className="rounded-lg bg-muted px-3 py-2 text-sm" role="status">{msg}</p> : null}
       {!status.active ? (
         <p className="text-sm">
-          You don&apos;t have an active Case Manager subscription. <Link className="underline" href="/case-manager/upgrade">See Case Manager (£9.49/month)</Link>.
+          You need an active {CASE_MANAGER_DISPLAY_NAME} subscription to start a case.{" "}
+          <Link className="underline" href="/case-manager/upgrade">
+            Learn about {CASE_MANAGER_DISPLAY_NAME} (£9.49/month)
+          </Link>
+          .
         </p>
       ) : (
         <>
