@@ -207,7 +207,8 @@ export async function runHelpTools(
   const frozen = freezeIssueGraph(session)
   const routed = matchingSessionForHelp(frozen)
   const includeSra = opts?.includeSra !== false
-  const { matchOrganicPartners } = await import('@/lib/organic-partners/server-match')
+  // Client-safe fetch; helpTools is reachable from "use client" via answerPackage.
+  const { matchOrganicPartners } = await import('@/lib/organic-partners/client-match')
   const [legalAid, signpost, sraFirms, organicPartners] = await Promise.all([
     match_legal_aid(frozen, 5),
     signpost_category(frozen, 6),

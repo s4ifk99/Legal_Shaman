@@ -218,7 +218,9 @@ export async function buildHelpPack(
   const authority = matchAuthorityHelp(routed, 10)
   const freeServices = matchFreeServices(routed, 10)
 
-  const { matchOrganicPartners } = await import('@/lib/organic-partners/server-match')
+  // Client-safe fetch (sraLive pattern). Do not import server-match here:
+  // services.ts is pulled into "use client" graphs via brief / ServicesView.
+  const { matchOrganicPartners } = await import('@/lib/organic-partners/client-match')
 
   const [
     phase2Wiki,
