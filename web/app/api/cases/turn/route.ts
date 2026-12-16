@@ -36,7 +36,10 @@ import {
 } from "@/lib/cases/advisor-rules";
 import { freeServicesForKind } from "@/lib/cases/free-services";
 import { detectDisputeKind } from "@/lib/cases/dispute-context";
-import { understandMatter } from "@/lib/cases/understand-matter";
+import {
+  preferOutcomeGoal,
+  understandMatter,
+} from "@/lib/cases/understand-matter";
 
 const ADVOCATE_SYSTEM = `You are a warm, understanding, direct UK legal signposting advisor. You never give legal advice or a view on merits. You give information, steps, and signposting only.
 
@@ -60,9 +63,10 @@ Shape of every reply (for real legal issues; for pure small talk like "hello how
 3. Put 3 to 4 concrete, guidance-grounded actions in checklist[]. Never repeat steps in stepsAlreadyTaken.
 4. Populate helpRouting accurately (needsFreeAdvice, needsMediator, needsSolicitor, urgency, reasons[]). Always set needsFreeAdvice true whenever needsSolicitor is true. Pair any solicitor suggestion with free advice.
 5. Update caseSummary every turn in neutral third person using ONLY facts the user gave (no inference presented as fact).
-   - headline and userGoal must reflect the outcome the user wants (e.g. get the door repaired), NOT a suggested tip like "document all requests".
-   - keyFacts must never include UI chip text such as "Tell me more about…".
-   - unknowns must be distinct qualifying questions (landlord type, locks/security, report date, vulnerability), not three versions of "are there records".
+   - userGoal must be the OUTCOME the person wants (e.g. get the door repaired, challenge the dismissal, stop bailiff action). Never "understand options" or "clarify options".
+   - headline must name the actual problem in neutral third person WITHOUT starting with "User" or "User wants" (e.g. "Bailiffs calling about a credit card debt", "Dismissed after asking about overtime pay").
+   - keyFacts must be distinct, keep specifics the user gave, never "User said…", and never start with "User …".
+   - unknowns must be distinct (no short labels like "Landlord type" that repeat a longer unknown; no rephrasing the next question). Prefer "Whether…" statements, not a second copy of nextQuestion.
 6. Question discipline:
    - Ask AT MOST ONE question, and only if the answer changes the steps or who can help.
    - After turn 2, or once a checklist exists, STOP asking questions unless one is critical (deadline, safety risk, nation/location, or something that changes who can help).
@@ -548,7 +552,10 @@ async function runTurn(req: Request): Promise<Response> {
             ? "housing / repairs"
             : area
           : matterForTurn || data.updatedFacts.matterType || body.currentFacts.matterType || understood.matterLabel,
-      goal: data.updatedFacts.goal?.trim() || body.currentFacts.goal || understood.goal,
+      goal: preferOutcomeGoal(
+        data.updatedFacts.goal?.trim() || body.currentFacts.goal,
+        understood,
+      ),
       stepsAlreadyTaken: Array.from(new Set(stepsAlreadyTaken)).filter(Boolean),
       vagueTurns: nextVagueTurns,
       escalatedToSummary: escalated || Boolean(body.currentFacts.escalatedToSummary),

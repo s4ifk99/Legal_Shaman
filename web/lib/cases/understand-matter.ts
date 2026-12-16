@@ -272,15 +272,17 @@ function employmentDismissalPrimary(t: string): boolean {
 }
 
 /**
- * Infer goal from what happened in the user's words, not a subtype default.
+ * Infer the outcome the person wants from what happened in their words.
  * Dismissal wins over a side mention of pay (e.g. sacked after asking about overtime).
+ * Never return "understand options" style process goals.
  */
 function inferEmploymentGoal(t: string): string {
   if (employmentDismissalPrimary(t)) {
     if (/\b(ask(?:ed)?|rais(?:ed|ing)|complain(?:ed|ing)?)\b.{0,48}\b(overtime|pay|wage|hours|holiday)\b/.test(t)) {
-      return "Understand options after being dismissed for raising a pay concern";
+      return "Challenge the dismissal after asking about overtime pay";
     }
-    return "Understand options after being dismissed";
+    if (/\bredundan\w*\b/.test(t)) return "Challenge the redundancy";
+    return "Challenge the dismissal";
   }
   if (
     /\b(unpaid|hasn't paid|has not paid|not been paid|owes?(?:\s+me)?\s+(?:pay|wages?|holiday)|holiday pay)\b/.test(
@@ -298,12 +300,12 @@ function inferEmploymentGoal(t: string): string {
 
 function inferDebtGoal(t: string): string {
   if (/\bbailiff|enforcement agent\b/.test(t)) {
-    return "Stop harmful bailiff action and get a handle on the debt";
+    return "Stop the bailiff action and get control of the debt";
   }
   if (/\bcollector|debt collect\b/.test(t)) {
-    return "Stop harmful collection and get a handle on the debt";
+    return "Stop the collection calls and get control of the debt";
   }
-  return "Get control of the debt and stop harmful collection";
+  return "Get control of the debt and stop collection";
 }
 
 function inferBenefitsGoal(t: string): string {
@@ -469,6 +471,12 @@ function buildUnknowns(area: CaseArea, signals: MatterSignals, t: string): strin
     if (!/\b(employee|worker|self[- ]employed|zero[\s-]?hours)\b/.test(t)) {
       out.push("Whether they are an employee, a worker, or self-employed");
     }
+    if (employmentDismissalPrimary(t) && !/\b(\d+\s*(?:year|yr|month|week)|length of service|worked for)\b/.test(t)) {
+      out.push("How long they had worked there before the dismissal");
+    }
+    if (employmentDismissalPrimary(t) && !/\b(\d{1,2}[\/\-]\d{1,2}|last (?:week|month|friday|monday)|yesterday|on \d|dismissed on)\b/.test(t)) {
+      out.push("The date of the dismissal");
+    }
     if (!/\bacas|early conciliation\b/.test(t)) {
       out.push("Whether ACAS Early Conciliation has started");
     }
@@ -519,10 +527,19 @@ function buildQualifyingQuestions(area: CaseArea, signals: MatterSignals, t: str
       qs.push("Does the door still lock, or is the home insecure right now?");
     }
   } else if (area === "employment") {
-    if (!/\b(employee|worker|self[- ]employed|zero[\s-]?hours)\b/.test(t)) {
+    // Tribunal time limits turn on dismissal date and length of service.
+    if (employmentDismissalPrimary(t)) {
+      if (!/\b(\d{1,2}[\/\-]\d{1,2}|last (?:week|month|friday|monday)|yesterday|dismissed on)\b/.test(t)) {
+        qs.push("What was the date of your dismissal?");
+      }
+      if (!/\b(\d+\s*(?:year|yr|month|week)|length of service|worked for)\b/.test(t)) {
+        qs.push("How long had you worked there before you were dismissed?");
+      }
+    }
+    if (qs.length < 2 && !/\b(employee|worker|self[- ]employed|zero[\s-]?hours)\b/.test(t)) {
       qs.push("Are you an employee, a worker, or self-employed?");
     }
-    if (!/\bacas|early conciliation\b/.test(t)) {
+    if (qs.length < 2 && !/\bacas|early conciliation\b/.test(t)) {
       qs.push("Have you started ACAS Early Conciliation yet?");
     }
   } else if (area === "debt") {
@@ -596,7 +613,7 @@ export function inferSpecificHeadline(understood: MatterUnderstanding): string {
   if (understood.caseArea === "employment") {
     if (employmentDismissalPrimary(t)) {
       if (/\b(ask(?:ed)?|rais(?:ed|ing)|complain(?:ed|ing)?)\b.{0,48}\b(overtime|pay|wage|hours|holiday)\b/.test(t)) {
-        return "Dismissed after raising a pay concern";
+        return "Dismissed after asking about overtime pay";
       }
       if (/\bredundan\w*\b/.test(t)) return "Made redundant at work";
       return "Dismissed from work";
@@ -775,12 +792,38 @@ export function understandMatter(story: string): MatterUnderstanding {
   };
 }
 
-/** Prefer the user's outcome over a model goal that is really a next-step tip. */
+/** True when a goal is process-y ("understand options") rather than an outcome. */
+function looksLikeNonOutcomeGoal(goal: string): boolean {
+  if (looksLikeNextStepGoal(goal)) return true;
+  if (/^(understand|clarify|explore|find out|learn|get)\s+(?:my\s+|the\s+)?options\b/i.test(goal)) return true;
+  if (/\bunderstand options\b/i.test(goal)) return true;
+  if (/^clarify options\b/i.test(goal)) return true;
+  if (/^get (?:some )?advice\b/i.test(goal)) return true;
+  return false;
+}
+
+/** Goals must not inject a merits judgement (harmful, unfair, wrongful, illegal). */
+function looksLikeJudgementalGoal(goal: string): boolean {
+  return /\b(harmful|unfair|wrongful|illegal|unreasonable|unlawful)\b/i.test(goal);
+}
+
+/** Prefer the user's outcome over a model goal that is really a next-step or process tip. */
 export function preferOutcomeGoal(modelGoal: string | null | undefined, understood: MatterUnderstanding): string {
   const model = (modelGoal || "").trim();
   if (!model) return understood.goal;
-  if (looksLikeNextStepGoal(model)) return understood.goal;
-  if (/^clarify options/i.test(model) && understood.goal) return understood.goal;
+  if (looksLikeNonOutcomeGoal(model) || looksLikeJudgementalGoal(model)) return understood.goal;
+  // Model sometimes copies a weak understanding goal; prefer the current inferred outcome.
+  if (!looksLikeNonOutcomeGoal(understood.goal) && /understand options/i.test(model)) {
+    return understood.goal;
+  }
+  // Prefer the story-derived outcome when the model rewrites causation ("for raising" vs "after asking").
+  if (
+    !looksLikeNonOutcomeGoal(understood.goal) &&
+    /\bfor raising\b/i.test(model) &&
+    /\bafter asking\b/i.test(understood.goal)
+  ) {
+    return understood.goal;
+  }
   return model;
 }
 
@@ -788,6 +831,8 @@ function isVagueOrGenericHeadline(headline: string): boolean {
   const h = headline.trim();
   if (!h) return true;
   if (/^clarify options\b/i.test(h)) return true;
+  if (/^user\b/i.test(h)) return true;
+  if (/^tenant wants\b/i.test(h)) return true;
   if (looksLikeNextStepGoal(h) || /\bdocument(?:ing|ation)?\b/i.test(h)) return true;
   // Bare area / subtype labels: "Employment", "Employment: dismissal or redundancy".
   if (/^(housing|employment|debt|benefits|consumer|family|wills[-\s]?probate|general|other)\b/i.test(h)) {
@@ -807,22 +852,87 @@ export function preferOutcomeHeadline(
   return model;
 }
 
+/** Collapse paraphrases / question vs statement forms of the same unknown. */
+function unknownDedupeTokens(text: string): Set<string> {
+  const key = text
+    .toLowerCase()
+    .replace(/\?+$/g, "")
+    .replace(
+      /^(have you|has the|have the|have|has|did you|did|are you|are|is your|is|can you|can|what|when|which|whether|if)\s+/i,
+      " ",
+    )
+    .replace(/\b(landlord type|type of landlord)\b/g, "landlordtype")
+    .replace(/\b(private|council|housing association|social landlord)\b/g, "landlordtype")
+    .replace(
+      /\b(visited|visit|came round|called|calling|phone|letter|writing|contacted|contact|taken goods|took goods)\b/g,
+      "bailiffcontact",
+    )
+    .replace(/\b(bailiffs?|enforcement agents?)\b/g, "bailiff")
+    .replace(/\b(employment status|employee|worker|self[- ]employed)\b/g, "empstatus")
+    .replace(/\b(mandatory reconsideration|reconsideration|\bmr\b)\b/g, "mr")
+    .replace(/\b(asked|request(?:ed|s)?|requesting)\b/g, "ask")
+    .replace(
+      /\b(repair requests?|requests? made|documented|documentation|records?|proof|existing records?)\b/g,
+      "records",
+    )
+    .replace(
+      /\b(any|the|a|an|user|client|person|they|their|only|so far|or|and|have|has|by|from|for|with|about|yet|been|already)\b/g,
+      " ",
+    )
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return new Set(key.split(/\s+/).filter(Boolean));
+}
+
+function unknownTokenOverlap(a: Set<string>, b: Set<string>): number {
+  if (!a.size || !b.size) return 0;
+  let inter = 0;
+  for (const t of a) if (b.has(t)) inter += 1;
+  const union = new Set([...a, ...b]).size;
+  return inter / union;
+}
+
+function isWeakUnknownLabel(text: string): boolean {
+  const t = text.trim();
+  if (!t) return true;
+  // Short labels that only repeat a longer unknown ("Landlord type").
+  if (/^landlord type$/i.test(t)) return true;
+  if (/^employment status\b/i.test(t) && t.length < 40) return true;
+  // Unclear fragments the model invents.
+  if (/^evidence for\b/i.test(t)) return true;
+  return false;
+}
+
+function preferUnknownText(a: string, b: string): string {
+  const aQ = /\?$/.test(a.trim()) || /^(have|has|did|are|is|can|what|when|which)\b/i.test(a.trim());
+  const bQ = /\?$/.test(b.trim()) || /^(have|has|did|are|is|can|what|when|which)\b/i.test(b.trim());
+  // Prefer statement-style unknowns for the open-questions list.
+  if (aQ && !bQ) return b;
+  if (!aQ && bQ) return a;
+  return a.length >= b.length ? a : b;
+}
+
 /** Deduplicate open questions that ask the same thing in different words. */
 export function dedupeUnknowns(unknowns: string[], limit = 5): string[] {
-  const buckets: Array<{ key: string; text: string }> = [];
+  const buckets: Array<{ tokens: Set<string>; text: string }> = [];
   for (const raw of unknowns) {
     const text = raw.trim();
-    if (!text || isUiActionText(text)) continue;
-    const key = text
-      .toLowerCase()
-      .replace(/\b(whether|if|any|the|a|an|user|client|person|they|their)\b/g, " ")
-      .replace(/\b(repair requests?|requests? made|documented|documentation|records?|proof|existing records?)\b/g, "records")
-      .replace(/[^a-z0-9]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-    if (!key) continue;
-    if (buckets.some((b) => b.key === key || b.key.includes(key) || key.includes(b.key))) continue;
-    buckets.push({ key, text });
+    if (!text || isUiActionText(text) || isWeakUnknownLabel(text)) continue;
+    const tokens = unknownDedupeTokens(text);
+    if (!tokens.size) continue;
+    const hit = buckets.find((b) => {
+      if (unknownTokenOverlap(b.tokens, tokens) >= 0.55) return true;
+      const a = Array.from(b.tokens).join(" ");
+      const c = Array.from(tokens).join(" ");
+      return a.includes(c) || c.includes(a);
+    });
+    if (hit) {
+      hit.text = preferUnknownText(hit.text, text);
+      if (tokens.size > hit.tokens.size) hit.tokens = tokens;
+      continue;
+    }
+    buckets.push({ tokens, text });
     if (buckets.length >= limit) break;
   }
   return buckets.map((b) => b.text);
@@ -832,12 +942,17 @@ export function dedupeUnknowns(unknowns: string[], limit = 5): string[] {
  * Drop services that only help in situations we have not established
  * (e.g. Housing Ombudsman without a social landlord; HLPAS without eviction risk;
  * Centrepoint without youth homelessness; RCJ / Advocate without court or referral need).
+ * Also drops wrong-nation place portals, early-stage EAT doors, leftover search titles,
+ * and GOV.UK process pages listed as if they were advisers.
  */
 export function serviceFitsUnderstanding(
   service: { id?: string; name?: string; blurb?: string; url?: string },
   understood: MatterUnderstanding,
+  nation?: string | null,
 ): boolean {
   const hay = `${service.id || ""} ${service.name || ""} ${service.blurb || ""} ${service.url || ""}`.toLowerCase();
+  const story = understood.normalisedStory.toLowerCase();
+
   if (/housing ombudsman|housing-ombudsman/.test(hay)) {
     return understood.signals.landlordType === "social";
   }
@@ -847,7 +962,7 @@ export function serviceFitsUnderstanding(
   if (
     /leasehold|lease advice|\blease\b/.test(hay) &&
     understood.signals.repairIssue &&
-    !/leasehold|service charge|freeholder/.test(understood.normalisedStory.toLowerCase())
+    !/leasehold|service charge|freeholder/.test(story)
   ) {
     return false;
   }
@@ -863,10 +978,85 @@ export function serviceFitsUnderstanding(
   if (/weareadvocate|advocate \(bar|bar pro bono|free legal services unit|faculty of advocates/.test(hay)) {
     return (
       understood.signals.courtProcess ||
-      /\b(barrister|represent(?:ation)?|pro bono barrister|advocacy)\b/i.test(understood.normalisedStory)
+      /\b(barrister|represent(?:ation)?|pro bono barrister|advocacy)\b/i.test(story)
     );
   }
+  // ELAAS is for Employment Appeal Tribunal hearings, not first-day dismissal triage.
+  if (/\belaas\b|elba\.org\.uk\/elaas|employment lawyers? bar association/.test(hay)) {
+    return /\b(employment appeal|eat\b|appeal tribunal)\b/.test(story);
+  }
+  // Bereavement / learning-disability charities are off-topic for ordinary dismissal.
+  if (
+    (understood.caseArea === "employment" || understood.disputeKind === "employment") &&
+    /rachel'?s?\s*voice|bereave|learning disabilit|death of a person with/.test(hay) &&
+    !/\b(bereave|died|learning disabilit)\b/.test(story)
+  ) {
+    return false;
+  }
+  // Leftover search / Advice Finder titles are not usable adviser doors.
+  if (
+    /summary for user query/i.test(hay) ||
+    /turn2us\s*-\s*advice finder/i.test(service.name || "") ||
+    /^exa-advicefinder-/i.test(service.id || "")
+  ) {
+    return false;
+  }
+  // GOV.UK process pages and the Legal Aid Agency are not front-line advisers.
+  if (
+    /gov\.uk\/(mandatory-reconsideration|appeal-benefit-decision|legal-aid)\b/.test(hay) ||
+    /gov-mr|gov-appeal-benefit|fs-legal-aid-agency|legal aid agency/.test(hay)
+  ) {
+    return false;
+  }
+  // Wrong-nation local portals: "Cardiff Council" when the user is in England.
+  // Use name/url only so multi-nation blurbs ("England, Wales and Scotland") do not
+  // mark National Debtline / Citizens Advice as Wales-only.
+  if (nation && nation !== "unknown") {
+    const placeNation = placeNationFromServiceTitle(service.name || "", service.url || "");
+    if (placeNation && placeNation !== nation) return false;
+  }
+  // Local homelessness portals when the story is a repair with no homelessness signal.
+  if (
+    understood.signals.repairIssue &&
+    !understood.signals.homelessnessRisk &&
+    /homelessness/.test(hay) &&
+    !/repair|disrepair|tenant advice|shelter/.test(hay)
+  ) {
+    return false;
+  }
   return true;
+}
+
+/**
+ * Detect a UK nation from a service title/url only (not blurbs).
+ * Local portals (Cardiff Council) and nation-branded doors (Shelter Cymru, mygov.scot)
+ * count; coverage lists in blurbs must not.
+ */
+function placeNationFromServiceTitle(name: string, url: string): string | null {
+  const hay = `${name} ${url}`.toLowerCase();
+  if (
+    /\b(cardiff|swansea|wrexham|newport|aberystwyth|carmarthen|caerphilly|rhondda|bridgend|merthyr)\b/.test(
+      hay,
+    ) ||
+    /\b(shelter cymru|senedd|gov\.wales|cardiff\.gov|wales\.gov)\b/.test(hay) ||
+    /\bcymru\b/.test(hay)
+  ) {
+    return "wales";
+  }
+  if (
+    /\b(glasgow|edinburgh|aberdeen|dundee|inverness)\b/.test(hay) ||
+    /\b(mygov\.scot|gov\.scot|shelter scotland|cas\.org\.uk)\b/.test(hay) ||
+    (/\bscotland\b/.test(hay) && !/\bengland\b/.test(hay))
+  ) {
+    return "scotland";
+  }
+  if (
+    /\b(belfast|lisburn|derry|londonderry)\b/.test(hay) ||
+    /\b(nidirect|northern ireland)\b/.test(hay)
+  ) {
+    return "northern_ireland";
+  }
+  return null;
 }
 
 /** Prefer a specialist Citizens Advice door over a duplicate generic CA entry. */
@@ -896,8 +1086,9 @@ function serviceOrgFamilyKey(service: { name?: string; url?: string; id?: string
 export function filterServicesForUnderstanding<T extends { id?: string; name?: string; blurb?: string; url?: string }>(
   services: T[],
   understood: MatterUnderstanding,
+  nation?: string | null,
 ): T[] {
-  const fitted = services.filter((s) => serviceFitsUnderstanding(s, understood));
+  const fitted = services.filter((s) => serviceFitsUnderstanding(s, understood, nation));
   const out: T[] = [];
   const familyBest = new Map<string, { idx: number; score: number }>();
   for (const s of fitted) {

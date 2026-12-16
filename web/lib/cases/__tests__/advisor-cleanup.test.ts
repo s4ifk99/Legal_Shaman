@@ -15,6 +15,7 @@ import { freeServicesForKind } from "../free-services";
 import { filterRelevantHits } from "../advocate-relevance";
 import { nationLabel } from "../pro-bono-guide-knowledge";
 import {
+  filterServicesForUnderstanding,
   fuzzyCanoniseToken,
   isUiActionText,
   normaliseUserStory,
@@ -262,23 +263,32 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
     reasons: [],
   };
 
-  function summaryFor(story: string, area: "employment" | "debt" | "benefits" | "housing") {
+  function summaryFor(
+    story: string,
+    area: "employment" | "debt" | "benefits" | "housing",
+    modelOverrides: Partial<{
+      headline: string;
+      userGoal: string;
+      keyFacts: string[];
+      unknowns: string[];
+    }> = {},
+  ) {
     return buildNeutralCaseSummary({
       modelSummary: {
-        headline: "Clarify options",
+        headline: modelOverrides.headline ?? "Clarify options",
         category: { area, nation: "England" },
         parties: [],
-        keyFacts: [],
+        keyFacts: modelOverrides.keyFacts ?? [],
         timeline: [],
         documents: { have: [], missing: [] },
-        unknowns: [],
-        userGoal: "",
+        unknowns: modelOverrides.unknowns ?? [],
+        userGoal: modelOverrides.userGoal ?? "",
         urgency: "standard",
         deadlines: [],
         stepsAlreadyTaken: [],
         suggestedHelp: ["free-advice"],
       },
-      facts: { matterType: "general", goal: "" },
+      facts: { matterType: "general", goal: modelOverrides.userGoal ?? "" },
       area,
       nation: "england",
       story,
@@ -290,20 +300,34 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
     const story = "boss sacked me after i asked about overtime pay";
     const u = understandMatter(story);
     assert.match(u.goal, /dismiss/i);
+    assert.match(u.goal, /after asking/i);
+    assert.ok(!/understand options/i.test(u.goal), u.goal);
     assert.ok(!/^recover unpaid wages/i.test(u.goal), u.goal);
-    assert.match(u.qualifyingQuestions.join(" | "), /employee|worker|self-employed/i);
+    assert.ok(
+      u.qualifyingQuestions.some((q) => /date of your dismissal|how long had you worked/i.test(q)),
+      JSON.stringify(u.qualifyingQuestions),
+    );
     assert.ok(!u.qualifyingQuestions.some((q) => /^can you tell me:/i.test(q)), JSON.stringify(u.qualifyingQuestions));
-    const summary = summaryFor(story, "employment");
+    const summary = summaryFor(story, "employment", {
+      headline: "Clarify options",
+      userGoal: "Understand options after being dismissed for raising a pay concern",
+      keyFacts: ["User was dismissed after asking about overtime pay"],
+    });
+    assert.match(summary.userGoal, /challenge the dismissal/i);
+    assert.ok(!/understand options|for raising/i.test(summary.userGoal), summary.userGoal);
     assert.match(summary.headline, /dismiss/i);
     assert.ok(!/^clarify options$/i.test(summary.headline), summary.headline);
+    assert.ok(!/^user\b/i.test(summary.headline), summary.headline);
+    assert.ok(summary.keyFacts.every((f) => !/^user\b/i.test(f)), JSON.stringify(summary.keyFacts));
     assert.ok(summary.keyFacts.some((f) => /dismiss|sacked|overtime|pay/i.test(f)), JSON.stringify(summary.keyFacts));
     assert.ok(!summary.keyFacts.some((f) => /^employment ended after a dismissal/i.test(f)));
   });
 
-  test("debt: specific headline/facts; questions respect bailiffs already mentioned", () => {
+  test("debt: specific headline/facts; no harmful judgement; unknowns dedupe", () => {
     const story = "bailifs keep calling about my credit card, cant sleep";
     const u = understandMatter(story);
     assert.match(u.normalisedStory, /bailiff/i);
+    assert.ok(!/harmful/i.test(u.goal), u.goal);
     assert.ok(
       !u.unknowns.some((x) => /whether bailiffs or court action have started/i.test(x)),
       JSON.stringify(u.unknowns),
@@ -313,17 +337,27 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
       JSON.stringify(u.qualifyingQuestions),
     );
     assert.ok(!u.qualifyingQuestions.some((q) => /^can you tell me:/i.test(q)));
-    const summary = summaryFor(story, "debt");
+    const summary = summaryFor(story, "debt", {
+      headline: "User experiencing bailiff calls about credit card debt",
+      userGoal: "Stop harmful bailiff action and get a handle on the debt",
+      unknowns: [
+        "Whether bailiffs have only called so far, or have visited / taken goods",
+        "Have bailiffs visited or only contacted by phone and letter?",
+      ],
+    });
+    assert.ok(!/^user\b/i.test(summary.headline), summary.headline);
     assert.match(summary.headline, /bailiff|credit card/i);
-    assert.ok(!/^clarify options$/i.test(summary.headline), summary.headline);
+    assert.ok(!/harmful/i.test(summary.userGoal), summary.userGoal);
     assert.ok(
       summary.keyFacts.some((f) => /bailiff/i.test(f) && /credit card/i.test(f)),
       JSON.stringify(summary.keyFacts),
     );
     assert.ok(!summary.keyFacts.some((f) => /^person is being chased about debt$/i.test(f)));
+    const bailiffUnknowns = summary.unknowns.filter((x) => /bailiff/i.test(x));
+    assert.equal(bailiffUnknowns.length, 1, JSON.stringify(summary.unknowns));
   });
 
-  test("benefits: UC sanction specifics in headline and facts; natural questions", () => {
+  test("benefits: UC sanction specifics; strip User framing; collapse near-duplicate facts", () => {
     const story = "uc sanction for missing appointment, what do i do";
     const u = understandMatter(story);
     assert.match(u.goal, /sanction/i);
@@ -332,13 +366,28 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
       JSON.stringify(u.qualifyingQuestions),
     );
     assert.ok(!u.qualifyingQuestions.some((q) => /^can you tell me:/i.test(q)));
-    const summary = summaryFor(story, "benefits");
+    const summary = summaryFor(story, "benefits", {
+      headline: "User wants to challenge a Universal Credit sanction",
+      keyFacts: [
+        "Universal Credit sanctioned after a missed appointment",
+        "User has a Universal Credit sanction for missing an appointment",
+      ],
+      unknowns: [
+        "Whether a mandatory reconsideration has been requested",
+        "Evidence for missed appointment",
+        "Have you asked for a mandatory reconsideration yet?",
+      ],
+    });
+    assert.ok(!/^user\b/i.test(summary.headline), summary.headline);
     assert.match(summary.headline, /universal credit|sanction|appointment/i);
-    assert.ok(!/^clarify options$/i.test(summary.headline), summary.headline);
     assert.ok(
       summary.keyFacts.some((f) => /universal credit|sanction/i.test(f) && /appointment/i.test(f)),
       JSON.stringify(summary.keyFacts),
     );
+    const sanctionFacts = summary.keyFacts.filter((f) => /sanction/i.test(f));
+    assert.equal(sanctionFacts.length, 1, JSON.stringify(summary.keyFacts));
+    assert.ok(summary.keyFacts.every((f) => !/^user\b/i.test(f)), JSON.stringify(summary.keyFacts));
+    assert.ok(!summary.unknowns.some((x) => /^evidence for\b/i.test(x)), JSON.stringify(summary.unknowns));
     assert.ok(!summary.keyFacts.some((f) => /^a benefits decision or payment is in dispute$/i.test(f)));
   });
 
@@ -346,10 +395,111 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
     const story = "Landlod wont fix my front door";
     const summary = frontDoorSummary(story);
     assert.match(summary.headline, /front door/i);
+    assert.ok(!/^tenant wants\b/i.test(summary.headline), summary.headline);
     assert.match(summary.userGoal, /repair/i);
     assert.equal(summary.keyFacts.filter((f) => /landlord|fix|door/i.test(f)).length, 1);
+    assert.ok(!summary.unknowns.some((u) => /^landlord type$/i.test(u)), JSON.stringify(summary.unknowns));
     const u = understandMatter(story);
     assert.ok(u.qualifyingQuestions.every((q) => q.endsWith("?") && !/^can you tell me:/i.test(q)));
+  });
+
+  test("who can help: drop Cardiff for England, ELAAS/Rachel's Voice, GOV.UK/LAA/Turn2Us leftovers", () => {
+    const housing = understandMatter("Landlod wont fix my front door");
+    const housingKept = filterServicesForUnderstanding(
+      [
+        { id: "shelter", name: "Shelter England", url: "https://england.shelter.org.uk/get_help" },
+        {
+          id: "web-cardiff",
+          name: "Housing and homelessness - Cardiff Council",
+          url: "https://www.cardiff.gov.uk/article/2726/Housing-and-homelessness",
+        },
+      ],
+      housing,
+      "england",
+    );
+    assert.ok(housingKept.some((s) => /shelter/i.test(s.name || "")));
+    assert.ok(!housingKept.some((s) => /cardiff/i.test(s.name || "")));
+
+    const employment = understandMatter("boss sacked me after i asked about overtime pay");
+    const empKept = filterServicesForUnderstanding(
+      [
+        { id: "acas", name: "ACAS", url: "https://www.acas.org.uk/" },
+        { id: "elaas", name: "ELAAS", url: "https://www.elba.org.uk/elaas", blurb: "Employment Appeal Tribunal" },
+        {
+          id: "rachels-voice",
+          name: "Rachel's Voice",
+          blurb: "Bereaved families of people with learning disabilities",
+        },
+      ],
+      employment,
+      "england",
+    );
+    assert.ok(empKept.some((s) => /acas/i.test(s.name || "")));
+    assert.ok(!empKept.some((s) => /elaas|rachel/i.test(s.name || "")));
+
+    const benefits = understandMatter("uc sanction for missing appointment, what do i do");
+    const benKept = filterServicesForUnderstanding(
+      [
+        { id: "citizens-advice-benefits", name: "Citizens Advice — benefits", url: "https://www.citizensadvice.org.uk/benefits/" },
+        {
+          id: "gov-mr",
+          name: "Challenge a benefits decision (mandatory reconsideration)",
+          url: "https://www.gov.uk/mandatory-reconsideration",
+        },
+        { id: "fs-legal-aid-agency", name: "Legal Aid Agency", url: "https://www.gov.uk/legal-aid" },
+        {
+          id: "exa-advicefinder-1",
+          name: "Turn2Us - Advice Finder - Summary for user query",
+          url: "https://advicefinder.turn2us.org.uk/",
+        },
+      ],
+      benefits,
+      "england",
+    );
+    assert.ok(benKept.some((s) => /citizens advice/i.test(s.name || "")));
+    assert.ok(!benKept.some((s) => /mandatory-reconsideration|legal aid agency|turn2us/i.test(`${s.name} ${s.url}`)));
+  });
+
+  test("sources: social-housing complaint and redundancy-pay pages rejected when off-topic", () => {
+    const housingHits = filterRelevantHits(
+      [
+        {
+          title: "Complaining about your landlord's failure to make repairs if you are a social housing tenant",
+          summary: "Social housing complaint path",
+          score: 90,
+          category: "Home and Housing",
+        },
+        {
+          title: "Getting your landlord to do repairs",
+          summary: "Landlord repair duties for tenants",
+          score: 70,
+          category: "Home and Housing",
+        },
+      ],
+      ["Landlod wont fix my front door", "housing", "repairs"],
+    );
+    assert.ok(!housingHits.some((h) => /social housing/i.test(h.title)), JSON.stringify(housingHits));
+    assert.ok(housingHits.some((h) => /getting your landlord to do repairs/i.test(h.title)), JSON.stringify(housingHits));
+
+    const empHits = filterRelevantHits(
+      [
+        {
+          title: "What Happens If My Employer Doesn't Pay My Redundancy Pay?",
+          summary: "Redundancy pay only",
+          score: 90,
+          category: "Work and Employment",
+        },
+        {
+          title: "Unfair dismissal after raising a workplace concern",
+          summary: "Dismissal and ACAS early conciliation",
+          score: 70,
+          category: "Work and Employment",
+        },
+      ],
+      // Matter label includes "redundancy" but the user story does not.
+      ["boss sacked me after i asked about overtime pay", "employment / dismissal or redundancy"],
+    );
+    assert.ok(!empHits.some((h) => /redundancy pay/i.test(h.title)), JSON.stringify(empHits));
   });
 });
 

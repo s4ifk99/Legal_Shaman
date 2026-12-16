@@ -293,6 +293,7 @@ export async function recommendServicesForMatter(input: {
       story,
     ),
     understood,
+    nation,
   );
 
   let source: RecommendServicesResult["source"] = "curated";

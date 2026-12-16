@@ -730,6 +730,9 @@ const FACT_SYNONYMS: Record<string, string> = {
   fix: "fix", fixed: "fix", fixing: "fix", repairs: "fix", repair: "fix", repaired: "fix",
   wont: "not", "won't": "not", refuse: "not", refuses: "not", refused: "not",
   structure: "door", doors: "door", reported: "report",
+  dismissed: "dismiss", dismissal: "dismiss", sacked: "dismiss", fired: "dismiss",
+  sanctioned: "sanction", sanction: "sanction",
+  missed: "miss", missing: "miss", appointment: "appoint", appointments: "appoint",
 };
 
 function factTokens(text: string): Set<string> {
@@ -802,6 +805,20 @@ function extractDocsUserConfirmedHaving(story: string): string[] {
     }
   }
   return found;
+}
+
+/** Remove "User was / User has / User wants" framing from key facts. */
+function stripUserFramingFromFact(fact: string): string {
+  let out = fact.trim();
+  out = out.replace(/^user\s+wants\s+to\s+/i, "");
+  out = out.replace(/^user\s+experiencing\s+/i, "");
+  out = out.replace(/^user\s+was\s+/i, "");
+  out = out.replace(/^user\s+has\s+(?:a\s+)?/i, "");
+  out = out.replace(/^user\s+cannot\s+/i, "Cannot ");
+  out = out.replace(/^user\s+can'?t\s+/i, "Cannot ");
+  out = out.replace(/^user\s+/i, "");
+  if (out && /^[a-z]/.test(out)) out = out.charAt(0).toUpperCase() + out.slice(1);
+  return out.trim();
 }
 
 /**
@@ -907,6 +924,10 @@ export function buildNeutralCaseSummary(input: {
   dedupedFacts = dedupedFacts.filter(
     (f) => !/\b(write\s+down|document(?:ing|ation)?|photograph|keep\s+records?)\b/i.test(f),
   );
+  // Strip "User …" framing from key facts (keep the substance).
+  dedupedFacts = dedupedFacts
+    .map((f) => stripUserFramingFromFact(f))
+    .filter(Boolean);
 
   const anyDocHeld =
     (input.facts.documentsHeld || []).length > 0 ||
@@ -1032,7 +1053,8 @@ export function buildNeutralCaseSummary(input: {
     ],
     20,
   ).filter((u) => notHave(u) && !missingDocs.some((d) => docMatches(u, d)) && !isUiActionText(u));
-  const unknowns = dedupeUnknowns(dedupeFacts(unknownsRaw, 10), 5);
+  // Prefer unknown-aware paraphrase collapse (statement over question) before fact-token dedupe.
+  const unknowns = dedupeFacts(dedupeUnknowns(unknownsRaw, 8), 5);
 
   const deadlines = mergeUniqueStrings(
     [basePrior?.deadlines, model?.deadlines, input.facts.deadlines],

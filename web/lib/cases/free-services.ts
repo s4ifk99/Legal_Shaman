@@ -603,7 +603,8 @@ export function freeServicesForKind(
     );
   }
   // Drop doors that only apply once we know landlord type / eviction risk / etc.
-  return filterServicesForUnderstanding(merged, understood);
+  // Pass nation so Wales-only place portals (e.g. Cardiff Council) drop for England users.
+  return filterServicesForUnderstanding(merged, understood, known);
 }
 
 /** Max free-advice doors per matter (was 8 before the full guide import). */

@@ -123,13 +123,34 @@ function rejectsForMatter(hit: RelevanceHit, contextParts: Array<string | undefi
     if (understood.signals.repairIssue && /\b(parking|pcn|holiday|flight|energy supplier|direct debit)\b/.test(title)) {
       return true;
     }
+    // Social-housing complaint pages need a known social landlord.
+    if (
+      understood.signals.landlordType === "unknown" &&
+      /\b(social housing|housing association|council tenant)\b/.test(title) &&
+      /\bcomplain/.test(title)
+    ) {
+      return true;
+    }
     // Require a housing cue somewhere on the page when the story is housing.
     if (!/\b(landlord|tenant|tenancy|housing|disrepair|repair|deposit|evict|homeless|shelter|rent)\b/.test(blob)) {
       return true;
     }
   }
-  if (understood.disputeKind === "employment") {
+  if (understood.disputeKind === "employment" || understood.caseArea === "employment") {
     if (/\b(landlord|tenancy|parking|pcn|parcel)\b/.test(title)) return true;
+    // Use the user message only: matter labels like "dismissal or redundancy" must not
+    // keep redundancy-pay pages for an ordinary sacking story.
+    const userStory = String(contextParts[0] || "").toLowerCase();
+    const storyHasRedundancy = /\bredundan\w*\b/.test(userStory);
+    // Redundancy-pay pages are off-topic for ordinary dismissal / sackings.
+    if (/\bredundancy pay\b/.test(title) && !storyHasRedundancy) return true;
+    if (
+      /\bredundancy\b/.test(title) &&
+      !/\b(dismiss|sack|fired|unfair)\b/.test(title) &&
+      !storyHasRedundancy
+    ) {
+      return true;
+    }
   }
   if (understood.disputeKind === "consumer" && understood.signals.repairIssue === false) {
     if (/\b(landlord|tenancy|eviction)\b/.test(title) && !/\b(refund|trader|faulty|consumer)\b/.test(blob)) {
