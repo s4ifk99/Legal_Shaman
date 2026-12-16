@@ -5,10 +5,7 @@
 import { matchesDispute, withSingleCitizensAdviceLast } from './matchingRelevance'
 import { isParkingStoryText } from './signposting'
 import { buildRetrievalText } from './retrievalText'
-import {
-  freeHelpAdmissibleOnGeometry,
-  storyLooksEmployerSeizedKit,
-} from '@/lib/matter/graphAdmissibility'
+import { freeHelpAdmissibleOnGeometry } from '@/lib/matter/graphAdmissibility'
 import type { MatterType, SessionState } from './types'
 import index from '@/data/coherence/freeServicesIndex.json'
 
@@ -51,22 +48,6 @@ const ENTITY_LABEL: Record<string, string> = {
 const PARKING_SPECIALIST_RE =
   /popla|independent appeals|\bias\b|traffic penalty tribunal|london tribunals|parking (?:charge|appeal|adjudicator)/i
 
-/** National seed helplines to pin near the top when matter + story align. */
-const MATTER_SPECIALIST_IDS: Partial<Record<MatterType, readonly string[]>> = {
-  housing: ['fs-shelter', 'fs-cab-adviceline-england', 'fs-cla'],
-  employment: ['fs-acas', 'fs-cab-adviceline-england'],
-  debt: ['fs-stepchange', 'fs-national-debtline', 'fs-cab-adviceline-england'],
-  immigration: ['fs-cab-adviceline-england'],
-  family: ['fs-cab-adviceline-england', 'fs-cla'],
-  consumer: ['fs-cab-adviceline-england', 'fs-cab-consumer-helpline'],
-}
-
-const INSURANCE_SPECIALIST_IDS = [
-  'signpost-financial-ombudsman-org-uk-financial-ombudsman-service',
-  'fs-cab-adviceline-england',
-  'fs-moneyhelper',
-] as const
-
 const INSURANCE_TOPIC = 'area-insurance-financial-ombudsman'
 
 /** Client unhappy with their solicitor / lawyer — Legal Ombudsman / SRA path. */
@@ -81,11 +62,6 @@ export function isSolicitorComplaintStoryText(text: string): boolean {
 }
 
 const SOLICITOR_COMPLAINT_TOPIC = 'area-sra-legal-ombudsman'
-
-const SOLICITOR_SPECIALIST_IDS = [
-  'exa-gov-uk-complain-about-a-legal-adviser-gov-u',
-  'fs-cab-adviceline-england',
-] as const
 
 /** Motor / general insurer disputes a claim, cover, or non-disclosure — not faulty-goods CAB. */
 export function isInsuranceComplaintStoryText(text: string): boolean {
@@ -159,21 +135,22 @@ function isLocalOnlyWithoutHint(svc: FreeServiceRecord, locationHint: string): b
   return LOCAL_ONLY_SERVICE_RE.test(serviceHay(svc))
 }
 
+/** Score boosts from topic tags and title fit — not a hand-picked ID shortlist. */
 function specialistBoost(svc: FreeServiceRecord, matter: MatterType, text: string): number {
-  if (!(svc.source || '').startsWith('seed')) return 0
   let boost = 0
-  const specialists = MATTER_SPECIALIST_IDS[matter] || []
-  const rank = specialists.indexOf(svc.id)
-  if (rank >= 0) boost += 18 - rank * 4
+  const hay = serviceHay(svc)
 
-  if (matter === 'housing' && svc.id === 'fs-shelter') {
-    boost += 10
-    if (/\b(deposit|inventory|assignment|wear and tear)\b/i.test(text)) boost += 8
+  if (matter === 'housing' && /shelter|justice for tenants|housing ombudsman|citizens advice/i.test(hay)) {
+    boost += 8
+    if (/\b(deposit|inventory|assignment|wear and tear|disrepair|repair|damp|mould)\b/i.test(text)) boost += 6
   }
-  if (matter === 'employment' && svc.id === 'fs-acas') boost += 8
-  if (matter === 'debt' && /stepchange|national debtline/i.test(svc.title)) boost += 6
+  if (matter === 'employment' && /\bacas\b|employment|workplace|tribunal/i.test(hay)) boost += 8
+  if (matter === 'debt' && /stepchange|national debtline|debt|bailiff|creditor/i.test(hay)) boost += 6
+  if (matter === 'family' && /family|mediation|children|citizens advice/i.test(hay)) boost += 4
+  if (matter === 'consumer' && /consumer|resolver|citizens advice/i.test(hay)) boost += 4
+  if (matter === 'immigration' && /immig|asylum|refugee|migrant|citizens advice/i.test(hay)) boost += 8
   if (isInsuranceComplaintStoryText(text) && /financial ombudsman/i.test(svc.title)) boost += 16
-  if (isInsuranceComplaintStoryText(text) && svc.id === 'fs-moneyhelper') boost += 8
+  if (isInsuranceComplaintStoryText(text) && /moneyhelper|money advice/i.test(hay)) boost += 8
   if (isSolicitorComplaintStoryText(text)) {
     if (/legal ombudsman|complain about a (?:legal adviser|solicitor)|sra|solicitors regulation/i.test(svc.title)) {
       boost += 20
@@ -449,43 +426,8 @@ function recordToHit(s: FreeServiceRecord, score: number): FreeServiceHit {
   }
 }
 
-function pinMatterSpecialists(
-  ranked: FreeServiceHit[],
-  matter: MatterType,
-  text: string,
-  services: FreeServiceRecord[],
-  limit: number,
-): FreeServiceHit[] {
-  const effectiveMatter: MatterType | null =
-    matter === 'housing' || (isHousingStoryText(text) && (matter === 'unknown' || matter === 'other'))
-      ? 'housing'
-      : matter
-  const specialistIds = storyLooksEmployerSeizedKit(text)
-    ? (['fs-cab-adviceline-england'] as const)
-    : isSolicitorComplaintStoryText(text)
-      ? SOLICITOR_SPECIALIST_IDS
-      : isInsuranceComplaintStoryText(text)
-        ? INSURANCE_SPECIALIST_IDS
-        : effectiveMatter
-          ? MATTER_SPECIALIST_IDS[effectiveMatter]?.filter((id) => id !== 'fs-cab-adviceline-england')
-          : undefined
-  if (!specialistIds?.length) return ranked
-
-  const byId = new Map(services.map((s) => [s.id, s]))
-  const pinned: FreeServiceHit[] = []
-  const seen = new Set<string>()
-
-  for (const id of specialistIds) {
-    const svc = byId.get(id)
-    if (!svc || isWeakExaDuplicate(svc)) continue
-    if (!(svc.phone || '').trim() && !(svc.website || '').trim()) continue
-    pinned.push(recordToHit(svc, 100 - pinned.length))
-    seen.add(svc.id)
-    if (pinned.length >= Math.min(3, limit)) break
-  }
-
-  const rest = ranked.filter((hit) => !seen.has(hit.id))
-  return [...pinned, ...rest].slice(0, limit)
+function onlineFirstEntity(s: FreeServiceRecord): boolean {
+  return /^(ombudsman|regulator|government)$/i.test(s.entityType || '')
 }
 
 /** Free charities / helplines / appeal routes from offline index, ranked by area + matter. */
@@ -504,8 +446,8 @@ export function matchFreeServices(session: SessionState, limit = 10): FreeServic
       if (isWeakExaDuplicate(s)) return false
       const hasPhone = (s.phone || '').trim().length > 0
       const hasWeb = (s.website || '').trim().length > 0
-      // Parking appeal routes and solicitor-complaint regulators may be online-first.
-      if (parking || solicitorComplaint) return hasPhone || hasWeb
+      // Parking, solicitor-complaint, and ombudsman/regulator routes may be online-first.
+      if (parking || solicitorComplaint || onlineFirstEntity(s)) return hasPhone || hasWeb
       return hasPhone
     })
     .map((s) => ({
@@ -533,20 +475,11 @@ export function matchFreeServices(session: SessionState, limit = 10): FreeServic
       if (seen.has(`url:${urlKey}`)) continue
       seen.add(`url:${urlKey}`)
     }
-    out.push({
-      id: s.id,
-      title: s.title,
-      type: entityLabel(s.entityType),
-      blurb: s.description,
-      phone: (s.phone || '').trim() || undefined,
-      url: s.website || undefined,
-      score,
-      topicKeys: s.topicKeys,
-    })
+    out.push(recordToHit(s, score))
     if (out.length >= limit) break
   }
 
-  const pinned = pinMatterSpecialists(out, matter, text, bundle.services, limit).filter(
+  const filtered = out.filter(
     (hit) =>
       freeHelpAdmissibleOnGeometry(hit.title, hit.blurb, text) &&
       matchesDispute(
@@ -559,5 +492,5 @@ export function matchFreeServices(session: SessionState, limit = 10): FreeServic
         },
       ),
   )
-  return withSingleCitizensAdviceLast(pinned)
+  return withSingleCitizensAdviceLast(filtered)
 }

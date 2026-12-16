@@ -294,6 +294,24 @@ export const GUIDE_SERVICES: GuideService[] = [
 
   // —— Benefits (E&W guide § Benefits) ——
   {
+    id: "guide-gov-mandatory-reconsideration",
+    name: "GOV.UK — Mandatory reconsideration",
+    blurb: "Official steps to ask DWP to look at a benefit decision again.",
+    url: "https://www.gov.uk/mandatory-reconsideration",
+    nations: ["england", "wales", "scotland"],
+    topics: ["benefits"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-gov-appeal-benefit",
+    name: "GOV.UK — Appeal a benefit decision",
+    blurb: "How to appeal to the tribunal after mandatory reconsideration.",
+    url: "https://www.gov.uk/appeal-benefit-decision",
+    nations: ["england", "wales", "scotland"],
+    topics: ["benefits"],
+    guideSource: "england_wales_2025",
+  },
+  {
     id: "guide-help-to-claim-england",
     name: "Citizens Advice — Help to Claim (England)",
     blurb: "Free help applying for Universal Credit in England.",
@@ -358,11 +376,31 @@ export const GUIDE_SERVICES: GuideService[] = [
   // —— Housing England ——
   {
     id: "guide-shelter-england",
-    name: "Shelter",
+    name: "Shelter England",
     blurb:
-      "Free housing advice for England — eviction risk, homelessness and serious disrepair. Also see Housing Loss Prevention Advice Service via legal aid for possession hearings.",
+      "Free housing advice for England: repairs and disrepair, deposit problems, homelessness risk, and landlord duties.",
     url: "https://england.shelter.org.uk/get_help",
     phone: "0808 800 4444",
+    nations: ["england"],
+    topics: ["housing"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-justice-for-tenants",
+    name: "Justice for Tenants",
+    blurb:
+      "Free advice and representation for tenants on disrepair and landlord repair failures. Does not replace an emergency homelessness call.",
+    url: "https://www.justicefortenants.org/",
+    phone: "020 3476 5548",
+    nations: ["england", "wales"],
+    topics: ["housing"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-housing-ombudsman",
+    name: "Housing Ombudsman",
+    blurb: "For many social landlords after you have completed their complaints process.",
+    url: "https://www.housing-ombudsman.org.uk/",
     nations: ["england"],
     topics: ["housing"],
     guideSource: "england_wales_2025",
@@ -387,6 +425,15 @@ export const GUIDE_SERVICES: GuideService[] = [
     url: "https://www.acas.org.uk/",
     phone: "0300 123 1100",
     nations: ["england", "wales", "scotland"],
+    topics: ["employment"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-lra-ni",
+    name: "Labour Relations Agency",
+    blurb: "Free workplace advice and conciliation in Northern Ireland (the NI equivalent of Acas).",
+    url: "https://www.lra.org.uk/",
+    nations: ["northern_ireland"],
     topics: ["employment"],
     guideSource: "england_wales_2025",
   },
@@ -442,6 +489,33 @@ export const GUIDE_SERVICES: GuideService[] = [
     topics: ["consumer"],
     guideSource: "england_wales_2025",
   },
+  {
+    id: "guide-resolver",
+    name: "Resolver",
+    blurb: "Free tool to complain to traders and keep a clear timeline.",
+    url: "https://www.resolver.co.uk/",
+    nations: ["uk"],
+    topics: ["consumer"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-fos",
+    name: "Financial Ombudsman Service",
+    blurb: "For many bank, insurance, and finance complaints after the firm’s final response.",
+    url: "https://www.financial-ombudsman.org.uk/",
+    nations: ["uk"],
+    topics: ["debt", "consumer"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-advice-direct-scotland",
+    name: "Advice Direct Scotland",
+    blurb: "Free consumer and money advice for people in Scotland.",
+    url: "https://advicedirect.scot/",
+    nations: ["scotland"],
+    topics: ["consumer", "debt", "general"],
+    guideSource: "scotland_2024",
+  },
 
   // —— Family ——
   {
@@ -462,6 +536,194 @@ export const GUIDE_SERVICES: GuideService[] = [
     nations: ["uk"],
     topics: ["family", "benefits"],
     guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-relationships-scotland",
+    name: "Relationships Scotland",
+    blurb: "Family mediation and relationship support across Scotland.",
+    url: "https://www.relationships-scotland.org.uk/",
+    nations: ["scotland"],
+    topics: ["family"],
+    guideSource: "scotland_2024",
+  },
+  {
+    id: "guide-scottish-mediation",
+    name: "Scottish Mediation",
+    blurb: "Find a mediator in Scotland.",
+    url: "https://www.scottishmediation.org.uk/",
+    nations: ["scotland"],
+    topics: ["family", "neighbour", "general"],
+    guideSource: "scotland_2024",
+  },
+
+  // —— Neighbours ——
+  {
+    id: "guide-local-council-asb",
+    name: "Your local council",
+    blurb: "Noise and antisocial behaviour teams can investigate before you pay for private letters.",
+    nations: ["uk"],
+    topics: ["neighbour"],
+    guideSource: "england_wales_2025",
+  },
+
+  // —— Wills / probate ——
+  {
+    id: "guide-ca-wills-probate",
+    name: "Citizens Advice — Wills and probate",
+    blurb:
+      "Free guidance on wills, executors, probate, and challenging a will. Explains your options and points to next steps.",
+    url: "https://www.citizensadvice.org.uk/family/death-and-wills/wills/",
+    phone: "0800 144 8848",
+    nations: ["england", "wales"],
+    topics: ["bereavement", "family"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-hmcts-probate",
+    name: "Probate Registry helpline (HMCTS)",
+    blurb:
+      "Official court helpline for checking whether a grant of probate has been issued, ordering a copy of a will, or entering a caveat.",
+    url: "https://www.gov.uk/applying-for-probate",
+    phone: "0300 303 0648",
+    nations: ["england", "wales"],
+    topics: ["bereavement"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-law-society-find",
+    name: "The Law Society — Find a Solicitor",
+    blurb:
+      "Official directory to search regulated wills, probate, and contentious probate solicitors across England and Wales.",
+    url: "https://solicitors.lawsociety.org.uk/",
+    nations: ["england", "wales"],
+    topics: ["bereavement", "general"],
+    guideSource: "england_wales_2025",
+  },
+
+  // —— Solicitor complaints ——
+  {
+    id: "guide-legal-ombudsman",
+    name: "Legal Ombudsman",
+    blurb:
+      "For poor service, delays, communication failures, lost papers, or bill disputes after you have complained to the firm (or waited 8 weeks).",
+    url: "https://www.legalombudsman.org.uk/how-to-complain/",
+    phone: "0300 555 0333",
+    nations: ["england", "wales"],
+    topics: ["solicitor_complaint"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-sra-report",
+    name: "Solicitors Regulation Authority (SRA)",
+    blurb:
+      "Report serious conduct concerns: dishonesty, misuse of money, discrimination, or rule breaches. Not for ordinary delays or fee arguments.",
+    url: "https://www.sra.org.uk/consumers/problems/report-solicitor/",
+    nations: ["england", "wales"],
+    topics: ["solicitor_complaint"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-govuk-complain-legal",
+    name: "GOV.UK — Complain about a legal adviser",
+    blurb: "Official overview of the firm’s complaints process first, then Legal Ombudsman if unresolved.",
+    url: "https://www.gov.uk/complain-about-legal-adviser",
+    nations: ["england", "wales"],
+    topics: ["solicitor_complaint"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-slcc",
+    name: "Scottish Legal Complaints Commission",
+    blurb: "Handles service complaints about Scottish solicitors after you have complained to the firm.",
+    url: "https://www.scottishlegalcomplaints.org.uk/",
+    nations: ["scotland"],
+    topics: ["solicitor_complaint"],
+    guideSource: "scotland_2024",
+  },
+  {
+    id: "guide-lawscot-complaints",
+    name: "Law Society of Scotland",
+    blurb: "Regulates Scottish solicitors and takes conduct concerns.",
+    url: "https://www.lawscot.org.uk/",
+    nations: ["scotland"],
+    topics: ["solicitor_complaint", "general"],
+    guideSource: "scotland_2024",
+  },
+  {
+    id: "guide-lawsoc-ni",
+    name: "Law Society of Northern Ireland",
+    blurb: "Regulates solicitors in Northern Ireland and takes complaints.",
+    url: "https://lawsoc-ni.org/",
+    nations: ["northern_ireland"],
+    topics: ["solicitor_complaint", "general"],
+    guideSource: "england_wales_2025",
+  },
+
+  // —— Northern Ireland front doors (tagged; not a per-matter shortlist) ——
+  {
+    id: "guide-law-centre-ni",
+    name: "Law Centre NI",
+    blurb: "Free legal advice on benefits, employment, housing and more in Northern Ireland.",
+    url: "https://www.lawcentreni.org/",
+    nations: ["northern_ireland"],
+    topics: ["general", "benefits", "employment", "housing", "debt"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-advice-ni",
+    name: "Advice NI",
+    blurb: "Independent advice network across Northern Ireland.",
+    url: "https://www.adviceni.net/",
+    nations: ["northern_ireland"],
+    topics: ["general", "benefits", "debt", "housing", "employment", "consumer"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-housing-rights-ni",
+    name: "Housing Rights",
+    blurb: "Free housing advice in Northern Ireland.",
+    url: "https://www.housingrights.org.uk/housing-advice",
+    nations: ["northern_ireland"],
+    topics: ["housing"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-nidirect-legal-aid",
+    name: "nidirect — legal aid",
+    blurb: "Official guide to legal aid in Northern Ireland.",
+    url: "https://www.nidirect.gov.uk/articles/legal-aid-information",
+    nations: ["northern_ireland"],
+    topics: ["legal_aid", "general"],
+    guideSource: "england_wales_2025",
+  },
+
+  // —— Scotland public services / legal aid ——
+  {
+    id: "guide-slab",
+    name: "Scottish Legal Aid Board",
+    blurb: "Runs legal aid in Scotland and lists solicitors who do legal aid work.",
+    url: "https://www.slab.org.uk/",
+    nations: ["scotland"],
+    topics: ["legal_aid", "general"],
+    guideSource: "scotland_2024",
+  },
+  {
+    id: "guide-mygov-legal-aid",
+    name: "mygov.scot — legal aid",
+    blurb: "The Scottish Government's guide to who can get legal aid.",
+    url: "https://www.mygov.scot/legal-aid",
+    nations: ["scotland"],
+    topics: ["legal_aid", "general"],
+    guideSource: "scotland_2024",
+  },
+  {
+    id: "guide-spso",
+    name: "Scottish Public Services Ombudsman",
+    blurb: "Final stage for complaints about councils and social landlords in Scotland.",
+    url: "https://www.spso.org.uk/",
+    nations: ["scotland"],
+    topics: ["housing", "neighbour", "general"],
+    guideSource: "scotland_2024",
   },
 ];
 
@@ -538,7 +800,10 @@ const TOPIC_PATTERNS: Array<[GuideTopic, RegExp]> = [
   ["environment", /\b(pollution|environmental|contaminat)\b/i],
   ["driving", /\b(parking|pcn|car crash|road (traffic|accident)|driving|motor)\b/i],
   ["data_protection", /\b(data protection|gdpr|subject access|personal data)\b/i],
-  ["solicitor_complaint", /\b(complain(t)? about (my|a|the) (solicitor|lawyer)|solicitor (overcharged|ignored|negligen))\b/i],
+  [
+    "solicitor_complaint",
+    /\b(complain(?:t|ed|ing)? about (?:my|a|the) (?:solicitor|lawyer)|(?:solicitor|lawyer) (?:overcharged|ignored|negligen|lost|missed|delayed)|unhappy with (?:my|a|the) (?:solicitor|lawyer)|poor service from (?:my|a|the) (?:solicitor|lawyer))\b/i,
+  ],
   ["courts", /\b(court hearing|small claims|litigant in person|represent myself|tribunal hearing|county court)\b/i],
   ["employment", /\b(employer|dismiss|sacked|redundan|tribunal|wages|grievance|zero[- ]hours)\b/i],
   ["housing", /\b(landlord|evict|tenan|homeless|rent|deposit|repairs?|mould|mold|damp|disrepair|section 21|council housing|front door|back door|boiler)\b/i],
@@ -571,16 +836,30 @@ export function guideServicesFor(
   story?: string | null,
 ): FreeServiceLead[] {
   const topic = topicForKind(kind);
-  const storyTopics = detectGuideTopics(story).filter((t) => t !== topic);
+  const detected = detectGuideTopics(story);
+  // Specialist story topics (solicitor complaint, immigration, DA…) rank with the claim type.
+  const storyTopics = detected.filter((t) => t !== topic);
+  const primaryTopics = new Set<GuideTopic>([topic, ...storyTopics.slice(0, 3)]);
+  const solicitorComplaint = storyTopics.includes("solicitor_complaint");
   const scored = allGuideServices()
     .filter((s) => nationMatches(s, nation))
     .map((s) => {
       let score = 0;
       const kindHit = s.topics.includes(topic);
       const storyHits = storyTopics.filter((t) => s.topics.includes(t)).length;
+      const anyPrimary = s.topics.some((t) => primaryTopics.has(t));
+      const solicitorHit = s.topics.includes("solicitor_complaint");
       if (kindHit) score += 5;
       score += Math.min(storyHits, 2) * 4;
-      if (!kindHit && storyHits === 0) {
+      if (solicitorComplaint) {
+        // Solicitor-complaint stories: specialist complaint doors first, then general front doors.
+        if (solicitorHit) score += 12;
+        else if (!s.topics.includes("general") && !s.topics.includes("legal_aid") && !s.topics.includes("pro_bono")) {
+          return { s, score: 0 };
+        } else {
+          score += 1;
+        }
+      } else if (!kindHit && storyHits === 0) {
         // Off-topic: only generic front doors may fill the list.
         if (!s.topics.includes("general")) return { s, score: 0 };
         score += 1;
@@ -588,8 +867,21 @@ export function guideServicesFor(
         if (s.topics.includes("general")) score += 1;
       }
       // A specialist for exactly this topic (Shelter Cymru for housing) beats broad hubs.
-      if (s.topics.length === 1 && s.topics[0] === topic) score += 3;
-      if (s.topics.includes("pro_bono") && topic === "general") score += 2;
+      if (s.topics.length === 1 && (s.topics[0] === topic || primaryTopics.has(s.topics[0]!))) {
+        score += 6;
+      }
+      // Wills / probate: prefer registry and CA wills doors over cancer or immigration charities tagged bereavement.
+      if (storyTopics.includes("bereavement") || topic === "bereavement") {
+        if (/probate registry|wills and probate|find a solicitor|free wills month/i.test(s.name)) score += 10;
+        if (/maggie|kids in need|\bkind\b|insolvency|asylum|refugee|immigration/i.test(`${s.name} ${s.blurb}`)) {
+          score -= 20;
+        }
+      }
+      if (s.topics.includes("pro_bono") && topic === "general" && storyHits === 0) score += 2;
+      // When the story is a solicitor complaint, demote unrelated specialist charities.
+      if (solicitorComplaint && !anyPrimary && !s.topics.includes("general") && !solicitorHit) {
+        return { s, score: 0 };
+      }
       score += TIER_SCORE[s.tier ?? "A"];
       if (s.national) score += 1;
       // Prefer nation-specific over UK-wide when nation known; built only for this nation ranks highest.
@@ -598,6 +890,9 @@ export function guideServicesFor(
         if (coverage.length === 1) score += 4;
         else if (coverage.length < ALL_NATIONS.length) score += 2;
       }
+      // Wales-branded doors tagged E&W still belong after England-primary doors for English users.
+      if (nation === "england" && /cymru|\(wales\)|for wales\b/i.test(s.name)) score -= 10;
+      if (nation === "england" && /scotland\b/i.test(s.name)) score -= 10;
       return { s, score };
     })
     .filter((x) => x.score > 0)
@@ -606,7 +901,12 @@ export function guideServicesFor(
   const out: FreeServiceLead[] = [];
   const seen = new Set<string>();
   for (const { s } of scored) {
-    const key = (s.url || s.id).toLowerCase().replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+    // Host-level dedupe so the same org is not listed twice under different paths.
+    const host = (s.url || "")
+      .toLowerCase()
+      .replace(/^https?:\/\/(www\.)?/, "")
+      .replace(/\/.*$/, "");
+    const key = host || (s.id || s.name).toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
     out.push({

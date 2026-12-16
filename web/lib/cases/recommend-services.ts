@@ -2,6 +2,7 @@ import "server-only";
 
 import type { DisputeKind } from "@/lib/cases/dispute-context";
 import {
+  dropTopicMismatches,
   filterOffTopicProbateServices,
   freeServicesForKind,
   FREE_SERVICES_LIMIT,
@@ -140,11 +141,11 @@ function searchQueryFor(kind: DisputeKind | null, story: string, nation: Nation 
 export type RecommendServicesResult = {
   services: FreeServiceLead[];
   source:
-    | "curated"
-    | "curated+index"
-    | "curated+index+offline"
-    | "curated+index+cache"
-    | "curated+index+exa";
+    | "directory"
+    | "directory+index"
+    | "directory+index+offline"
+    | "directory+index+cache"
+    | "directory+index+exa";
   archetype: string;
   liveExa: boolean;
   /** The nation the services were chosen for (null = not known). */
@@ -171,10 +172,12 @@ export async function recommendServicesForMatter(input: {
         : input.kind;
   const nation = resolveNation({ explicit: input.nation, location: input.location, story }).nation;
   const archetype = servicesArchetype(kind, story);
-  const curated = freeServicesForKind(kind, story, nation); // Pro Bono Week guide doors, gated by nation
+  // Directory match (tagged guides + freeServicesIndex), already nation + eligibility gated.
+  const directory = freeServicesForKind(kind, story, nation);
 
   let indexed: FreeServiceLead[] = [];
   try {
+    // Extra index pass with the same understanding-shaped session (fills gaps Exa may also cover).
     indexed = filterByNation(
       matchFreeServices(sessionFromStory(kind, story), 8).map(hitToLead),
       nation,
@@ -285,21 +288,24 @@ export async function recommendServicesForMatter(input: {
 
   const exaLeads = filterByNation(fromExaLayer, nation, { strict: untaggedFeedsAreStrict(nation) });
   const services = filterServicesForUnderstanding(
-    filterOffTopicProbateServices(
-      orderForNation(
-        filterByNation(mergeFreeServiceLeads(curated, [...indexed, ...exaLeads], FREE_SERVICES_LIMIT), nation),
-        nation,
+    dropTopicMismatches(
+      filterOffTopicProbateServices(
+        orderForNation(
+          filterByNation(mergeFreeServiceLeads(directory, [...indexed, ...exaLeads], FREE_SERVICES_LIMIT), nation),
+          nation,
+        ),
+        story,
       ),
-      story,
+      understood,
     ),
     understood,
   );
 
-  let source: RecommendServicesResult["source"] = "curated";
-  if (liveHits.length) source = "curated+index+exa";
-  else if (cachedHits.length) source = "curated+index+cache";
-  else if (offlineHits.length) source = "curated+index+offline";
-  else if (indexed.length) source = "curated+index";
+  let source: RecommendServicesResult["source"] = "directory";
+  if (liveHits.length) source = "directory+index+exa";
+  else if (cachedHits.length) source = "directory+index+cache";
+  else if (offlineHits.length) source = "directory+index+offline";
+  else if (indexed.length) source = "directory+index";
 
   return {
     services,

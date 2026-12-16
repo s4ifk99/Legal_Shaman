@@ -459,7 +459,7 @@ describe("No-merits / no-legal-advice guard (reply, checklist, and summary)", ()
 });
 
 describe("Probate free services curation and KIND vs 'kind' blurb filtering", () => {
-  test("wills/probate free services include curated doors, exclude KIND charity & insolvency, and keep blurbs containing 'kind'", () => {
+  test("wills/probate free services include directory doors, exclude KIND charity & insolvency, and keep blurbs containing 'kind'", () => {
     const story = "My sister is contesting our father's will and probate has not been granted.";
     const list = freeServicesForKind("general", story, "england");
     const names = list.map((s) => s.name).join(" | ");
