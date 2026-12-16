@@ -1491,6 +1491,18 @@ function looksLikeWrongAudienceGroup(hay: string, story: string, understood: Mat
   }
   if (/\b(torture)\b/.test(hay) && !/\b(torture|persecut)\b/.test(story)) return true;
   if (/\b(gambling)\b/.test(hay) && !/\b(gambl|betting)\b/.test(story)) return true;
+  if (
+    /\b(sexual health|sti\b|contraception|genitourinary)\b/.test(hay) &&
+    !/\b(sexual health|sti\b|contraception|sexually transmitted)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(child death|death of a child|homicide|murdered)\b/.test(hay) &&
+    !/\b(child (?:died|death)|murder|homicide|killed)\b/.test(story)
+  ) {
+    return true;
+  }
   // Advice-line for advisers only is the wrong door for a member of the public.
   if (
     /\b(for advisers|advisers in not-for-profit|advice line is for advisers)\b/.test(hay) &&

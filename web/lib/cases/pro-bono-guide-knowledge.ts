@@ -1011,13 +1011,17 @@ export function guideServicesFor(
   const storyTopics = detected.filter((t) => t !== topic);
   const primaryTopics = new Set<GuideTopic>([topic, ...storyTopics.slice(0, 3)]);
   const solicitorComplaint = storyTopics.includes("solicitor_complaint") || isSolicitorComplaintStorySafe(text);
+  const domesticAbuse = storyTopics.includes("domestic_abuse") || primaryTopics.has("domestic_abuse");
   const problemTokens = specificProblemTokens(understood, text);
   const subtype = (understood.subtype || "").toLowerCase();
   const parkingProblem = /parking|clamp|pcn|penalty charge|private land/.test(subtype) || /parking|clamp|pcn/.test(text.toLowerCase());
   const immigrationProblem = topic === "immigration" || understood.caseArea === "immigration";
   const childContactProblem =
     /child arrangements|contact|custody/.test(subtype) ||
-    (understood.caseArea === "family" && /\b(kids?|children|child)\b/.test(text.toLowerCase()));
+    (understood.caseArea === "family" && /\b(kids?|children|child)\b/.test(text.toLowerCase()) && !domesticAbuse);
+  const probateProblem =
+    storyTopics.includes("bereavement") ||
+    /\b(will|probate|estate|executor|intestacy)\b/i.test(text);
 
   const scored = allGuideServices()
     .filter((s) => nationMatches(s, nation))
@@ -1118,6 +1122,22 @@ export function guideServicesFor(
         if (!immFit && (s.topics.includes("general") || s.topics.includes("pro_bono"))) score -= 2;
       }
 
+      // Domestic abuse: specialist DA remits beat generic family mediation / parenting doors.
+      if (domesticAbuse) {
+        const daFit =
+          s.topics.includes("domestic_abuse") ||
+          /\b(domestic abuse|non[- ]molestation|coercive control|refuge|economic abuse|forced marriage|honour)\b/.test(
+            hay,
+          );
+        if (daFit) score += 16;
+        if (/\b(family mediation|parenting|bonding with your new baby|sexual health)\b/.test(hay) && !daFit) {
+          score -= 12;
+        }
+        if (!daFit && !s.topics.includes("general") && !s.topics.includes("family") && !s.topics.includes("legal_aid")) {
+          return { s, score: 0 };
+        }
+      }
+
       // Child contact: prefer mediation / parenting / children topics over finance-only family doors.
       if (childContactProblem) {
         const contactFit = /\b(child|children|contact|custody|parenting|mediation|arrangements|family court)\b/.test(hay);
@@ -1131,14 +1151,18 @@ export function guideServicesFor(
         }
       }
 
-      // Wills / probate: prefer probate / estate remit wording over unrelated bereavement charities.
-      if (storyTopics.includes("bereavement") || /\b(will|probate|estate)\b/.test(text.toLowerCase())) {
-        const probateFit = /\b(probate|will|wills|estate|executor|inherit|letters of administration)\b/.test(hay);
+      // Wills / probate: prefer probate / estate / clinic remits over unrelated bereavement charities.
+      if (probateProblem) {
+        const probateFit = /\b(probate|will|wills|estate|executor|inherit|letters of administration|lawworks|free legal advice clinic)\b/.test(
+          hay,
+        );
         const wrongAudience =
-          /\b(insolvency|liquidation|asylum|refugee|immigration|cancer support|kids? in need)\b/.test(hay) &&
-          !probateFit;
-        if (probateFit) score += 10;
-        if (wrongAudience) score -= 20;
+          /\b(insolvency|liquidation|asylum|refugee|immigration|cancer support|kids? in need|child death|murdered|homicide|learning disabilit)\b/.test(
+            hay,
+          ) && !probateFit;
+        if (probateFit) score += 12;
+        if (s.topics.includes("pro_bono") || s.topics.includes("legal_aid")) score += 6;
+        if (wrongAudience) return { s, score: 0 };
       }
 
       if (s.topics.includes("pro_bono") && topic === "general" && storyHits === 0 && problemHits === 0) {
@@ -1291,6 +1315,18 @@ function guideRemitMismatch(hay: string, story: string, understood: MatterUnders
   if (
     /\b(maternity|pregnant|pregnancy)\b/.test(hay) &&
     !/\b(pregnan|maternity|baby|birth|mother-to-be)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (
+    /\b(sexual health|sti\b|contraception|genitourinary)\b/.test(hay) &&
+    !/\b(sexual health|sti\b|contraception|sexually transmitted)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (
+    /\b(child death|death of a child|homicide|murdered)\b/.test(hay) &&
+    !/\b(child (?:died|death)|murder|homicide|killed)\b/.test(t)
   ) {
     return true;
   }
