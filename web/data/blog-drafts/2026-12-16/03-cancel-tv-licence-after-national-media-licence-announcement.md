@@ -22,6 +22,7 @@ If you are asking **should I cancel my TV licence** because of the new National 
 ## Key Information
 
 - The current TV licence rules apply until new legislation replaces them. The £150 National Media Licence is planned from the start of the new BBC Charter, expected on 1 January 2028.
+- The current rules still apply, a possible legal challenge would not change today's law, and the new charge is not yet in force.
 - You can cancel if you no longer watch or record live TV on any service and do not use BBC iPlayer.
 - TV Licensing refunds full months remaining on a licence, between 1 and 11 months. It aims to process refunds within 21 days.
 - If you paid for a licence while entitled to a free one (75 or over with Pension Credit), you may be due a refund from the date you apply.

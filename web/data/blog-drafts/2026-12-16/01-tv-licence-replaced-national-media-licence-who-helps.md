@@ -37,6 +37,7 @@ This section explains the general law. It is not advice on your situation.
 - GOV.UK says you need a TV Licence to watch or record live TV on any channel or service, or to use BBC iPlayer. A colour licence costs £180 and a black and white licence costs £60.50 from 1 April 2026.
 - On 16 December 2026 the government published the BBC Charter Review White Paper. It proposes replacing the TV licence with a **National Media Licence** paid by all households, at £150 a year, plus a £100 basic tier whose scope will be decided through consultation.
 - The White Paper says the new licence will be brought in through primary legislation, with a managed transition period. It says the £150 fee applies from the start of the new BBC Charter, which is expected to come into force on 1 January 2028. Until Parliament changes the law, the current TV licence rules still apply.
+- Some critics say the government told the public in its December 2025 Green Paper that it was not considering replacing the licence fee with a new tax on households, and argue that the consultation could be open to legal challenge. This is an argument, not a court decision. The government describes the new charge as a licence and says it will be brought in through primary legislation. That Green Paper sentence was about replacing the licence fee, and the same section said the government was keeping an open mind on which households could be required to hold a licence.
 
 ## How Legal Shaman helps
 

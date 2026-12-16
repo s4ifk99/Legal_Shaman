@@ -24,6 +24,7 @@ If you only watch Netflix, Disney Plus, on demand Prime Video or YouTube videos,
 - Today: no licence is needed for streaming services, on demand TV (other than BBC iPlayer), YouTube videos or DVDs, as long as you do not watch live TV.
 - Watching live TV on any service, including live streams on YouTube, Netflix or Prime Video, or using BBC iPlayer, needs a licence now.
 - Under the plan, all households would pay, regardless of the content they consume.
+- The consultation question behind the 70% figure asked about reform that "could involve requiring more households to pay but with each paying less". It did not ask whether every household should pay regardless of what they watch.
 - A £100 basic tier is proposed. The government will consult on who it covers, including a possible offer for under 25s and households unable to make full use of the BBC.
 - The White Paper says iPlayer access is to be verified against licence holders as the new model is brought in.
 - Type of help you may need: information to make an accurate No Licence Needed declaration now, and later, help checking whether you qualify for the basic tier or a concession.
