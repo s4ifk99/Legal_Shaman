@@ -10,6 +10,7 @@ Branch: stacked on `feat/v3-product-route`. Not deployed until Saif turns the fl
 - **Stripe Checkout**: `POST /api/organic-partners/checkout` — payment mode (one-off), billing address, tax ID (VAT number), invoice creation enabled, UK VAT tax rate on the line item.
 - **Admin invoices**: `/admin/organic-partners` + `POST /api/admin/organic-partners` — create partner + Stripe invoice (`send_invoice` or `charge_automatically`), due date, Stripe’s own reminders for send_invoice.
 - **Activation**: existing `/api/billing/stripe-webhook` handles `checkout.session.completed` and `invoice.paid` / `invoice.payment_succeeded` for this product without changing Case Manager or B2C `users.plan`.
+- **Matching Help API**: `POST /api/organic-partners/match` returns active partners for practice area + location (empty when the public flag is off). Client Matching Help calls this via `client-match` so Prisma/`server-only` stay off the client bundle.
 - **Clicks**: `/api/organic-partners/r/[id]` increments `referral_click_count` and redirects to the partner website.
 - **Renewals**: `POST /api/organic-partners/tick` with `Authorization: Bearer $ORGANIC_PARTNER_CRON_SECRET` expires past-end partners and emails ~30 days before `endsAt` (same pattern as Case Manager tick).
 
