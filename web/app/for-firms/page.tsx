@@ -39,14 +39,35 @@ const offers = [
   },
 ];
 
-export default async function ForFirmsPage() {
+type PageProps = {
+  searchParams: Promise<{ partner?: string; session_id?: string }>;
+};
+
+export default async function ForFirmsPage({ searchParams }: PageProps) {
   const user = await getCurrentUser().catch(() => null);
   const showPartnerOffer =
     organicPartnerOfferVisible() || organicPartnerVisibleFor(user?.email ?? null);
+  const sp = await searchParams;
+  const partnerReturn = sp.partner?.trim().toLowerCase() || "";
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
+      {partnerReturn === "success" ? (
+        <div className="border-b border-gold/40 bg-gold/10 px-4 py-3 text-center text-sm text-foreground">
+          Payment received. Your organic referral partner listing activates once Stripe confirms the
+          payment (usually within a minute). You will get a VAT invoice by email.
+        </div>
+      ) : null}
+      {partnerReturn === "cancelled" ? (
+        <div className="border-b border-border bg-muted/40 px-4 py-3 text-center text-sm text-muted-foreground">
+          Checkout cancelled. No charge was made. You can try again below, or email{" "}
+          <a href="mailto:questions@legalshaman.com" className="text-primary underline">
+            questions@legalshaman.com
+          </a>{" "}
+          for an invoice.
+        </div>
+      ) : null}
       <section className="relative overflow-hidden border-b-2 border-gold/30 bg-gradient-to-b from-background to-muted/30 py-12 md:py-16">
         <SpiralBackground />
         <div className="relative mx-auto max-w-4xl px-4">

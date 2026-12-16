@@ -9,7 +9,10 @@ import {
   ORGANIC_PARTNER_PLAN,
   ORGANIC_PARTNER_UNIT_AMOUNT_PENCE,
 } from "@/lib/organic-partners/config";
-import { buildOrganicPartnerCheckoutSessionParams } from "@/lib/organic-partners/checkout-session";
+import {
+  buildOrganicPartnerCheckoutSessionParams,
+  checkoutSessionReadyToActivate,
+} from "@/lib/organic-partners/checkout-session";
 import {
   addMonths,
   partnerEffectiveStatus,
@@ -22,6 +25,7 @@ import {
   organicPartnerPublic,
   organicPartnerVisibleFor,
 } from "@/lib/organic-partners/visibility";
+import { isOrganicPartnerCheckout } from "@/lib/organic-partners/billing-detect";
 
 describe("product constants", () => {
   it("prices the listing at £299 ex VAT", () => {
@@ -100,11 +104,21 @@ describe("checkout session parameters", () => {
     assert.equal("customer_creation" in params && params.customer_creation != null, false);
     assert.deepEqual(params.customer_update, { name: "auto", address: "auto" });
     assert.deepEqual(params.tax_id_collection, { enabled: true });
-    assert.deepEqual(params.invoice_creation, { enabled: true });
+    assert.equal(params.invoice_creation?.enabled, true);
+    assert.equal(
+      params.invoice_creation?.invoice_data?.metadata?.product,
+      ORGANIC_PARTNER_PLAN,
+    );
+    assert.equal(params.invoice_creation?.invoice_data?.metadata?.partnerId, "partner_1");
     assert.equal(params.billing_address_collection, "required");
     assert.equal(params.client_reference_id, "partner_1");
     assert.equal(params.metadata?.product, ORGANIC_PARTNER_PLAN);
     assert.equal(params.metadata?.partnerId, "partner_1");
+    assert.match(
+      params.success_url || "",
+      /\/for-firms\?partner=success&session_id=\{CHECKOUT_SESSION_ID\}$/,
+    );
+    assert.match(params.cancel_url || "", /\/for-firms\?partner=cancelled$/);
 
     const line = params.line_items?.[0];
     assert.ok(line && "price" in line);
@@ -124,6 +138,58 @@ describe("checkout session parameters", () => {
     const line = params.line_items?.[0];
     assert.ok(line && "price" in line);
     assert.equal("tax_rates" in line, false);
+  });
+});
+
+describe("checkout activation gate", () => {
+  it("activates only paid or no_payment_required sessions", () => {
+    assert.equal(
+      checkoutSessionReadyToActivate({ payment_status: "paid", status: "complete" }),
+      true,
+    );
+    assert.equal(
+      checkoutSessionReadyToActivate({
+        payment_status: "no_payment_required",
+        status: "complete",
+      }),
+      true,
+    );
+    assert.equal(
+      checkoutSessionReadyToActivate({ payment_status: "unpaid", status: "complete" }),
+      false,
+    );
+    assert.equal(
+      checkoutSessionReadyToActivate({ payment_status: "paid", status: "expired" }),
+      false,
+    );
+  });
+
+  it("detects organic partner checkout metadata", () => {
+    assert.equal(isOrganicPartnerCheckout({ metadata: { product: ORGANIC_PARTNER_PLAN } }), true);
+    assert.equal(isOrganicPartnerCheckout({ metadata: { product: "other" } }), false);
+    assert.equal(isOrganicPartnerCheckout({ metadata: null }), false);
+  });
+});
+
+describe("payment failure and expiry status transitions", () => {
+  it("cancels pending checkout on expiry", async () => {
+    const { partnerStatusAfterCheckoutExpired } = await import(
+      "@/lib/organic-partners/billing-detect"
+    );
+    assert.equal(partnerStatusAfterCheckoutExpired("pending"), "cancelled");
+    assert.equal(partnerStatusAfterCheckoutExpired("unpaid"), "cancelled");
+    assert.equal(partnerStatusAfterCheckoutExpired("active"), null);
+  });
+
+  it("marks failed invoices unpaid and voided invoices cancelled", async () => {
+    const { partnerStatusAfterInvoiceIssue } = await import(
+      "@/lib/organic-partners/billing-detect"
+    );
+    assert.equal(partnerStatusAfterInvoiceIssue("pending", "failed"), "unpaid");
+    assert.equal(partnerStatusAfterInvoiceIssue("unpaid", "failed"), "unpaid");
+    assert.equal(partnerStatusAfterInvoiceIssue("pending", "voided"), "cancelled");
+    assert.equal(partnerStatusAfterInvoiceIssue("unpaid", "uncollectible"), "cancelled");
+    assert.equal(partnerStatusAfterInvoiceIssue("active", "failed"), null);
   });
 });
 

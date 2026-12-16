@@ -7,10 +7,26 @@ import {
   ORGANIC_PARTNER_UNIT_AMOUNT_PENCE,
   siteUrl,
 } from "@/lib/organic-partners/config";
-import { buildOrganicPartnerCheckoutSessionParams } from "@/lib/organic-partners/checkout-session";
+import {
+  isOrganicPartnerCheckout,
+  partnerStatusAfterCheckoutExpired,
+  partnerStatusAfterInvoiceIssue,
+} from "@/lib/organic-partners/billing-detect";
+import {
+  buildOrganicPartnerCheckoutSessionParams,
+  checkoutSessionReadyToActivate,
+} from "@/lib/organic-partners/checkout-session";
 import { asStringArray, partnerTermDates } from "@/lib/organic-partners/rules";
 
-export { buildOrganicPartnerCheckoutSessionParams } from "@/lib/organic-partners/checkout-session";
+export {
+  isOrganicPartnerCheckout,
+  partnerStatusAfterCheckoutExpired,
+  partnerStatusAfterInvoiceIssue,
+} from "@/lib/organic-partners/billing-detect";
+export {
+  buildOrganicPartnerCheckoutSessionParams,
+  checkoutSessionReadyToActivate,
+} from "@/lib/organic-partners/checkout-session";
 
 export function organicPartnerPriceId(): string {
   return process.env.STRIPE_ORGANIC_PARTNER_PRICE_ID?.trim() || "";
@@ -58,37 +74,48 @@ export async function createOrganicPartnerCheckout(
     },
   });
 
-  // Create the customer first: Stripe requires `customer` whenever customer_update is set
-  // (needed for tax_id_collection / VAT number capture).
-  const customer = await stripe.customers.create({
-    email: partner.contactEmail,
-    name: partner.firmName,
-    metadata: {
-      product: ORGANIC_PARTNER_PLAN,
-      partnerId: partner.id,
-    },
-  });
+  try {
+    // Create the customer first: Stripe requires `customer` whenever customer_update is set
+    // (needed for tax_id_collection / VAT number capture).
+    const customer = await stripe.customers.create({
+      email: partner.contactEmail,
+      name: partner.firmName,
+      metadata: {
+        product: ORGANIC_PARTNER_PLAN,
+        partnerId: partner.id,
+      },
+    });
 
-  const session = await stripe.checkout.sessions.create(
-    buildOrganicPartnerCheckoutSessionParams({
-      partnerId: partner.id,
-      firmName: partner.firmName,
-      customerId: customer.id,
-      priceId: price,
-      taxRateId: organicPartnerVatTaxRateId() || undefined,
-      origin: input.origin,
-    }),
-  );
+    const session = await stripe.checkout.sessions.create(
+      buildOrganicPartnerCheckoutSessionParams({
+        partnerId: partner.id,
+        firmName: partner.firmName,
+        customerId: customer.id,
+        priceId: price,
+        taxRateId: organicPartnerVatTaxRateId() || undefined,
+        origin: input.origin,
+      }),
+    );
 
-  await accountsPrisma.organicReferralPartner.update({
-    where: { id: partner.id },
-    data: {
-      stripeCheckoutSessionId: session.id,
-      stripeCustomerId: customer.id,
-    },
-  });
+    await accountsPrisma.organicReferralPartner.update({
+      where: { id: partner.id },
+      data: {
+        stripeCheckoutSessionId: session.id,
+        stripeCustomerId: customer.id,
+      },
+    });
 
-  return { partnerId: partner.id, url: session.url };
+    return { partnerId: partner.id, url: session.url };
+  } catch (error) {
+    // Avoid leaving orphan pending rows when Stripe customer/session creation fails.
+    await accountsPrisma.organicReferralPartner
+      .update({
+        where: { id: partner.id },
+        data: { status: "cancelled" },
+      })
+      .catch(() => null);
+    throw error;
+  }
 }
 
 export type AdminInvoiceInput = {
@@ -127,66 +154,72 @@ export async function createAndSendOrganicPartnerInvoice(
     },
   });
 
-  const customer = await stripe.customers.create({
-    email: partner.contactEmail,
-    name: partner.firmName,
-    metadata: {
-      product: ORGANIC_PARTNER_PLAN,
+  try {
+    const customer = await stripe.customers.create({
+      email: partner.contactEmail,
+      name: partner.firmName,
+      metadata: {
+        product: ORGANIC_PARTNER_PLAN,
+        partnerId: partner.id,
+      },
+    });
+
+    const taxRate = organicPartnerVatTaxRateId();
+    const daysUntilDue =
+      typeof input.daysUntilDue === "number" && input.daysUntilDue > 0
+        ? Math.min(90, Math.floor(input.daysUntilDue))
+        : 14;
+
+    const invoice = await stripe.invoices.create({
+      customer: customer.id,
+      collection_method: input.collectionMethod,
+      ...(input.collectionMethod === "send_invoice" ? { days_until_due: daysUntilDue } : {}),
+      auto_advance: true,
+      metadata: {
+        product: ORGANIC_PARTNER_PLAN,
+        partnerId: partner.id,
+      },
+      // Stripe sends payment reminders for send_invoice collection when configured in Dashboard.
+      pending_invoice_items_behavior: "exclude",
+    });
+
+    await stripe.invoiceItems.create({
+      customer: customer.id,
+      invoice: invoice.id,
+      pricing: { price },
+      quantity: 1,
+      ...(taxRate ? { tax_rates: [taxRate] } : {}),
+    });
+
+    const finalized = await stripe.invoices.finalizeInvoice(invoice.id);
+    let sent = finalized;
+    if (input.collectionMethod === "send_invoice") {
+      sent = await stripe.invoices.sendInvoice(invoice.id);
+    }
+
+    await accountsPrisma.organicReferralPartner.update({
+      where: { id: partner.id },
+      data: {
+        stripeCustomerId: customer.id,
+        stripeInvoiceId: sent.id,
+        status: "unpaid",
+      },
+    });
+
+    return {
       partnerId: partner.id,
-    },
-  });
-
-  const taxRate = organicPartnerVatTaxRateId();
-  const daysUntilDue =
-    typeof input.daysUntilDue === "number" && input.daysUntilDue > 0
-      ? Math.min(90, Math.floor(input.daysUntilDue))
-      : 14;
-
-  const invoice = await stripe.invoices.create({
-    customer: customer.id,
-    collection_method: input.collectionMethod,
-    ...(input.collectionMethod === "send_invoice" ? { days_until_due: daysUntilDue } : {}),
-    auto_advance: true,
-    metadata: {
-      product: ORGANIC_PARTNER_PLAN,
-      partnerId: partner.id,
-    },
-    // Stripe sends payment reminders for send_invoice collection when configured in Dashboard.
-    pending_invoice_items_behavior: "exclude",
-  });
-
-  await stripe.invoiceItems.create({
-    customer: customer.id,
-    invoice: invoice.id,
-    pricing: { price },
-    quantity: 1,
-    ...(taxRate ? { tax_rates: [taxRate] } : {}),
-  });
-
-  const finalized = await stripe.invoices.finalizeInvoice(invoice.id);
-  let sent = finalized;
-  if (input.collectionMethod === "send_invoice") {
-    sent = await stripe.invoices.sendInvoice(invoice.id);
+      invoiceId: sent.id,
+      invoiceUrl: sent.hosted_invoice_url ?? sent.invoice_pdf ?? null,
+    };
+  } catch (error) {
+    await accountsPrisma.organicReferralPartner
+      .update({
+        where: { id: partner.id },
+        data: { status: "cancelled" },
+      })
+      .catch(() => null);
+    throw error;
   }
-
-  await accountsPrisma.organicReferralPartner.update({
-    where: { id: partner.id },
-    data: {
-      stripeCustomerId: customer.id,
-      stripeInvoiceId: sent.id,
-      status: "unpaid",
-    },
-  });
-
-  return {
-    partnerId: partner.id,
-    invoiceId: sent.id,
-    invoiceUrl: sent.hosted_invoice_url ?? sent.invoice_pdf ?? null,
-  };
-}
-
-export function isOrganicPartnerCheckout(session: Stripe.Checkout.Session): boolean {
-  return session.metadata?.product === ORGANIC_PARTNER_PLAN;
 }
 
 export function isOrganicPartnerInvoice(invoice: Stripe.Invoice): boolean {
@@ -229,6 +262,16 @@ export async function activateOrganicPartner(input: {
       ? await accountsPrisma.organicReferralPartner.findFirst({
           where: { stripeCheckoutSessionId: input.stripeCheckoutSessionId },
         })
+      : null) ||
+    // Checkout-created invoices may arrive before session ids are linked; match pending/unpaid by customer.
+    (input.stripeCustomerId
+      ? await accountsPrisma.organicReferralPartner.findFirst({
+          where: {
+            stripeCustomerId: input.stripeCustomerId,
+            status: { in: ["pending", "unpaid"] },
+          },
+          orderBy: { createdAt: "desc" },
+        })
       : null);
 
   if (!partner) return false;
@@ -266,6 +309,7 @@ export async function handleOrganicPartnerCheckoutCompleted(
   session: Stripe.Checkout.Session,
 ): Promise<void> {
   if (!isOrganicPartnerCheckout(session)) return;
+  if (!checkoutSessionReadyToActivate(session)) return;
   const partnerId = session.client_reference_id || String(session.metadata?.partnerId || "");
   const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
   const paymentIntentId =
@@ -284,6 +328,28 @@ export async function handleOrganicPartnerCheckoutCompleted(
   });
 }
 
+/** Abandoned / timed-out Checkout: mark pending partner cancelled so admin does not treat it as live. */
+export async function handleOrganicPartnerCheckoutExpired(
+  session: Stripe.Checkout.Session,
+): Promise<void> {
+  if (!isOrganicPartnerCheckout(session)) return;
+  const partnerId = session.client_reference_id || String(session.metadata?.partnerId || "");
+  const partner =
+    (partnerId
+      ? await accountsPrisma.organicReferralPartner.findUnique({ where: { id: partnerId } })
+      : null) ||
+    (await accountsPrisma.organicReferralPartner.findFirst({
+      where: { stripeCheckoutSessionId: session.id },
+    }));
+  if (!partner) return;
+  const next = partnerStatusAfterCheckoutExpired(partner.status);
+  if (!next) return;
+  await accountsPrisma.organicReferralPartner.update({
+    where: { id: partner.id },
+    data: { status: next },
+  });
+}
+
 export async function handleOrganicPartnerInvoicePaid(invoice: Stripe.Invoice): Promise<void> {
   if (!isOrganicPartnerInvoice(invoice)) return;
   const partnerId = String(invoice.metadata?.partnerId || "");
@@ -292,6 +358,46 @@ export async function handleOrganicPartnerInvoicePaid(invoice: Stripe.Invoice): 
     partnerId: partnerId || null,
     stripeCustomerId: customerId || null,
     stripeInvoiceId: invoice.id,
+  });
+}
+
+/**
+ * Failed, voided, or uncollectible admin/Checkout invoices.
+ * Keeps active partners alone (payment already succeeded elsewhere); marks pending/unpaid as unpaid or cancelled.
+ */
+export async function handleOrganicPartnerInvoicePaymentIssue(
+  invoice: Stripe.Invoice,
+  outcome: "failed" | "voided" | "uncollectible",
+): Promise<void> {
+  if (!isOrganicPartnerInvoice(invoice)) return;
+  const partnerId = String(invoice.metadata?.partnerId || "");
+  const customerId = typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id;
+  const partner =
+    (partnerId
+      ? await accountsPrisma.organicReferralPartner.findUnique({ where: { id: partnerId } })
+      : null) ||
+    (await accountsPrisma.organicReferralPartner.findFirst({
+      where: { stripeInvoiceId: invoice.id },
+    })) ||
+    (customerId
+      ? await accountsPrisma.organicReferralPartner.findFirst({
+          where: {
+            stripeCustomerId: customerId,
+            status: { in: ["pending", "unpaid"] },
+          },
+          orderBy: { createdAt: "desc" },
+        })
+      : null);
+  if (!partner) return;
+  const nextStatus = partnerStatusAfterInvoiceIssue(partner.status, outcome);
+  if (!nextStatus) return;
+  await accountsPrisma.organicReferralPartner.update({
+    where: { id: partner.id },
+    data: {
+      status: nextStatus,
+      stripeInvoiceId: invoice.id,
+      stripeCustomerId: customerId || partner.stripeCustomerId,
+    },
   });
 }
 
