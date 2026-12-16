@@ -730,7 +730,7 @@ const FACT_SYNONYMS: Record<string, string> = {
   executor: "executor", executors: "executor", father: "father", dad: "father", mother: "mother", mum: "mother",
   // Repair / landlord refusal cluster so near-duplicate key facts collapse.
   fix: "fix", fixed: "fix", fixing: "fix", repairs: "fix", repair: "fix", repaired: "fix",
-  wont: "not", "won't": "not", refuse: "not", refuses: "not", refused: "not",
+  wont: "not", "won't": "not", refuse: "refus", refuses: "refus", refused: "refus", refusal: "refus",
   structure: "door", doors: "door", reported: "report",
   dismissed: "dismiss", dismissal: "dismiss", sacked: "dismiss", fired: "dismiss",
   sanctioned: "sanction", sanction: "sanction", imposed: "sanction",
@@ -738,15 +738,32 @@ const FACT_SYNONYMS: Record<string, string> = {
   // Door security paraphrases.
   locks: "doorsecure", lock: "doorsecure", secure: "doorsecure", security: "doorsecure",
   insecure: "doorsecure", risk: "doorsecure",
+  // Removal fear cluster.
+  worried: "removalfear", worries: "removalfear", fears: "removalfear", fear: "removalfear",
+  scared: "removalfear", afraid: "removalfear", removal: "removalfear", deport: "removalfear",
+  deported: "removalfear", deportation: "removalfear",
 };
 
 function factTokens(text: string): Set<string> {
+  let normalised = text
+    .toLowerCase()
+    .replace(/\buniversal credit\b/g, "ucben")
+    .replace(/\buc\b/g, "ucben")
+    .replace(/\b(still locks|locks?|secure|security risk|security)\b/g, "doorsecure")
+    .replace(/\bpersonal independence payment\b/g, "pip")
+    .replace(/\bpip claim\b/g, "pip")
+    .replace(/\b(worried|fears?|scared|afraid)\s+(?:of\s+|about\s+)?(?:removal|deport(?:ation|ed)?)\b/g, "removalfear");
+  // PIP refusal / points paraphrases share one token cluster.
+  if (/\bpip\b/.test(normalised) || /\b(0|zero)\s*points?\b/.test(normalised)) {
+    normalised = normalised
+      .replace(/\b(0|zero)\s*points?\b/g, "pip zeropoints")
+      .replace(/\bpoints?\b/g, "zeropoints")
+      .replace(/\bscored?\b/g, "zeropoints")
+      .replace(/\bletter\b/g, "pip")
+      .replace(/\bstates?\b/g, "pip");
+  }
   return new Set(
-    text
-      .toLowerCase()
-      .replace(/\buniversal credit\b/g, "ucben")
-      .replace(/\buc\b/g, "ucben")
-      .replace(/\b(still locks|locks?|secure|security risk|security)\b/g, "doorsecure")
+    normalised
       .replace(/[^a-z0-9\s]/g, " ")
       .split(/\s+/)
       .map((w) => FACT_SYNONYMS[w] || w)
@@ -754,7 +771,7 @@ function factTokens(text: string): Set<string> {
         (w) =>
           w.length >= 3 &&
           !STOPWORDS.has(w) &&
-          !["user", "users", "late", "is", "are", "the", "whether", "showing", "details", "status", "any", "yet", "provided", "due", "home"].includes(w),
+          !["user", "users", "late", "is", "are", "the", "whether", "showing", "details", "status", "any", "yet", "provided", "due", "home", "current", "stage"].includes(w),
       )
       .map((w) => w.replace(/ies$/, "y").replace(/(?:'s|s)$/, "")),
   );
@@ -950,6 +967,13 @@ export function buildNeutralCaseSummary(input: {
 
   // Final semantic collapse, then cap.
   dedupedFacts = dedupeFacts(dedupedFacts, 8);
+  // Drop bare "Current stage: Decision received" when a decision/refusal fact already exists.
+  dedupedFacts = dedupedFacts.filter((f) => {
+    if (!/^current\s+stage\s*:\s*decision received$/i.test(f.trim())) return true;
+    return !dedupedFacts.some(
+      (o) => o !== f && /\b(refus|decision|sanction|award|points?)\b/i.test(o),
+    );
+  });
   // If understanding gave a clean repair fact, ensure it is present and unique.
   if (structuredSeeds.length) {
     for (const seed of structuredSeeds) {
@@ -1073,7 +1097,13 @@ export function buildNeutralCaseSummary(input: {
     return true;
   });
   const unknowns = filterUnknownsAgainstNextQuestion(
-    dedupeFacts(dedupeUnknowns(unknownsAfterNation, 8), 5),
+    dedupeFacts(
+      dedupeUnknowns(
+        unknownsAfterNation.map((u) => addressUnknownToYou(u)),
+        8,
+      ),
+      5,
+    ),
     input.nextQuestion ||
       input.facts.missing?.find((u) => /\?$/.test(String(u).trim())) ||
       null,
@@ -1130,6 +1160,79 @@ export function buildNeutralCaseSummary(input: {
     stepsAlreadyTaken,
     suggestedHelp,
   };
+}
+
+/** Unknowns and facts address the person as "you", not third person. */
+export function addressUnknownToYou(text: string): string {
+  return text
+    .replace(/\bWhether they are\b/gi, "Whether you are")
+    .replace(/\bHow long they had\b/gi, "How long you had")
+    .replace(/\bHow long they have\b/gi, "How long you have")
+    .replace(/\bWhether they have\b/gi, "Whether you have")
+    .replace(/\bWhether they had\b/gi, "Whether you had")
+    .replace(/\bIf they are\b/gi, "If you are")
+    .replace(/\bwhat they want\b/gi, "what you want")
+    .replace(/\bthe person wants\b/gi, "you want")
+    .replace(/\bWhether the person\b/gi, "Whether you")
+    .replace(/\bthey are an employee\b/gi, "you are an employee")
+    .replace(/\bthey had worked\b/gi, "you had worked");
+}
+
+/**
+ * Quick replies must answer the question asked. When chips answer a different
+ * question (e.g. tenure bands for a date question), rewrite the question to
+ * match the chips, or supply date-style chips for a date question.
+ */
+export function alignQuickRepliesWithQuestion(
+  nextQuestion: string | null | undefined,
+  quickReplies: string[] | null | undefined,
+): { nextQuestion?: string; quickReplies: string[] } {
+  const q = (nextQuestion || "").trim();
+  const chips = (quickReplies || []).map((c) => c.trim()).filter(Boolean);
+  if (!q) return { quickReplies: chips };
+
+  const asksDate = /\b(date of your dismissal|when (?:were|was) you (?:dismissed|sacked|fired)|what (?:was|is) the date)\b/i.test(
+    q,
+  );
+  const chipsLookLikeTenure =
+    chips.length > 0 &&
+    chips.filter((c) =>
+      /\b(within last|over \d+ years|years? ago|recently|unsure when|last 2 years|2 years)\b/i.test(c),
+    ).length >= Math.min(2, chips.length);
+
+  if (asksDate && chipsLookLikeTenure) {
+    return {
+      nextQuestion: "Were you dismissed within the last 2 years?",
+      quickReplies: chips.slice(0, 3),
+    };
+  }
+  if (asksDate && chips.length === 0) {
+    return {
+      nextQuestion: q,
+      quickReplies: [
+        "Dismissed within last 2 years",
+        "Dismissed over 2 years ago",
+        "Dismissed recently but unsure when",
+      ],
+    };
+  }
+  // Tenure question with mismatched chips: keep question, supply tenure chips.
+  if (
+    /\b(within the last 2 years|how long ago were you dismissed)\b/i.test(q) &&
+    chips.length > 0 &&
+    !chipsLookLikeTenure &&
+    !chips.every((c) => /^(yes|no|not sure)\b/i.test(c))
+  ) {
+    return {
+      nextQuestion: q,
+      quickReplies: [
+        "Dismissed within last 2 years",
+        "Dismissed over 2 years ago",
+        "Dismissed recently but unsure when",
+      ],
+    };
+  }
+  return { nextQuestion: q || undefined, quickReplies: chips };
 }
 
 const LOCATION_QUESTION_RE =

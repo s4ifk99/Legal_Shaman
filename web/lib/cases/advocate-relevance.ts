@@ -222,6 +222,27 @@ function rejectsForMatter(hit: RelevanceHit, contextParts: Array<string | undefi
     ) {
       return true;
     }
+    // Refusal / removal stories need refusal, appeal, or removal pages — not status or delay guides.
+    const refusalStory =
+      /\b(refus|refused|rejection)\b/.test(userStory) ||
+      understood.subtype === "visa refusal";
+    if (refusalStory) {
+      const aboutRefusalOrRemoval = /\b(refus|appeal|removal|deport|challenge|reconsider|administrative review)\b/.test(
+        title,
+      );
+      const aboutStatusOrDelay =
+        /\b(evisa|online immigration status|application is delayed|visa application is delayed|biometric|share code)\b/.test(
+          title,
+        );
+      if (aboutStatusOrDelay && !aboutRefusalOrRemoval) return true;
+      if (
+        !aboutRefusalOrRemoval &&
+        /\b(status|delay|evisa|visa application)\b/.test(title) &&
+        !/\b(refus|appeal|removal)\b/.test(blob)
+      ) {
+        return true;
+      }
+    }
   }
   if (understood.caseArea === "benefits") {
     if (/^other types of benefits$/i.test(title.trim())) return true;
@@ -242,10 +263,27 @@ function rejectsForMatter(hit: RelevanceHit, contextParts: Array<string | undefi
     ) {
       return true;
     }
+    // Story already has a sanction: drop prevention / "how to avoid" pages.
+    if (
+      /\bsanction\b/.test(userStory) &&
+      /\b(how to avoid|avoid a|prevent(?:ing)?|claimant commitments)\b/.test(title) &&
+      !/\b(what to do if|if you get|challenge|mandatory reconsideration|appeal|got a)\b/.test(title)
+    ) {
+      return true;
+    }
   }
   if (understood.caseArea === "consumer" || understood.disputeKind === "consumer") {
     if (/\b(parking|pcn|clamp)\b/.test(userStory)) {
       if (!/\b(parking|pcn|clamp|tow|motoring|bailiff)\b/.test(title)) return true;
+      // Drop pages framed around a different parking scenario than the story.
+      const storyNeverVisited = /\b(never visited|place i never|wrong (?:car park|location))\b/.test(userStory);
+      const storyNeverOwned = /\b(never owned|not my (?:car|vehicle)|wrong (?:car|vehicle|keeper))\b/.test(userStory);
+      const storyMissedDeadline = /\b(missed|passed).{0,24}deadline|deadline.{0,24}missed\b/.test(userStory);
+      if (/\b(never visited|place i never)\b/.test(title) && !storyNeverVisited) return true;
+      if (/\b(never owned|car i never)\b/.test(title) && !storyNeverOwned) return true;
+      if (/\b(appeal deadline missed|missed (?:the )?deadline)\b/.test(title) && !storyMissedDeadline) {
+        return true;
+      }
     }
   }
   if (understood.disputeKind === "consumer" && understood.signals.repairIssue === false) {

@@ -6,15 +6,17 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  alignQuickRepliesWithQuestion,
   buildNeutralCaseSummary,
   classifyCaseArea,
   inferSubtype,
 } from "../advisor-rules";
 import { detectDisputeKind } from "../dispute-context";
-import { freeServicesForKind } from "../free-services";
+import { filterOffTopicProbateServices, freeServicesForKind } from "../free-services";
 import { filterRelevantHits } from "../advocate-relevance";
 import { nationLabel } from "../pro-bono-guide-knowledge";
 import {
+  effectiveServiceNations,
   filterServicesForUnderstanding,
   filterUnknownsAgainstNextQuestion,
   fuzzyCanoniseToken,
@@ -324,7 +326,9 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
     assert.ok(!/understand options/i.test(u.goal), u.goal);
     assert.ok(!/^recover unpaid wages/i.test(u.goal), u.goal);
     assert.ok(
-      u.qualifyingQuestions.some((q) => /date of your dismissal|how long had you worked/i.test(q)),
+      u.qualifyingQuestions.some((q) =>
+        /within the last 2 years|how long had you worked|date of your dismissal/i.test(q),
+      ),
       JSON.stringify(u.qualifyingQuestions),
     );
     assert.ok(!u.qualifyingQuestions.some((q) => /^can you tell me:/i.test(q)), JSON.stringify(u.qualifyingQuestions));
@@ -794,6 +798,218 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
       nextQuestion: "Have you asked for a mandatory reconsideration yet?",
     });
     assert.equal(sanctionSummary.keyFacts.length, 1, JSON.stringify(sanctionSummary.keyFacts));
+  });
+
+  test("sources: drop UC prevention, immigration status/delay, mismatched parking scenarios", () => {
+    const ucHits = filterRelevantHits(
+      [
+        {
+          title: "Claimant commitments and how to avoid a Universal Credit sanction",
+          summary: "Prevent a UC sanction",
+          score: 90,
+          category: "Benefits",
+        },
+        {
+          title: "What to do if you get a Universal Credit sanction",
+          summary: "Challenge a UC sanction",
+          score: 80,
+          category: "Benefits",
+        },
+      ],
+      ["uc sanction for missing appointment, what do i do", "benefits / benefits sanction"],
+    );
+    assert.ok(!ucHits.some((h) => /how to avoid/i.test(h.title)), JSON.stringify(ucHits));
+    assert.ok(ucHits.some((h) => /what to do if you get/i.test(h.title)), JSON.stringify(ucHits));
+
+    const immHits = filterRelevantHits(
+      [
+        {
+          title: "Visa refusals and appeals",
+          summary: "Challenge a visa refusal",
+          score: 90,
+          category: "Immigration",
+        },
+        {
+          title: "Getting an online immigration status (eVisa)",
+          summary: "eVisa status",
+          score: 80,
+          category: "Immigration",
+        },
+        {
+          title: "If your visa application is delayed",
+          summary: "Delayed applications",
+          score: 75,
+          category: "Immigration",
+        },
+      ],
+      ["home office refused my visa renewal and i am scared of removal", "immigration / visa refusal"],
+    );
+    assert.ok(immHits.some((h) => /refusals and appeals/i.test(h.title)), JSON.stringify(immHits));
+    assert.ok(!immHits.some((h) => /evisa|delayed/i.test(h.title)), JSON.stringify(immHits));
+
+    const parkingHits = filterRelevantHits(
+      [
+        {
+          title: "Parking fine England first steps: who helps?",
+          summary: "Parking fine first steps",
+          score: 90,
+          category: "Consumer",
+        },
+        {
+          title: "Parking charge for a place I never visited, appeal deadline missed: who helps?",
+          summary: "Never visited car park",
+          score: 80,
+          category: "Consumer",
+        },
+        {
+          title: "Private parking charge for a car I never owned: who helps?",
+          summary: "Wrong vehicle",
+          score: 75,
+          category: "Consumer",
+        },
+      ],
+      ["bailiffs came and clamped my car over a parking fine i never got", "consumer / parking"],
+    );
+    assert.ok(parkingHits.some((h) => /first steps/i.test(h.title)), JSON.stringify(parkingHits));
+    assert.ok(
+      !parkingHits.some((h) => /never visited|never owned/i.test(h.title)),
+      JSON.stringify(parkingHits),
+    );
+  });
+
+  test("merges PIP and removal-fear paraphrases; unknowns use you not they", () => {
+    const pipSummary = buildNeutralCaseSummary({
+      modelSummary: {
+        headline: "PIP refused with 0 points",
+        category: { area: "benefits", subtype: "disability benefit decision", nation: "England" },
+        parties: [],
+        keyFacts: [
+          "PIP refused with a score of 0 points",
+          "PIP claim was refused",
+          "The letter states 0 points scored",
+          "Current stage: Decision received",
+        ],
+        timeline: [],
+        documents: { have: [], missing: [] },
+        unknowns: ["When the decision letter is dated and any appeal deadline it states"],
+        userGoal: "Challenge the PIP decision and restore the award",
+        urgency: "standard",
+        deadlines: [],
+        stepsAlreadyTaken: [],
+        suggestedHelp: ["free-advice"],
+      },
+      facts: {
+        matterType: "benefits",
+        goal: "Challenge the PIP decision and restore the award",
+        stage: "Decision received",
+      },
+      area: "benefits",
+      nation: "england",
+      story: "ive been refused pip and the letter says i scored 0 points",
+      routing,
+      nextQuestion: "Have you asked for a mandatory reconsideration yet?",
+    });
+    assert.equal(pipSummary.keyFacts.length, 1, JSON.stringify(pipSummary.keyFacts));
+    assert.ok(pipSummary.keyFacts.some((f) => /pip/i.test(f) && /0 points|refus/i.test(f)));
+
+    const immSummary = buildNeutralCaseSummary({
+      modelSummary: {
+        headline: "Home Office refused a visa renewal",
+        category: { area: "immigration", subtype: "visa refusal", nation: "England" },
+        parties: [],
+        keyFacts: [
+          "Visa renewal application refused by Home Office",
+          "Worried about removal after the refusal",
+          "Fears removal",
+        ],
+        timeline: [],
+        documents: { have: [], missing: [] },
+        unknowns: ["Whether any appeal or administrative review deadline is mentioned"],
+        userGoal: "Challenge the visa refusal and stop removal",
+        urgency: "standard",
+        deadlines: [],
+        stepsAlreadyTaken: [],
+        suggestedHelp: ["free-advice"],
+      },
+      facts: { matterType: "immigration", goal: "Challenge the visa refusal and stop removal" },
+      area: "immigration",
+      nation: "england",
+      story: "home office refused my visa renewal and i am scared of removal",
+      routing,
+      nextQuestion: "Have you received a written refusal with reasons?",
+    });
+    const removalFacts = immSummary.keyFacts.filter((f) => /removal|deport/i.test(f));
+    assert.equal(removalFacts.length, 1, JSON.stringify(immSummary.keyFacts));
+
+    const emp = understandMatter("boss sacked me after i asked about overtime pay");
+    assert.ok(emp.unknowns.every((u) => !/\bthey\b/i.test(u)), JSON.stringify(emp.unknowns));
+    assert.ok(emp.unknowns.some((u) => /\byou\b/i.test(u)), JSON.stringify(emp.unknowns));
+    assert.ok(emp.qualifyingQuestions.some((q) => /within the last 2 years/i.test(q)));
+
+    const aligned = alignQuickRepliesWithQuestion("What was the date of your dismissal?", [
+      "Dismissed within last 2 years",
+      "Dismissed over 2 years ago",
+      "Dismissed recently but unsure when",
+    ]);
+    assert.match(aligned.nextQuestion || "", /within the last 2 years/i);
+  });
+
+  test("nation coverage: Cymru-named service not shown for England when tag overstates", () => {
+    const nations = effectiveServiceNations({
+      id: "pb-both-parents-matter-cymru",
+      name: "Both Parents Matter Cymru",
+      blurb: "Assists parents after separation with child arrangements.",
+      url: "https://bpmuk.org/",
+      nations: ["england", "wales"],
+    });
+    assert.deepEqual(nations, ["wales"]);
+
+    const family = understandMatter("ex wont let me see the kids this weekend");
+    const kept = filterServicesForUnderstanding(
+      [
+        {
+          id: "pb-both-parents-matter-cymru",
+          name: "Both Parents Matter Cymru",
+          blurb: "Assists parents after separation with child arrangements.",
+          url: "https://bpmuk.org/",
+          nations: ["england", "wales"],
+        },
+        {
+          id: "fmc",
+          name: "Family Mediation Council — find a mediator",
+          url: "https://www.familymediationcouncil.org.uk/",
+          nations: ["england", "wales"],
+        },
+      ],
+      family,
+      "england",
+    );
+    assert.ok(!kept.some((s) => /cymru/i.test(s.name || "")));
+    assert.ok(kept.some((s) => /mediation/i.test(s.name || "")));
+  });
+
+  test("probate off-topic filter uses remit/audience, not brand names", () => {
+    const story = "My sister is contesting our father's will and probate has not been granted.";
+    const filtered = filterOffTopicProbateServices(
+      [
+        { id: "insolv", name: "Company Insolvency Scheme", blurb: "Insolvency help", url: "" },
+        {
+          id: "kind-uk",
+          name: "KIND UK",
+          blurb: "Kids in Need of Defense — immigration advice for children",
+          url: "",
+        },
+        {
+          id: "ca",
+          name: "Citizens Advice",
+          blurb: "A kind and supportive service for wills and probate",
+          url: "",
+        },
+      ],
+      story,
+    );
+    assert.equal(filtered.length, 1);
+    assert.equal(filtered[0]!.id, "ca");
   });
 });
 

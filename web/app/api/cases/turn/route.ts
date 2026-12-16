@@ -22,6 +22,7 @@ import { directoriesCoverNation, NATION_NAMES, resolveNation, WALES_NOTE, type N
 import { filterRelevantHits } from "@/lib/cases/advocate-relevance";
 import { TurnResponseSchema } from "@/lib/cases/advocate-schema";
 import {
+  alignQuickRepliesWithQuestion,
   buildNeutralCaseSummary,
   enforceHelpRouting,
   enforceReplyDiscipline,
@@ -486,6 +487,18 @@ async function runTurn(req: Request): Promise<Response> {
     ) {
       data.nextQuestion = understood.qualifyingQuestions[0];
     }
+    // Prefer understanding's tenure / stage question when the model asks an open date
+    // that will not match tenure-band chips.
+    if (
+      understood.qualifyingQuestions[0] &&
+      /\bdate of your dismissal\b/i.test((data.nextQuestion || "").trim()) &&
+      /\bwithin the last 2 years\b/i.test(understood.qualifyingQuestions[0])
+    ) {
+      data.nextQuestion = understood.qualifyingQuestions[0];
+    }
+    const alignedAsk = alignQuickRepliesWithQuestion(data.nextQuestion, data.quickReplies);
+    if (alignedAsk.nextQuestion) data.nextQuestion = alignedAsk.nextQuestion;
+    data.quickReplies = alignedAsk.quickReplies;
     // Prefer the understanding outcome when the model still emits a process goal.
     if (data.updatedFacts) {
       data.updatedFacts.goal = preferOutcomeGoal(data.updatedFacts.goal, understood);

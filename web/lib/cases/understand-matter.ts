@@ -561,10 +561,10 @@ function buildUnknowns(area: CaseArea, signals: MatterSignals, t: string): strin
   if (area === "employment") {
     const out: string[] = [];
     if (!/\b(employee|worker|self[- ]employed|zero[\s-]?hours)\b/.test(t)) {
-      out.push("Whether they are an employee, a worker, or self-employed");
+      out.push("Whether you are an employee, a worker, or self-employed");
     }
     if (employmentDismissalPrimary(t) && !/\b(\d+\s*(?:year|yr|month|week)|length of service|worked for)\b/.test(t)) {
-      out.push("How long they had worked there before the dismissal");
+      out.push("How long you had worked there before the dismissal");
     }
     // Dismissal date is asked as the next qualifying question — do not also list it as an unknown.
     if (!/\bacas|early conciliation\b/.test(t)) {
@@ -665,12 +665,16 @@ function buildQualifyingQuestions(area: CaseArea, signals: MatterSignals, t: str
       qs.push("Does the door still lock, or is the home insecure right now?");
     }
   } else if (area === "employment") {
-    // Tribunal time limits turn on dismissal date and length of service.
+    // Unfair dismissal qualification turns on the 2-year band; ask that, not an open date.
     if (employmentDismissalPrimary(t)) {
-      if (!/\b(\d{1,2}[\/\-]\d{1,2}|last (?:week|month|friday|monday)|yesterday|dismissed on)\b/.test(t)) {
-        qs.push("What was the date of your dismissal?");
+      if (
+        !/\b(within (?:the )?last 2 years|over 2 years|less than 2 years|\d+\s*(?:year|yr)s?\b|length of service|worked for)\b/.test(
+          t,
+        )
+      ) {
+        qs.push("Were you dismissed within the last 2 years?");
       }
-      if (!/\b(\d+\s*(?:year|yr|month|week)|length of service|worked for)\b/.test(t)) {
+      if (!/\b(\d+\s*(?:year|yr|month|week)|length of service|worked for)\b/.test(t) && qs.length < 2) {
         qs.push("How long had you worked there before you were dismissed?");
       }
     }
@@ -1371,10 +1375,13 @@ function looksLikeWrongAudienceGroup(hay: string, story: string, understood: Mat
   ) {
     return true;
   }
-  // University clinical education / law clinics: keep for general help, but they are a weak
-  // first door when the story needs a specialist topic the clinic name/blurb never names.
+  // Teaching / student clinics: education programmes without an advice remit are weak first doors
+  // when the story needs a specialist topic the clinic never names.
   if (
-    /\b(clinical legal education|university law clinic)\b/.test(hay) &&
+    /\b(clinical (?:legal )?education|student (?:law )?clinic|university (?:law )?clinic|teaching clinic)\b/.test(
+      hay,
+    ) &&
+    !/\b(advice|helpline|casework|representation)\b/.test(hay) &&
     (understood.caseArea === "immigration" ||
       understood.caseArea === "benefits" ||
       isParkingPenaltyStory(story)) &&
@@ -1394,9 +1401,12 @@ function looksLikeWrongAudienceGroup(hay: string, story: string, understood: Mat
   ) {
     return true;
   }
-  // Funding / costs information pages are not advisers.
+  // Funding / costs information (how to pay for a lawyer) is not case advice.
   if (
-    /\b(help with paying legal costs|paying legal costs|costs guide|legal costs guide)\b/.test(hay) &&
+    /\b(paying (?:for )?legal costs|legal costs? (?:guide|information)|help with (?:the )?cost of (?:a )?lawyer|funding (?:your )?case)\b/.test(
+      hay,
+    ) &&
+    !/\b(advice|helpline|casework)\b/.test(hay) &&
     !/\b(complain(?:t)? about (?:my |a |the )?solicitor|overcharged)\b/.test(story)
   ) {
     return true;
@@ -1406,6 +1416,68 @@ function looksLikeWrongAudienceGroup(hay: string, story: string, understood: Mat
     return !(understood.signals.youthMentioned && understood.signals.homelessnessRisk);
   }
   return false;
+}
+
+/**
+ * When a service name or blurb clearly self-describes as a single UK nation
+ * (e.g. "… Cymru", "Scotland only", "for Northern Ireland"), prefer that over an
+ * overstated multi-nation tag. Returns null when there is no clear self-description.
+ */
+function nationsImpliedByServiceText(service: {
+  name?: string;
+  blurb?: string;
+  url?: string;
+}): string[] | null {
+  const nameUrl = `${service.name || ""} ${service.url || ""}`.toLowerCase();
+  const blurb = `${service.blurb || ""}`.toLowerCase();
+  const hay = `${nameUrl} ${blurb}`;
+  if (/\b(england and wales|uk[- ]wide|united kingdom|all (?:four )?nations|across the uk)\b/i.test(hay)) {
+    return null;
+  }
+  const onlyMarkers: Array<{ nation: string; re: RegExp }> = [
+    { nation: "wales", re: /\b(wales only|welsh[- ]only|for wales|in wales only|wales residents?)\b/i },
+    { nation: "scotland", re: /\b(scotland only|scottish[- ]only|for scotland|in scotland only|scotland residents?)\b/i },
+    {
+      nation: "northern_ireland",
+      re: /\b(northern ireland only|for northern ireland|in northern ireland only|ni only)\b/i,
+    },
+    { nation: "england", re: /\b(england only|for england|in england only|\(england\))\b/i },
+  ];
+  const found = new Set<string>();
+  for (const m of onlyMarkers) {
+    if (m.re.test(hay)) found.add(m.nation);
+  }
+  // Nation demonym in the organisation name or host (Shelter Cymru, CAS Scotland).
+  if (found.size === 0) {
+    const nameDemonym: Array<{ nation: string; re: RegExp }> = [
+      { nation: "wales", re: /\bcymru\b|\.wales\b/i },
+      { nation: "scotland", re: /\bscotland\b|\.scot\b/i },
+      { nation: "northern_ireland", re: /\bnorthern ireland\b/i },
+    ];
+    for (const m of nameDemonym) {
+      if (m.re.test(nameUrl)) found.add(m.nation);
+    }
+  }
+  if (found.size === 1) return [...found];
+  return null;
+}
+
+/** Declared nations, narrowed by clear self-description when that is stricter. */
+export function effectiveServiceNations(service: {
+  name?: string;
+  blurb?: string;
+  url?: string;
+  nations?: readonly string[];
+}): string[] | null {
+  const declared =
+    Array.isArray(service.nations) && service.nations.length > 0 ? [...service.nations] : null;
+  const implied = nationsImpliedByServiceText(service);
+  if (implied && declared) {
+    const narrowed = declared.filter((n) => implied.includes(n));
+    return narrowed.length > 0 ? narrowed : implied;
+  }
+  if (implied) return implied;
+  return declared;
 }
 
 /**
@@ -1450,10 +1522,11 @@ export function serviceFitsUnderstanding(
       /\b(barrister|represent(?:ation)?|pro bono barrister|advocacy)\b/i.test(story)
     );
   }
-  // Structured nation coverage only when the directory entry declares `nations`.
-  // Do not invent coverage from place-name heuristics.
-  if (nation && nation !== "unknown" && Array.isArray(service.nations) && service.nations.length > 0) {
-    if (!service.nations.includes(nation)) return false;
+  // Nation coverage: declared `nations`, narrowed by the service's own description
+  // of where it operates (name / blurb / URL), not a hard-coded org exclusion list.
+  if (nation && nation !== "unknown") {
+    const effective = effectiveServiceNations(service);
+    if (effective && effective.length > 0 && !effective.includes(nation)) return false;
   }
   // Local homelessness portals when the story is a repair with no homelessness signal.
   if (

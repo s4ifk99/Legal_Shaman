@@ -522,27 +522,33 @@ const WILLS_PROBATE_STORY_RE = {
   test: (story: string) => WILL_NOUN_RE.test(story) || WILLS_PROBATE_TERMS_RE.test(story),
 };
 
-const PROBATE_OFF_TOPIC_ID_NAME_RE =
-  /(?:insolvency|companyinsolvencyscheme|kids\s+in\s+need\s+of\s+defense|kidsinneedofdefense|\bkind\s+uk\b|\bkind-uk\b|^kind$)/i;
-
 export function isWillsProbateStory(story?: string | null): boolean {
   return Boolean(story && WILLS_PROBATE_STORY_RE.test(story));
 }
 
+/**
+ * Drop remits that do not fit a wills / probate story: company insolvency schemes,
+ * and youth / child-only immigration doors. Match on role and audience, not brand names.
+ */
 export function filterOffTopicProbateServices(
   leads: FreeServiceLead[],
   story?: string | null,
 ): FreeServiceLead[] {
   if (!isWillsProbateStory(story)) return leads;
   return leads.filter((s) => {
-    const id = (s.id || "").trim();
-    const name = (s.name || "").trim();
-    const url = (s.url || "").trim();
-    return (
-      !PROBATE_OFF_TOPIC_ID_NAME_RE.test(id) &&
-      !PROBATE_OFF_TOPIC_ID_NAME_RE.test(name) &&
-      !PROBATE_OFF_TOPIC_ID_NAME_RE.test(url)
-    );
+    const hay = `${s.id || ""} ${s.name || ""} ${s.blurb || ""} ${s.url || ""}`.toLowerCase();
+    if (/\b(insolvency|company rescue|company voluntary arrangement|liquidation)\b/.test(hay)) {
+      return false;
+    }
+    // Child / youth immigration remits are the wrong audience for adult estate disputes.
+    if (
+      /\b(kids?|children|young people|youth)\b/.test(hay) &&
+      /\b(immigration|asylum|visa|refuge|defense|defence)\b/.test(hay) &&
+      !/\b(will|probate|estate|inherit)\b/.test(hay)
+    ) {
+      return false;
+    }
+    return true;
   });
 }
 
