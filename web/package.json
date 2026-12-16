@@ -155,7 +155,10 @@
     "test:accounts": "tsx --conditions=react-server --test lib/chats/__tests__/accounts-chat.test.ts",
     "chats:weekly-purge": "tsx scripts/chats-weekly-purge.ts",
     "test:case-manager": "tsx --conditions=react-server --test lib/case-manager/__tests__/case-manager.test.ts",
-    "case-manager:tick": "bash scripts/case-manager-tick.sh"
+    "case-manager:tick": "bash scripts/case-manager-tick.sh",
+    "test:organic-partners": "tsx --test lib/organic-partners/__tests__/organic-partners.test.ts",
+    "organic-partners:tick": "bash scripts/organic-partners-tick.sh",
+    "stripe:organic-partner-price": "tsx scripts/stripe-create-organic-partner-price.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

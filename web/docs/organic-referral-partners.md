@@ -1,0 +1,90 @@
+# Organic referral partners (£299 + VAT / 12 months)
+
+Branch: stacked on `feat/v3-product-route`. Not deployed until Saif turns the flag on.
+
+## What is built
+
+- **Product**: 12-month organic referral partner listing for law firms / advice partners. Matching Help may surface active partners for matching practice areas and locations, labelled **Organic referral partner**. Free help and legal aid still come first.
+- **Price**: £299 + VAT (20% UK VAT → £358.80 total). Shown as **£299 + VAT**.
+- **Public CTA**: `/for-firms` (gated by `ORGANIC_PARTNER_PUBLIC`). Free Signpost embed remains. Copy no longer says “not claimed listings”.
+- **Stripe Checkout**: `POST /api/organic-partners/checkout` — payment mode (one-off), billing address, tax ID (VAT number), invoice creation enabled, UK VAT tax rate on the line item.
+- **Admin invoices**: `/admin/organic-partners` + `POST /api/admin/organic-partners` — create partner + Stripe invoice (`send_invoice` or `charge_automatically`), due date, Stripe’s own reminders for send_invoice.
+- **Activation**: existing `/api/billing/stripe-webhook` handles `checkout.session.completed` and `invoice.paid` / `invoice.payment_succeeded` for this product without changing Case Manager or B2C `users.plan`.
+- **Clicks**: `/api/organic-partners/r/[id]` increments `referral_click_count` and redirects to the partner website.
+- **Renewals**: `POST /api/organic-partners/tick` with `Authorization: Bearer $ORGANIC_PARTNER_CRON_SECRET` expires past-end partners and emails ~30 days before `endsAt` (same pattern as Case Manager tick).
+
+## Env vars
+
+| Var | Purpose |
+|---|---|
+| `STRIPE_SECRET_KEY` | Existing Stripe secret (**test** `sk_test_…` until launch) |
+| `STRIPE_WEBHOOK_SECRET` | Existing webhook secret (extend endpoint events; see below) |
+| `STRIPE_ORGANIC_PARTNER_PRICE_ID` | One-off £299 GBP price id |
+| `STRIPE_UK_VAT_TAX_RATE_ID` | 20% exclusive UK VAT tax rate id |
+| `ORGANIC_PARTNER_PUBLIC` | `"true"` to show the offer on `/for-firms` and serve partners in Matching Help. Default off. |
+| `ORGANIC_PARTNER_PREVIEW_EMAILS` | Comma list; signed-in emails that can hit Checkout when public is false |
+| `ORGANIC_PARTNER_CRON_SECRET` | Bearer secret for the renewal tick |
+| `RESEND_API_KEY` / `EMAIL_FROM` | Existing email (renewal reminders log if unset) |
+
+### Stripe TEST setup
+
+```bash
+cd web
+STRIPE_SECRET_KEY=sk_test_... npx tsx scripts/stripe-create-organic-partner-price.ts
+```
+
+Put the printed `priceId` and `taxRateId` into `.env.local` / Vercel preview:
+
+```env
+STRIPE_ORGANIC_PARTNER_PRICE_ID=price_...
+STRIPE_UK_VAT_TAX_RATE_ID=txr_...
+ORGANIC_PARTNER_PUBLIC=false
+```
+
+Webhook: ensure `/api/billing/stripe-webhook` listens for:
+
+- `checkout.session.completed` (already)
+- `customer.subscription.*` (already; Case Manager / B2C)
+- **`invoice.paid`** and/or **`invoice.payment_succeeded`** (new for partner invoices)
+
+Checkout settings: customer emails / invoice receipts on. For `send_invoice`, enable Stripe invoice reminders in the Dashboard. Optional: enable customer bank transfer payment methods if partners should pay invoices by bank.
+
+### Stripe LIVE setup (later)
+
+1. Switch to live keys (`sk_live_…`).
+2. Re-run the create script **only after** changing the script’s live-key refusal, or create the product/price/tax rate once in the live Dashboard (£299 GBP one-off exclusive, 20% UK VAT exclusive).
+3. Set live `STRIPE_ORGANIC_PARTNER_PRICE_ID` and `STRIPE_UK_VAT_TAX_RATE_ID`.
+4. Point the live webhook at the same path with the live signing secret.
+5. Set `ORGANIC_PARTNER_PUBLIC=true` when ready.
+
+## Migrations
+
+Accounts DB only:
+
+```bash
+cd web
+npm run db:migrate:accounts
+```
+
+Migration: `20261216120000_organic_referral_partners`.  
+Do **not** run against production from this agent. Do **not** use plain `prisma migrate deploy`.
+
+Data DB: unchanged (`npm run db:migrate:data` not required for this feature).
+
+## Tests
+
+```bash
+cd web
+npm run test:organic-partners
+```
+
+## Worker timer (optional, same pattern as Case Manager)
+
+Not installed by default. When deploying renewals:
+
+1. Copy a systemd unit similar to `deploy/systemd/case-manager-tick.*` that POSTs `http://127.0.0.1:3000/api/organic-partners/tick` with `Authorization: Bearer $ORGANIC_PARTNER_CRON_SECRET`.
+2. Or call the tick from an existing daily admin cron once the secret is set.
+
+## Matching note
+
+Partners are loaded from `organic_referral_partners` (accounts DB) and filtered by `practice_areas` + `locations_covered` against the session matter and location. No hand-written firm list. Serving is gated by `ORGANIC_PARTNER_PUBLIC` so a dark deploy does not surface unpaid listings.
