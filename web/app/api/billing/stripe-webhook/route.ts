@@ -11,7 +11,9 @@ import {
 import { CASE_MANAGER_PLAN } from "@/lib/case-manager/config";
 import {
   handleOrganicPartnerCheckoutCompleted,
+  handleOrganicPartnerCheckoutExpired,
   handleOrganicPartnerInvoicePaid,
+  handleOrganicPartnerInvoicePaymentIssue,
   isOrganicPartnerCheckout,
   isOrganicPartnerInvoice,
 } from "@/lib/organic-partners/billing";
@@ -58,12 +60,35 @@ export async function POST(req: Request) {
         const subscription = await stripe.subscriptions.retrieve(subscriptionId);
         await syncStripeSubscription(subscription, session.client_reference_id || undefined);
       }
+    } else if (event.type === "checkout.session.expired") {
+      const session = event.data.object as Stripe.Checkout.Session;
+      if (
+        session.metadata?.product === ORGANIC_PARTNER_PLAN ||
+        isOrganicPartnerCheckout(session)
+      ) {
+        await handleOrganicPartnerCheckoutExpired(session);
+      }
     } else if (event.type === "invoice.paid" || event.type === "invoice.payment_succeeded") {
       const invoice = event.data.object as Stripe.Invoice;
       if (isOrganicPartnerInvoice(invoice)) {
         await handleOrganicPartnerInvoicePaid(invoice);
       }
       // Other invoice events (Case Manager / B2C subscriptions) are handled via subscription.* events.
+    } else if (event.type === "invoice.payment_failed") {
+      const invoice = event.data.object as Stripe.Invoice;
+      if (isOrganicPartnerInvoice(invoice)) {
+        await handleOrganicPartnerInvoicePaymentIssue(invoice, "failed");
+      }
+    } else if (event.type === "invoice.voided") {
+      const invoice = event.data.object as Stripe.Invoice;
+      if (isOrganicPartnerInvoice(invoice)) {
+        await handleOrganicPartnerInvoicePaymentIssue(invoice, "voided");
+      }
+    } else if (event.type === "invoice.marked_uncollectible") {
+      const invoice = event.data.object as Stripe.Invoice;
+      if (isOrganicPartnerInvoice(invoice)) {
+        await handleOrganicPartnerInvoicePaymentIssue(invoice, "uncollectible");
+      }
     } else if (
       event.type === "customer.subscription.created" ||
       event.type === "customer.subscription.updated" ||
