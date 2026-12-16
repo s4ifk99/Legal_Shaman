@@ -24,7 +24,7 @@ export type DisputeContext = {
 
 const NEIGHBOUR = /\b(neighbour|neighbor|boundary|fence|nuisance|party wall|right of way|driveway)\b/i;
 const TENANCY =
-  /\b(evict|eviction|section\s*21|section\s*8|possession|landlord|tenan|deposit|disrepair|leasehold|service charge)\b/i;
+  /\b(evict|eviction|section\s*21|section\s*8|possession|landlord|landlod|tenan|deposit|disrepair|repairs?|mould|damp|front door|leasehold|service charge)\b/i;
 
 export function disputeLens(input: DisputeContext): DisputeLens {
   const slug = `${input.necessitySlug || ""} ${input.taxonomySlug || ""}`.toLowerCase();

@@ -454,6 +454,8 @@ export function ThirdEyeShell() {
   const [consentTicked, setConsentTicked] = useState(false);
   const [consentDone, setConsentDone] = useState(false);
   const [consentError, setConsentError] = useState<string | null>(null);
+  /** Active Case Manager subscription unlocks chat file upload. */
+  const [caseManagerActive, setCaseManagerActive] = useState(false);
   const serverSyncedFor = useRef<string | null>(null);
   const needsConsent = signedIn && !user?.privacyConsented && !consentDone;
   /** Account (and consent) required before the first message. */
@@ -472,6 +474,31 @@ export function ThirdEyeShell() {
   useEffect(() => {
     caseIdRef.current = caseId;
   }, [caseId]);
+
+  // File upload is behind the Case Manager paywall.
+  useEffect(() => {
+    if (!signedIn) {
+      setCaseManagerActive(false);
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      try {
+        const r = await fetch(resolveApiUrl("/api/case-manager/status"), { credentials: "include" });
+        if (!r.ok) {
+          if (!cancelled) setCaseManagerActive(false);
+          return;
+        }
+        const data = (await r.json()) as { active?: boolean };
+        if (!cancelled) setCaseManagerActive(Boolean(data.active));
+      } catch {
+        if (!cancelled) setCaseManagerActive(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [signedIn, user?.id]);
 
   // Journey: every flow phase change (story → options → legal aid → plan…).
   useEffect(() => {
@@ -1319,8 +1346,8 @@ export function ThirdEyeShell() {
 
             <ThirdEyeInput
               onSubmit={onSubmit}
-              onUpload={(f) => onUpload(f)}
-              allowUpload
+              onUpload={caseManagerActive ? (f) => onUpload(f) : undefined}
+              allowUpload={caseManagerActive}
               useAdvocateMode={advocateMode}
               placeholder={customPlaceholder || shamanPromptForPhase(flow)}
               focusSignal={focusSignal}

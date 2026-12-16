@@ -33,7 +33,12 @@
         "citizens advice",
         "free advice",
         "advice line",
-        "helpline"
+        "helpline",
+        "disrepair",
+        "repairs",
+        "landlord",
+        "tenant",
+        "housing"
       ],
       "source": "seed",
       "indexedAt": "2026-08-23"
@@ -93,7 +98,12 @@
         "deposit",
         "assignment",
         "inventory",
-        "wear and tear"
+        "wear and tear",
+        "front door",
+        "repairs",
+        "structure",
+        "exterior",
+        "security"
       ],
       "source": "seed",
       "indexedAt": "2026-08-23"
@@ -543,7 +553,7 @@
       "id": "signpost-justicefortenants-org-justice-for-tenants",
       "entityType": "advice_charity",
       "title": "Justice for Tenants",
-      "description": "free Advice, Support and Representation for tenants with all kinds of issues",
+      "description": "Free advice and representation for tenants, including disrepair and landlord repair failures.",
       "phone": "020 3476 5548",
       "website": "https://www.justicefortenants.org/",
       "topicKeys": [
@@ -563,7 +573,15 @@
         "with",
         "kinds",
         "issues",
-        "home"
+        "home",
+        "disrepair",
+        "repairs",
+        "landlord",
+        "tenant",
+        "housing",
+        "door",
+        "mould",
+        "damp"
       ],
       "source": "signpost-import",
       "indexedAt": "2026-08-23",
@@ -2590,6 +2608,29 @@
       ],
       "source": "seed-exa-2026-08-24",
       "indexedAt": "2026-08-24"
+    },
+    {
+      "id": "fs-housing-ombudsman",
+      "entityType": "ombudsman",
+      "title": "Housing Ombudsman",
+      "description": "Complaints about social landlords (council or housing association) after their complaints process is finished. Not for private landlords.",
+      "website": "https://www.housing-ombudsman.org.uk/",
+      "topicKeys": [
+        "area-housing-landlord-tenant"
+      ],
+      "matterTypes": [
+        "housing"
+      ],
+      "keywords": [
+        "housing ombudsman",
+        "social landlord",
+        "council",
+        "housing association",
+        "complaints",
+        "eligibility:social_landlord"
+      ],
+      "source": "seed",
+      "indexedAt": "2026-12-16"
     }
   ]
 }

@@ -15,6 +15,10 @@ import {
   guideServicesFor,
   type UkGuideNation,
 } from "@/lib/cases/pro-bono-guide-knowledge";
+import {
+  filterServicesForUnderstanding,
+  understandMatter,
+} from "@/lib/cases/understand-matter";
 
 export type FreeServiceLead = {
   id: string;
@@ -117,27 +121,35 @@ const HOUSING: FreeServiceLead[] = [
   {
     id: "shelter",
     name: "Shelter England",
-    blurb: "Free housing advice — especially useful for eviction risk, homelessness, and serious disrepair.",
+    blurb:
+      "Free housing advice for tenants, including repairs and disrepair, deposit problems, and eviction risk.",
     url: "https://england.shelter.org.uk/get_help",
     phone: "0808 800 4444",
- 
     nations: ["england"],
   },
+  {
+    id: "citizens-advice-housing",
+    name: "Citizens Advice — housing",
+    blurb:
+      "Explains landlord repair duties, letter templates, and when to escalate. Does not chase the landlord for you.",
+    url: "https://www.citizensadvice.org.uk/housing/",
+    phone: "0800 144 8848",
+    nations: ENGLAND_WALES,
+  },
+  {
+    id: "law-centres-housing",
+    name: "Law Centres Network",
+    blurb: "Local law centres often help with housing rights, notices, and serious disrepair.",
+    url: "https://www.lawcentres.org.uk/",
+    nations: ENGLAND_WALES,
+  },
+  // Housing Ombudsman is gated in filterServicesForUnderstanding: only when social landlord is known.
   {
     id: "housing-ombudsman",
     name: "Housing Ombudsman",
     blurb: "For many social landlords after you’ve completed their complaints process.",
     url: "https://www.housing-ombudsman.org.uk/",
- 
     nations: ["england"],
-  },
-  {
-    id: "law-centres-housing",
-    name: "Law Centres Network",
-    blurb: "Local law centres often help with housing rights and notices.",
-    url: "https://www.lawcentres.org.uk/",
- 
-    nations: ENGLAND_WALES,
   },
 ];
 
@@ -554,26 +566,35 @@ export function freeServicesForKind(
     return orderForNation(filterOffTopicProbateServices(merged, story), known);
   }
 
-  const curated = filterByNation(curatedForKind(kind), known);
+  const understood = understandMatter(story || "");
+  // Prefer understanding over a stale/general kind when the story is clear.
+  const effectiveKind =
+    kind && kind !== "general" ? kind : understood.disputeKind !== "general" ? understood.disputeKind : kind;
+
+  const curated = filterByNation(curatedForKind(effectiveKind), known);
   // Nation overlays from the three official guides take priority for local accuracy.
   // The guides now carry ~400 specialist doors, tagged by topic; the story picks
   // specialist ones (e.g. immigration, domestic abuse) on top of the claim type.
-  const fromGuides = guideServicesFor(kind, nation, FREE_SERVICES_GUIDE_LIMIT, story);
-  const overlay = known ? overlayFor(known, kind || "general") : [];
+  const fromGuides = guideServicesFor(effectiveKind, nation, FREE_SERVICES_GUIDE_LIMIT, story);
+  const overlay = known ? overlayFor(known, effectiveKind || "general") : [];
 
+  let merged: FreeServiceLead[];
   if (known && known !== "england") {
     // Wales / Scotland / NI: their own doors first, then whatever else covers them.
     const local = mergeFreeServiceLeads(overlay, fromGuides, FREE_SERVICES_LIMIT);
-    return orderForNation(mergeFreeServiceLeads(local, curated, FREE_SERVICES_LIMIT), known);
+    merged = orderForNation(mergeFreeServiceLeads(local, curated, FREE_SERVICES_LIMIT), known);
+  } else {
+    // England / unknown: curated claim-type doors first, but always leave room for
+    // the best guide matches so specialist charities can surface.
+    const curatedHead = curated.slice(0, FREE_SERVICES_LIMIT - FREE_SERVICES_GUIDE_RESERVED);
+    merged = mergeFreeServiceLeads(
+      mergeFreeServiceLeads(curatedHead, fromGuides, FREE_SERVICES_LIMIT),
+      curated.slice(curatedHead.length),
+      FREE_SERVICES_LIMIT,
+    );
   }
-  // England / unknown: curated claim-type doors first, but always leave room for
-  // the best guide matches so specialist charities can surface.
-  const curatedHead = curated.slice(0, FREE_SERVICES_LIMIT - FREE_SERVICES_GUIDE_RESERVED);
-  return mergeFreeServiceLeads(
-    mergeFreeServiceLeads(curatedHead, fromGuides, FREE_SERVICES_LIMIT),
-    curated.slice(curatedHead.length),
-    FREE_SERVICES_LIMIT,
-  );
+  // Drop doors that only apply once we know landlord type / eviction risk / etc.
+  return filterServicesForUnderstanding(merged, understood);
 }
 
 /** Max free-advice doors per matter (was 8 before the full guide import). */

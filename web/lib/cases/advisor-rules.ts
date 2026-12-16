@@ -17,6 +17,13 @@ import type {
 } from "@/lib/cases/advocate-types";
 import type { Nation } from "@/lib/cases/nation";
 import { NATION_NAMES } from "@/lib/cases/nation";
+import {
+  dedupeUnknowns,
+  isUiActionText,
+  preferOutcomeGoal,
+  preferOutcomeHeadline,
+  understandMatter,
+} from "@/lib/cases/understand-matter";
 
 const SMALL_TALK_RE =
   /^\s*(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|how\s+are\s+you|hello\s+how\s+are\s+you|hi\s+how\s+are\s+you|hey\s+how\s+are\s+you|hi\s+there|hey\s+there|thanks?(?:\s+you)?(?:\s+(?:very\s+much|so\s+much|a\s+lot))?|thank\s+you(?:\s+(?:very\s+much|so\s+much))?|ok(?:ay)?|cool|great|cheers|bye|goodbye|test(?:ing)?)(?:\s+(?:today|now|mate|friend|there|please|bot|shaman|legal\s+shaman|everyone|guys|doing))?[!?. ,]*$/i;
@@ -54,8 +61,10 @@ export function isExplicitPersonRequest(text: string): boolean {
 
 export function classifyCaseArea(story: string, modelArea?: CaseArea | null): CaseArea {
   if (modelArea && modelArea !== "other") return modelArea;
-  const t = story.toLowerCase();
+  const understood = understandMatter(story);
+  if (understood.caseArea !== "other") return understood.caseArea;
 
+  const t = understood.normalisedStory.toLowerCase();
   if (
     WILL_NOUN_RE.test(t) ||
     /\b(probate|executor|beneficiary|intestacy|inheritance|estate\s+dispute|caveat|letters?\s+of\s+administration)\b/.test(
@@ -65,25 +74,11 @@ export function classifyCaseArea(story: string, modelArea?: CaseArea | null): Ca
     return "wills-probate";
   }
   if (
-    /\b(section\s*21|section\s*8|evict\w*|possession\s+notice|landlord|tenant|tenancy|deposit|disrepair|homeless|housing\s+association|rent\s+arrears)\b/.test(
-      t,
-    )
-  ) {
-    return "housing";
-  }
-  if (
     /\b(child\s+arrangements?|divorce|separation|custody|contact\s+with\s+(?:my|our)\s+child|family\s+court|domestic\s+abuse|non[- ]?molestation|consent\s+order|ex[- ]?(?:husband|wife|partner|spouse))\b/.test(
       t,
     )
   ) {
     return "family";
-  }
-  if (
-    /\b(employer|dismiss\w*|fired|redundan\w*|workplace|wages?|payslip|tribunal|acas|grievance|unfair\s+dismissal|zero\s+hours)\b/.test(
-      t,
-    )
-  ) {
-    return "employment";
   }
   if (/\b(visa|asylum|immigration|home\s+office|deport|indefinite\s+leave|brp)\b/.test(t)) {
     return "immigration";
@@ -91,20 +86,11 @@ export function classifyCaseArea(story: string, modelArea?: CaseArea | null): Ca
   if (/\b(arrest|police\s+interview|charged\s+with|magistrates|crown\s+court|criminal|offence|bail\s+conditions)\b/.test(t)) {
     return "crime";
   }
-  if (/\b(universal\s+credit|\buc\b|dwp|mandatory\s+reconsideration|pip|esa|benefit\s+(?:appeal|sanction|overpayment))\b/.test(t)) {
-    return "benefits";
-  }
   if (/\b(ehcp|school\s+exclusion|sendist|special\s+educational\s+needs|university\s+appeal)\b/.test(t)) {
     return "education";
   }
   if (/\b(personal\s+injury|whiplash|medical\s+negligence|clinical\s+negligence|accident\s+at\s+work|road\s+traffic\s+accident)\b/.test(t)) {
     return "personal-injury";
-  }
-  if (/\b(bailiff|debt\s+collector|ccj|council\s+tax\s+arrears|credit\s+card\s+debt|breathing\s+space|iva|bankruptcy)\b/.test(t)) {
-    return "debt";
-  }
-  if (/\b(refund|faulty|bought|seller|trader|builder|delivery|chargeback|section\s*75|warranty|consumer)\b/.test(t)) {
-    return "consumer";
   }
   return "other";
 }
@@ -134,7 +120,9 @@ export function resolveCaseArea(input: {
 }
 
 export function inferSubtype(area: CaseArea, story: string): string | undefined {
-  const t = story.toLowerCase();
+  const understood = understandMatter(story);
+  if (understood.caseArea === area && understood.subtype) return understood.subtype;
+  const t = understood.normalisedStory.toLowerCase();
   if (area === "wills-probate") {
     if (/\b(executor|not\s+communicat|refus\w*\s+to\s+share|won'?t\s+show)\b/.test(t)) {
       return "executor not communicating";
@@ -149,7 +137,7 @@ export function inferSubtype(area: CaseArea, story: string): string | undefined 
   if (area === "housing") {
     if (/\b(section\s*21|section\s*8|evict|possession)\b/.test(t)) return "eviction or possession notice";
     if (/\bdeposit\b/.test(t)) return "tenancy deposit";
-    if (/\b(disrepair|damp|mould|repairs?)\b/.test(t)) return "disrepair";
+    if (/\b(disrepair|damp|mould|repairs?|front door|back door|boiler)\b/.test(t)) return "disrepair";
     return "housing dispute";
   }
   if (area === "family") {
@@ -838,10 +826,17 @@ export function buildNeutralCaseSummary(input: {
     basePrior?.category?.subtype ||
     inferSubtype(input.area, input.story);
 
+  const understood = understandMatter(input.story);
   const storyLines = input.story
     .split(/\n+/)
     .map((s) => s.trim())
-    .filter((s) => s.length >= 16 && !isSmallTalk(s) && !isVagueAnswer(s));
+    .filter(
+      (s) =>
+        s.length >= 16 &&
+        !isSmallTalk(s) &&
+        !isVagueAnswer(s) &&
+        !isUiActionText(s),
+    );
 
   const factCandidates = mergeUniqueStrings(
     [
@@ -856,7 +851,7 @@ export function buildNeutralCaseSummary(input: {
       (input.facts.documentsHeld || []).map((d) => `Document held: ${d}`),
     ],
     8,
-  );
+  ).filter((f) => !isUiActionText(f) && !/^user\s+said:\s*"?tell me more about\b/i.test(f));
 
   const userSaidMissing = /\b(missing|don'?t\s+have|do\s+not\s+have|haven'?t\s+got|lost|no\s+copy)\b/i.test(input.story);
   let dedupedFacts = dedupeFacts(
@@ -870,10 +865,18 @@ export function buildNeutralCaseSummary(input: {
     const needle = normaliseKey(m[1]!);
     return !dedupedFacts.some((o) => o !== f && normaliseKey(o).includes(needle));
   });
-  // A verbatim "User said" line is only a fallback for thin summaries.
-  if (dedupedFacts.filter((f) => !/^user\s+said:/i.test(f)).length >= 3) {
-    dedupedFacts = dedupedFacts.filter((f) => !/^user\s+said:/i.test(f));
-  }
+  // Drop verbatim "User said" quotes: paraphrase into neutral facts when possible.
+  dedupedFacts = dedupedFacts
+    .map((f) => {
+      const m = f.match(/^user\s+said:\s*"?(.*?)"?\s*$/i);
+      if (!m) return f;
+      const raw = (m[1] || "").trim();
+      if (!raw || isUiActionText(raw)) return "";
+      // Prefer a short neutral paraphrase over a quote dump.
+      if (raw.length <= 110 && !/^tell me more about\b/i.test(raw)) return raw;
+      return "";
+    })
+    .filter(Boolean);
   dedupedFacts = dedupedFacts.slice(0, 8);
   const anyDocHeld =
     (input.facts.documentsHeld || []).length > 0 ||
@@ -886,13 +889,26 @@ export function buildNeutralCaseSummary(input: {
   factCandidates.length = 0;
   factCandidates.push(...dedupedFacts);
 
+  // Seed concrete facts from understanding when the model left the summary thin.
+  if (factCandidates.length < 3 && understood.caseArea === "housing") {
+    if (understood.signals.repairIssue) {
+      factCandidates.push("Landlord has not fixed a reported repair (door / structure)");
+    }
+    if (understood.signals.landlordType === "social") {
+      factCandidates.push("Landlord appears to be a social landlord (council or housing association)");
+    } else if (understood.signals.landlordType === "private") {
+      factCandidates.push("Landlord appears to be a private landlord");
+    }
+  }
+
   if (factCandidates.length < 3) {
     for (const line of storyLines) {
       if (factCandidates.length >= 4) break;
+      if (isUiActionText(line)) continue;
       const raw = line.length > 130 ? `${line.slice(0, 127)}…` : line;
-      const clipped = `User said: "${raw}"`;
-      if (!factCandidates.some((f) => normaliseKey(f) === normaliseKey(clipped))) {
-        factCandidates.push(clipped);
+      // Neutral fact line: no "User said" wrapper.
+      if (!factCandidates.some((f) => normaliseKey(f) === normaliseKey(raw))) {
+        factCandidates.push(raw);
       }
     }
   }
@@ -980,10 +996,17 @@ export function buildNeutralCaseSummary(input: {
   );
 
   const unknownsRaw = mergeUniqueStrings(
-    [basePrior?.unknowns, model?.unknowns, input.facts.missing, unconfirmedDocs, hedgedDocs],
+    [
+      understood.unknowns,
+      basePrior?.unknowns,
+      model?.unknowns,
+      input.facts.missing,
+      unconfirmedDocs,
+      hedgedDocs,
+    ],
     20,
-  ).filter((u) => notHave(u) && !missingDocs.some((d) => docMatches(u, d)));
-  const unknowns = dedupeFacts(unknownsRaw, 5);
+  ).filter((u) => notHave(u) && !missingDocs.some((d) => docMatches(u, d)) && !isUiActionText(u));
+  const unknowns = dedupeUnknowns(dedupeFacts(unknownsRaw, 10), 5);
 
   const deadlines = mergeUniqueStrings(
     [basePrior?.deadlines, model?.deadlines, input.facts.deadlines],
@@ -994,16 +1017,18 @@ export function buildNeutralCaseSummary(input: {
     8,
   );
 
-  const headline =
-    model?.headline?.trim() ||
-    basePrior?.headline?.trim() ||
-    `${input.area.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase())}${subtype ? `: ${subtype}` : ""}`;
+  const fallbackHeadline = `${input.area.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase())}${
+    subtype ? `: ${subtype}` : ""
+  }`;
+  const headline = preferOutcomeHeadline(
+    model?.headline?.trim() || basePrior?.headline?.trim() || fallbackHeadline,
+    understood,
+  );
 
-  const userGoal =
-    model?.userGoal?.trim() ||
-    input.facts.goal?.trim() ||
-    basePrior?.userGoal?.trim() ||
-    "Clarify options and next steps";
+  const userGoal = preferOutcomeGoal(
+    model?.userGoal?.trim() || input.facts.goal?.trim() || basePrior?.userGoal?.trim() || understood.goal,
+    understood,
+  );
 
   const suggestedHelp = Array.from(
     new Set([

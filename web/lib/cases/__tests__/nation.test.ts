@@ -182,11 +182,18 @@ describe("free services per nation (housing)", () => {
   const scotland = freeServicesForKind("housing", story, "scotland");
   const ni = freeServicesForKind("housing", story, "northern_ireland");
 
-  test("England: Shelter England + Housing Ombudsman, no Welsh/Scottish orgs", () => {
+  test("England: Shelter England, no Welsh/Scottish orgs; Housing Ombudsman only once social landlord is known", () => {
     assert.ok(names(england).includes("Shelter England"));
-    assert.ok(names(england).includes("Housing Ombudsman"));
+    // Private/unknown landlord: do not surface Housing Ombudsman yet.
+    assert.ok(!names(england).includes("Housing Ombudsman"));
     assert.ok(!ids(england).some((i) => /cymru|wales|scotland/.test(i)));
     assert.ok(!names(england).some((n) => /AdviceLink Cymru|Shelter Cymru|Shelter Scotland/.test(n)));
+    const social = freeServicesForKind(
+      "housing",
+      "My housing association won't fix the damp and is threatening eviction",
+      "england",
+    );
+    assert.ok(names(social).includes("Housing Ombudsman"));
   });
   test("Wales: Welsh orgs first, no Shelter England / Housing Ombudsman", () => {
     assert.ok(!names(wales).includes("Shelter England"));

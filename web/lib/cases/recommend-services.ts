@@ -9,6 +9,10 @@ import {
   type FreeServiceLead,
 } from "@/lib/cases/free-services";
 import {
+  filterServicesForUnderstanding,
+  understandMatter,
+} from "@/lib/cases/understand-matter";
+import {
   isSolicitorComplaintStory,
   solicitorComplaintSearchQuery,
 } from "@/lib/cases/solicitor-complaint";
@@ -158,7 +162,13 @@ export async function recommendServicesForMatter(input: {
   location?: string | null;
 }): Promise<RecommendServicesResult> {
   const story = input.story.trim();
-  const kind = input.kind;
+  const understood = understandMatter(story);
+  const kind =
+    input.kind && input.kind !== "general"
+      ? input.kind
+      : understood.disputeKind !== "general"
+        ? understood.disputeKind
+        : input.kind;
   const nation = resolveNation({ explicit: input.nation, location: input.location, story }).nation;
   const archetype = servicesArchetype(kind, story);
   const curated = freeServicesForKind(kind, story, nation); // Pro Bono Week guide doors, gated by nation
@@ -274,12 +284,15 @@ export async function recommendServicesForMatter(input: {
     .filter((x): x is FreeServiceLead => Boolean(x));
 
   const exaLeads = filterByNation(fromExaLayer, nation, { strict: untaggedFeedsAreStrict(nation) });
-  const services = filterOffTopicProbateServices(
-    orderForNation(
-      filterByNation(mergeFreeServiceLeads(curated, [...indexed, ...exaLeads], FREE_SERVICES_LIMIT), nation),
-      nation,
+  const services = filterServicesForUnderstanding(
+    filterOffTopicProbateServices(
+      orderForNation(
+        filterByNation(mergeFreeServiceLeads(curated, [...indexed, ...exaLeads], FREE_SERVICES_LIMIT), nation),
+        nation,
+      ),
+      story,
     ),
-    story,
+    understood,
   );
 
   let source: RecommendServicesResult["source"] = "curated";
