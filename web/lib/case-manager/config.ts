@@ -2,6 +2,13 @@
 
 export const CASE_MANAGER_PLAN = "case_manager_949";
 export const CASE_MANAGER_PRICE_LABEL = "£9.49/month";
+/** User-facing product name (UI, emails, checkout). Keep punctuation and capitalisation exact. */
+export const CASE_MANAGER_DISPLAY_NAME = "Do I have a case?";
+
+/** From display for client-facing Case Manager mail. */
+export function caseManagerFromHeader(inboxAddress: string): string {
+  return "Legal Shaman " + CASE_MANAGER_DISPLAY_NAME + " <" + inboxAddress + ">";
+}
 
 export const CAPS = {
   servicesPerCasePerMonth: 10,

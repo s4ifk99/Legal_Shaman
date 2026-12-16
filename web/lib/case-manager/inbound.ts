@@ -1,6 +1,6 @@
 import "server-only";
 import { accountsPrisma } from "@/lib/db/accounts";
-import { parseCaseAddress, serviceReplyAddress, siteUrl, type CaseMode } from "@/lib/case-manager/config";
+import { caseManagerFromHeader, parseCaseAddress, serviceReplyAddress, siteUrl, type CaseMode } from "@/lib/case-manager/config";
 import { analyseInbound } from "@/lib/case-manager/classify";
 import { emailAddressOf, type InboundEmail } from "@/lib/case-manager/inbound-parse";
 import { draftReplyToService, relayToClient } from "@/lib/case-manager/outbound";
@@ -170,7 +170,7 @@ export async function askClientToPickService(caseId: string, messageId: string, 
     "Or choose on your case page: " + siteUrl() + "/case-manager/" + mc.id,
   ].join("\n");
   const subject = "Which service is your reply for?";
-  const res = await sendCaseMail({ from: "Legal Shaman Case Manager <" + mc.inboxAddress + ">", to: mc.user.email, subject, text });
+  const res = await sendCaseMail({ from: caseManagerFromHeader(mc.inboxAddress), to: mc.user.email, subject, text });
   await db.caseMessage.create({
     data: { managedCaseId: mc.id, direction: "to_client", kind: "system", status: res.ok ? "sent" : "blocked", approvalStatus: "auto", toAddress: mc.user.email, subject, body: text, error: res.ok && res.dryRun ? "dry_run" : res.ok ? null : res.error, sentAt: res.ok ? new Date() : null },
   });

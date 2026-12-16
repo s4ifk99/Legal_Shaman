@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { CASE_MANAGER_DISPLAY_NAME } from "@/lib/case-manager/config";
 
 export function UpgradeClient() {
   const params = useSearchParams();
@@ -31,7 +32,7 @@ export function UpgradeClient() {
     setBusy(false);
     setErr(
       j.error === "already_subscribed"
-        ? "You already have Case Manager."
+        ? "You already have " + CASE_MANAGER_DISPLAY_NAME + "."
         : j.error === "billing_not_configured"
           ? "Payments aren't available yet. Please try again later."
           : "Couldn't start checkout. Please try again.",
@@ -40,7 +41,7 @@ export function UpgradeClient() {
 
   return (
     <main className="mx-auto max-w-2xl space-y-5 p-6">
-      <h1 className="font-serif text-2xl font-bold">Case Manager</h1>
+      <h1 className="font-serif text-2xl font-bold">{CASE_MANAGER_DISPLAY_NAME}</h1>
       <p className="text-lg">£9.49 a month. Cancel anytime.</p>
       <ul className="list-disc space-y-1 pl-5 text-sm">
         <li>We suggest services for your case: free advice first, then legal aid or mediators, then solicitors.</li>
@@ -58,7 +59,7 @@ export function UpgradeClient() {
       <label className="flex items-start gap-2 rounded-xl border border-border p-3 text-sm">
         <input type="checkbox" className="mt-1" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
         <span>
-          I want Case Manager to start straight away. I understand I have 14 days to cancel and get a refund, and that I lose the
+          I want {CASE_MANAGER_DISPLAY_NAME} to start straight away. I understand I have 14 days to cancel and get a refund, and that I lose the
           right to cancel once the service has been fully performed.
         </span>
       </label>

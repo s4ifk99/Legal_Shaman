@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { CASE_MANAGER_DISPLAY_NAME, CASE_MANAGER_PRICE_LABEL } from "@/lib/case-manager/config";
 
 type Status = { visible?: boolean; signedIn: boolean; active: boolean; status: string | null; cancelAtPeriodEnd: boolean; hasCustomer: boolean; cases: { id: string }[] };
 
@@ -15,7 +16,7 @@ export function CaseManagerAccountSection() {
   if (!s || !s.visible) return null;
   return (
     <section className="rounded-2xl border border-border/70 bg-background/80 p-5 shadow-sm">
-      <h2 className="mb-2 font-semibold">Case Manager</h2>
+      <h2 className="mb-2 font-semibold">{CASE_MANAGER_DISPLAY_NAME}</h2>
       <CaseManagerAccountBody s={s} />
     </section>
   );
@@ -33,14 +34,14 @@ function CaseManagerAccountBody({ s }: { s: Status }) {
   if (!s.active) {
     return (
       <div className="text-sm">
-        <p>Want us to contact services for you? Case Manager, £9.49/month, cancel anytime.</p>
-        <Link href="/case-manager/upgrade" className="mt-2 inline-block underline">See Case Manager</Link>
+        <p>Want us to contact services for you? {CASE_MANAGER_DISPLAY_NAME}, {CASE_MANAGER_PRICE_LABEL}, cancel anytime.</p>
+        <Link href="/case-manager/upgrade" className="mt-2 inline-block underline">See {CASE_MANAGER_DISPLAY_NAME}</Link>
       </div>
     );
   }
   return (
     <div className="space-y-2 text-sm">
-      <p>Case Manager is active (£9.49/month){s.cancelAtPeriodEnd ? ", and will cancel at the end of the current period" : ""}.</p>
+      <p>{CASE_MANAGER_DISPLAY_NAME} is active ({CASE_MANAGER_PRICE_LABEL}){s.cancelAtPeriodEnd ? ", and will cancel at the end of the current period" : ""}.</p>
       <div className="flex flex-wrap gap-3">
         <Link href="/case-manager" className="underline">Your cases ({s.cases.length})</Link>
         {s.hasCustomer ? <button type="button" className="underline" onClick={() => void portal()}>Manage or cancel subscription</button> : null}

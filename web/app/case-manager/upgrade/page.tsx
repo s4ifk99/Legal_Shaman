@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { UpgradeClient } from "./upgrade-client";
 
-export const metadata = { title: "Case Manager | Legal Shaman" };
+import { CASE_MANAGER_DISPLAY_NAME } from "@/lib/case-manager/config";
+
+export const metadata = { title: CASE_MANAGER_DISPLAY_NAME + " | Legal Shaman" };
 
 export default function CaseManagerUpgradePage() {
   return (

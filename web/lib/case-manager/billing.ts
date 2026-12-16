@@ -2,7 +2,7 @@ import "server-only";
 import type Stripe from "stripe";
 import { accountsPrisma } from "@/lib/db/accounts";
 import { stripeClient } from "@/lib/billing/stripe";
-import { CASE_MANAGER_PLAN, siteUrl } from "@/lib/case-manager/config";
+import { CASE_MANAGER_DISPLAY_NAME, CASE_MANAGER_PLAN, siteUrl } from "@/lib/case-manager/config";
 import { subscriptionIsActive } from "@/lib/case-manager/rules";
 
 export function caseManagerPriceId(): string {
@@ -14,7 +14,9 @@ export function caseManagerBillingConfigured(): boolean {
 }
 
 export const CCR_TEXT =
-  "You have 14 days to cancel and get a refund. By ticking the box you ask us to start Case Manager straight away, and you accept that you lose the right to cancel once the service has been fully performed.";
+  "You have 14 days to cancel and get a refund. By ticking the box you ask us to start " +
+  CASE_MANAGER_DISPLAY_NAME +
+  " straight away, and you accept that you lose the right to cancel once the service has been fully performed.";
 
 export async function createCaseManagerCheckout(input: {
   userId: string;

@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 import { accountsPrisma } from "@/lib/db/accounts";
 import { sanitiseMeritsLanguage } from "@/lib/safety/reply-safety";
 import { hasCaseManagerAccess } from "@/lib/case-manager/billing";
-import { inboxAddressFor, serviceReplyAddress, siteUrl, type CaseMode } from "@/lib/case-manager/config";
+import { caseManagerFromHeader, inboxAddressFor, serviceReplyAddress, siteUrl, type CaseMode } from "@/lib/case-manager/config";
 import { checkSend, initialDraftState, type OutboundKind } from "@/lib/case-manager/rules";
 import { agentCopyEmail, approvalRequestEmail, clientShortName, enquiryEmail, followUpEmail, relayEmail, SAFEGUARDING_NOTE } from "@/lib/case-manager/templates";
 import { sendCaseMail } from "@/lib/case-manager/mailer";
@@ -115,7 +115,7 @@ export async function notifyClientOfDraft(messageId: string, db: Db = accountsPr
     });
   }
   if (!mail) return;
-  const res = await sendCaseMail({ from: "Legal Shaman Case Manager <" + mc.inboxAddress + ">", to: client, subject: mail.subject, text: mail.text, replyTo: mc.inboxAddress });
+  const res = await sendCaseMail({ from: caseManagerFromHeader(mc.inboxAddress), to: client, subject: mail.subject, text: mail.text, replyTo: mc.inboxAddress });
   await db.caseMessage.create({
     data: {
       managedCaseId: mc.id,
@@ -230,7 +230,7 @@ export async function processOutbound(messageId: string, db: Db = accountsPrisma
       pauseUrl: actionUrl(signLink({ a: "pause", c: mc.id })),
       caseUrl: caseUrl(mc.id),
     });
-    await sendCaseMail({ from: "Legal Shaman Case Manager <" + mc.inboxAddress + ">", to: mc.user.email, subject: copy.subject, text: copy.text, replyTo: mc.inboxAddress });
+    await sendCaseMail({ from: caseManagerFromHeader(mc.inboxAddress), to: mc.user.email, subject: copy.subject, text: copy.text, replyTo: mc.inboxAddress });
     await db.caseMessage.create({
       data: { managedCaseId: mc.id, caseServiceId: svc.id, direction: "to_client", kind: "agent_copy", status: "sent", approvalStatus: "auto", toAddress: mc.user.email, subject: copy.subject, body: copy.text, sentAt: now },
     });
@@ -280,7 +280,7 @@ export async function runOutboundTick(db: Db = accountsPrisma, now = new Date())
     if (m.managedCase.mode === "approval" && m.approvalStatus === "pending") {
       if (!m.reminderSentAt && now.getTime() - m.createdAt.getTime() >= 48 * 3600 * 1000 && m.caseService) {
         const mail = approvalRequestEmail({ serviceName: m.caseService.name, subject: m.subject, body: m.body, reviewUrl: caseUrl(m.managedCaseId) + "#msg-" + m.id, reminder: true });
-        await sendCaseMail({ from: "Legal Shaman Case Manager <" + m.managedCase.inboxAddress + ">", to: m.managedCase.user.email, subject: mail.subject, text: mail.text });
+        await sendCaseMail({ from: caseManagerFromHeader(m.managedCase.inboxAddress), to: m.managedCase.user.email, subject: mail.subject, text: mail.text });
         await db.caseMessage.update({ where: { id: m.id }, data: { reminderSentAt: now } });
         out.push({ id: m.id, result: "reminder" });
       }
@@ -304,7 +304,7 @@ export async function relayToClient(
   const mail = relayEmail({ serviceName, summary: analysis.summary, original, caseUrl: caseUrl(mc.id), flagged: analysis.needsReview });
   const text = analysis.safeguarding ? SAFEGUARDING_NOTE + "\n\n" + mail.text : mail.text;
   const relayMessageId = "<relay-" + caseId + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8) + "@" + mc.inboxAddress.split("@")[1] + ">";
-  const res = await sendCaseMail({ from: "Legal Shaman Case Manager <" + mc.inboxAddress + ">", to: mc.user.email, subject: mail.subject, text, replyTo: serviceId ? serviceReplyAddress(mc.shortId, serviceId) : mc.inboxAddress, headers: { "Message-ID": relayMessageId } });
+  const res = await sendCaseMail({ from: caseManagerFromHeader(mc.inboxAddress), to: mc.user.email, subject: mail.subject, text, replyTo: serviceId ? serviceReplyAddress(mc.shortId, serviceId) : mc.inboxAddress, headers: { "Message-ID": relayMessageId } });
   await db.caseMessage.create({
     data: {
       managedCaseId: mc.id,

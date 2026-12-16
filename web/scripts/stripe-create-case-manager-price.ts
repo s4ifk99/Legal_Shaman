@@ -18,7 +18,7 @@ async function main() {
   let product = products?.data[0];
   if (!product) {
     product = await stripe.products.create({
-      name: "Legal Shaman Case Manager",
+      name: "Legal Shaman Do I have a case?",
       description: "We contact the services you approve on your behalf and pass their replies back to you. £9.49/month, cancel anytime.",
       metadata: { product: "case_manager_949" },
     });
