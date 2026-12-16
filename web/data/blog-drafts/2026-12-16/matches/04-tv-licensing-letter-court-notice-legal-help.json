@@ -1,0 +1,75 @@
+{
+  "query": "I got a letter from the magistrates court saying I watched TV without a licence and I have 21 days to reply. I have heard the licence is being scrapped. What legal help do I need.",
+  "title": "I have a TV Licensing letter or court notice: what legal help do I need",
+  "matter": "crime",
+  "matterType": "crime",
+  "freeHelp": [
+    {
+      "id": "curated-advicenow",
+      "title": "Advicenow guide to Single Justice Procedure Notices",
+      "type": "Free guide · charity",
+      "blurb": "Free charity guide that walks you through responding to an SJPN, pleading and explaining your circumstances.",
+      "url": "https://www.advicenow.org.uk/get-help/going-court/how-deal-single-justice-procedure-notice-sjpn",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-sjp",
+      "title": "Single justice procedure notices (GOV.UK)",
+      "type": "Official",
+      "blurb": "Explains the 21 day deadline, how to plead online and how to ask for a case to be reopened.",
+      "url": "https://www.gov.uk/single-justice-procedure-notices",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "curated-ctsc",
+      "title": "Courts and Tribunals Service Centre",
+      "type": "Official",
+      "blurb": "Helps if you have technical problems responding to a single justice procedure notice online, Monday to Friday 8am to 5pm.",
+      "url": "https://www.gov.uk/single-justice-procedure-notices",
+      "phone": "0300 303 0656",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "curated-legalaid",
+      "title": "Check if you can get legal aid (GOV.UK)",
+      "type": "Official",
+      "blurb": "Checks whether you might qualify for legal aid and points you to a legal aid adviser.",
+      "url": "https://www.gov.uk/check-legal-aid",
+      "topicKeys": [],
+      "score": 97
+    },
+    {
+      "id": "curated-ndl",
+      "title": "National Debtline",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential debt advice by phone and online, and can refer you to the TV Licensing Simple Payment Plan.",
+      "url": "https://nationaldebtline.org/get-help/call/",
+      "phone": "0808 808 4000",
+      "topicKeys": [],
+      "score": 96
+    },
+    {
+      "id": "curated-cabE",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Explains your rights, helps with letters and bills, and routes you to local or specialist help (England).",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 95
+    },
+    {
+      "id": "curated-cabW",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Explains your rights, helps with letters and bills, and routes you to local or specialist help (Wales).",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 94
+    }
+  ]
+}

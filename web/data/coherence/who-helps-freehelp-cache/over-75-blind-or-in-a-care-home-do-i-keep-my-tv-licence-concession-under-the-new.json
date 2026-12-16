@@ -1,0 +1,84 @@
+{
+  "queryKeys": [
+    "Over 75, blind or in a care home: do I keep my TV licence concession under the new licence",
+    "Over 75, blind or in a care home: do I keep my TV licence concession under the new licence?",
+    "My dad is 78 and pays for his TV licence. With the new £150 licence announced, will he lose anything and can he get it free. Who helps.",
+    "My dad is 78 and pays for his TV licence. With the new £150 licence announced, will he lose anything and can he get it free. Who helps."
+  ],
+  "title": "Over 75, blind or in a care home: do I keep my TV licence concession under the new licence",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/Over 75, blind or in a care home: do I keep my TV licence concession under the new licence",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/Over%2075%2C%20blind%20or%20in%20a%20care%20home%3A%20do%20I%20keep%20my%20TV%20licence%20concession%20under%20the%20new%20licence",
+  "freeHelp": [
+    {
+      "id": "curated-tvl",
+      "title": "TV Licensing",
+      "type": "Official",
+      "blurb": "Sells and manages TV Licences, takes No Licence Needed declarations, handles cancellations, refunds and concessions.",
+      "url": "https://www.tvlicensing.co.uk/contact-us",
+      "phone": "0300 790 6071",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-govfree",
+      "title": "Get a free or discounted TV licence (GOV.UK)",
+      "type": "Official",
+      "blurb": "Explains who can get a free or discounted licence and how to apply.",
+      "url": "https://www.gov.uk/free-discount-tv-licence",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "curated-pc",
+      "title": "Pension Credit claim line (DWP)",
+      "type": "Official",
+      "blurb": "Takes Pension Credit claims, which is the route to a free TV Licence at 75 or over.",
+      "url": "https://www.gov.uk/pension-credit/how-to-claim",
+      "phone": "0800 99 1234",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "curated-ageuk",
+      "title": "Age UK Advice Line",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice for older people and their families on benefits such as Pension Credit and help with bills, 8am to 7pm every day.",
+      "url": "https://www.ageuk.org.uk/services/age-uk-advice-line/",
+      "phone": "0800 678 1602",
+      "topicKeys": [],
+      "score": 97
+    },
+    {
+      "id": "curated-rnib",
+      "title": "RNIB Helpline",
+      "type": "Free advice · charity",
+      "blurb": "Support and information for blind and partially sighted people, Monday to Friday 9am to 6pm (calls cost the same as a standard landline call).",
+      "url": "https://www.rnib.org.uk/living-with-sight-loss/community-connection-and-wellbeing/rnib-helpline/",
+      "phone": "0303 123 9999",
+      "topicKeys": [],
+      "score": 96
+    },
+    {
+      "id": "curated-cabE",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Explains your rights, helps with letters and bills, and routes you to local or specialist help (England).",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 95
+    },
+    {
+      "id": "curated-cabW",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Explains your rights, helps with letters and bills, and routes you to local or specialist help (Wales).",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 94
+    }
+  ],
+  "publishedAt": "2026-12-16T16:50:19.786Z",
+  "stage": "published"
+}

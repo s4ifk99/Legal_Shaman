@@ -176,6 +176,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Consumer Rights/Faulty Goods and Services/Do I need a TV licence to watch Netflix or YouTube",
   "Areas/Consumer Rights/Travel and Holidays/Can I take my child on holiday abroad without the other parent's permission",
   "Areas/Consumer Rights/Faulty Goods and Services/Money was paid into my bank account by mistake: can I keep it",
+  "Areas/Consumer Rights/Faulty Goods and Services/The TV licence is being replaced by a £150 National Media Licence: what changes and who can help",
+  "Areas/Consumer Rights/Faulty Goods and Services/I only watch Netflix and YouTube: do I have to pay the new £150 National Media Licence",
+  "Areas/Consumer Rights/Faulty Goods and Services/Should I cancel my TV licence now the National Media Licence has been announced",
+  "Areas/Crime and Police/Victim Support/I have a TV Licensing letter or court notice: what legal help do I need",
+  "Areas/Consumer Rights/Faulty Goods and Services/Over 75, blind or in a care home: do I keep my TV licence concession under the new licence",
+  "Areas/Consumer Rights/Faulty Goods and Services/I cannot afford the TV licence: what help is there now and with the new £100 basic tier",
+  "Areas/Consumer Rights/Faulty Goods and Services/Students and shared houses: who pays the TV licence now and under the National Media Licence",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

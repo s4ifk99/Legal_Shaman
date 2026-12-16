@@ -1,0 +1,55 @@
+{
+  "queryKeys": [
+    "Students and shared houses: who pays the TV licence now and under the National Media Licence",
+    "Students and shared houses: who pays the TV licence now and under the National Media Licence?",
+    "I am a student in a shared house in England with my own room contract. Do I need my own TV licence and will we each pay the new £150 licence. Who helps.",
+    "I am a student in a shared house in England with my own room contract. Do I need my own TV licence and will we each pay the new £150 licence. Who helps."
+  ],
+  "title": "Students and shared houses: who pays the TV licence now and under the National Media Licence",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/Students and shared houses: who pays the TV licence now and under the National Media Licence",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/Students%20and%20shared%20houses%3A%20who%20pays%20the%20TV%20licence%20now%20and%20under%20the%20National%20Media%20Licence",
+  "freeHelp": [
+    {
+      "id": "curated-tvl",
+      "title": "TV Licensing",
+      "type": "Official",
+      "blurb": "Sells and manages TV Licences, takes No Licence Needed declarations, handles cancellations, refunds and concessions.",
+      "url": "https://www.tvlicensing.co.uk/contact-us",
+      "phone": "0300 790 6071",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-ndl",
+      "title": "National Debtline",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential debt advice by phone and online, and can refer you to the TV Licensing Simple Payment Plan.",
+      "url": "https://nationaldebtline.org/get-help/call/",
+      "phone": "0808 808 4000",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "curated-cabE",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Explains your rights, helps with letters and bills, and routes you to local or specialist help (England).",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "curated-cabW",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Explains your rights, helps with letters and bills, and routes you to local or specialist help (Wales).",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 97
+    }
+  ],
+  "publishedAt": "2026-12-16T16:50:30.383Z",
+  "stage": "published"
+}

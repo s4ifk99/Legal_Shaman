@@ -1,0 +1,57 @@
+{
+  "query": "I live alone in England and only watch Netflix and YouTube so I do not have a TV licence. Will I have to pay the new £150 charge and when. Who helps.",
+  "title": "I only watch Netflix and YouTube: do I have to pay the new £150 National Media Licence",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "curated-tvl",
+      "title": "TV Licensing",
+      "type": "Official",
+      "blurb": "Sells and manages TV Licences, takes No Licence Needed declarations, handles cancellations, refunds and concessions.",
+      "url": "https://www.tvlicensing.co.uk/contact-us",
+      "phone": "0300 790 6071",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-govfree",
+      "title": "Get a free or discounted TV licence (GOV.UK)",
+      "type": "Official",
+      "blurb": "Explains who can get a free or discounted licence and how to apply.",
+      "url": "https://www.gov.uk/free-discount-tv-licence",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "curated-ndl",
+      "title": "National Debtline",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential debt advice by phone and online, and can refer you to the TV Licensing Simple Payment Plan.",
+      "url": "https://nationaldebtline.org/get-help/call/",
+      "phone": "0808 808 4000",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "curated-cabE",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Explains your rights, helps with letters and bills, and routes you to local or specialist help (England).",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 97
+    },
+    {
+      "id": "curated-cabW",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Explains your rights, helps with letters and bills, and routes you to local or specialist help (Wales).",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 96
+    }
+  ]
+}

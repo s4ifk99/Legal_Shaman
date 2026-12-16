@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-16",
+  "status": "Approved",
+  "source": "Seven England and Wales guides on the TV licence reform announced on 16 December 2026 (the £150 National Media Licence, streaming only homes, cancelling a licence, TV Licensing letters and court notices, concessions, affordability and the £100 basic tier, and students and shared houses), each focused on who helps and the type of legal help people need. Topic set by the owner on 16 December 2026. Fact checked against official sources on 16 December 2026.",
+  "note": "Free doors curated by hand (TV Licensing, GOV.UK, DWP, free advice charities). Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-tv-licence-replaced-national-media-licence-who-helps.md",
+      "title": "The TV licence is being replaced by a £150 National Media Licence: what changes and who can help?",
+      "demandRef": "national-media-licence-announced-2026-12-16",
+      "matter": "consumer",
+      "why": "Announced on 16 December 2026 in the BBC Charter Review White Paper. Very high search demand today and Legal Shaman is already receiving TV licence questions. The wiki has only a streaming guide and a sentencing reference.",
+      "matchFile": "matches/01-tv-licence-replaced-national-media-licence-who-helps.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-netflix-youtube-only-national-media-licence.md",
+      "title": "I only watch Netflix and YouTube: do I have to pay the new £150 National Media Licence?",
+      "demandRef": "streaming-only-household-national-media-licence",
+      "matter": "consumer",
+      "why": "The biggest change in the 16 December 2026 plan is that households who do not need a licence today would have to pay. Streaming only households are searching for what it means for them.",
+      "matchFile": "matches/02-netflix-youtube-only-national-media-licence.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-cancel-tv-licence-after-national-media-licence-announcement.md",
+      "title": "Should I cancel my TV licence now the National Media Licence has been announced?",
+      "demandRef": "cancel-tv-licence-after-reform-announcement",
+      "matter": "consumer",
+      "why": "After the 16 December 2026 announcement people are asking whether to cancel. Cancelling while still watching live TV is an offence, so accurate guidance matters.",
+      "matchFile": "matches/03-cancel-tv-licence-after-national-media-licence-announcement.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-tv-licensing-letter-court-notice-legal-help.md",
+      "title": "I have a TV Licensing letter or court notice: what legal help do I need?",
+      "demandRef": "tv-licensing-sjpn-legal-help",
+      "matter": "crime",
+      "why": "Publicity about the reform will prompt people with TV Licensing letters to look for help. The offence and enforcement continue under current law, and the wiki has only a general SJPN page and a sentencing reference.",
+      "matchFile": "matches/04-tv-licensing-letter-court-notice-legal-help.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-over-75-blind-care-home-tv-licence-concession-new-licence.md",
+      "title": "Over 75, blind or in a care home: do I keep my TV licence concession under the new licence?",
+      "demandRef": "tv-licence-concessions-national-media-licence",
+      "matter": "consumer",
+      "why": "Older and disabled people and their families are asking whether free and discounted licences survive the 16 December 2026 reform. The White Paper confirms they are kept.",
+      "matchFile": "matches/05-over-75-blind-care-home-tv-licence-concession-new-licence.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-cannot-afford-tv-licence-help-basic-tier.md",
+      "title": "I cannot afford the TV licence: what help is there now and with the new £100 basic tier?",
+      "demandRef": "cannot-afford-tv-licence-simple-payment-plan-basic-tier",
+      "matter": "consumer",
+      "why": "The 16 December 2026 plan brings in more paying households and proposes a £100 basic tier and hardship funding. People on low incomes need to know what help exists now.",
+      "matchFile": "matches/06-cannot-afford-tv-licence-help-basic-tier.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-students-shared-houses-tv-licence-national-media-licence.md",
+      "title": "Students and shared houses: who pays the TV licence now and under the National Media Licence?",
+      "demandRef": "shared-house-student-tv-licence-household-levy",
+      "matter": "consumer",
+      "why": "A household based charge raises obvious questions for students, lodgers and house shares. The White Paper does not yet define a household, so accurate guidance on the current rules is what people can act on.",
+      "matchFile": "matches/07-students-shared-houses-tv-licence-national-media-licence.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}
