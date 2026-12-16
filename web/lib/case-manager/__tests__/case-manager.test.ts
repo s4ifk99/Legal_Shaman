@@ -134,9 +134,11 @@ describe("email safety", () => {
   });
   it("maps case addresses", () => {
     const addr = inboxAddressFor("abc123def4");
-    assert.equal(addr, "case-abc123def4@cases.legalshaman.com");
+    assert.equal(addr, "cases+lsabc123def4@legalshaman.com");
     assert.equal(shortIdFromAddress('"Case" <' + addr + ">"), "abc123def4");
     assert.equal(shortIdFromAddress("someone@example.com"), null);
+    // Legacy local-part still parses during cutover.
+    assert.equal(shortIdFromAddress("case-abc123def4@cases.legalshaman.com"), "abc123def4");
   });
   it("signed links verify and reject tampering", () => {
     const t = signLink({ a: "pause", c: "case1" });
@@ -291,8 +293,9 @@ describe("reply threading", () => {
   it("builds and parses per-service reply addresses, and still accepts the plain case address", async () => {
     const { serviceReplyAddress, parseCaseAddress } = await import("@/lib/case-manager/config");
     const addr = serviceReplyAddress("abc123def4", "clxyz123456789");
-    assert.equal(addr, "case-abc123def4.lxyz123456789@cases.legalshaman.com");
+    assert.equal(addr, "cases+lsabc123def4-lxyz123456789@legalshaman.com");
     assert.deepEqual(parseCaseAddress("Case <" + addr + ">"), { shortId: "abc123def4", serviceKey: "lxyz123456789" });
+    assert.deepEqual(parseCaseAddress("cases+lsabc123def4@legalshaman.com"), { shortId: "abc123def4", serviceKey: null });
     assert.deepEqual(parseCaseAddress("case-abc123def4@cases.legalshaman.com"), { shortId: "abc123def4", serviceKey: null });
     assert.equal(parseCaseAddress("other@example.com"), null);
   });

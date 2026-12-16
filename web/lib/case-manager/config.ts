@@ -30,31 +30,86 @@ export function isCaseMode(v: unknown): v is CaseMode {
   return v === "self_driving" || v === "approval";
 }
 
+/**
+ * Domain used in From/Reply-To local-parts.
+ * Default is the Workspace alias host (cases@legalshaman.com → plus-address routing).
+ * Override with CASE_MANAGER_EMAIL_DOMAIN for legacy cases.legalshaman.com during cutover.
+ */
 export function caseManagerDomain(): string {
-  return process.env.CASE_MANAGER_EMAIL_DOMAIN?.trim() || "cases.legalshaman.com";
+  return process.env.CASE_MANAGER_EMAIL_DOMAIN?.trim() || "legalshaman.com";
 }
 
+/** Local-part mailbox for plus-addressing (cases+…@domain). */
+export function caseManagerMailbox(): string {
+  return process.env.CASE_MANAGER_EMAIL_MAILBOX?.trim() || "cases";
+}
+
+/** Case ref token used in plus-addresses: LS-<SHORTID> lowercased without punctuation → ls<shortid>. */
+export function caseRefToken(shortId: string): string {
+  return ("LS-" + shortId).replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+}
+
+export function serviceKeyOfId(serviceId: string): string {
+  return serviceId.toLowerCase().replace(/^c/, "");
+}
+
+/**
+ * Case inbox: cases+<caseRef>@legalshaman.com
+ * Example: cases+lsabc123def4@legalshaman.com
+ */
 export function inboxAddressFor(shortId: string): string {
-  return "case-" + shortId + "@" + caseManagerDomain();
+  return caseManagerMailbox() + "+" + caseRefToken(shortId) + "@" + caseManagerDomain();
 }
 
-/** Extract the short id from any recipient like "Name <case-abc123@cases.legalshaman.com>". */
-/** Per-service reply address: case-<shortId>.<serviceKey>@domain */
+/**
+ * Per-service reply address: cases+<caseRef>-<serviceKey>@legalshaman.com
+ * Keeps reply threading when the client replies to a relay.
+ */
 export function serviceReplyAddress(shortId: string, serviceId: string): string {
-  return "case-" + shortId + "." + serviceId.toLowerCase().replace(/^c/, "") + "@" + caseManagerDomain();
+  return (
+    caseManagerMailbox() +
+    "+" +
+    caseRefToken(shortId) +
+    "-" +
+    serviceKeyOfId(serviceId) +
+    "@" +
+    caseManagerDomain()
+  );
 }
 
-/** Parse case-<shortId>[.<serviceKey>]@domain from a recipient. */
+function extractAngleAddress(address: string): string {
+  return (address.match(/<([^>]+)>/)?.[1] || address).trim();
+}
+
+/**
+ * Parse plus-address or legacy case-<shortId>[.<serviceKey>]@domain recipients.
+ * Returns shortId (lowercase hex) and optional serviceKey.
+ */
 export function parseCaseAddress(address: string): { shortId: string; serviceKey: string | null } | null {
-  const re = new RegExp("case-([a-z0-9]{6,16})(?:\.([a-z0-9]{6,40}))?@" + caseManagerDomain().replace(/\./g, "\\."), "i");
-  const m = address.match(re);
-  return m ? { shortId: m[1].toLowerCase(), serviceKey: m[2] ? m[2].toLowerCase() : null } : null;
+  const addr = extractAngleAddress(address);
+  const domain = caseManagerDomain().replace(/\./g, "\\.");
+  const mailbox = caseManagerMailbox().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  // Plus-address: cases+ls<shortId>[-<serviceKey>]@domain  OR  cases+LS-<SHORTID>…
+  const plus = new RegExp(
+    "^" + mailbox + "\\+(?:ls-?)([a-z0-9]{6,16})(?:-([a-z0-9]{6,40}))?@" + domain + "$",
+    "i",
+  );
+  const pm = addr.match(plus);
+  if (pm) {
+    return { shortId: pm[1]!.toLowerCase(), serviceKey: pm[2] ? pm[2].toLowerCase() : null };
+  }
+
+  // Legacy: case-<shortId>[.<serviceKey>]@domain (any historical domain in the string).
+  const legacy = /case-([a-z0-9]{6,16})(?:\.([a-z0-9]{6,40}))?@/i.exec(addr);
+  if (legacy) {
+    return { shortId: legacy[1]!.toLowerCase(), serviceKey: legacy[2] ? legacy[2].toLowerCase() : null };
+  }
+  return null;
 }
 
 export function shortIdFromAddress(address: string): string | null {
-  const re = new RegExp("case-([a-z0-9]{6,16})@" + caseManagerDomain().replace(/\./g, "\\."), "i");
-  const m = address.match(re);
-  return m ? m[1].toLowerCase() : null;
+  return parseCaseAddress(address)?.shortId ?? null;
 }
 
 export function siteUrl(): string {

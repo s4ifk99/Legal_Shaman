@@ -5,7 +5,7 @@ import { sanitiseMeritsLanguage } from "@/lib/safety/reply-safety";
 import { hasCaseManagerAccess } from "@/lib/case-manager/billing";
 import { inboxAddressFor, serviceReplyAddress, siteUrl, type CaseMode } from "@/lib/case-manager/config";
 import { checkSend, initialDraftState, type OutboundKind } from "@/lib/case-manager/rules";
-import { agentCopyEmail, approvalRequestEmail, clientShortName, enquiryEmail, followUpEmail, relayEmail, SAFEGUARDING_NOTE } from "@/lib/case-manager/templates";
+import { agentCopyEmail, approvalRequestEmail, enquiryEmail, followUpEmail, relayEmail, SAFEGUARDING_NOTE } from "@/lib/case-manager/templates";
 import { sendCaseMail } from "@/lib/case-manager/mailer";
 import { signLink } from "@/lib/case-manager/tokens";
 
@@ -20,8 +20,14 @@ function caseUrl(caseId: string) {
 function actionUrl(token: string) {
   return siteUrl() + "/api/case-manager/link?t=" + encodeURIComponent(token);
 }
+/** From display: "<Client first name> (via Legal Shaman)". */
+function clientFirstName(fullName: string): string {
+  const first = fullName.trim().split(/\s+/).filter(Boolean)[0];
+  return first || "Client";
+}
+
 function fromHeader(clientName: string, inbox: string) {
-  return '"Legal Shaman on behalf of ' + clientShortName(clientName).replace(/"/g, "") + '" <' + inbox + ">";
+  return '"' + clientFirstName(clientName).replace(/"/g, "") + ' (via Legal Shaman)" <' + inbox + ">";
 }
 
 export function newShortId(): string {
