@@ -7,7 +7,10 @@ import {
   ORGANIC_PARTNER_UNIT_AMOUNT_PENCE,
   siteUrl,
 } from "@/lib/organic-partners/config";
+import { buildOrganicPartnerCheckoutSessionParams } from "@/lib/organic-partners/checkout-session";
 import { asStringArray, partnerTermDates } from "@/lib/organic-partners/rules";
+
+export { buildOrganicPartnerCheckoutSessionParams } from "@/lib/organic-partners/checkout-session";
 
 export function organicPartnerPriceId(): string {
   return process.env.STRIPE_ORGANIC_PARTNER_PRICE_ID?.trim() || "";
@@ -55,42 +58,34 @@ export async function createOrganicPartnerCheckout(
     },
   });
 
-  const taxRate = organicPartnerVatTaxRateId();
-  const session = await stripe.checkout.sessions.create({
-    mode: "payment",
-    line_items: [
-      {
-        price,
-        quantity: 1,
-        ...(taxRate ? { tax_rates: [taxRate] } : {}),
-      },
-    ],
-    customer_email: partner.contactEmail,
-    customer_creation: "always",
-    billing_address_collection: "required",
-    tax_id_collection: { enabled: true },
-    customer_update: { name: "auto", address: "auto" },
-    invoice_creation: { enabled: true },
-    client_reference_id: partner.id,
+  // Create the customer first: Stripe requires `customer` whenever customer_update is set
+  // (needed for tax_id_collection / VAT number capture).
+  const customer = await stripe.customers.create({
+    email: partner.contactEmail,
+    name: partner.firmName,
     metadata: {
       product: ORGANIC_PARTNER_PLAN,
       partnerId: partner.id,
-      firmName: partner.firmName.slice(0, 200),
     },
-    payment_intent_data: {
-      metadata: {
-        product: ORGANIC_PARTNER_PLAN,
-        partnerId: partner.id,
-      },
-    },
-    success_url:
-      input.origin + "/for-firms?partner=success&session_id={CHECKOUT_SESSION_ID}",
-    cancel_url: input.origin + "/for-firms?partner=cancelled",
   });
+
+  const session = await stripe.checkout.sessions.create(
+    buildOrganicPartnerCheckoutSessionParams({
+      partnerId: partner.id,
+      firmName: partner.firmName,
+      customerId: customer.id,
+      priceId: price,
+      taxRateId: organicPartnerVatTaxRateId() || undefined,
+      origin: input.origin,
+    }),
+  );
 
   await accountsPrisma.organicReferralPartner.update({
     where: { id: partner.id },
-    data: { stripeCheckoutSessionId: session.id },
+    data: {
+      stripeCheckoutSessionId: session.id,
+      stripeCustomerId: customer.id,
+    },
   });
 
   return { partnerId: partner.id, url: session.url };
