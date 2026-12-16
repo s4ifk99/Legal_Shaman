@@ -40,11 +40,13 @@ const GENERIC_TERMS = new Set([
 /** Topic stems we boost when the matter is known. */
 const MATTER_TOPIC_STEMS: Record<string, string[]> = {
   housing: ["landlo", "tenant", "tenanc", "disrep", "repair", "evict", "deposit", "mould", "damp", "homeless", "shelter", "housing"],
-  employment: ["employ", "dismiss", "redund", "wages", "tribun", "acas", "grieva", "workpl"],
+  employment: ["employ", "dismiss", "unfair", "redund", "wages", "tribun", "acas", "grieva", "workpl"],
   debt: ["debt", "bailif", "credit", "arrear", "ccj", "bankru"],
-  consumer: ["refund", "faulty", "trader", "seller", "warrant", "chargeb"],
-  benefits: ["benefi", "univers", "sanction", "dwp", "pip", "esa"],
-  family: ["divorc", "child", "custody", "contact", "mediat"],
+  consumer: ["refund", "faulty", "trader", "seller", "warrant", "chargeb", "parkin", "clamp", "pcn"],
+  benefits: ["benefi", "univers", "sanction", "dwp", "pip", "esa", "points", "award"],
+  family: ["child", "custod", "contac", "arrang", "mediat", "parent"],
+  divorce: ["child", "custod", "contac", "arrang", "mediat", "parent"],
+  immigration: ["visa", "refus", "appeal", "asylum", "homeof", "remova", "deport"],
   "wills-probate": ["probate", "execut", "will", "estate", "inherit", "benefi"],
 };
 
@@ -63,21 +65,41 @@ export function caseAnchorStems(parts: Array<string | undefined | null>): string
     if (t.length < 4 || GENERIC_TERMS.has(t)) continue;
     out.add(stem(t));
   }
-  // Boost matter-topic stems so a repair case prefers housing pages over parcel pages.
+  // Boost specific-problem stems so retrieval prefers the right wiki pages.
   try {
     const understood = understandMatter(joined);
+    const story = understood.normalisedStory.toLowerCase();
     const areaKey = understood.caseArea !== "other" ? understood.caseArea : understood.disputeKind;
     const boost = MATTER_TOPIC_STEMS[areaKey] || MATTER_TOPIC_STEMS[understood.disputeKind] || [];
+    // Only add an area boost when that stem already appears in the story (or a strong signal).
     for (const b of boost) {
-      // Only add topic boosts that also appear (fuzzy) in the story, or always for strong area.
-      if (understood.caseArea === "housing" || understood.disputeKind === "housing") {
-        if (["landlo", "tenant", "disrep", "repair", "housing"].includes(b)) out.add(b);
-      }
+      if ([...out].some((a) => a === b || a.startsWith(b) || b.startsWith(a))) out.add(b);
     }
     if (understood.signals.repairIssue) {
       out.add("repair");
       out.add("disrep");
       out.add("landlo");
+    }
+    if (/\b(dismiss|sacked|fired)\b/.test(story)) {
+      out.add("dismiss");
+      out.add("unfair");
+    }
+    if (/\b(kids?|children|child|contact|custody)\b/.test(story)) {
+      out.add("child");
+      out.add("contac");
+      out.add("arrang");
+    }
+    if (/\bpip\b|personal independence/.test(story)) {
+      out.add("pip");
+      out.add("points");
+    }
+    if (/\b(parking|pcn|clamp)\b/.test(story)) {
+      out.add("parkin");
+      out.add("clamp");
+    }
+    if (/\b(visa|asylum|home office)\b/.test(story)) {
+      out.add("visa");
+      out.add("refus");
     }
   } catch {
     /* understanding optional for pure unit tests with empty parts */
@@ -157,25 +179,32 @@ function rejectsForMatter(hit: RelevanceHit, contextParts: Array<string | undefi
     ) {
       return true;
     }
-    // Dismissal is the primary problem: drop unpaid-overtime / holiday-pay / jury-service angles.
+    // Dismissal is the primary problem: drop unpaid-overtime / holiday-pay / jury-service / notice angles.
     if (dismissalPrimary) {
       if (/\bunpaid overtime|claim back unpaid overtime\b/.test(title) && !/\bdismiss|sack|unfair\b/.test(title)) {
         return true;
       }
       if (/\bjury service\b/.test(title)) return true;
       if (/\bholiday pay\b/.test(title) && !/\bdismiss|sack|unfair\b/.test(title)) return true;
+      if (/\bnotice period|notice pay\b/.test(title) && !/\bdismiss|sack|unfair\b/.test(title)) return true;
       // Employer-facing liability guides are not the worker's dismissal page.
       if (/\bfor employers\b/.test(title)) return true;
+      // Keep only pages that speak to dismissal / unfair dismissal.
+      if (!/\b(dismiss|unfair|sack|tribunal|constructive)\b/.test(title)) return true;
     }
   }
   if (understood.caseArea === "family" || understood.disputeKind === "divorce") {
     const contactStory = /\b(kids?|children|child|contact|custody|weekend)\b/.test(userStory);
     if (contactStory) {
-      // Divorce/finance pages without a children/contact cue are off-topic for contact disputes.
+      // Title must be about children/contact/arrangements — divorce/separation titles are off-topic
+      // even when the page body mentions children in passing.
       if (
         /\b(divorce|separation|financ)\b/.test(title) &&
-        !/\b(child|children|contact|custody|parenting|arrangements)\b/.test(blob)
+        !/\b(child|children|contact|custody|parenting|arrangements)\b/.test(title)
       ) {
+        return true;
+      }
+      if (!/\b(child|children|contact|custody|parenting|arrangements|mediat)\b/.test(title)) {
         return true;
       }
     }
@@ -186,9 +215,38 @@ function rejectsForMatter(hit: RelevanceHit, contextParts: Array<string | undefi
     }
     // Soft listicle / "revealed" blog pages are a weak fit for a live refusal.
     if (/\b\d+\s+common reasons\b/.test(title) || /\brevealed\b/.test(title)) return true;
+    // Spousal / entry routes when the story is a renewal refusal + removal fear.
+    if (
+      /\b(spousal|spouse visa|fiancé|fiance|visit(?:or)? visa|student visa)\b/.test(title) &&
+      !/\b(spouse|husband|wife|fiancé|fiance|visit|student)\b/.test(userStory)
+    ) {
+      return true;
+    }
   }
   if (understood.caseArea === "benefits") {
     if (/^other types of benefits$/i.test(title.trim())) return true;
+    // Housing-related benefits pages are off-topic for UC sanction / PIP decisions.
+    if (
+      /\bhousing related benefits|housing benefit|council tax reduction\b/.test(title) &&
+      !/\b(housing benefit|council tax)\b/.test(userStory)
+    ) {
+      return true;
+    }
+    if (/\bpip\b|personal independence/.test(userStory) && !/\bpip|personal independence|points|descriptor\b/.test(title)) {
+      return true;
+    }
+    if (
+      /\bsanction\b/.test(userStory) &&
+      /\b(universal credit|\buc\b)\b/.test(userStory) &&
+      !/\bsanction\b/.test(title)
+    ) {
+      return true;
+    }
+  }
+  if (understood.caseArea === "consumer" || understood.disputeKind === "consumer") {
+    if (/\b(parking|pcn|clamp)\b/.test(userStory)) {
+      if (!/\b(parking|pcn|clamp|tow|motoring|bailiff)\b/.test(title)) return true;
+    }
   }
   if (understood.disputeKind === "consumer" && understood.signals.repairIssue === false) {
     if (/\b(landlord|tenancy|eviction)\b/.test(title) && !/\b(refund|trader|faulty|consumer)\b/.test(blob)) {

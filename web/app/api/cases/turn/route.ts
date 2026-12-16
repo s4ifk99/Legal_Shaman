@@ -39,7 +39,9 @@ import { detectDisputeKind } from "@/lib/cases/dispute-context";
 import {
   filterUnknownsAgainstNextQuestion,
   preferOutcomeGoal,
+  retrievalQueryForUnderstanding,
   understandMatter,
+  type MatterUnderstanding,
 } from "@/lib/cases/understand-matter";
 
 const ADVOCATE_SYSTEM = `You are a warm, understanding, direct UK legal signposting advisor. You never give legal advice or a view on merits. You give information, steps, and signposting only.
@@ -200,29 +202,30 @@ function mergeModel(): string {
  * Lightweight retrieval for advocate turns: search wiki + return top excerpts with titles/URLs.
  * Faster than full signpost loop (no Exa, no admit LLM, no synthesis).
  * Returns both the formatted guidance text and structured sources array.
+ * Search uses the understood SPECIFIC problem (dismissal, child contact, PIP, parking, visa
+ * refusal), not only the broad area label.
  */
 async function retrieveGuidanceForTurn(
   userMessage: string,
   matterType: string | null,
   currentFacts: CaseFacts,
+  understood?: MatterUnderstanding | null,
 ): Promise<{ guidance: string; sources: AdvocateSource[] } | null> {
   try {
-    // Build search query from user message + key facts
-    const queryParts = [userMessage.slice(0, 150)];
-    if (matterType) queryParts.push(matterType);
-    if (currentFacts.goal) queryParts.push(currentFacts.goal);
-    if (currentFacts.tenancyType) queryParts.push(currentFacts.tenancyType);
-    if (currentFacts.employmentType) queryParts.push(currentFacts.employmentType);
-    
-    const query = queryParts.join(" ").slice(0, 300);
-    
-    // Search wiki for top 3 relevant pages
-    const rawHits = searchWikiPages(query, 6);
+    const specificQuery = understood
+      ? retrievalQueryForUnderstanding(understood)
+      : [userMessage.slice(0, 150), matterType, currentFacts.goal].filter(Boolean).join(" ");
+    const query = specificQuery.slice(0, 300);
+
+    // Search wiki for top candidates using the specific-problem query.
+    const rawHits = searchWikiPages(query, 8);
     // Keep only pages that clearly match this case; better no source than an off-topic one.
     const hits = filterRelevantHits(rawHits, [
       userMessage,
-      matterType,
-      currentFacts.goal,
+      understood?.matterLabel || matterType,
+      understood?.subtype,
+      understood?.goal || currentFacts.goal,
+      specificQuery,
       currentFacts.tenancyType,
       currentFacts.employmentType,
       ...(currentFacts.parties || []),
@@ -445,8 +448,13 @@ async function runTurn(req: Request): Promise<Response> {
   const retrieval = directoriesCoverNation(nation)
     ? await retrieveGuidanceForTurn(
         understood.normalisedStory || body.userMessage,
-        matterForTurn,
-        { ...body.currentFacts, matterType: matterForTurn || body.currentFacts.matterType || undefined, goal: body.currentFacts.goal || understood.goal },
+        matterForTurn || understood.matterLabel,
+        {
+          ...body.currentFacts,
+          matterType: matterForTurn || body.currentFacts.matterType || understood.matterLabel || undefined,
+          goal: body.currentFacts.goal || understood.goal,
+        },
+        understood,
       )
     : null;
   const userMessage = buildUserMessage(
@@ -581,26 +589,24 @@ async function runTurn(req: Request): Promise<Response> {
       escalatedToSummary: escalated || Boolean(body.currentFacts.escalatedToSummary),
     };
 
-    const rawSummary =
-      area !== "other" || escalated || explicitPersonAsk
-        ? buildNeutralCaseSummary({
-            modelSummary:
-              area === "other" && explicitPersonAsk && !escalated
-                ? {
-                    ...(data.caseSummary || ({} as NonNullable<typeof data.caseSummary>)),
-                    headline: data.caseSummary?.headline?.trim() || "Wants to speak with a solicitor",
-                    userGoal: data.caseSummary?.userGoal?.trim() || "Speak with a solicitor",
-                  }
-                : data.caseSummary,
-            facts: mergedFacts,
-            area,
-            nation,
-            story: fullStory,
-            routing: helpRouting,
-            priorSummary: body.priorSummary,
-            nextQuestion: data.nextQuestion || null,
-          })
-        : undefined;
+    // Always build a case summary, including when the area is still "other".
+    const rawSummary = buildNeutralCaseSummary({
+      modelSummary:
+        area === "other" && explicitPersonAsk && !escalated
+          ? {
+              ...(data.caseSummary || ({} as NonNullable<typeof data.caseSummary>)),
+              headline: data.caseSummary?.headline?.trim() || "Wants to speak with a solicitor",
+              userGoal: data.caseSummary?.userGoal?.trim() || "Speak with a solicitor",
+            }
+          : data.caseSummary,
+      facts: mergedFacts,
+      area,
+      nation,
+      story: fullStory,
+      routing: helpRouting,
+      priorSummary: body.priorSummary,
+      nextQuestion: data.nextQuestion || null,
+    });
 
     const finalNextQuestion = data.nextQuestion || null;
     const caseSummary = rawSummary

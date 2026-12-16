@@ -733,14 +733,20 @@ const FACT_SYNONYMS: Record<string, string> = {
   wont: "not", "won't": "not", refuse: "not", refuses: "not", refused: "not",
   structure: "door", doors: "door", reported: "report",
   dismissed: "dismiss", dismissal: "dismiss", sacked: "dismiss", fired: "dismiss",
-  sanctioned: "sanction", sanction: "sanction",
+  sanctioned: "sanction", sanction: "sanction", imposed: "sanction",
   missed: "miss", missing: "miss", appointment: "appoint", appointments: "appoint",
+  // Door security paraphrases.
+  locks: "doorsecure", lock: "doorsecure", secure: "doorsecure", security: "doorsecure",
+  insecure: "doorsecure", risk: "doorsecure",
 };
 
 function factTokens(text: string): Set<string> {
   return new Set(
     text
       .toLowerCase()
+      .replace(/\buniversal credit\b/g, "ucben")
+      .replace(/\buc\b/g, "ucben")
+      .replace(/\b(still locks|locks?|secure|security risk|security)\b/g, "doorsecure")
       .replace(/[^a-z0-9\s]/g, " ")
       .split(/\s+/)
       .map((w) => FACT_SYNONYMS[w] || w)
@@ -748,7 +754,7 @@ function factTokens(text: string): Set<string> {
         (w) =>
           w.length >= 3 &&
           !STOPWORDS.has(w) &&
-          !["user", "users", "late", "is", "are", "the", "whether", "showing", "details", "status", "any", "yet", "provided"].includes(w),
+          !["user", "users", "late", "is", "are", "the", "whether", "showing", "details", "status", "any", "yet", "provided", "due", "home"].includes(w),
       )
       .map((w) => w.replace(/ies$/, "y").replace(/(?:'s|s)$/, "")),
   );
@@ -772,8 +778,8 @@ function dedupeFacts(facts: string[], max: number): string[] {
       if (
         inter === t.size ||
         inter === o.size ||
-        inter / union >= 0.6 ||
-        (minSize >= 3 && inter / minSize >= 0.66)
+        inter / union >= 0.5 ||
+        (minSize >= 3 && inter / minSize >= 0.6)
       ) {
         dupIdx = i;
         break;

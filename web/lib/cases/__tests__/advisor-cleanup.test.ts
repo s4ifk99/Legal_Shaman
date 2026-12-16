@@ -16,9 +16,11 @@ import { filterRelevantHits } from "../advocate-relevance";
 import { nationLabel } from "../pro-bono-guide-knowledge";
 import {
   filterServicesForUnderstanding,
+  filterUnknownsAgainstNextQuestion,
   fuzzyCanoniseToken,
   isUiActionText,
   normaliseUserStory,
+  retrievalQueryForUnderstanding,
   understandMatter,
 } from "../understand-matter";
 import type { HelpRouting } from "../advocate-types";
@@ -208,6 +210,18 @@ describe("messy messages across areas (fuzzy, no typo map)", () => {
       kind: "general",
       area: "immigration",
       goalRe: /visa|refusal|removal|immigration/i,
+    },
+    {
+      msg: "ive been refused pip and the letter says i scored 0 points",
+      kind: "benefits",
+      area: "benefits",
+      goalRe: /pip|award|decision|benefit/i,
+    },
+    {
+      msg: "bailiffs came and clamped my car over a parking fine i never got",
+      kind: "consumer",
+      area: "consumer",
+      goalRe: /parking|fine|enforcement|clamp/i,
     },
     {
       msg: "neighbour keeps blocking my drive with his van",
@@ -490,9 +504,9 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
       [
         { id: "fmc", name: "Family Mediation Council — find a mediator", url: "https://www.familymediationcouncil.org.uk/" },
         {
-          id: "cafcass",
-          name: "Cafcass (Children and Family Court Advisory Service)",
-          blurb: "Court children's service that advises family courts",
+          id: "court-advisory",
+          name: "Children and Family Court Advisory Service",
+          blurb: "Court advisory service that reports to family courts",
         },
         {
           id: "adoption",
@@ -510,7 +524,7 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
       "england",
     );
     assert.ok(famKept.some((s) => /mediation/i.test(s.name || "")));
-    assert.ok(!famKept.some((s) => /cafcass|adoption|divorce & separation/i.test(`${s.name} ${s.blurb}`)));
+    assert.ok(!famKept.some((s) => /court advisory|adoption|divorce & separation/i.test(`${s.name} ${s.blurb}`)));
 
     const imm = understandMatter("home office refused my visa renewal and i am scared of removal");
     assert.match(imm.goal, /visa|refusal|removal/i);
@@ -671,6 +685,115 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
     assert.match(imm.goal, /visa|refusal|removal/i);
     assert.ok(!/^clarify options/i.test(imm.goal));
     assert.ok(!imm.qualifyingQuestions.some((q) => /^what outcome/i.test(q)));
+    assert.ok(
+      !imm.unknowns.some((u) => /refusal letter|written refusal/i.test(u)),
+      "refusal letter unknown should not duplicate next question topic: " + JSON.stringify(imm.unknowns),
+    );
+  });
+
+  test("specific-problem retrieval queries and PIP/parking understanding", () => {
+    const emp = understandMatter("boss sacked me after i asked about overtime pay");
+    const empQ = retrievalQueryForUnderstanding(emp);
+    assert.match(empQ, /unfair dismissal|challenge.*dismissal|dismissed/i);
+    assert.ok(!/jury service/i.test(empQ));
+
+    const fam = understandMatter("ex wont let me see the kids this weekend");
+    assert.match(retrievalQueryForUnderstanding(fam), /child (?:arrangements|contact)/i);
+
+    const pip = understandMatter("ive been refused pip and the letter says i scored 0 points");
+    assert.equal(pip.caseArea, "benefits");
+    assert.match(pip.goal, /pip/i);
+    assert.ok(!pip.qualifyingQuestions.some((q) => /^what outcome/i.test(q)));
+    assert.match(retrievalQueryForUnderstanding(pip), /pip/i);
+
+    const parking = understandMatter("bailiffs came and clamped my car over a parking fine i never got");
+    assert.equal(parking.caseArea, "consumer");
+    assert.match(parking.goal, /parking|fine|enforcement|clamp/i);
+    assert.ok(parking.qualifyingQuestions.some((q) => /council|private/i.test(q)));
+    assert.match(retrievalQueryForUnderstanding(parking), /parking/i);
+
+    const parkingSummary = buildNeutralCaseSummary({
+      modelSummary: null,
+      facts: { matterType: "consumer", goal: parking.goal },
+      area: "consumer",
+      nation: "england",
+      story: "bailiffs came and clamped my car over a parking fine i never got",
+      routing,
+      nextQuestion: parking.qualifyingQuestions[0] || null,
+    });
+    assert.ok(parkingSummary.headline.length > 3);
+    assert.ok(parkingSummary.keyFacts.length >= 1);
+    assert.match(parkingSummary.userGoal, /parking|fine|enforcement|clamp/i);
+  });
+
+  test("merges near-duplicate unknowns and drops nextQuestion restates", () => {
+    const doorUnknowns = filterUnknownsAgainstNextQuestion(
+      [
+        "Whether the door still locks and the home is secure",
+        "Whether the door locks and is a security risk",
+        "When the repair was first reported to the landlord",
+      ],
+      "Is your landlord private, the council, or a housing association?",
+    );
+    // Both lock/security unknowns share meaning — summary dedupeFacts collapses them;
+    // against nextQ (landlord type) both remain here, so collapse via understand tokens:
+    const u = understandMatter("Landlod wont fix my front door");
+    const summary = buildNeutralCaseSummary({
+      modelSummary: {
+        headline: "Landlord not fixing front door",
+        category: { area: "housing", subtype: "repairs", nation: "England" },
+        parties: [],
+        keyFacts: ["Landlord has not fixed the front door"],
+        timeline: [],
+        documents: { have: [], missing: [] },
+        unknowns: [
+          "Whether the door still locks and the home is secure",
+          "Whether the door locks and is a security risk",
+          "When the repair was first reported to the landlord",
+        ],
+        userGoal: "Get the landlord to carry out the repair",
+        urgency: "standard",
+        deadlines: [],
+        stepsAlreadyTaken: [],
+        suggestedHelp: ["free-advice"],
+      },
+      facts: { matterType: "housing", goal: u.goal },
+      area: "housing",
+      nation: "england",
+      story: "Landlod wont fix my front door",
+      routing,
+      nextQuestion: "Is your landlord private, the council, or a housing association?",
+    });
+    const lockish = summary.unknowns.filter((x) => /lock|secur/i.test(x));
+    assert.equal(lockish.length, 1, JSON.stringify(summary.unknowns));
+    assert.ok(doorUnknowns.length >= 2);
+
+    const sanctionSummary = buildNeutralCaseSummary({
+      modelSummary: {
+        headline: "Universal Credit sanction for missing appointment",
+        category: { area: "benefits", nation: "England" },
+        parties: [],
+        keyFacts: [
+          "Universal Credit sanctioned after a missed appointment",
+          "Sanction imposed due to missing a UC appointment",
+        ],
+        timeline: [],
+        documents: { have: [], missing: [] },
+        unknowns: ["When the decision or sanction started and how long it lasts"],
+        userGoal: "Challenge the benefits sanction and restore payments",
+        urgency: "standard",
+        deadlines: [],
+        stepsAlreadyTaken: [],
+        suggestedHelp: ["free-advice"],
+      },
+      facts: { matterType: "benefits", goal: "Challenge the benefits sanction and restore payments" },
+      area: "benefits",
+      nation: "england",
+      story: "uc sanction for missing appointment, what do i do",
+      routing,
+      nextQuestion: "Have you asked for a mandatory reconsideration yet?",
+    });
+    assert.equal(sanctionSummary.keyFacts.length, 1, JSON.stringify(sanctionSummary.keyFacts));
   });
 });
 
