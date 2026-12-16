@@ -57,9 +57,9 @@ export function LandingShell({ sections, latest }: Props) {
 
         <section className="relative border-b border-white/25 py-10 md:py-16">
           <div className="relative mx-auto max-w-6xl px-4">
-            <div className="mx-auto max-w-3xl rounded-[1.75rem] border border-white/35 bg-background/25 px-6 py-10 text-center shadow-[0_12px_40px_rgba(20,30,20,0.12)] backdrop-blur-[2px] md:px-10 md:py-12">
-              <TypewriterHeadline className="min-h-[4.5rem] font-serif text-3xl font-bold text-foreground drop-shadow-sm md:min-h-[6rem] md:text-5xl" />
-              <div className="mt-8 flex justify-center">
+            <div className="mx-auto max-w-3xl rounded-[1.5rem] border border-white/35 bg-background/35 px-4 py-8 text-center shadow-[0_12px_40px_rgba(20,30,20,0.12)] backdrop-blur-[2px] sm:rounded-[1.75rem] sm:px-6 sm:py-10 md:px-10 md:py-12">
+              <TypewriterHeadline className="min-h-[4.5rem] font-serif text-2xl font-bold text-foreground drop-shadow-sm sm:text-3xl md:min-h-[6rem] md:text-5xl" />
+              <div className="mt-6 flex justify-center sm:mt-8">
                 <Link
                   href="/ask-the-shaman"
                   onClick={() =>
@@ -68,7 +68,7 @@ export function LandingShell({ sections, latest }: Props) {
                       cta: "hero",
                     })
                   }
-                  className="inline-flex min-w-[14rem] items-center justify-center rounded-xl bg-primary px-10 py-4 text-lg font-semibold text-primary-foreground shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg"
+                  className="inline-flex min-w-[12rem] items-center justify-center rounded-xl bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg sm:min-w-[14rem] sm:px-10 sm:py-4 sm:text-lg"
                 >
                   Ask the Shaman
                 </Link>

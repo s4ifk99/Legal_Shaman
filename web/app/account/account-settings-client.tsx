@@ -35,10 +35,10 @@ export function AccountSettingsClient() {
     if (user) void load();
   }, [user, load]);
 
-  if (loading) return <main className="mx-auto max-w-2xl p-6 text-sm">Loading…</main>;
+  if (loading) return <main className="mx-auto max-w-2xl px-3 py-5 text-sm sm:p-6">Loading…</main>;
   if (!user) {
     return (
-      <main className="mx-auto max-w-2xl space-y-3 p-6">
+      <main className="mx-auto max-w-2xl space-y-3 px-3 py-5 sm:p-6">
         <h1 className="font-serif text-2xl font-bold">Account settings</h1>
         <p className="text-sm">Sign in to manage your chats and data.</p>
         <button type="button" className={btn} onClick={() => openAuth("login")}>
@@ -109,7 +109,7 @@ export function AccountSettingsClient() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl space-y-5 p-6">
+    <main className="mx-auto max-w-2xl space-y-5 px-3 py-5 sm:p-6">
       <div>
         <h1 className="font-serif text-2xl font-bold">Account settings</h1>
         <p className="text-sm text-foreground/70">Signed in as {user.email}</p>
@@ -127,14 +127,21 @@ export function AccountSettingsClient() {
         ) : (
           <ul className="divide-y divide-border/60">
             {chats.map((c) => (
-              <li key={c.id} className="flex items-center justify-between gap-3 py-2 text-sm">
+              <li
+                key={c.id}
+                className="flex flex-col gap-2 py-2 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-3"
+              >
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{c.title}</span>
                   <span className="text-xs text-foreground/60">
                     {(c.area || "unclassified") + " · " + c.messageCount + " messages · " + new Date(c.updatedAt).toLocaleString("en-GB")}
                   </span>
                 </span>
-                <button type="button" className={danger} onClick={() => void deleteChat(c.id)}>
+                <button
+                  type="button"
+                  className={`${danger} w-full shrink-0 sm:w-auto`}
+                  onClick={() => void deleteChat(c.id)}
+                >
                   Delete this chat
                 </button>
               </li>

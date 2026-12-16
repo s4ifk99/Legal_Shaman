@@ -1,13 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { MoreHorizontal } from "lucide-react";
 import { useBookmarks } from "@/components/bookmarks/bookmarks-provider";
 import { ThirdEyeInput } from "@/components/v3/third-eye-input";
 import { ActionPlanView } from "@/components/v3/action-plan-view";
 import { RothkoField } from "@/components/v3/rothko-field";
 import { CaseFactsPanel } from "@/components/v3/case-facts-panel";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   advanceFlow,
   applyDocumentBrief,
@@ -1038,6 +1045,23 @@ export function ThirdEyeShell() {
   const latestChecklist = [...flow.messages]
     .reverse()
     .find((m) => m.role === "shaman" && m.checklist && m.checklist.length > 0)?.checklist;
+  const hasResults = Boolean(flow.actionPlan);
+  /** Mobile mid-chat stays messages + input only; panels wait until a plan exists. */
+  const showThreadExtras = hasResults;
+  const collectedSources = useMemo(() => {
+    const seen = new Set<string>();
+    const out: Array<{ title: string; url: string }> = [];
+    for (const m of flow.messages) {
+      if (m.role !== "shaman" || !m.sources?.length) continue;
+      for (const s of m.sources) {
+        const key = s.url || s.title;
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        out.push(s);
+      }
+    }
+    return out;
+  }, [flow.messages]);
 
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
@@ -1050,19 +1074,20 @@ export function ThirdEyeShell() {
         highlightInput
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col px-3 py-2 md:px-4 md:py-3">
-        <header className="relative shrink-0 px-1 pb-2 text-center">
+      <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col px-0 md:px-4 md:py-3">
+        {/* Desktop title band (unchanged). Mobile: slim bar + overflow menu. */}
+        <header className="relative hidden shrink-0 px-1 pb-2 text-center md:block">
           <p className="font-serif text-xs font-medium tracking-wide text-primary drop-shadow-sm">
             Legal Shaman
           </p>
-          <h1 className="font-serif text-2xl font-bold text-foreground drop-shadow-sm md:text-3xl">
+          <h1 className="font-serif text-3xl font-bold text-foreground drop-shadow-sm px-32">
             Ask the Shaman
           </h1>
           {canRestart ? (
             <button
               type="button"
               onClick={restartChat}
-              className="absolute right-0 top-1 rounded-lg border border-white/40 bg-background/40 px-2.5 py-1 text-[11px] font-medium text-foreground/80 backdrop-blur-sm hover:bg-background/70 hover:text-foreground md:top-2 md:px-3 md:text-xs"
+              className="absolute right-0 top-2 rounded-lg border border-white/40 bg-background/40 px-3 py-1 text-xs font-medium text-foreground/80 backdrop-blur-sm hover:bg-background/70 hover:text-foreground"
             >
               Restart chat
             </button>
@@ -1071,41 +1096,72 @@ export function ThirdEyeShell() {
             <button
               type="button"
               onClick={() => void deleteThisChat()}
-              className="absolute left-0 top-1 rounded-lg border border-white/40 bg-background/40 px-2.5 py-1 text-[11px] font-medium text-foreground/80 backdrop-blur-sm hover:bg-background/70 hover:text-destructive md:top-2 md:px-3 md:text-xs"
+              className="absolute left-0 top-2 rounded-lg border border-white/40 bg-background/40 px-3 py-1 text-xs font-medium text-foreground/80 backdrop-blur-sm hover:bg-background/70 hover:text-destructive"
             >
               Delete this chat
             </button>
           ) : null}
         </header>
 
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/20 px-3 py-2 md:hidden">
+          <h1 className="min-w-0 truncate font-serif text-lg font-bold text-foreground">
+            Ask the Shaman
+          </h1>
+          {canRestart || (signedIn && flow.chatId) ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Chat options"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/40 bg-background/70 text-foreground shadow-sm"
+                >
+                  <MoreHorizontal className="h-5 w-5" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-[11rem]">
+                {canRestart ? (
+                  <DropdownMenuItem onSelect={() => restartChat()}>Restart chat</DropdownMenuItem>
+                ) : null}
+                {signedIn && flow.chatId ? (
+                  <DropdownMenuItem
+                    className="text-destructive focus:text-destructive"
+                    onSelect={() => void deleteThisChat()}
+                  >
+                    Delete this chat
+                  </DropdownMenuItem>
+                ) : null}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : null}
+        </div>
 
-
-        {/* Responsive flex-fill chat surface: safe when mobile virtual keyboard shrinks viewport */}
-        <div className="relative flex min-h-[20rem] flex-1 max-h-[54rem] h-[calc(100dvh-7.5rem)] sm:h-[calc(100dvh-9.5rem)] flex-col overflow-hidden rounded-[1.75rem] border border-white/35 bg-background/25 shadow-[0_12px_40px_rgba(20,30,20,0.12)] backdrop-blur-[2px]">
+        {/* Full-height chat surface on phones; card chrome from md up */}
+        <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-background/70 backdrop-blur-[2px] md:max-h-[54rem] md:min-h-[20rem] md:rounded-[1.75rem] md:border md:border-white/35 md:bg-background/25 md:shadow-[0_12px_40px_rgba(20,30,20,0.12)] pb-[env(safe-area-inset-bottom,0px)]">
           <div
             ref={scrollContainerRef}
             onScroll={handleThreadScroll}
             className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 md:px-4 md:py-4"
           >
-            <div className="space-y-3">
+            <div className="space-y-3 pb-6">
               {flow.messages.map((m) => (
                 <div
                   key={m.id}
                   className={`flex ${m.role === "you" ? "justify-end" : "justify-start"}`}
                 >
-                  <div className="flex max-w-[92%] min-w-0 flex-col gap-1.5">
+                  <div className="flex min-w-0 max-w-[100%] flex-col gap-1.5 md:max-w-[92%]">
                     <div
-                      className={`overflow-hidden break-words whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm [overflow-wrap:anywhere] md:text-[0.95rem] ${
+                      className={`overflow-hidden break-words whitespace-pre-wrap rounded-2xl px-3.5 py-3 text-sm leading-relaxed shadow-sm [overflow-wrap:anywhere] md:px-4 md:text-[0.95rem] ${
                         m.role === "you"
                           ? "bg-primary/95 text-primary-foreground"
-                          : "border border-white/40 bg-background/70 text-foreground backdrop-blur-sm"
+                          : "border border-white/40 bg-background/95 text-foreground backdrop-blur-sm"
                       }`}
                     >
                       <ChatText text={m.text} isYou={m.role === "you"} />
                     </div>
-                    {m.role === "shaman" && m.sources && m.sources.length > 0 && (
-                      <div className="px-2 text-xs text-muted-foreground">
-                        <span className="font-medium">Sources: </span>
+                    {/* Desktop: sources under each answer. Mobile: only once results exist (see end block). */}
+                    {m.role === "shaman" && m.sources && m.sources.length > 0 ? (
+                      <div className="hidden rounded-xl border border-border/70 bg-card px-3 py-2.5 text-xs leading-snug text-foreground shadow-sm md:block">
+                        <span className="font-semibold text-foreground">Sources: </span>
                         {m.sources.map((source, i) => (
                           <span key={i}>
                             {i > 0 && ", "}
@@ -1113,20 +1169,20 @@ export function ThirdEyeShell() {
                               href={source.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="underline hover:text-foreground"
+                              className="font-semibold text-teal-800 underline decoration-teal-700/50 underline-offset-2 hover:decoration-teal-800 dark:text-teal-300"
                             >
                               {source.title}
                             </a>
                           </span>
                         ))}
                       </div>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               ))}
               {researching ? (
                 <div className="flex justify-start" aria-live="polite" aria-busy="true">
-                  <div className="inline-flex max-w-[92%] items-center gap-3 rounded-2xl border border-white/40 bg-background/65 px-4 py-3 text-sm text-foreground shadow-sm backdrop-blur-sm">
+                  <div className="inline-flex max-w-[100%] items-center gap-3 rounded-2xl border border-white/40 bg-background/85 px-4 py-3 text-sm text-foreground shadow-sm backdrop-blur-sm md:max-w-[92%]">
                     <span className="ls-research-hourglass" aria-hidden="true">
                       <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
                         <path
@@ -1164,11 +1220,37 @@ export function ThirdEyeShell() {
                   </div>
                 </div>
               ) : null}
+
+              {/* Desktop: facts while chatting. Mobile: only with end results. */}
               {advocateMode && flow.answers.caseFacts ? (
-                <CaseFactsPanel facts={extractFactsFromState(flow)} />
+                <div className={showThreadExtras ? undefined : "hidden md:block"}>
+                  <CaseFactsPanel facts={extractFactsFromState(flow)} />
+                </div>
               ) : null}
+
               {flow.actionPlan ? (
-                <div className="rounded-2xl border border-white/35 bg-background/75 p-2 shadow-sm backdrop-blur-sm">
+                <div className="space-y-3 rounded-2xl border border-white/35 bg-background/90 p-3 shadow-sm backdrop-blur-sm md:bg-background/75 md:p-2">
+                  <p className="px-1 font-serif text-lg font-semibold text-foreground md:hidden">
+                    Your results
+                  </p>
+                  {collectedSources.length > 0 ? (
+                    <div className="rounded-xl border border-border/70 bg-card px-3 py-2.5 text-xs leading-snug text-foreground shadow-sm md:hidden">
+                      <span className="font-semibold text-foreground">Sources: </span>
+                      {collectedSources.map((source, i) => (
+                        <span key={source.url || source.title}>
+                          {i > 0 && ", "}
+                          <a
+                            href={source.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-teal-800 underline decoration-teal-700/50 underline-offset-2 hover:decoration-teal-800 dark:text-teal-300"
+                          >
+                            {source.title}
+                          </a>
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
                   <ActionPlanView
                     plan={{
                       ...flow.actionPlan,
@@ -1244,14 +1326,14 @@ export function ThirdEyeShell() {
             <button
               type="button"
               onClick={() => scrollThreadToBottom("smooth")}
-              className="absolute bottom-36 left-1/2 z-20 -translate-x-1/2 rounded-full border border-primary/30 bg-background/95 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-md backdrop-blur-sm hover:bg-primary hover:text-primary-foreground"
+              className="absolute bottom-28 left-1/2 z-20 -translate-x-1/2 rounded-full border border-primary/30 bg-background/95 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-md backdrop-blur-sm hover:bg-primary hover:text-primary-foreground md:bottom-36"
             >
               Jump to latest ↓
             </button>
           ) : null}
 
-          {/* Pinned bottom dock: 3 preemptive quick options + Other + dynamic composer */}
-          <div className="shrink-0 border-t border-white/35 bg-background/65 px-3 py-2.5 backdrop-blur-md md:px-4 md:py-3">
+          {/* Pinned bottom dock: quick options + composer */}
+          <div className="shrink-0 border-t border-white/35 bg-background/85 px-3 py-2 backdrop-blur-md md:bg-background/65 md:px-4 md:py-3">
             {composerGate === "signin" ? (
               <div className="space-y-2 py-1 text-center">
                 <p className="text-sm text-foreground/85">{CHAT_SIGNIN_REASON}</p>
@@ -1290,7 +1372,7 @@ export function ThirdEyeShell() {
             <>
             {!researching ? (
               <div
-                className="mb-2 flex flex-wrap gap-1.5"
+                className={`mb-2 flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] md:flex-wrap [&::-webkit-scrollbar]:hidden ${hasResults ? "hidden md:flex" : ""}`}
                 role="group"
                 aria-label="Quick reply options"
               >
@@ -1299,7 +1381,7 @@ export function ThirdEyeShell() {
                     key={opt.label}
                     type="button"
                     onClick={() => onSubmit(opt.value)}
-                    className="rounded-full border border-primary/35 bg-background/90 px-3 py-1.5 text-xs font-medium text-foreground shadow-xs transition hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                    className="shrink-0 rounded-full border border-primary/35 bg-background/90 px-3 py-1.5 text-xs font-medium text-foreground shadow-xs transition hover:border-primary hover:bg-primary hover:text-primary-foreground"
                   >
                     {opt.label}
                   </button>
@@ -1310,7 +1392,7 @@ export function ThirdEyeShell() {
                     setCustomPlaceholder(quickReplies.otherPlaceholder);
                     setFocusSignal((n) => n + 1);
                   }}
-                  className="rounded-full border border-border/80 bg-background/65 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+                  className="shrink-0 rounded-full border border-border/80 bg-background/65 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
                 >
                   {quickReplies.otherLabel}
                 </button>
@@ -1344,7 +1426,7 @@ export function ThirdEyeShell() {
             {uploadNote ? (
               <p className="mt-1.5 text-center text-xs text-primary">{uploadNote}</p>
             ) : null}
-            <p className="mt-1.5 text-center text-[11px] text-foreground/65">
+            <p className="mt-1.5 hidden text-center text-[11px] text-foreground/65 md:block">
               Signposting and access to justice tool, not a solicitor or legal advice.
             </p>
           </div>

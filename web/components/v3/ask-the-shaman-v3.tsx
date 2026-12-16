@@ -16,13 +16,15 @@ export function AskTheShamanV3({ belowFold }: { belowFold?: ReactNode } = {}) {
   }, []);
 
   return (
-    <div className="relative flex min-h-dvh flex-col bg-transparent">
+    <div className="relative flex h-dvh max-h-dvh flex-col overflow-hidden bg-transparent md:h-auto md:max-h-none md:min-h-dvh md:overflow-visible">
       <SimpleHeader />
       <main className="relative z-10 flex min-h-0 flex-1 flex-col">
         <ThirdEyeShell />
       </main>
-      {belowFold}
-      <SimpleFooter />
+      {belowFold ? <div className="relative z-10 hidden md:block">{belowFold}</div> : null}
+      <div className="relative z-10 hidden md:block">
+        <SimpleFooter />
+      </div>
     </div>
   );
 }
