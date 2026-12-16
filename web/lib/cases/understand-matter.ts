@@ -131,6 +131,15 @@ const TRIAGE_LEXICON: readonly string[] = [
   "pregnant",
   "discrimination",
   "harassment",
+  "pip",
+  "esa",
+  "dla",
+  "parking",
+  "pcn",
+  "clamp",
+  "clamped",
+  "visa",
+  "contact",
 ];
 
 /** Levenshtein distance with early exit when over `max`. */
@@ -272,15 +281,17 @@ function employmentDismissalPrimary(t: string): boolean {
 }
 
 /**
- * Infer goal from what happened in the user's words, not a subtype default.
+ * Infer the outcome the person wants from what happened in their words.
  * Dismissal wins over a side mention of pay (e.g. sacked after asking about overtime).
+ * Never return "understand options" style process goals.
  */
 function inferEmploymentGoal(t: string): string {
   if (employmentDismissalPrimary(t)) {
     if (/\b(ask(?:ed)?|rais(?:ed|ing)|complain(?:ed|ing)?)\b.{0,48}\b(overtime|pay|wage|hours|holiday)\b/.test(t)) {
-      return "Understand options after being dismissed for raising a pay concern";
+      return "Challenge the dismissal after asking about overtime pay";
     }
-    return "Understand options after being dismissed";
+    if (/\bredundan\w*\b/.test(t)) return "Challenge the redundancy";
+    return "Challenge the dismissal";
   }
   if (
     /\b(unpaid|hasn't paid|has not paid|not been paid|owes?(?:\s+me)?\s+(?:pay|wages?|holiday)|holiday pay)\b/.test(
@@ -298,22 +309,78 @@ function inferEmploymentGoal(t: string): string {
 
 function inferDebtGoal(t: string): string {
   if (/\bbailiff|enforcement agent\b/.test(t)) {
-    return "Stop harmful bailiff action and get a handle on the debt";
+    return "Stop the bailiff action and get control of the debt";
   }
   if (/\bcollector|debt collect\b/.test(t)) {
-    return "Stop harmful collection and get a handle on the debt";
+    return "Stop the collection calls and get control of the debt";
   }
-  return "Get control of the debt and stop harmful collection";
+  return "Get control of the debt and stop collection";
 }
 
 function inferBenefitsGoal(t: string): string {
   if (/\bsanction\b/.test(t)) {
     return "Challenge the benefits sanction and restore payments";
   }
+  if (/\bpip\b|personal independence/.test(t) && /\b(refus|refused|rejection|0 points|zero points|scored)\b/.test(t)) {
+    return "Challenge the PIP decision and restore the award";
+  }
   if (/\b(refused|refusal|stopped|cut|overpayment)\b/.test(t)) {
     return "Challenge or fix the benefits decision";
   }
   return "Challenge or fix the benefits decision";
+}
+
+function inferFamilyGoal(t: string): string {
+  if (/\b(kids?|children|child)\b/.test(t) && /\b(see|contact|custody|access|weekend)\b/.test(t)) {
+    if (/\bthis weekend\b/.test(t)) return "See the children this weekend";
+    return "Agree safe contact with the children";
+  }
+  if (/\b(domestic abuse|violence|afraid|safety)\b/.test(t)) {
+    return "Get safe and sort out the family situation";
+  }
+  if (/\b(divorce|dissolution|separat)\b/.test(t) && /\b(financ|money|house|maintenance)\b/.test(t)) {
+    return "Sort out finances on separation";
+  }
+  if (/\b(divorce|dissolution|separat)\b/.test(t)) return "Progress the separation safely";
+  return "Sort out the family or separation issue";
+}
+
+function inferImmigrationGoal(t: string): string {
+  if (/\b(remov(?:al|ed)|deport)\b/.test(t) && /\b(refus|refused|rejection|visa)\b/.test(t)) {
+    return "Challenge the visa refusal and stop removal";
+  }
+  if (/\b(refus|refused|rejection)\b/.test(t) && /\bvisa\b/.test(t)) {
+    return "Challenge or fix the visa refusal";
+  }
+  if (/\basylum\b/.test(t)) return "Get advice on the asylum claim";
+  if (/\bvisa\b/.test(t)) return "Resolve the visa problem with the Home Office";
+  return "Get immigration advice on the Home Office decision";
+}
+
+function inferConsumerGoal(t: string): string {
+  if (/\b(parking (?:fine|charge|ticket)|pcn\b|clamped|clamp(?:ing)?)\b/.test(t)) {
+    if (/\bbailiff|enforcement|clamp/.test(t)) {
+      return "Stop the parking enforcement and challenge the fine";
+    }
+    return "Challenge the parking fine or charge";
+  }
+  if (/\b(broken|faulty|not working)\b/.test(t)) return "Get a refund, repair, or replacement";
+  if (/\b(not delivered|missing|never arrived)\b/.test(t)) return "Get the order delivered or a refund";
+  if (/\b(refund|seller|trader|ghost)\b/.test(t)) return "Get a refund or trader response";
+  return "Get a refund, repair, or trader response";
+}
+
+function isParkingPenaltyStory(t: string): boolean {
+  return /\b(parking (?:fine|charge|ticket)|pcn\b|private parking|clamped|clamp(?:ing)?|tow(?:ed|ing)?)\b/.test(t);
+}
+
+function isDisabilityBenefitStory(t: string): boolean {
+  return (
+    /\b(personal independence(?: payment)?|\bpip\b|\besa\b|\bdla\b|disability living allowance|attendance allowance)\b/.test(
+      t,
+    ) ||
+    (/\bpoints?\b/.test(t) && /\b(pip|esa|dla|benefit|descriptors?)\b/.test(t))
+  );
 }
 
 function inferGoal(area: CaseArea, kind: DisputeKind, t: string): string {
@@ -327,11 +394,20 @@ function inferGoal(area: CaseArea, kind: DisputeKind, t: string): string {
   if (area === "employment" || kind === "employment") return inferEmploymentGoal(t);
   if (area === "debt" || kind === "debt") return inferDebtGoal(t);
   if (area === "benefits" || kind === "benefits") return inferBenefitsGoal(t);
-  if (area === "consumer" || kind === "consumer") return "Get a refund, repair, or trader response";
-  if (area === "family" || kind === "divorce") return "Sort out the family or separation issue";
-  if (area === "wills-probate") return "Clarify the estate and next probate steps";
+  if (area === "consumer" || kind === "consumer") return inferConsumerGoal(t);
+  if (area === "family" || kind === "divorce") return inferFamilyGoal(t);
+  if (area === "immigration") return inferImmigrationGoal(t);
+  if (area === "wills-probate") {
+    if (/\b(contest|dispute|challeng)\b/.test(t)) return "Challenge or defend the will or estate";
+    if (/\bprobate\b/.test(t)) return "Get probate moving on the estate";
+    return "Sort out the will or estate next steps";
+  }
+  if (area === "crime") return "Get criminal defence advice";
+  if (area === "education") return "Challenge or fix the education decision";
+  if (area === "personal-injury") return "Pursue the injury claim safely";
   if (kind === "neighbour") return "Resolve the neighbour dispute";
-  return "Clarify options and get the right help";
+  // Never leave a process goal as the default.
+  return "Get the right help for this problem";
 }
 
 function detectLandlordType(t: string): LandlordTypeSignal {
@@ -371,11 +447,16 @@ function detectDisputeKindFromNormalised(t: string): DisputeKind {
   ) {
     return "employment";
   }
+  // Parking / PCN / clamp before debt so bailiff parking enforcement stays a penalty case.
+  if (isParkingPenaltyStory(t)) {
+    return "consumer";
+  }
   if (/\b(refund|faulty|bought|seller|delivery|consumer|guarantee|warranty)\b/.test(t)) {
     return "consumer";
   }
   if (
-    /\b(universal credit|\buc\b|uc (?:claim|appeal|sanction|journal|payment)|dwp|mandatory reconsideration|benefits? (?:appeal|sanction|tribunal)|pip (?:appeal|refused)|esa (?:appeal|refused))\b/.test(
+    isDisabilityBenefitStory(t) ||
+    /\b(universal credit|\buc\b|uc (?:claim|appeal|sanction|journal|payment)|dwp|mandatory reconsideration|benefits? (?:appeal|sanction|tribunal)|pip\b|esa\b|dla\b)\b/.test(
       t,
     )
   ) {
@@ -433,9 +514,22 @@ function inferSubtype(area: CaseArea, t: string, signals: MatterSignals): string
     return "workplace dispute";
   }
   if (area === "family") {
-    if (/\b(child|children|contact|custody)\b/.test(t)) return "child arrangements";
+    if (/\b(kids?|child|children|contact|custody)\b/.test(t)) return "child arrangements";
     if (/\b(divorce|dissolution|finances?)\b/.test(t)) return "separation and finances";
     return "family dispute";
+  }
+  if (area === "benefits") {
+    if (isDisabilityBenefitStory(t)) return "disability benefit decision";
+    if (/\bsanction\b/.test(t)) return "benefits sanction";
+    return "benefits decision";
+  }
+  if (area === "consumer") {
+    if (isParkingPenaltyStory(t)) return "parking penalty or enforcement";
+    return "consumer dispute";
+  }
+  if (area === "immigration") {
+    if (/\b(refus|refused|rejection)\b/.test(t)) return "visa refusal";
+    return "immigration decision";
   }
   if (area === "wills-probate") return "estate dispute";
   return undefined;
@@ -467,8 +561,12 @@ function buildUnknowns(area: CaseArea, signals: MatterSignals, t: string): strin
   if (area === "employment") {
     const out: string[] = [];
     if (!/\b(employee|worker|self[- ]employed|zero[\s-]?hours)\b/.test(t)) {
-      out.push("Whether they are an employee, a worker, or self-employed");
+      out.push("Whether you are an employee, a worker, or self-employed");
     }
+    if (employmentDismissalPrimary(t) && !/\b(\d+\s*(?:year|yr|month|week)|length of service|worked for)\b/.test(t)) {
+      out.push("How long you had worked there before the dismissal");
+    }
+    // Dismissal date is asked as the next qualifying question — do not also list it as an unknown.
     if (!/\bacas|early conciliation\b/.test(t)) {
       out.push("Whether ACAS Early Conciliation has started");
     }
@@ -489,6 +587,15 @@ function buildUnknowns(area: CaseArea, signals: MatterSignals, t: string): strin
   }
   if (area === "benefits") {
     const out: string[] = [];
+    if (isDisabilityBenefitStory(t)) {
+      if (!/\bmandatory reconsideration|\bmr\b|appeal\b/.test(t)) {
+        out.push("Whether a mandatory reconsideration has been requested");
+      }
+      if (!/\b(deadline|how long|weeks?|months?|decision date|letter date)\b/.test(t)) {
+        out.push("When the decision letter is dated and any appeal deadline it states");
+      }
+      return out;
+    }
     if (!/\b(universal credit|\buc\b|pip\b|esa\b|dwp)\b/.test(t) || !/\b(sanction|refused|stopped|decision|appeal)\b/.test(t)) {
       out.push("Which benefit and which decision is wrong");
     } else if (/\bsanction\b/.test(t) && !/\bmandatory reconsideration|\bmr\b|appeal\b/.test(t)) {
@@ -500,9 +607,48 @@ function buildUnknowns(area: CaseArea, signals: MatterSignals, t: string): strin
     return out;
   }
   if (area === "consumer") {
+    if (isParkingPenaltyStory(t)) {
+      const out: string[] = [];
+      if (!/\b(council|local authority|private (?:company|parking|land)|tfl|traffic)\b/.test(t)) {
+        out.push("Whether the parking fine is from a council or a private company");
+      }
+      if (/\bbailiff|clamp|enforcement/.test(t) && !/\b(notice|pcn|charge certificate|order for recovery)\b/.test(t)) {
+        out.push("Whether any formal notices arrived before the clamp or bailiff visit");
+      }
+      return out;
+    }
     return ["How the purchase was paid (card, cash, finance)", "What the trader has already offered"];
   }
-  return ["What outcome the person wants", "Which nation of the UK this is in"];
+  if (area === "family") {
+    const out: string[] = [];
+    if (/\b(kids?|children|child|contact|custody)\b/.test(t)) {
+      if (!/\b(court order|child arrangements|cao\b|mediated|mediation agreement)\b/.test(t)) {
+        out.push("Whether any court order or mediated agreement already covers contact");
+      }
+      if (!/\b(safety|domestic abuse|violence|afraid)\b/.test(t)) {
+        out.push("Whether there are any safety concerns around contact");
+      }
+    } else if (!/\b(divorce|dissolution|finances?|house|maintenance)\b/.test(t)) {
+      out.push("Whether this is mainly about children, money, or ending the relationship");
+    }
+    return out;
+  }
+  if (area === "immigration") {
+    const out: string[] = [];
+    // Refusal letter is asked as the next qualifying question — do not also list it as an unknown.
+    if (!/\b(appeal|administrative review|reapply|fresh claim)\b/.test(t)) {
+      out.push("Whether any appeal or administrative review deadline is mentioned");
+    }
+    if (/\b(remov(?:al|ed)|deport)\b/.test(t) && !/\b(removal directions|reporting|detention)\b/.test(t)) {
+      out.push("Whether removal directions or reporting conditions are already in place");
+    }
+    return out;
+  }
+  if (area === "wills-probate") {
+    return ["Whether a grant of probate has been issued", "What dispute or delay is blocking the estate"];
+  }
+  // Known outcome from the story: do not ask "what outcome" again.
+  return [];
 }
 
 /**
@@ -519,10 +665,23 @@ function buildQualifyingQuestions(area: CaseArea, signals: MatterSignals, t: str
       qs.push("Does the door still lock, or is the home insecure right now?");
     }
   } else if (area === "employment") {
-    if (!/\b(employee|worker|self[- ]employed|zero[\s-]?hours)\b/.test(t)) {
+    // Unfair dismissal qualification turns on the 2-year band; ask that, not an open date.
+    if (employmentDismissalPrimary(t)) {
+      if (
+        !/\b(within (?:the )?last 2 years|over 2 years|less than 2 years|\d+\s*(?:year|yr)s?\b|length of service|worked for)\b/.test(
+          t,
+        )
+      ) {
+        qs.push("Were you dismissed within the last 2 years?");
+      }
+      if (!/\b(\d+\s*(?:year|yr|month|week)|length of service|worked for)\b/.test(t) && qs.length < 2) {
+        qs.push("How long had you worked there before you were dismissed?");
+      }
+    }
+    if (qs.length < 2 && !/\b(employee|worker|self[- ]employed|zero[\s-]?hours)\b/.test(t)) {
       qs.push("Are you an employee, a worker, or self-employed?");
     }
-    if (!/\bacas|early conciliation\b/.test(t)) {
+    if (qs.length < 2 && !/\bacas|early conciliation\b/.test(t)) {
       qs.push("Have you started ACAS Early Conciliation yet?");
     }
   } else if (area === "debt") {
@@ -536,7 +695,10 @@ function buildQualifyingQuestions(area: CaseArea, signals: MatterSignals, t: str
       qs.push("Are any priority bills like rent or council tax also overdue?");
     }
   } else if (area === "benefits") {
-    if (/\b(universal credit|\buc\b)\b/.test(t) && /\bsanction\b/.test(t)) {
+    if (isDisabilityBenefitStory(t)) {
+      qs.push("Have you asked for a mandatory reconsideration yet?");
+      qs.push("What date is on the decision letter?");
+    } else if (/\b(universal credit|\buc\b)\b/.test(t) && /\bsanction\b/.test(t)) {
       qs.push("Have you asked for a mandatory reconsideration yet?");
       qs.push("When did the sanction start, and how long is it meant to last?");
     } else {
@@ -544,11 +706,42 @@ function buildQualifyingQuestions(area: CaseArea, signals: MatterSignals, t: str
       qs.push("Have you asked for a mandatory reconsideration yet?");
     }
   } else if (area === "consumer") {
-    qs.push("How did you pay: card, cash, or finance?");
-  } else {
+    if (isParkingPenaltyStory(t)) {
+      qs.push("Is the parking fine from a council or a private company?");
+      if (/\bbailiff|clamp|enforcement/.test(t)) {
+        qs.push("Did any formal notices arrive before the clamp or bailiff visit?");
+      }
+    } else {
+      qs.push("How did you pay: card, cash, or finance?");
+      qs.push("What has the trader offered so far, if anything?");
+    }
+  } else if (area === "family") {
+    if (/\b(kids?|children|child|contact|custody)\b/.test(t)) {
+      qs.push("Is there already a court order or mediated agreement about contact?");
+      if (!/\b(safety|domestic abuse|violence)\b/.test(t)) {
+        qs.push("Are there any safety concerns around seeing the children?");
+      }
+    } else {
+      qs.push("Is this mainly about ending the relationship, money, or the children?");
+    }
+  } else if (area === "immigration") {
+    qs.push("Have you received a written refusal with reasons?");
+    if (/\b(remov(?:al|ed)|deport)\b/.test(t)) {
+      qs.push("Have you been given removal directions or reporting conditions?");
+    } else {
+      qs.push("Does the letter mention an appeal or administrative review deadline?");
+    }
+  } else if (area === "wills-probate") {
+    qs.push("Has a grant of probate been issued yet?");
+  } else if (kindNeedsOutcomeQuestion(area)) {
     qs.push("What outcome are you hoping for?");
   }
   return qs.slice(0, 2);
+}
+
+/** Only ask a bare outcome question when the story has not already stated one. */
+function kindNeedsOutcomeQuestion(area: CaseArea): boolean {
+  return area === "other" || area === "crime" || area === "education" || area === "personal-injury";
 }
 
 function detectUrgency(t: string, signals: MatterSignals): MatterUrgency {
@@ -596,7 +789,7 @@ export function inferSpecificHeadline(understood: MatterUnderstanding): string {
   if (understood.caseArea === "employment") {
     if (employmentDismissalPrimary(t)) {
       if (/\b(ask(?:ed)?|rais(?:ed|ing)|complain(?:ed|ing)?)\b.{0,48}\b(overtime|pay|wage|hours|holiday)\b/.test(t)) {
-        return "Dismissed after raising a pay concern";
+        return "Dismissed after asking about overtime pay";
       }
       if (/\bredundan\w*\b/.test(t)) return "Made redundant at work";
       return "Dismissed from work";
@@ -624,18 +817,33 @@ export function inferSpecificHeadline(understood: MatterUnderstanding): string {
       }
       return "Universal Credit has been sanctioned";
     }
-    if (/\bpip\b/.test(t) && /\b(refused|refusal|stopped)\b/.test(t)) {
+    if (/\bpip\b|personal independence/.test(t) && /\b(refus|refused|rejection|0 points|zero points|scored)\b/.test(t)) {
+      if (/\b0 points|zero points|scored 0\b/.test(t)) return "PIP refused with 0 points";
       return "PIP decision refused or stopped";
     }
     return "Benefits decision is being challenged";
   }
   if (understood.caseArea === "consumer") {
+    if (isParkingPenaltyStory(t)) {
+      if (/\bclamp/.test(t)) return "Car clamped over a parking fine";
+      return "Parking fine or charge being enforced";
+    }
     if (/\bbroken|faulty\b/.test(t)) return "Bought goods arrived faulty or broken";
     return "Consumer problem with a trader";
   }
   if (understood.caseArea === "family" || understood.disputeKind === "divorce") {
-    if (/\b(kids?|children|contact|custody)\b/.test(t)) return "Dispute over seeing the children";
+    if (/\b(kids?|children|child)\b/.test(t) && /\b(see|contact|custody|access|weekend)\b/.test(t)) {
+      if (/\bthis weekend\b/.test(t)) return "Ex-partner blocking child contact this weekend";
+      return "Dispute over seeing the children";
+    }
     return "Family or separation dispute";
+  }
+  if (understood.caseArea === "immigration") {
+    if (/\bvisa\b/.test(t) && /\b(refus|refused|rejection)\b/.test(t)) {
+      return "Home Office refused a visa renewal";
+    }
+    if (/\basylum\b/.test(t)) return "Asylum claim needs advice";
+    return "Home Office immigration decision problem";
   }
   if (understood.caseArea !== "other") {
     return `${understood.caseArea.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase())}${
@@ -699,10 +907,42 @@ export function structuredFactsFromUnderstanding(understood: MatterUnderstanding
       } else {
         facts.push("Universal Credit has been sanctioned");
       }
-    } else if (/\bpip\b/.test(t)) {
-      facts.push("A PIP decision is in dispute");
+    } else if (/\bpip\b|personal independence/.test(t)) {
+      if (/\b0 points|zero points|scored 0\b/.test(t)) {
+        facts.push("PIP refused with a score of 0 points");
+      } else if (/\b(refus|refused|rejection)\b/.test(t)) {
+        facts.push("PIP claim was refused");
+      } else {
+        facts.push("A PIP decision is in dispute");
+      }
     } else {
       facts.push("A benefits decision is being challenged");
+    }
+  }
+  if (understood.caseArea === "consumer" && isParkingPenaltyStory(t)) {
+    if (/\bclamp/.test(t) && /\b(never got|didn't get|did not get|not received)\b/.test(t)) {
+      facts.push("Car clamped over a parking fine that was never received");
+    } else if (/\bclamp/.test(t)) {
+      facts.push("Car clamped over a parking fine");
+    } else {
+      facts.push("Parking fine or charge is being chased");
+    }
+  }
+  if (understood.caseArea === "family" || understood.disputeKind === "divorce") {
+    if (/\b(kids?|children|child)\b/.test(t) && /\b(see|contact|custody|access|weekend|wont let|won't let|not allow)\b/.test(t)) {
+      if (/\bthis weekend\b/.test(t)) {
+        facts.push("Ex-partner is not allowing contact with the children this weekend");
+      } else {
+        facts.push("Ex-partner is blocking contact with the children");
+      }
+    }
+  }
+  if (understood.caseArea === "immigration") {
+    if (/\bvisa\b/.test(t) && /\b(refus|refused|rejection)\b/.test(t)) {
+      facts.push("Home Office refused a visa renewal");
+    }
+    if (/\b(remov(?:al|ed)|deport|scared of removal)\b/.test(t)) {
+      facts.push("Worried about removal after the refusal");
     }
   }
   return facts;
@@ -775,12 +1015,87 @@ export function understandMatter(story: string): MatterUnderstanding {
   };
 }
 
-/** Prefer the user's outcome over a model goal that is really a next-step tip. */
+/**
+ * Wiki / source search string for the SPECIFIC problem, not only the broad area.
+ * Prefer problem phrases the wiki indexes on (unfair dismissal, child arrangements,
+ * PIP challenge, parking fine, visa refusal) so retrieval surfaces keepable pages.
+ */
+export function retrievalQueryForUnderstanding(understood: MatterUnderstanding): string {
+  const t = understood.normalisedStory.toLowerCase();
+  const parts: string[] = [];
+
+  if (understood.caseArea === "employment" && employmentDismissalPrimary(t)) {
+    parts.push("unfair dismissal", "challenge your dismissal", "after you've been dismissed");
+    if (/\b(ask(?:ed)?|rais(?:ed|ing)|complain)\b.{0,48}\b(overtime|pay|wage)\b/.test(t)) {
+      parts.push("dismissed after raising a pay concern");
+    }
+  } else if (
+    (understood.caseArea === "family" || understood.disputeKind === "divorce") &&
+    /\b(kids?|children|child|contact|custody)\b/.test(t)
+  ) {
+    parts.push("child arrangements", "child contact", "how to sort out child arrangements");
+  } else if (understood.caseArea === "benefits" && isDisabilityBenefitStory(t)) {
+    parts.push("how to challenge a PIP decision", "PIP mandatory reconsideration", "PIP appeal", "PIP points");
+  } else if (understood.caseArea === "benefits" && /\bsanction\b/.test(t)) {
+    parts.push("What to do if you get a Universal Credit sanction", "Universal Credit sanction");
+  } else if (understood.caseArea === "consumer" && isParkingPenaltyStory(t)) {
+    parts.push("Parking fine England first steps", "parking charge", "car was clamped");
+  } else if (understood.caseArea === "immigration") {
+    parts.push("Visa refusals and appeals", "visa refusal", "Home Office refusal");
+  } else if (understood.caseArea === "housing" && understood.signals.repairIssue) {
+    parts.push("Getting your landlord to do repairs", "landlord repairs");
+  } else if (understood.caseArea === "debt") {
+    parts.push("bailiffs", "negotiating your debt with bailiffs");
+  }
+
+  if (understood.subtype) parts.push(understood.subtype);
+  parts.push(understood.goal);
+  parts.push(understood.matterLabel);
+
+  // Light story words without side-issue noise that hijacks retrieval (overtime, jury, divorce).
+  const storyBits = understood.normalisedStory
+    .replace(/\b(overtime|jury service|holiday pay|for employers)\b/gi, " ")
+    .replace(/\b(divorce|separation|financ(?:e|es|ial)?)\b/gi, " ")
+    .slice(0, 120);
+  parts.push(storyBits);
+
+  return parts.filter(Boolean).join(" ").replace(/\s+/g, " ").trim().slice(0, 300);
+}
+
+/** True when a goal is process-y ("understand options") rather than an outcome. */
+function looksLikeNonOutcomeGoal(goal: string): boolean {
+  if (looksLikeNextStepGoal(goal)) return true;
+  if (/^(understand|clarify|explore|find out|learn|get)\s+(?:my\s+|the\s+)?options\b/i.test(goal)) return true;
+  if (/\bunderstand options\b/i.test(goal)) return true;
+  if (/^clarify options\b/i.test(goal)) return true;
+  if (/^get (?:some )?advice\b/i.test(goal)) return true;
+  if (/^get the right help\b/i.test(goal)) return true;
+  if (/^what outcome are you hoping for\b/i.test(goal)) return true;
+  return false;
+}
+
+/** Goals must not inject a merits judgement (harmful, unfair, wrongful, illegal). */
+function looksLikeJudgementalGoal(goal: string): boolean {
+  return /\b(harmful|unfair|wrongful|illegal|unreasonable|unlawful)\b/i.test(goal);
+}
+
+/** Prefer the user's outcome over a model goal that is really a next-step or process tip. */
 export function preferOutcomeGoal(modelGoal: string | null | undefined, understood: MatterUnderstanding): string {
   const model = (modelGoal || "").trim();
   if (!model) return understood.goal;
-  if (looksLikeNextStepGoal(model)) return understood.goal;
-  if (/^clarify options/i.test(model) && understood.goal) return understood.goal;
+  if (looksLikeNonOutcomeGoal(model) || looksLikeJudgementalGoal(model)) return understood.goal;
+  // Model sometimes copies a weak understanding goal; prefer the current inferred outcome.
+  if (!looksLikeNonOutcomeGoal(understood.goal) && /understand options/i.test(model)) {
+    return understood.goal;
+  }
+  // Prefer the story-derived outcome when the model rewrites causation ("for raising" vs "after asking").
+  if (
+    !looksLikeNonOutcomeGoal(understood.goal) &&
+    /\bfor raising\b/i.test(model) &&
+    /\bafter asking\b/i.test(understood.goal)
+  ) {
+    return understood.goal;
+  }
   return model;
 }
 
@@ -788,6 +1103,8 @@ function isVagueOrGenericHeadline(headline: string): boolean {
   const h = headline.trim();
   if (!h) return true;
   if (/^clarify options\b/i.test(h)) return true;
+  if (/^user\b/i.test(h)) return true;
+  if (/^tenant wants\b/i.test(h)) return true;
   if (looksLikeNextStepGoal(h) || /\bdocument(?:ing|ation)?\b/i.test(h)) return true;
   // Bare area / subtype labels: "Employment", "Employment: dismissal or redundancy".
   if (/^(housing|employment|debt|benefits|consumer|family|wills[-\s]?probate|general|other)\b/i.test(h)) {
@@ -807,64 +1124,526 @@ export function preferOutcomeHeadline(
   return model;
 }
 
+/** Collapse paraphrases / question vs statement forms of the same unknown. */
+function unknownDedupeTokens(text: string): Set<string> {
+  const key = text
+    .toLowerCase()
+    .replace(/\?+$/g, "")
+    .replace(
+      /^(have you|has the|have the|have|has|did you|did|are you|are|is your|is|can you|can|what|when|which|whether|if)\s+/i,
+      " ",
+    )
+    .replace(/\b(landlord type|type of landlord)\b/g, "landlordtype")
+    .replace(/\b(private|council|housing association|social landlord)\b/g, "landlordtype")
+    .replace(
+      /\b(refusal letter|written refusal|decision letter|letter with reasons|refusal with reasons)\b/g,
+      "refusalletter",
+    )
+    .replace(
+      /\b(visited|visit|came round|called|calling|phone|writing|contacted|contact|taken goods|took goods)\b/g,
+      "bailiffcontact",
+    )
+    .replace(/\b(bailiffs?|enforcement agents?)\b/g, "bailiff")
+    .replace(/\b(employment status|employee|worker|self[- ]employed)\b/g, "empstatus")
+    .replace(
+      /\b(length of (?:employment|service)|how long (?:you |they )?(?:had |have )?worked|worked there before|before (?:the )?dismissal)\b/g,
+      "emplength",
+    )
+    .replace(/\b(dismissed|dismissal|sacked|fired|were you dismissed|date of (?:the )?dismissal)\b/g, "dismiss")
+    .replace(/\b(date of|exact date|exactly|when|were you)\b/g, "when")
+    .replace(
+      /\b(court order|mediated agreement|mediation agreement|contact arrangements?|arrangements? or agreements?|agreements? about contact|child arrangements?)\b/g,
+      "contactorder",
+    )
+    .replace(/\b(still locks|locks?|lock|secure|security|security risk|insecure)\b/g, "doorsecure")
+    .replace(/\b(mandatory reconsideration|reconsideration|\bmr\b)\b/g, "mr")
+    .replace(/\b(asked|request(?:ed|s)?|requesting|received|arrived)\b/g, "ask")
+    .replace(
+      /\b(formal notices?|parking fine notice|parking notice|charge certificate|notice before (?:the )?(?:clamp|bailiff)|proof of .{0,24}notice|before the clamp or bailiff visit|clamp or bailiff)\b/g,
+      "parkingnotice",
+    )
+    .replace(
+      /\b(repair requests?|requests? made|documented|documentation|records?|proof|existing records?)\b/g,
+      "records",
+    )
+    .replace(
+      /\b(any|the|a|an|user|client|person|they|their|them|you|your|only|so far|or|and|have|has|had|by|from|for|with|about|yet|been|already|there|already|exist|exists|covering|covers|around|home|risk)\b/g,
+      " ",
+    )
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return new Set(key.split(/\s+/).filter(Boolean));
+}
+
+function unknownTokenOverlap(a: Set<string>, b: Set<string>): number {
+  if (!a.size || !b.size) return 0;
+  let inter = 0;
+  for (const t of a) if (b.has(t)) inter += 1;
+  const union = new Set([...a, ...b]).size;
+  return inter / union;
+}
+
+function isWeakUnknownLabel(text: string): boolean {
+  const t = text.trim();
+  if (!t) return true;
+  // Short labels that only repeat a longer unknown ("Landlord type").
+  if (/^landlord type$/i.test(t)) return true;
+  if (/^employment status\b/i.test(t) && t.length < 40) return true;
+  // Unclear fragments the model invents.
+  if (/^evidence for\b/i.test(t)) return true;
+  return false;
+}
+
+function preferUnknownText(a: string, b: string): string {
+  const aQ = /\?$/.test(a.trim()) || /^(have|has|did|are|is|can|what|when|which)\b/i.test(a.trim());
+  const bQ = /\?$/.test(b.trim()) || /^(have|has|did|are|is|can|what|when|which)\b/i.test(b.trim());
+  // Prefer statement-style unknowns for the open-questions list.
+  if (aQ && !bQ) return b;
+  if (!aQ && bQ) return a;
+  return a.length >= b.length ? a : b;
+}
+
+/** Strip "user" / "the user's" framing anywhere in an unknown label. */
+export function stripUserFramingFromText(text: string): string {
+  let out = text.trim();
+  out = out.replace(/\bthe user's\b/gi, "the");
+  out = out.replace(/\buser's\b/gi, "");
+  out = out.replace(/\bthe user\b/gi, "they");
+  out = out.replace(/\buser\b/gi, "");
+  out = out.replace(/\s{2,}/g, " ").trim();
+  if (out && /^[a-z]/.test(out)) out = out.charAt(0).toUpperCase() + out.slice(1);
+  return out;
+}
+
 /** Deduplicate open questions that ask the same thing in different words. */
 export function dedupeUnknowns(unknowns: string[], limit = 5): string[] {
-  const buckets: Array<{ key: string; text: string }> = [];
+  const buckets: Array<{ tokens: Set<string>; text: string }> = [];
   for (const raw of unknowns) {
-    const text = raw.trim();
-    if (!text || isUiActionText(text)) continue;
-    const key = text
-      .toLowerCase()
-      .replace(/\b(whether|if|any|the|a|an|user|client|person|they|their)\b/g, " ")
-      .replace(/\b(repair requests?|requests? made|documented|documentation|records?|proof|existing records?)\b/g, "records")
-      .replace(/[^a-z0-9]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-    if (!key) continue;
-    if (buckets.some((b) => b.key === key || b.key.includes(key) || key.includes(b.key))) continue;
-    buckets.push({ key, text });
+    const text = stripUserFramingFromText(raw);
+    if (!text || isUiActionText(text) || isWeakUnknownLabel(text)) continue;
+    // Generic "what outcome" unknowns when the story already has a concrete goal.
+    if (/^what outcome\b/i.test(text)) continue;
+    const tokens = unknownDedupeTokens(text);
+    if (!tokens.size) continue;
+    const hit = buckets.find((b) => {
+      if (unknownTokenOverlap(b.tokens, tokens) >= 0.55) return true;
+      const a = Array.from(b.tokens).join(" ");
+      const c = Array.from(tokens).join(" ");
+      return a.includes(c) || c.includes(a);
+    });
+    if (hit) {
+      hit.text = preferUnknownText(hit.text, text);
+      if (tokens.size > hit.tokens.size) hit.tokens = tokens;
+      continue;
+    }
+    buckets.push({ tokens, text });
     if (buckets.length >= limit) break;
   }
   return buckets.map((b) => b.text);
 }
 
 /**
- * Drop services that only help in situations we have not established
- * (e.g. Housing Ombudsman without a social landlord; HLPAS without eviction risk;
- * Centrepoint without youth homelessness; RCJ / Advocate without court or referral need).
+ * Drop unknowns that only restate the next question (statement vs question form).
  */
-export function serviceFitsUnderstanding(
-  service: { id?: string; name?: string; blurb?: string; url?: string },
-  understood: MatterUnderstanding,
-): boolean {
-  const hay = `${service.id || ""} ${service.name || ""} ${service.blurb || ""} ${service.url || ""}`.toLowerCase();
-  if (/housing ombudsman|housing-ombudsman/.test(hay)) {
-    return understood.signals.landlordType === "social";
-  }
-  if (/housing loss prevention|\bhlpas\b|get-housing-loss-advice/.test(hay)) {
-    return understood.signals.evictionRisk || understood.signals.possessionHearing;
-  }
+export function filterUnknownsAgainstNextQuestion(
+  unknowns: string[],
+  nextQuestion: string | null | undefined,
+): string[] {
+  const q = (nextQuestion || "").trim();
+  if (!q) return unknowns;
+  const qTokens = unknownDedupeTokens(q);
+  if (!qTokens.size) return unknowns;
+  return unknowns.filter((u) => {
+    const uTokens = unknownDedupeTokens(u);
+    if (!uTokens.size) return true;
+    // Same topic in different grammar (statement vs question) often shares one key stem.
+    if (unknownTokenOverlap(uTokens, qTokens) >= 0.45) return false;
+    const a = Array.from(uTokens).join(" ");
+    const b = Array.from(qTokens).join(" ");
+    if (a.includes(b) || b.includes(a)) return false;
+    return true;
+  });
+}
+
+/** True when a directory hit is a leftover search title, not a real door. */
+function looksLikeLeftoverSearchTitle(service: { id?: string; name?: string }): boolean {
+  const name = (service.name || "").toLowerCase();
+  const id = (service.id || "").toLowerCase();
+  if (/summary for user query/.test(name)) return true;
+  if (/advice finder\s*-/.test(name) && /summary|user query/.test(name)) return true;
+  if (/^exa-advicefinder-/.test(id)) return true;
+  return false;
+}
+
+/**
+ * Government information / process pages are not front-line advisers.
+ * Keep gateways that take advice calls (Civil Legal Advice style).
+ * Rule: official gov domain without a helpline / advice-line signal.
+ */
+function looksLikeGovInfoPageNotAdviser(hay: string): boolean {
+  const isGov =
+    /\.gov\.uk\b/.test(hay) ||
+    /\bgov\.uk\b/.test(hay) ||
+    /\bmygov\.scot\b/.test(hay) ||
+    /\bnidirect\b/.test(hay);
+  if (!isGov) return false;
+  // Advice gateway / helpline on a gov domain.
   if (
-    /leasehold|lease advice|\blease\b/.test(hay) &&
-    understood.signals.repairIssue &&
-    !/leasehold|service charge|freeholder/.test(understood.normalisedStory.toLowerCase())
+    /\b(civil legal advice|\bcla\b|helpline|advice line|adviceline|phone|call us|0345\s*345\s*4345|0800)\b/.test(
+      hay,
+    )
   ) {
     return false;
   }
-  // Youth homelessness specialists (Centrepoint and similar).
-  if (/centrepoint|depaul|centrepoint\.org|young \(16-25\) homeless|young homeless/.test(hay)) {
-    return understood.signals.youthMentioned && understood.signals.homelessnessRisk;
+  // Business-support / process guides are information, not advisers.
+  if (/\b(for your business|business support|help .* business|sorting out separation|separation[- ]divorce)\b/.test(hay)) {
+    return true;
   }
-  // Court-building advice desks need a live court process.
-  if (/\brcj advice|support through court|royal courts of justice|rcjadvice/.test(hay)) {
-    return understood.signals.courtProcess || understood.signals.possessionHearing;
+  // Remaining gov titles without a phone/helpline read as information pages.
+  return true;
+}
+
+/**
+ * Regulators, enforcement bodies, and court services are not first-door advisers
+ * unless the story already shows that stage or remit. Match on ROLE wording.
+ */
+function looksLikeRegulatorEnforcementOrCourtBody(hay: string, story: string, signals: MatterSignals): boolean {
+  // Court welfare / advisory services that report to family courts.
+  if (
+    /\b(court advisory|family court advisory|children and family court|advisory and support service to (?:the )?court)\b/.test(
+      hay,
+    )
+  ) {
+    return !(signals.courtProcess || /\b(court order|family court)\b/.test(story));
   }
-  // Bar / advocate pro bono units are referral-stage, not first triage for routine repairs.
-  if (/weareadvocate|advocate \(bar|bar pro bono|free legal services unit|faculty of advocates/.test(hay)) {
+  // Labour-market enforcement / licensing authorities (not workplace dismissal advisers).
+  if (
+    /\b(labour (?:market )?enforcement|labour abuse authority|gangmasters(?: and labour abuse)?|enforcement body|licensing authority for (?:labour|workers?))\b/.test(
+      hay,
+    )
+  ) {
+    return !/\b(traffick|modern slavery|gangmaster|labour abuse|exploited workers?)\b/.test(story);
+  }
+  // Appeal-tribunal hearing desks (representation at that stage only).
+  if (/\b(employment appeal|appeal tribunal (?:hearing )?desk|employment lawyers? bar association)\b/.test(hay)) {
+    return !/\b(employment appeal|eat\b|appeal tribunal)\b/.test(story);
+  }
+  // In-court volunteer support schemes.
+  if (/\b(support through court|royal courts of justice advice|court desk advice)\b/.test(hay)) {
+    return !(signals.courtProcess || signals.possessionHearing);
+  }
+  // Housing ombudsman: social landlord complaints stage.
+  if (/\bhousing ombudsman\b/.test(hay)) {
+    return signals.landlordType !== "social";
+  }
+  // Financial ombudsman: bank/insurer final-response stage.
+  if (/\bfinancial ombudsman\b/.test(hay)) {
+    return !/\b(bank|insur|finance|loan|credit card|final response)\b/.test(story);
+  }
+  return false;
+}
+
+/**
+ * Service aimed at a different group than the person in the story.
+ * Match on AUDIENCE / REMIT wording, not organisation brand names.
+ */
+function looksLikeWrongAudienceGroup(hay: string, story: string, understood: MatterUnderstanding): boolean {
+  const youthOnly =
+    /\b(young people|children and young|under[- ]?18|youth (?:immigration|advice|law)|for children|for young people)\b/.test(
+      hay,
+    ) && !/\b(family|parent|child contact|child arrangements|parenting)\b/.test(hay);
+  // Youth-only doors do not fit adult stories in any area.
+  if (youthOnly && !understood.signals.youthMentioned && !/\b(child|children|minor|under.?18|teen)\b/.test(story)) {
+    return true;
+  }
+  if (/\b(ukraine schemes?|homes for ukraine|ukraine visa)\b/.test(hay) && !/\bukraine\b/.test(story)) return true;
+  if (/\b(adoption|intercountry adoption)\b/.test(hay) && !/\badoption\b/.test(story)) return true;
+  if (
+    /\b(whistleblow|public interest disclosure)\b/.test(hay) &&
+    !/\b(whistleblow|public interest|disclos)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(bereave|learning disabilit|death of a person with)\b/.test(hay) &&
+    !/\b(bereave|died|learning disabilit|death)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(insolvency|liquidation|company rescue|company voluntary arrangement)\b/.test(hay) &&
+    !/\b(insolven|liquidat|cva\b|company debt)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(for your business|business support|help .* business|business advice)\b/.test(hay) &&
+    !/\b(business|company|ltd|limited|sole trader)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Clinical / medical negligence / medical accident specialists are the wrong remits
+  // for benefits, debt, parking, or immigration.
+  if (
+    /\b(clinical negligence|medical negligence|medical accidents?|patient safety)\b/.test(hay) &&
+    (understood.caseArea === "benefits" ||
+      understood.caseArea === "debt" ||
+      understood.caseArea === "consumer" ||
+      understood.caseArea === "immigration") &&
+    !/\b(clinical negligence|medical negligence|medical accident|misdiagnos|hospital)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Youth homelessness specialists need youth + homelessness signals.
+  if (/\b(young \(16-25\) homeless|young homeless|youth homelessness|16-25.*homeless)\b/.test(hay)) {
+    return !(understood.signals.youthMentioned && understood.signals.homelessnessRisk);
+  }
+  // Limited-audience eligibility in the service text (or "Who it's for:" blurb).
+  // Mothers-only / fathers-only / veterans-only doors drop when the story does not establish that audience.
+  if (
+    /\bmothers?\b/.test(hay) &&
+    !/\bfathers?\b/.test(hay) &&
+    !/\bparents?\b/.test(hay) &&
+    /who it'?s for|living apart from (?:their|her) children|mothers living apart/i.test(hay) &&
+    !/\b(mother|mum|mom|i am a (?:woman|mum|mom)|as a mother)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\bfathers?\b/.test(hay) &&
+    !/\bmothers?\b/.test(hay) &&
+    !/\bparents?\b/.test(hay) &&
+    /who it'?s for|fathers? (?:living )?apart|for fathers\b/i.test(hay) &&
+    !/\b(father|dad|i am a (?:man|dad|father)|as a father)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Narrow remits described in blurb/eligibility: require the story to establish that niche.
+  if (/\b(sports? persons?|sport tribunals?|athletes?)\b/.test(hay) && !/\b(sport|athlete|football|rugby|cricket)\b/.test(story)) {
+    return true;
+  }
+  if (
+    /\b(deaf(?:ness|ened)?|childhood deafness|hearing (?:loss|impair))\b/.test(hay) &&
+    !/\b(deaf|hearing (?:loss|impair)|hard of hearing)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(dementia|alzheimer)\b/.test(hay) &&
+    !/\b(dementia|alzheimer|memory (?:loss|problem))\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(armed forces community|members of the armed forces|veterans?)\b/.test(hay) &&
+    !/\b(veteran|armed forces|army|navy|raf|military|legion)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(modern slavery|human trafficking|traffick(?:ing|ed))\b/.test(hay) &&
+    !/\b(slavery|traffick|exploit(?:ed|ation)|forced labour)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(no recourse to public funds|nrpf)\b/.test(hay) &&
+    !/\b(no recourse|nrpf|public funds|destitut)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(town planning|planning advice|planning permission|volunteer planners)\b/.test(hay) &&
+    !/\b(planning|permission|extension|development|building control)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(child abduction|abduct(?:ed|ion)|international child|hague convention)\b/.test(hay) &&
+    !/\b(abduct|kidnap|taken abroad|overseas|hague)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    understood.signals.repairIssue &&
+    !understood.signals.homelessnessRisk &&
+    !/\b(homeless|rough sleep|nowhere to (?:go|stay)|sofa surf)\b/.test(story) &&
+    /\b(rough sleep(?:ing|er)|streetlink|night shelter)\b/.test(hay) &&
+    !/\b(repair|disrepair|tenant advice|landlord|housing advice)\b/.test(hay)
+  ) {
+    return true;
+  }
+  if (
+    /\b(child (?:abuse|protection|sexual)|safeguarding children|stop it now)\b/.test(hay) &&
+    !/\b(abuse|safeguard|hurt (?:my|the) (?:child|kid)|sexual|groom)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (/\b(blind(?:ness)?|visually impair)\b/.test(hay) && !/\b(blind|visually impair|sight loss)\b/.test(story)) {
+    return true;
+  }
+  if (
+    /\b(lgbtq?|lesbian|gay|bisexual|trans(?:gender)?)\b/.test(hay) &&
+    !/\b(lgbtq?|lesbian|gay|bisexual|trans(?:gender)?)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (/\b(torture)\b/.test(hay) && !/\b(torture|persecut)\b/.test(story)) return true;
+  if (/\b(gambling)\b/.test(hay) && !/\b(gambl|betting)\b/.test(story)) return true;
+  // Advice-line for advisers only is the wrong door for a member of the public.
+  if (
+    /\b(for advisers|advisers in not-for-profit|advice line is for advisers)\b/.test(hay) &&
+    !/\b(i am an adviser|as an adviser|for my client)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Pensions remits are wrong for ordinary consumer credit or bailiff debt.
+  if (
+    (understood.caseArea === "debt" || understood.disputeKind === "debt") &&
+    /\b(pension|occupational pension|pension scheme)\b/.test(hay) &&
+    !/\b(debt advice|bailiff|creditor|arrears|money advice|budgeting)\b/.test(hay) &&
+    !/\b(pension)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Financial-regulator complaint routes need a product/firm complaint, not just bailiff chase.
+  if (
+    (understood.caseArea === "debt" || understood.disputeKind === "debt") &&
+    /\b(financial conduct|financial regulators?|complain about a financial product)\b/.test(hay) &&
+    !/\b(mis-?sold|ppi|bank (?:account|charge)|financial product|complaint about (?:my )?(?:bank|lender))\b/.test(story) &&
+    /\b(bailiff|enforcement|credit card|cant sleep|can't sleep)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Disability-condition specialists need a disability / PIP cue when the matter is a UC sanction.
+  if (
+    understood.caseArea === "benefits" &&
+    /sanction/i.test(understood.subtype || story) &&
+    /\b(disabilit(?:y|ies)|disabled people|dementia|deaf(?:ness)?|hearing link)\b/.test(hay) &&
+    !/\b(disab|pip\b|dla\b|personal independence|sick|ill(?:ness)?|health condition|limited capability)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Help-to-claim / new-claim remits are the wrong door for sanctions or PIP refusals.
+  if (
+    understood.caseArea === "benefits" &&
+    /\b(help to claim|applying for universal credit|new (?:universal credit )?claim|making a (?:new )?claim for universal credit)\b/.test(
+      hay,
+    ) &&
+    /\b(sanction|refused|scored|mandatory reconsideration|appeal a benefit|pip decision|0 points)\b/.test(
+      `${understood.subtype || ""} ${story}`,
+    ) &&
+    !/\b(new claim|apply(?:ing)? for (?:universal credit|uc)|first claim|help to claim)\b/.test(story)
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Role check: umbrella / directory that finds teaching clinics, or a funding-information
+ * guide about how to pay a lawyer. Neither is a service that helps with the user's problem.
+ * Match on role wording in the blurb/name, not organisation brands.
+ */
+function looksLikeIndirectSignpostNotCaseHelp(hay: string): boolean {
+  const clinicDirectory =
+    (/\b(umbrella body|directory|finder|network)\b/.test(hay) &&
+      /\b(university law clinics?|law clinics?|student clinics?)\b/.test(hay)) ||
+    /\b(find a (?:local )?(?:law )?clinic near you|use it to find a clinic)\b/.test(hay);
+  const fundingGuide =
+    /\b(guide|ways of|how to pay)\b/.test(hay) &&
+    /\b(paying for legal|legal costs|cost of (?:a )?lawyer|funding (?:a |your )?case)\b/.test(hay) &&
+    !/\b(helpline|advice line|casework|representation)\b/.test(hay);
+  return clinicDirectory || fundingGuide;
+}
+
+/**
+ * Drop services that only help in situations we have not established, or that are
+ * the wrong kind of door (gov info page, regulator, wrong audience, wrong nation).
+ * Rules are based on what the service is, not a hard-coded list of org names.
+ */
+export function serviceFitsUnderstanding(
+  service: {
+    id?: string;
+    name?: string;
+    blurb?: string;
+    url?: string;
+    nations?: readonly string[];
+  },
+  understood: MatterUnderstanding,
+  nation?: string | null,
+): boolean {
+  const hay = `${service.id || ""} ${service.name || ""} ${service.blurb || ""} ${service.url || ""}`.toLowerCase();
+  const story = understood.normalisedStory.toLowerCase();
+
+  if (looksLikeLeftoverSearchTitle(service)) return false;
+  if (looksLikeGovInfoPageNotAdviser(hay)) return false;
+  if (looksLikeRegulatorEnforcementOrCourtBody(hay, story, understood.signals)) return false;
+  if (looksLikeWrongAudienceGroup(hay, story, understood)) return false;
+  if (looksLikeIndirectSignpostNotCaseHelp(hay)) return false;
+
+  // Eviction-prevention schemes only when eviction / possession is live.
+  if (/\b(housing loss prevention|possession prevention|eviction prevention)\b/.test(hay)) {
+    return understood.signals.evictionRisk || understood.signals.possessionHearing;
+  }
+  if (
+    /\b(leasehold|lease advice)\b/.test(hay) &&
+    understood.signals.repairIssue &&
+    !/\b(leasehold|service charge|freeholder)\b/.test(story)
+  ) {
+    return false;
+  }
+  // Bar / advocate pro bono units are referral-stage, not first triage for routine matters.
+  if (/\b(bar pro bono|free legal services unit|faculty of advocates|advocate \(bar)\b/.test(hay)) {
     return (
       understood.signals.courtProcess ||
-      /\b(barrister|represent(?:ation)?|pro bono barrister|advocacy)\b/i.test(understood.normalisedStory)
+      /\b(barrister|represent(?:ation)?|pro bono barrister|advocacy)\b/i.test(story)
     );
+  }
+  // Structured nation coverage only: trust the directory `nations` field.
+  if (nation && nation !== "unknown" && Array.isArray(service.nations) && service.nations.length > 0) {
+    if (!service.nations.includes(nation)) return false;
+  }
+  // Local homelessness portals when the story is a repair with no homelessness signal.
+  if (
+    understood.signals.repairIssue &&
+    !understood.signals.homelessnessRisk &&
+    /\bhomelessness\b/.test(hay) &&
+    !/\b(repair|disrepair|tenant advice|shelter)\b/.test(hay)
+  ) {
+    return false;
+  }
+  // Family child-contact: divorce/finance titled doors are a weak fit even if the
+  // blurb mentions children in passing. Prefer mediation / parenting / contact doors.
+  if (
+    (understood.caseArea === "family" || understood.disputeKind === "divorce") &&
+    /\b(kids?|children|child|contact|custody)\b/.test(story)
+  ) {
+    const titleUrl = `${service.name || ""} ${service.url || ""}`.toLowerCase();
+    if (
+      /\b(divorce|separation|financ)\b/.test(titleUrl) &&
+      !/\b(child|children|contact|custody|parenting|arrangements|mediation)\b/.test(titleUrl)
+    ) {
+      return false;
+    }
+  }
+  // Topic mismatch: specialist remit that never mentions the story's topic.
+  if (understood.caseArea === "immigration") {
+    if (
+      /\b(insolvency|company rescue|clinical negligence|medical negligence)\b/.test(hay) &&
+      !/\b(immigration|asylum|visa|refugee|home office|migrant)\b/.test(hay)
+    ) {
+      return false;
+    }
+  }
+  if (understood.caseArea === "consumer" && isParkingPenaltyStory(story)) {
+    if (
+      /\b(young people|children and young|for children|adoption|ukraine)\b/.test(hay) &&
+      !/\b(parking|consumer|debt|bailiff|motoring)\b/.test(hay)
+    ) {
+      return false;
+    }
   }
   return true;
 }
@@ -896,8 +1675,9 @@ function serviceOrgFamilyKey(service: { name?: string; url?: string; id?: string
 export function filterServicesForUnderstanding<T extends { id?: string; name?: string; blurb?: string; url?: string }>(
   services: T[],
   understood: MatterUnderstanding,
+  nation?: string | null,
 ): T[] {
-  const fitted = services.filter((s) => serviceFitsUnderstanding(s, understood));
+  const fitted = services.filter((s) => serviceFitsUnderstanding(s, understood, nation));
   const out: T[] = [];
   const familyBest = new Map<string, { idx: number; score: number }>();
   for (const s of fitted) {

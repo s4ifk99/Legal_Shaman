@@ -40,11 +40,13 @@ const GENERIC_TERMS = new Set([
 /** Topic stems we boost when the matter is known. */
 const MATTER_TOPIC_STEMS: Record<string, string[]> = {
   housing: ["landlo", "tenant", "tenanc", "disrep", "repair", "evict", "deposit", "mould", "damp", "homeless", "shelter", "housing"],
-  employment: ["employ", "dismiss", "redund", "wages", "tribun", "acas", "grieva", "workpl"],
+  employment: ["employ", "dismiss", "unfair", "redund", "wages", "tribun", "acas", "grieva", "workpl"],
   debt: ["debt", "bailif", "credit", "arrear", "ccj", "bankru"],
-  consumer: ["refund", "faulty", "trader", "seller", "warrant", "chargeb"],
-  benefits: ["benefi", "univers", "sanction", "dwp", "pip", "esa"],
-  family: ["divorc", "child", "custody", "contact", "mediat"],
+  consumer: ["refund", "faulty", "trader", "seller", "warrant", "chargeb", "parkin", "clamp", "pcn"],
+  benefits: ["benefi", "univers", "sanction", "dwp", "pip", "esa", "points", "award"],
+  family: ["child", "custod", "contac", "arrang", "mediat", "parent"],
+  divorce: ["child", "custod", "contac", "arrang", "mediat", "parent"],
+  immigration: ["visa", "refus", "appeal", "asylum", "homeof", "remova", "deport"],
   "wills-probate": ["probate", "execut", "will", "estate", "inherit", "benefi"],
 };
 
@@ -63,21 +65,41 @@ export function caseAnchorStems(parts: Array<string | undefined | null>): string
     if (t.length < 4 || GENERIC_TERMS.has(t)) continue;
     out.add(stem(t));
   }
-  // Boost matter-topic stems so a repair case prefers housing pages over parcel pages.
+  // Boost specific-problem stems so retrieval prefers the right wiki pages.
   try {
     const understood = understandMatter(joined);
+    const story = understood.normalisedStory.toLowerCase();
     const areaKey = understood.caseArea !== "other" ? understood.caseArea : understood.disputeKind;
     const boost = MATTER_TOPIC_STEMS[areaKey] || MATTER_TOPIC_STEMS[understood.disputeKind] || [];
+    // Only add an area boost when that stem already appears in the story (or a strong signal).
     for (const b of boost) {
-      // Only add topic boosts that also appear (fuzzy) in the story, or always for strong area.
-      if (understood.caseArea === "housing" || understood.disputeKind === "housing") {
-        if (["landlo", "tenant", "disrep", "repair", "housing"].includes(b)) out.add(b);
-      }
+      if ([...out].some((a) => a === b || a.startsWith(b) || b.startsWith(a))) out.add(b);
     }
     if (understood.signals.repairIssue) {
       out.add("repair");
       out.add("disrep");
       out.add("landlo");
+    }
+    if (/\b(dismiss|sacked|fired)\b/.test(story)) {
+      out.add("dismiss");
+      out.add("unfair");
+    }
+    if (/\b(kids?|children|child|contact|custody)\b/.test(story)) {
+      out.add("child");
+      out.add("contac");
+      out.add("arrang");
+    }
+    if (/\bpip\b|personal independence/.test(story)) {
+      out.add("pip");
+      out.add("points");
+    }
+    if (/\b(parking|pcn|clamp)\b/.test(story)) {
+      out.add("parkin");
+      out.add("clamp");
+    }
+    if (/\b(visa|asylum|home office)\b/.test(story)) {
+      out.add("visa");
+      out.add("refus");
     }
   } catch {
     /* understanding optional for pure unit tests with empty parts */
@@ -117,19 +139,140 @@ function rejectsForMatter(hit: RelevanceHit, contextParts: Array<string | undefi
   const understood = understandMatter(joined);
   const title = hit.title.toLowerCase();
   const blob = `${hit.title} ${hit.summary || ""} ${hit.category || ""}`.toLowerCase();
+  // User message only — matter labels must not invent story facts (e.g. "redundancy").
+  const userStory = String(contextParts[0] || "").toLowerCase();
 
   if (understood.caseArea === "housing" || understood.disputeKind === "housing") {
     if (/\b(parcel|package|courier|delivery|stolen|not delivered|left outside)\b/.test(title)) return true;
     if (understood.signals.repairIssue && /\b(parking|pcn|holiday|flight|energy supplier|direct debit)\b/.test(title)) {
       return true;
     }
-    // Require a housing cue somewhere on the page when the story is housing.
+    // Social-housing / right-to-repair-for-social-tenants pages need a known social landlord.
+    if (
+      understood.signals.landlordType === "unknown" &&
+      (/\b(social housing|housing association|council tenant)\b/.test(title) ||
+        /\bright to repair\b/.test(title)) &&
+      (/\bcomplain/.test(title) || /\bsocial housing\b/.test(title) || /\bright to repair\b/.test(title))
+    ) {
+      return true;
+    }
     if (!/\b(landlord|tenant|tenancy|housing|disrepair|repair|deposit|evict|homeless|shelter|rent)\b/.test(blob)) {
       return true;
     }
   }
-  if (understood.disputeKind === "employment") {
+  if (understood.disputeKind === "debt" || understood.caseArea === "debt") {
+    // Do not keep pages that assume the debt is not owed unless the user said that.
+    if (/\bif you don'?t owe|do not owe the debt|don'?t owe the debt\b/.test(title) && !/\b(don'?t owe|do not owe|not my debt|wrong person)\b/.test(userStory)) {
+      return true;
+    }
+  }
+  if (understood.disputeKind === "employment" || understood.caseArea === "employment") {
     if (/\b(landlord|tenancy|parking|pcn|parcel)\b/.test(title)) return true;
+    const storyHasRedundancy = /\bredundan\w*\b/.test(userStory);
+    const dismissalPrimary =
+      /\b(dismiss\w*|sacked|sack(?:ed|ing)?|fired)\b/.test(userStory) && !storyHasRedundancy;
+    if (/\bredundancy pay\b/.test(title) && !storyHasRedundancy) return true;
+    if (
+      /\bredundancy\b/.test(title) &&
+      !/\b(dismiss|sack|fired|unfair)\b/.test(title) &&
+      !storyHasRedundancy
+    ) {
+      return true;
+    }
+    // Dismissal is the primary problem: drop unpaid-overtime / holiday-pay / jury-service / notice angles.
+    if (dismissalPrimary) {
+      if (/\bunpaid overtime|claim back unpaid overtime\b/.test(title) && !/\bdismiss|sack|unfair\b/.test(title)) {
+        return true;
+      }
+      if (/\bjury service\b/.test(title)) return true;
+      if (/\bholiday pay\b/.test(title) && !/\bdismiss|sack|unfair\b/.test(title)) return true;
+      if (/\bnotice period|notice pay\b/.test(title) && !/\bdismiss|sack|unfair\b/.test(title)) return true;
+      // Employer-facing liability guides are not the worker's dismissal page.
+      if (/\bfor employers\b/.test(title)) return true;
+      // Keep only pages that speak to dismissal / unfair dismissal.
+      if (!/\b(dismiss|unfair|sack|tribunal|constructive)\b/.test(title)) return true;
+    }
+  }
+  if (understood.caseArea === "family" || understood.disputeKind === "divorce") {
+    const contactStory = /\b(kids?|children|child|contact|custody|weekend)\b/.test(userStory);
+    if (contactStory) {
+      // Title must be about children/contact/arrangements — divorce/separation titles are off-topic
+      // even when the page body mentions children in passing.
+      if (
+        /\b(divorce|separation|financ)\b/.test(title) &&
+        !/\b(child|children|contact|custody|parenting|arrangements)\b/.test(title)
+      ) {
+        return true;
+      }
+      if (!/\b(child|children|contact|custody|parenting|arrangements|mediat)\b/.test(title)) {
+        return true;
+      }
+    }
+  }
+  if (understood.caseArea === "immigration") {
+    if (!/\b(visa|asylum|immigration|home office|leave to remain|removal|deport|refugee|settlement)\b/.test(blob)) {
+      return true;
+    }
+    // Soft listicle / "revealed" blog pages are a weak fit for a live refusal.
+    if (/\b\d+\s+common reasons\b/.test(title) || /\brevealed\b/.test(title)) return true;
+    // Positive gate from the understood problem: a refusal story needs a refusal /
+    // appeal / removal page — other immigration scenarios (overstay, job-linked visas,
+    // status apps) do not fit even when they share "visa" wording.
+    const refusalStory =
+      /\b(refus|refused|rejection)\b/.test(userStory) || understood.subtype === "visa refusal";
+    if (refusalStory) {
+      // Stem match: "refusal(s)", "appeals", "removal" all count.
+      if (!/\b(refus|appeal|remov|deport|administrative review|reconsider)/.test(title)) {
+        return true;
+      }
+    }
+  }
+  if (understood.caseArea === "benefits") {
+    if (/^other types of benefits$/i.test(title.trim())) return true;
+    // Housing-related benefits pages are off-topic for UC sanction / PIP decisions.
+    if (
+      /\bhousing related benefits|housing benefit|council tax reduction\b/.test(title) &&
+      !/\b(housing benefit|council tax)\b/.test(userStory)
+    ) {
+      return true;
+    }
+    if (/\bpip\b|personal independence/.test(userStory) && !/\bpip|personal independence|points|descriptor\b/.test(title)) {
+      return true;
+    }
+    if (
+      /\bsanction\b/.test(userStory) &&
+      /\b(universal credit|\buc\b)\b/.test(userStory) &&
+      !/\bsanction\b/.test(title)
+    ) {
+      return true;
+    }
+    // Story already has a sanction: drop prevention / "how to avoid" pages.
+    if (
+      /\bsanction\b/.test(userStory) &&
+      /\b(how to avoid|avoid a|prevent(?:ing)?|claimant commitments)\b/.test(title) &&
+      !/\b(what to do if|if you get|challenge|mandatory reconsideration|appeal|got a)\b/.test(title)
+    ) {
+      return true;
+    }
+  }
+  if (understood.caseArea === "consumer" || understood.disputeKind === "consumer") {
+    if (/\b(parking|pcn|clamp)\b/.test(userStory)) {
+      if (!/\b(parking|pcn|clamp|tow|motoring|bailiff|ticket)\b/.test(title)) return true;
+      // Product-comparison pages ("X vs Y") are a different dispute unless the story is that comparison.
+      if (/\bvs\b/.test(title) && !/\bvs\b/.test(userStory)) return true;
+      // Positive gate from the understood parking problem (clamp / enforcement / notice).
+      const clampStory = /\bclamp/.test(userStory);
+      const neverReceivedNotice = /\b(never got|didn't get|did not get|not received|never received)\b/.test(
+        userStory,
+      );
+      if (clampStory || neverReceivedNotice) {
+        const aboutThisProblem =
+          /\b(clamp|tow|bailiff|enforcement|notice|first steps|stop(?:ping)? being chased|challeng|appeal)\b/.test(
+            title,
+          ) || /\bparking (?:fine|charge|ticket|pcn)\b.{0,48}\b(first steps|appeal|challeng|enforcement)\b/.test(title);
+        if (!aboutThisProblem) return true;
+      }
+    }
   }
   if (understood.disputeKind === "consumer" && understood.signals.repairIssue === false) {
     if (/\b(landlord|tenancy|eviction)\b/.test(title) && !/\b(refund|trader|faulty|consumer)\b/.test(blob)) {

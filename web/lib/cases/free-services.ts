@@ -31,12 +31,16 @@ export type FreeServiceLead = {
    * the legacy name/URL rules, else UK-wide.
    */
   nations?: NationCoverage;
+  /** Structured directory topics when known (guide / index). */
+  topics?: string[];
+  /** Structured eligibility text when known. */
+  eligibility?: string;
 };
 
 /** Max free-advice doors per matter. */
 export const FREE_SERVICES_LIMIT = 10;
-/** Guide / directory doors considered per matter. */
-export const FREE_SERVICES_GUIDE_LIMIT = 8;
+/** Guide / directory doors considered per matter (deeper pool; remit filters trim). */
+export const FREE_SERVICES_GUIDE_LIMIT = 14;
 /** Slots reserved for the dialable free-services index. */
 export const FREE_SERVICES_INDEX_RESERVED = 4;
 
@@ -46,27 +50,33 @@ const WILLS_PROBATE_STORY_RE = {
   test: (story: string) => WILL_NOUN_RE.test(story) || WILLS_PROBATE_TERMS_RE.test(story),
 };
 
-const PROBATE_OFF_TOPIC_ID_NAME_RE =
-  /(?:insolvency|companyinsolvencyscheme|kids\s+in\s+need\s+of\s+defense|kidsinneedofdefense|\bkind\s+uk\b|\bkind-uk\b|^kind$)/i;
-
 export function isWillsProbateStory(story?: string | null): boolean {
   return Boolean(story && WILLS_PROBATE_STORY_RE.test(story));
 }
 
+/**
+ * Drop remits that do not fit a wills / probate story: company insolvency schemes,
+ * and youth / child-only immigration doors. Match on role and audience, not brand names.
+ */
 export function filterOffTopicProbateServices(
   leads: FreeServiceLead[],
   story?: string | null,
 ): FreeServiceLead[] {
   if (!isWillsProbateStory(story)) return leads;
   return leads.filter((s) => {
-    const id = (s.id || "").trim();
-    const name = (s.name || "").trim();
-    const url = (s.url || "").trim();
-    return (
-      !PROBATE_OFF_TOPIC_ID_NAME_RE.test(id) &&
-      !PROBATE_OFF_TOPIC_ID_NAME_RE.test(name) &&
-      !PROBATE_OFF_TOPIC_ID_NAME_RE.test(url)
-    );
+    const hay = `${s.id || ""} ${s.name || ""} ${s.blurb || ""} ${s.url || ""} ${s.eligibility || ""}`.toLowerCase();
+    if (/\b(insolvency|company rescue|company voluntary arrangement|liquidation)\b/.test(hay)) {
+      return false;
+    }
+    // Child / youth immigration remits are the wrong audience for adult estate disputes.
+    if (
+      /\b(kids?|children|young people|youth)\b/.test(hay) &&
+      /\b(immigration|asylum|visa|refuge|defense|defence)\b/.test(hay) &&
+      !/\b(will|probate|estate|inherit)\b/.test(hay)
+    ) {
+      return false;
+    }
+    return true;
   });
 }
 
@@ -96,7 +106,18 @@ export function mergeFreeServiceLeads(
   return out;
 }
 
-function matterFromKind(kind: DisputeKind | null | undefined): MatterType {
+function matterFromUnderstanding(
+  kind: DisputeKind | null | undefined,
+  understood: MatterUnderstanding,
+): MatterType {
+  if (understood.caseArea === "immigration") return "immigration";
+  if (understood.caseArea === "family" || understood.disputeKind === "divorce") return "family";
+  if (understood.caseArea === "housing" || understood.disputeKind === "housing") return "housing";
+  if (understood.caseArea === "employment" || understood.disputeKind === "employment") return "employment";
+  if (understood.caseArea === "debt" || understood.disputeKind === "debt") return "debt";
+  if (understood.caseArea === "consumer" || understood.disputeKind === "consumer") return "consumer";
+  if (understood.caseArea === "benefits" || understood.disputeKind === "benefits") return "other";
+  if (understood.disputeKind === "neighbour") return "other";
   switch (kind) {
     case "divorce":
       return "family";
@@ -124,10 +145,10 @@ function sessionFromUnderstanding(
   understood: MatterUnderstanding,
 ): SessionState {
   const solicitor = isSolicitorComplaintStory(story);
-  const matterType =
-    kind && kind !== "general"
-      ? matterFromKind(kind)
-      : matterFromKind(understood.disputeKind !== "general" ? understood.disputeKind : kind);
+  const matterType = matterFromUnderstanding(kind, understood);
+  const parking =
+    understood.caseArea === "consumer" &&
+    /parking|clamp|pcn|penalty charge|private land/i.test(understood.subtype || understood.normalisedStory);
 
   const authorityAnswers: string[] = [];
   if (solicitor) authorityAnswers.push("topic:sra_legal_ombudsman");
@@ -139,6 +160,9 @@ function sessionFromUnderstanding(
   }
   if (understood.caseArea === "immigration") {
     authorityAnswers.push("topic:immigration_visas");
+  }
+  if (parking) {
+    authorityAnswers.push("topic:motoring_parking_rta");
   }
   if (understood.signals.landlordType === "social") {
     authorityAnswers.push("topic:housing_landlord_tenant");
@@ -161,7 +185,7 @@ function sessionFromUnderstanding(
     softFlags: solicitor ? ["solicitor_complaint"] : [],
     safetyRisk: false,
     answeredPromptIds: [],
-    taxonomySlug: solicitor ? "solicitor_complaint" : null,
+    taxonomySlug: solicitor ? "solicitor_complaint" : parking ? "parking_pcn" : null,
     authorityAnswers,
   } as SessionState;
 }
@@ -179,6 +203,7 @@ function indexLeadsForMatter(
       blurb: hit.blurb.replace(/\s+/g, " ").trim().slice(0, 280),
       url: hit.url,
       phone: hit.phone,
+      topics: hit.topicKeys,
     }));
   } catch (err) {
     console.warn(
@@ -194,6 +219,7 @@ function citizensAdviceTopicSuffix(
   kind: DisputeKind | null | undefined,
   understood: MatterUnderstanding,
 ): string | null {
+  if (understood.caseArea === "immigration") return "immigration";
   const k = kind && kind !== "general" ? kind : understood.disputeKind;
   switch (k) {
     case "housing":
@@ -205,11 +231,10 @@ function citizensAdviceTopicSuffix(
     case "employment":
       return "work";
     case "consumer":
-      return "consumer";
+      return /parking|clamp|pcn/i.test(understood.subtype || "") ? "parking and motoring" : "consumer";
     case "divorce":
       return "family";
     default:
-      if (understood.caseArea === "immigration") return "immigration";
       if (isWillsProbateStory(understood.normalisedStory)) return "wills and probate";
       return null;
   }
@@ -230,42 +255,10 @@ function presentDirectoryLead(
   return lead;
 }
 
-/** Drop clear topic mismatches the directory tags alone miss (not a per-issue shortlist). */
-export function dropTopicMismatches(
-  leads: FreeServiceLead[],
-  understood: MatterUnderstanding,
-): FreeServiceLead[] {
-  return leads.filter((s) => {
-    const hay = `${s.id || ""} ${s.name || ""} ${s.blurb || ""}`.toLowerCase();
-    if (
-      understood.caseArea === "immigration" &&
-      /consumer helpline|resolver|parking|popla/i.test(hay) &&
-      !/immig|asylum|visa|refugee|migrant/i.test(hay)
-    ) {
-      return false;
-    }
-    if (
-      understood.disputeKind === "employment" &&
-      /sports resolutions|rachel'?s voice/i.test(hay) &&
-      !/sport|athlete|football|rachel/i.test(understood.normalisedStory)
-    ) {
-      return false;
-    }
-    if (
-      understood.disputeKind === "neighbour" &&
-      /planning aid|intercountry adoption/i.test(hay) &&
-      !/planning|adoption|boundary|fence/i.test(understood.normalisedStory)
-    ) {
-      return false;
-    }
-    return true;
-  });
-}
-
 /**
  * Free-advice doors for this matter from the tagged directories (Pro Bono guides +
- * freeServicesIndex), ranked by topic fit, nation coverage, and the advisor's
- * matter understanding. No hand-picked per-topic shortlists.
+ * freeServicesIndex), ranked by specific-problem fit, nation coverage, eligibility,
+ * and the advisor's matter understanding. No hand-picked per-topic shortlists.
  *
  * Eligibility gates (e.g. Housing Ombudsman only once social landlord is known)
  * still run through filterServicesForUnderstanding.
@@ -288,10 +281,9 @@ export function freeServicesForKind(
         ? understood.disputeKind
         : kind;
 
-  // Tagged guide directory: topic + nation + story specialists (immigration, DA, etc.).
-  // Drop off-topic probate noise before merge so they do not consume ranking slots.
+  // Tagged guide directory: area + subtype + nation + eligibility (no name exclusions).
   const fromGuides = filterOffTopicProbateServices(
-    guideServicesFor(effectiveKind, nation, FREE_SERVICES_GUIDE_LIMIT, text),
+    guideServicesFor(effectiveKind, nation, FREE_SERVICES_GUIDE_LIMIT, text, understood),
     text,
   );
   // Dialable free-services index: scored by matter type, topic keys, and story tokens.
@@ -300,23 +292,36 @@ export function freeServicesForKind(
     text,
   );
 
+  // Merge with a higher ceiling first so remit filters can drop weak doors without
+  // host-dedupe erasing a better same-org alternative (e.g. CA benefits vs Help to Claim).
+  const mergeCap = FREE_SERVICES_LIMIT * 2;
   let merged: FreeServiceLead[];
   if (known && known !== "england") {
-    // Devolved nations: nation-tagged guide doors first, then index hits that cover them.
-    merged = mergeFreeServiceLeads(fromGuides, fromIndex, FREE_SERVICES_LIMIT);
+    merged = mergeFreeServiceLeads(fromGuides, fromIndex, mergeCap);
   } else {
-    // England / unknown: leave room for both specialist guide doors and dialable index hits.
-    const guideHead = fromGuides.slice(0, FREE_SERVICES_LIMIT - FREE_SERVICES_INDEX_RESERVED);
-    merged = mergeFreeServiceLeads(
-      mergeFreeServiceLeads(guideHead, fromIndex, FREE_SERVICES_LIMIT),
-      fromGuides.slice(guideHead.length),
-      FREE_SERVICES_LIMIT,
-    );
+    const preferIndexFirst =
+      understood.caseArea === "immigration" ||
+      /parking|clamp|pcn|penalty charge/i.test(understood.subtype || understood.normalisedStory);
+    const guideHead = fromGuides.slice(0, FREE_SERVICES_LIMIT);
+    if (preferIndexFirst) {
+      merged = mergeFreeServiceLeads(
+        mergeFreeServiceLeads(fromIndex, guideHead, mergeCap),
+        fromGuides.slice(guideHead.length),
+        mergeCap,
+      );
+    } else {
+      merged = mergeFreeServiceLeads(
+        mergeFreeServiceLeads(guideHead, fromIndex, mergeCap),
+        fromGuides.slice(guideHead.length),
+        mergeCap,
+      );
+    }
   }
 
   merged = orderForNation(filterByNation(merged, known), known);
   merged = filterOffTopicProbateServices(merged, text);
-  merged = dropTopicMismatches(merged, understood);
   merged = merged.map((s) => presentDirectoryLead(s, effectiveKind, understood));
-  return filterServicesForUnderstanding(merged, understood);
+  // Eligibility / remit / nation fit before the final host collapse and limit.
+  merged = filterServicesForUnderstanding(merged, understood, known);
+  return mergeFreeServiceLeads(merged, [], FREE_SERVICES_LIMIT);
 }

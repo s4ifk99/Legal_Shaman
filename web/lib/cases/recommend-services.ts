@@ -2,7 +2,6 @@ import "server-only";
 
 import type { DisputeKind } from "@/lib/cases/dispute-context";
 import {
-  dropTopicMismatches,
   filterOffTopicProbateServices,
   freeServicesForKind,
   FREE_SERVICES_LIMIT,
@@ -65,15 +64,29 @@ export function servicesArchetype(kind: DisputeKind | null, story: string): stri
 
 function sessionFromStory(kind: DisputeKind | null, story: string): SessionState {
   const solicitor = isSolicitorComplaintStory(story);
+  const understood = understandMatter(story);
+  const parking =
+    understood.caseArea === "consumer" &&
+    /parking|clamp|pcn|penalty charge|private land/i.test(understood.subtype || understood.normalisedStory);
+  let matterType = matterFromKind(kind);
+  if (understood.caseArea === "immigration") matterType = "immigration";
+  else if (understood.caseArea === "family" || understood.disputeKind === "divorce") matterType = "family";
+  const authorityAnswers: string[] = [];
+  if (solicitor) authorityAnswers.push("topic:sra_legal_ombudsman");
+  if (understood.caseArea === "immigration") authorityAnswers.push("topic:immigration_visas");
+  if (parking) authorityAnswers.push("topic:motoring_parking_rta");
+  if (understood.disputeKind === "benefits" || understood.caseArea === "benefits") {
+    authorityAnswers.push("topic:benefits_council_tax");
+  }
   return {
     rawInputs: [story],
     events: [],
     whatHappened: story,
     howCaused: "",
-    goal: story.slice(0, 120),
+    goal: understood.goal || story.slice(0, 120),
     parties: [],
     documents: [],
-    matterType: matterFromKind(kind),
+    matterType,
     jurisdiction: "england_wales",
     locationHint: "",
     mode: "pathfinder",
@@ -82,8 +95,8 @@ function sessionFromStory(kind: DisputeKind | null, story: string): SessionState
     softFlags: solicitor ? ["solicitor_complaint"] : [],
     safetyRisk: false,
     answeredPromptIds: [],
-    taxonomySlug: solicitor ? "solicitor_complaint" : null,
-    authorityAnswers: solicitor ? ["topic:sra_legal_ombudsman"] : [],
+    taxonomySlug: solicitor ? "solicitor_complaint" : parking ? "parking_pcn" : null,
+    authorityAnswers,
   } as SessionState;
 }
 
@@ -288,17 +301,15 @@ export async function recommendServicesForMatter(input: {
 
   const exaLeads = filterByNation(fromExaLayer, nation, { strict: untaggedFeedsAreStrict(nation) });
   const services = filterServicesForUnderstanding(
-    dropTopicMismatches(
-      filterOffTopicProbateServices(
-        orderForNation(
-          filterByNation(mergeFreeServiceLeads(directory, [...indexed, ...exaLeads], FREE_SERVICES_LIMIT), nation),
-          nation,
-        ),
-        story,
+    filterOffTopicProbateServices(
+      orderForNation(
+        filterByNation(mergeFreeServiceLeads(directory, [...indexed, ...exaLeads], FREE_SERVICES_LIMIT), nation),
+        nation,
       ),
-      understood,
+      story,
     ),
     understood,
+    nation,
   );
 
   let source: RecommendServicesResult["source"] = "directory";

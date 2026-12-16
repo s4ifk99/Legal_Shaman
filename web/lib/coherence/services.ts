@@ -20,10 +20,12 @@ import { matchV1Wiki, v1WikiInfo, type V1WikiHit } from './v1Wiki'
 import { applyFrameRoutingToSession } from './issueRouting'
 import { freezeIssueGraph } from './freezeIssueGraph'
 import { classifyHelpDoorKind, rankPeopleFirst, type HelpDoor } from './peopleFirst'
+import type { OrganicPartnerHit } from '@/lib/organic-partners/match'
 
 export type { KnowledgeHit, WikiHit }
 export { matchImmigrationWiki, sourcesByFrame, wikiHitsToBriefSources, wikiHitsToSignposts } from './wiki'
 export type { DirectoryHit, LegalAidHit, ProbonoHit, SignpostHit, SraFirmHit, V1WikiHit, AuthorityHelpHit, FreeServiceHit }
+export type { OrganicPartnerHit }
 
 export interface HelpPack {
   phase2Wiki: KnowledgeHit[]
@@ -37,6 +39,8 @@ export interface HelpPack {
   authorityFirms: AuthorityHelpHit[]
   legalAid: LegalAidHit[]
   sraFirms: SraFirmHit[]
+  /** Active organic referral partners matched on practice area + location. */
+  organicPartners?: OrganicPartnerHit[]
   probono: ProbonoHit[]
   directories: DirectoryHit[]
   /** People / services first; SRA firms last. */
@@ -214,12 +218,17 @@ export async function buildHelpPack(
   const authority = matchAuthorityHelp(routed, 10)
   const freeServices = matchFreeServices(routed, 10)
 
+  // Client-safe fetch (sraLive pattern). Do not import server-match here:
+  // services.ts is pulled into "use client" graphs via brief / ServicesView.
+  const { matchOrganicPartners } = await import('@/lib/organic-partners/client-match')
+
   const [
     phase2Wiki,
     v1Wiki,
     signposts,
     legalAid,
     sraMatch,
+    organicPartners,
     probono,
     directories,
     phase2Info,
@@ -233,6 +242,7 @@ export async function buildHelpPack(
       ? matchLegalAid(routed, 5)
       : Promise.resolve([] as LegalAidHit[]),
     matchSraFirms(routed, 5, frames),
+    matchOrganicPartners(routed, 5),
     matchProbono(routed, 3),
     matchDirectories(routed),
     useWiki ? wikiInfoForSession(routed, frames) : Promise.resolve(null),
@@ -268,6 +278,15 @@ export async function buildHelpPack(
       phone: h.phone,
       tool: 'match_legal_aid' as const,
     })),
+    ...organicPartners.map((h) => ({
+      id: h.id,
+      title: h.title,
+      kind: 'partner' as const,
+      blurb: h.blurb,
+      url: h.url,
+      phone: h.phone,
+      tool: 'match_organic_partner' as const,
+    })),
     ...sraMatch.firms.map((h) => ({
       id: h.id,
       title: h.title,
@@ -299,6 +318,7 @@ export async function buildHelpPack(
     authorityFirms: authority.firms,
     legalAid,
     sraFirms,
+    organicPartners,
     probono,
     directories,
     peopleFirstDoors,

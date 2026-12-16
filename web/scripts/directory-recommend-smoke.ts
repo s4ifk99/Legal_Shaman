@@ -13,6 +13,8 @@ const STORIES = [
   "uc sanction for missing appointment, what do i do",
   "ex wont let me see the kids this weekend",
   "home office refused my visa renewal and i am scared of removal",
+  "ive been refused pip and the letter says i scored 0 points",
+  "bailiffs came and clamped my car over a parking fine i never got",
   "neighbour keeps blocking my drive with his van every night",
 ];
 

@@ -135,27 +135,47 @@ function isLocalOnlyWithoutHint(svc: FreeServiceRecord, locationHint: string): b
   return LOCAL_ONLY_SERVICE_RE.test(serviceHay(svc))
 }
 
-/** Score boosts from topic tags and title fit — not a hand-picked ID shortlist. */
+/**
+ * Score boosts from structured topic keys, matter tags, and description keywords —
+ * not a hand-picked org-name shortlist.
+ */
 function specialistBoost(svc: FreeServiceRecord, matter: MatterType, text: string): number {
   let boost = 0
   const hay = serviceHay(svc)
+  const keys = svc.topicKeys || []
 
-  if (matter === 'housing' && /shelter|justice for tenants|housing ombudsman|citizens advice/i.test(hay)) {
+  if (matter === 'housing' && keys.some((k) => /housing|landlord|leasehold/.test(k))) {
     boost += 8
-    if (/\b(deposit|inventory|assignment|wear and tear|disrepair|repair|damp|mould)\b/i.test(text)) boost += 6
-  }
-  if (matter === 'employment' && /\bacas\b|employment|workplace|tribunal/i.test(hay)) boost += 8
-  if (matter === 'debt' && /stepchange|national debtline|debt|bailiff|creditor/i.test(hay)) boost += 6
-  if (matter === 'family' && /family|mediation|children|citizens advice/i.test(hay)) boost += 4
-  if (matter === 'consumer' && /consumer|resolver|citizens advice/i.test(hay)) boost += 4
-  if (matter === 'immigration' && /immig|asylum|refugee|migrant|citizens advice/i.test(hay)) boost += 8
-  if (isInsuranceComplaintStoryText(text) && /financial ombudsman/i.test(svc.title)) boost += 16
-  if (isInsuranceComplaintStoryText(text) && /moneyhelper|money advice/i.test(hay)) boost += 8
-  if (isSolicitorComplaintStoryText(text)) {
-    if (/legal ombudsman|complain about a (?:legal adviser|solicitor)|sra|solicitors regulation/i.test(svc.title)) {
-      boost += 20
+    if (/\b(deposit|inventory|assignment|wear and tear|disrepair|repair|damp|mould)\b/i.test(text) &&
+      /\b(repair|disrepair|deposit|tenant|landlord|housing)\b/i.test(hay)) {
+      boost += 6
     }
-    if (svc.topicKeys.includes(SOLICITOR_COMPLAINT_TOPIC)) boost += 12
+  }
+  if (matter === 'employment' && (keys.some((k) => /employment|workplace/.test(k)) || /\b(employment|workplace|tribunal|conciliation)\b/i.test(hay))) {
+    boost += 8
+  }
+  if (matter === 'debt' && (keys.some((k) => /debt|bailiff|finance/.test(k)) || /\b(debt|bailiff|creditor|arrears)\b/i.test(hay))) {
+    boost += 6
+  }
+  if (matter === 'family' && (keys.some((k) => /family|children|divorce/.test(k)) || /\b(family|mediation|children|contact)\b/i.test(hay))) {
+    boost += 4
+  }
+  if (matter === 'consumer') {
+    if (keys.some((k) => /consumer|goods|traders/.test(k)) || /\b(consumer|trader|goods)\b/i.test(hay)) boost += 4
+    if (keys.some((k) => /parking|motoring|rta/.test(k)) || /\b(parking|pcn|clamp|motoring)\b/i.test(hay)) {
+      if (isParkingStoryText(text)) boost += 12
+    }
+  }
+  if (matter === 'immigration' && (keys.some((k) => /immigration|visa/.test(k)) || /\b(immig|asylum|refugee|migrant|visa)\b/i.test(hay))) {
+    boost += 12
+  }
+  if (isInsuranceComplaintStoryText(text) && keys.includes(INSURANCE_TOPIC)) boost += 16
+  if (isInsuranceComplaintStoryText(text) && /\b(moneyhelper|money advice)\b/i.test(hay)) boost += 8
+  if (isSolicitorComplaintStoryText(text)) {
+    if (svc.topicKeys.includes(SOLICITOR_COMPLAINT_TOPIC)) boost += 20
+    if (/\b(legal ombudsman|solicitors regulation|complain about a (?:legal adviser|solicitor))\b/i.test(hay)) {
+      boost += 12
+    }
   }
   return boost
 }
@@ -326,14 +346,19 @@ function scoreService(
 
 function parkingRelevant(s: FreeServiceRecord): boolean {
   const hay = serviceHay(s)
+  // Drop remits that are clearly another consumer niche (water, glazing, energy…).
+  if (/\b(water (?:company|bill)|sewerage|double glazing|conservatory|ofgem|ofcom|broadband|energy supplier)\b/.test(hay)) {
+    return false
+  }
   if (/universal credit|stalking|domestic abuse|immigration|asylum|whistle/.test(hay)) return false
-  if (/stepchange|debtline|bailiff|creditor harassment/.test(hay)) return false
+  if (/stepchange|debtline|creditor harassment/.test(hay) && !/parking|pcn|clamp|bailiff/.test(hay)) return false
   if (/age uk|free representation unit|\bfru\b|employment tribunal|social security|\bavma\b|clinical|medical accident/.test(hay))
     return false
+  if (s.topicKeys.some((k) => /parking|motoring|rta/.test(k))) return true
   if (/citizens advice/.test(hay) && /adviceline|consumer helpline|parking|advice line/.test(hay)) {
     return true
   }
-  return /parking|pcn|popla|\bias\b|independent appeals|tribunal|adjudicator|resolver/.test(hay)
+  return /parking|pcn|popla|\bias\b|independent appeals|tribunal|adjudicator|resolver|clamp|penalty charge/.test(hay)
 }
 
 function allowNonParkingHit(

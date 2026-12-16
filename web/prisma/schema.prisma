@@ -1325,6 +1325,43 @@ model CaseMessage {
   @@map("case_messages")
 }
 
+// ─── Organic referral partners (£299 + VAT / 12 months) ───────────────────────
+// Accounts DB. Separate from Case Manager and B2C billing_subscriptions.
+// Activation via Stripe Checkout (payment mode) or Stripe Invoice (admin-sent).
+
+/// Law firm / advice partner listed for organic referrals for 12 months after payment.
+model OrganicReferralPartner {
+  id                      String    @id @default(cuid())
+  firmName                String    @map("firm_name") @db.VarChar(512)
+  contactName             String?   @map("contact_name") @db.VarChar(255)
+  contactEmail            String    @map("contact_email") @db.VarChar(255)
+  website                 String?
+  phone                   String?   @db.VarChar(64)
+  blurb                   String?   @db.VarChar(2000)
+  /// MatterType slugs this partner covers (JSON string array), e.g. ["employment","housing"].
+  practiceAreas           Json      @map("practice_areas")
+  /// Towns / regions / nations covered (JSON string array), e.g. ["Leeds","West Yorkshire","england"].
+  locationsCovered        Json      @map("locations_covered")
+  /// pending | active | expired | cancelled | unpaid
+  status                  String    @default("pending") @db.VarChar(32)
+  startsAt                DateTime? @map("starts_at") @db.Timestamptz(3)
+  endsAt                  DateTime? @map("ends_at") @db.Timestamptz(3)
+  stripeCustomerId        String?   @map("stripe_customer_id") @db.VarChar(128)
+  stripeCheckoutSessionId String?   @map("stripe_checkout_session_id") @db.VarChar(128)
+  stripePaymentIntentId   String?   @map("stripe_payment_intent_id") @db.VarChar(128)
+  stripeInvoiceId         String?   @map("stripe_invoice_id") @db.VarChar(128)
+  referralClickCount      Int       @default(0) @map("referral_click_count")
+  renewalReminderSentAt   DateTime? @map("renewal_reminder_sent_at") @db.Timestamptz(3)
+  createdAt               DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt               DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([status, endsAt])
+  @@index([contactEmail])
+  @@index([stripeCustomerId])
+  @@index([stripeInvoiceId])
+  @@map("organic_referral_partners")
+}
+
 /// Shared cache of what a service's website says about booking (across clients).
 model ServiceProfile {
   id            String    @id @default(cuid())

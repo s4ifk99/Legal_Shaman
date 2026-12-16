@@ -6,12 +6,18 @@ import { LegalShamanLogo } from "@/components/legal-shaman-logo";
 import { SpiralBackground } from "@/components/spiral-decoration";
 import { SignpostInstallPanel } from "@/components/signpost/signpost-install-panel";
 import { SignpostWidget } from "@/components/signpost/signpost-widget";
+import { OrganicPartnerOffer } from "@/components/for-firms/organic-partner-offer";
+import { getCurrentUser } from "@/lib/auth/get-current-user";
+import {
+  organicPartnerOfferVisible,
+  organicPartnerVisibleFor,
+} from "@/lib/organic-partners/visibility";
 import { ArrowRight, EyeOff, Share2, Shield } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "For firms",
   description:
-    "Legal Shaman Signpost for UK law firms and advice agencies: overflow routing, a paste-ready widget, and SRA-grounded signposting. Not legal advice.",
+    "Legal Shaman Signpost for UK law firms and advice agencies: overflow routing, a paste-ready widget, and optional organic referral partner listing. Not legal advice.",
   alternates: { canonical: "https://www.legalshaman.com/for-firms" },
 };
 
@@ -33,7 +39,11 @@ const offers = [
   },
 ];
 
-export default function ForFirmsPage() {
+export default async function ForFirmsPage() {
+  const user = await getCurrentUser().catch(() => null);
+  const showPartnerOffer =
+    organicPartnerOfferVisible() || organicPartnerVisibleFor(user?.email ?? null);
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
@@ -72,6 +82,14 @@ export default function ForFirmsPage() {
             >
               See how Signpost works
             </Link>
+            {showPartnerOffer ? (
+              <a
+                href="#organic-partner"
+                className="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-card px-4 py-2.5 text-sm font-medium text-foreground hover:border-gold"
+              >
+                Organic partner listing
+              </a>
+            ) : null}
           </div>
         </div>
       </section>
@@ -81,8 +99,9 @@ export default function ForFirmsPage() {
         <div className="relative mx-auto max-w-4xl px-4">
           <h2 className="font-serif text-2xl font-bold text-foreground">What you get</h2>
           <p className="mt-2 text-muted-foreground">
-            One offer this quarter: the live Signpost embed. Not claimed listings, not sponsored
-            matcher placement.
+            {showPartnerOffer
+              ? "Two offers: the free Signpost embed for overflow routing, and an optional 12-month organic referral partner listing (£299 + VAT) when you want Legal Shaman to send matching traffic your way. Partner listings are labelled clearly. Free help and legal aid still come first."
+              : "The live Signpost embed for overflow routing is available now. An optional organic referral partner listing (matching traffic, clearly labelled) is in preparation."}
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
             {offers.map((offer) => (
@@ -116,6 +135,12 @@ export default function ForFirmsPage() {
           </div>
         </div>
       </section>
+
+      {showPartnerOffer ? (
+        <div id="organic-partner">
+          <OrganicPartnerOffer />
+        </div>
+      ) : null}
 
       <section className="relative border-t-2 border-gold/30 bg-gradient-to-b from-muted/30 to-background py-12 md:py-16">
         <div className="relative mx-auto max-w-4xl px-4">
