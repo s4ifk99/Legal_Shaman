@@ -213,6 +213,7 @@ function relevanceLabel(score?: number, fallback?: string): string {
 function shortTypeLabel(type: string): string {
   const t = type.toLowerCase()
   if (t.includes('raw search')) return 'Raw search'
+  if (t.includes('organic referral partner')) return 'Partner'
   if (t.includes('sra')) return 'SRA firm'
   if (t.includes('third eye') && t.includes('free')) return 'Free help'
   if (t.includes('third eye')) return 'Directory'
@@ -977,6 +978,19 @@ export function ServicesView({
       relevance: compactBlurb(s.blurb, 110),
     })) ?? []
 
+  const organicPartnerRows: Row[] =
+    pack?.organicPartners?.map((s) => ({
+      id: s.id,
+      type: 'Organic referral partner',
+      title: s.title,
+      blurb: s.blurb,
+      url: s.url,
+      phone: s.phone,
+      score: s.score,
+      relevance: 'Organic referral partner · matched on practice area and location',
+      coverage: s.locationsCovered.slice(0, 3).join(', ') || undefined,
+    })) ?? []
+
   const freeRowsUnsorted = partitionByLocation(
     mergeFreeHelp(
       freeServiceRows,
@@ -1176,6 +1190,7 @@ export function ServicesView({
     ...asSource(localHelpRows, 'Indexed free help', userLocation),
     ...asSource(freeRows, 'Indexed free help', userLocation),
     ...asSource(thirdEyeFreeRows, 'Third Eye', userLocation),
+    ...asSource(organicPartnerRows, 'Organic referral partner', userLocation),
     ...asSource(solicitorRows, 'SRA register', userLocation),
     ...asSource(thirdEyePaidRows, 'Third Eye', userLocation),
     ...asSource(directoryRows, 'Official directory', userLocation),
@@ -1203,7 +1218,11 @@ export function ServicesView({
     ),
   )
   const solicitorProviders = workspaceProviders.filter(
-    (provider) => provider.sraId || provider.positioning === 'sra_firm' || provider.positioning === 'directory',
+    (provider) =>
+      provider.sraId ||
+      provider.positioning === 'sra_firm' ||
+      provider.positioning === 'directory' ||
+      provider.positioning === 'organic_partner',
   )
   const solicitorKeys = new Set(solicitorProviders.map((provider) => provider.key))
   const freeProviders = workspaceProviders.filter((provider) => !solicitorKeys.has(provider.key))

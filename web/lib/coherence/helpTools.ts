@@ -106,6 +106,7 @@ export type HelpToolsResult = {
   legalAid: LegalAidHit[]
   signpost: SignpostHit[]
   sraFirms: SraFirmHit[]
+  organicPartners: import('@/lib/organic-partners/match').OrganicPartnerHit[]
   authority: { official: AuthorityHelpHit[]; firms: AuthorityHelpHit[] }
 }
 
@@ -114,6 +115,7 @@ function toDoors(
   legalAid: LegalAidHit[],
   signpost: SignpostHit[],
   sra: SraFirmHit[],
+  partners: import('@/lib/organic-partners/match').OrganicPartnerHit[] = [],
 ): HelpDoor[] {
   const doors: HelpDoor[] = []
   for (const h of free) {
@@ -147,6 +149,17 @@ function toDoors(
       url: h.url,
       phone: h.phone,
       tool: 'signpost_category',
+    })
+  }
+  for (const h of partners) {
+    doors.push({
+      id: h.id,
+      title: h.title,
+      kind: 'partner',
+      blurb: h.blurb,
+      url: h.url,
+      phone: h.phone,
+      tool: 'match_organic_partner',
     })
   }
   for (const h of sra) {
@@ -194,21 +207,25 @@ export async function runHelpTools(
   const frozen = freezeIssueGraph(session)
   const routed = matchingSessionForHelp(frozen)
   const includeSra = opts?.includeSra !== false
-  const [legalAid, signpost, sraFirms] = await Promise.all([
+  // Client-safe fetch; helpTools is reachable from "use client" via answerPackage.
+  const { matchOrganicPartners } = await import('@/lib/organic-partners/client-match')
+  const [legalAid, signpost, sraFirms, organicPartners] = await Promise.all([
     match_legal_aid(frozen, 5),
     signpost_category(frozen, 6),
     includeSra ? search_sra(frozen, 5) : Promise.resolve([] as SraFirmHit[]),
+    matchOrganicPartners(routed, 5),
   ])
   const resolved = resolveFreeHelp(frozen, 10)
   const freeHelp = resolved.freeHelp
   const authority = matchAuthorityHelp(routed, 8)
   return {
     session: frozen,
-    doors: toDoors(freeHelp, legalAid, signpost, sraFirms),
+    doors: toDoors(freeHelp, legalAid, signpost, sraFirms, organicPartners),
     freeHelp,
     legalAid,
     signpost,
     sraFirms,
+    organicPartners,
     authority,
   }
 }

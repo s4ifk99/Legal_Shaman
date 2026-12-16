@@ -9,6 +9,13 @@ import {
   syncCaseManagerSubscription,
 } from "@/lib/case-manager/billing";
 import { CASE_MANAGER_PLAN } from "@/lib/case-manager/config";
+import {
+  handleOrganicPartnerCheckoutCompleted,
+  handleOrganicPartnerInvoicePaid,
+  isOrganicPartnerCheckout,
+  isOrganicPartnerInvoice,
+} from "@/lib/organic-partners/billing";
+import { ORGANIC_PARTNER_PLAN } from "@/lib/organic-partners/config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -38,12 +45,25 @@ export async function POST(req: Request) {
         await handleCaseManagerCheckoutCompleted(session);
         return NextResponse.json({ received: true });
       }
+      if (
+        session.metadata?.product === ORGANIC_PARTNER_PLAN ||
+        isOrganicPartnerCheckout(session)
+      ) {
+        await handleOrganicPartnerCheckoutCompleted(session);
+        return NextResponse.json({ received: true });
+      }
       const subscriptionId =
         typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
       if (subscriptionId) {
         const subscription = await stripe.subscriptions.retrieve(subscriptionId);
         await syncStripeSubscription(subscription, session.client_reference_id || undefined);
       }
+    } else if (event.type === "invoice.paid" || event.type === "invoice.payment_succeeded") {
+      const invoice = event.data.object as Stripe.Invoice;
+      if (isOrganicPartnerInvoice(invoice)) {
+        await handleOrganicPartnerInvoicePaid(invoice);
+      }
+      // Other invoice events (Case Manager / B2C subscriptions) are handled via subscription.* events.
     } else if (
       event.type === "customer.subscription.created" ||
       event.type === "customer.subscription.updated" ||
