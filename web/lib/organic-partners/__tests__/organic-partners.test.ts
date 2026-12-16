@@ -9,6 +9,7 @@ import {
   ORGANIC_PARTNER_PLAN,
   ORGANIC_PARTNER_UNIT_AMOUNT_PENCE,
 } from "@/lib/organic-partners/config";
+import { buildOrganicPartnerCheckoutSessionParams } from "@/lib/organic-partners/checkout-session";
 import {
   addMonths,
   partnerEffectiveStatus,
@@ -51,6 +52,78 @@ describe("visibility gate", () => {
     assert.equal(organicPartnerPublic(), true);
     assert.equal(organicPartnerVisibleFor(null), true);
     delete process.env.ORGANIC_PARTNER_PUBLIC;
+  });
+});
+
+describe("preview vs non-preview matching access", () => {
+  it("blocks matching for anonymous and non-preview users while hidden", () => {
+    process.env.ORGANIC_PARTNER_PUBLIC = "false";
+    process.env.ORGANIC_PARTNER_PREVIEW_EMAILS = "preview@legalshaman.com";
+    assert.equal(organicPartnerVisibleFor(null), false);
+    assert.equal(organicPartnerVisibleFor("user@example.com"), false);
+    delete process.env.ORGANIC_PARTNER_PUBLIC;
+    delete process.env.ORGANIC_PARTNER_PREVIEW_EMAILS;
+  });
+
+  it("allows matching for preview emails while hidden (same gate as for-firms/checkout)", () => {
+    process.env.ORGANIC_PARTNER_PUBLIC = "false";
+    process.env.ORGANIC_PARTNER_PREVIEW_EMAILS = "preview@legalshaman.com, qa@example.com";
+    assert.equal(organicPartnerVisibleFor("preview@legalshaman.com"), true);
+    assert.equal(organicPartnerVisibleFor("qa@example.com"), true);
+    delete process.env.ORGANIC_PARTNER_PUBLIC;
+    delete process.env.ORGANIC_PARTNER_PREVIEW_EMAILS;
+  });
+
+  it("allows matching for everyone when public, including unsigned-in", () => {
+    process.env.ORGANIC_PARTNER_PUBLIC = "true";
+    delete process.env.ORGANIC_PARTNER_PREVIEW_EMAILS;
+    assert.equal(organicPartnerVisibleFor(null), true);
+    assert.equal(organicPartnerVisibleFor("anyone@example.com"), true);
+    delete process.env.ORGANIC_PARTNER_PUBLIC;
+  });
+});
+
+describe("checkout session parameters", () => {
+  it("uses an existing customer with VAT collection, not customer_email alone", () => {
+    const params = buildOrganicPartnerCheckoutSessionParams({
+      partnerId: "partner_1",
+      firmName: "Acme Solicitors LLP",
+      customerId: "cus_test_123",
+      priceId: "price_test_organic",
+      taxRateId: "txr_uk_vat_20",
+      origin: "https://www.legalshaman.com",
+    });
+
+    assert.equal(params.mode, "payment");
+    assert.equal(params.customer, "cus_test_123");
+    assert.equal("customer_email" in params && params.customer_email != null, false);
+    assert.equal("customer_creation" in params && params.customer_creation != null, false);
+    assert.deepEqual(params.customer_update, { name: "auto", address: "auto" });
+    assert.deepEqual(params.tax_id_collection, { enabled: true });
+    assert.deepEqual(params.invoice_creation, { enabled: true });
+    assert.equal(params.billing_address_collection, "required");
+    assert.equal(params.client_reference_id, "partner_1");
+    assert.equal(params.metadata?.product, ORGANIC_PARTNER_PLAN);
+    assert.equal(params.metadata?.partnerId, "partner_1");
+
+    const line = params.line_items?.[0];
+    assert.ok(line && "price" in line);
+    assert.equal(line.price, "price_test_organic");
+    assert.equal(line.quantity, 1);
+    assert.deepEqual(line.tax_rates, ["txr_uk_vat_20"]);
+  });
+
+  it("omits tax_rates when no VAT tax rate id is configured", () => {
+    const params = buildOrganicPartnerCheckoutSessionParams({
+      partnerId: "partner_2",
+      firmName: "No VAT Firm",
+      customerId: "cus_test_456",
+      priceId: "price_test_organic",
+      origin: "https://www.legalshaman.com",
+    });
+    const line = params.line_items?.[0];
+    assert.ok(line && "price" in line);
+    assert.equal("tax_rates" in line, false);
   });
 });
 

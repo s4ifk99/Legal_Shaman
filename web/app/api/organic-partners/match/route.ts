@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 
+import { getCurrentUser } from "@/lib/auth/get-current-user";
 import { requireSearchAuthResponse } from "@/lib/auth/require-search-auth";
 import type { MatterType, UkNation } from "@/lib/coherence/types";
 import { matchOrganicPartners } from "@/lib/organic-partners/server-match";
-import { organicPartnerPublic } from "@/lib/organic-partners/visibility";
+import { organicPartnerVisibleFor } from "@/lib/organic-partners/visibility";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,13 +18,14 @@ type MatchBody = {
 
 /**
  * Matching Help: return active organic referral partners for practice area + location.
- * Hidden when ORGANIC_PARTNER_PUBLIC is not true (empty partners list).
+ * When the product is hidden, only signed-in preview emails receive matches.
  */
 export async function POST(req: Request) {
   const authBlock = await requireSearchAuthResponse();
   if (authBlock) return authBlock;
 
-  if (!organicPartnerPublic()) {
+  const user = await getCurrentUser().catch(() => null);
+  if (!organicPartnerVisibleFor(user?.email ?? null)) {
     return NextResponse.json({ partners: [] });
   }
 
@@ -47,6 +49,7 @@ export async function POST(req: Request) {
       locationNation: locationNation || undefined,
     },
     limit,
+    user?.email ?? null,
   );
 
   return NextResponse.json({ partners });

@@ -5,17 +5,19 @@ import {
   matchOrganicPartnersFromRecords,
   type OrganicPartnerHit,
 } from "@/lib/organic-partners/match";
-import { organicPartnerPublic } from "@/lib/organic-partners/visibility";
+import { organicPartnerVisibleFor } from "@/lib/organic-partners/visibility";
 
 /**
  * Load active partners from the accounts DB and match by practice area + location.
- * Returns [] when the product flag is off (matching stays data-driven; flag gates serving).
+ * Returns [] when the product is hidden, unless viewerEmail is on the preview list
+ * (same gate as /for-firms and checkout).
  */
 export async function matchOrganicPartners(
   session: Pick<SessionState, "matterType" | "locationHint" | "locationNation">,
   limit = 5,
+  viewerEmail?: string | null,
 ): Promise<OrganicPartnerHit[]> {
-  if (!organicPartnerPublic()) return [];
+  if (!organicPartnerVisibleFor(viewerEmail)) return [];
   try {
     const records = await accountsPrisma.organicReferralPartner.findMany({
       where: { status: "active" },
