@@ -1145,6 +1145,10 @@ function unknownDedupeTokens(text: string): Set<string> {
     )
     .replace(/\b(bailiffs?|enforcement agents?)\b/g, "bailiff")
     .replace(/\b(employment status|employee|worker|self[- ]employed)\b/g, "empstatus")
+    .replace(
+      /\b(length of (?:employment|service)|how long (?:you |they )?(?:had |have )?worked|worked there before|before (?:the )?dismissal)\b/g,
+      "emplength",
+    )
     .replace(/\b(dismissed|dismissal|sacked|fired|were you dismissed|date of (?:the )?dismissal)\b/g, "dismiss")
     .replace(/\b(date of|exact date|exactly|when|were you)\b/g, "when")
     .replace(
@@ -1154,6 +1158,10 @@ function unknownDedupeTokens(text: string): Set<string> {
     .replace(/\b(still locks|locks?|lock|secure|security|security risk|insecure)\b/g, "doorsecure")
     .replace(/\b(mandatory reconsideration|reconsideration|\bmr\b)\b/g, "mr")
     .replace(/\b(asked|request(?:ed|s)?|requesting|received|arrived)\b/g, "ask")
+    .replace(
+      /\b(formal notices?|parking fine notice|parking notice|charge certificate|notice before (?:the )?(?:clamp|bailiff)|proof of .{0,24}notice|before the clamp or bailiff visit|clamp or bailiff)\b/g,
+      "parkingnotice",
+    )
     .replace(
       /\b(repair requests?|requests? made|documented|documentation|records?|proof|existing records?)\b/g,
       "records",
@@ -1375,20 +1383,6 @@ function looksLikeWrongAudienceGroup(hay: string, story: string, understood: Mat
   ) {
     return true;
   }
-  // Teaching / student clinics: education programmes without an advice remit are weak first doors
-  // when the story needs a specialist topic the clinic never names.
-  if (
-    /\b(clinical (?:legal )?education|student (?:law )?clinic|university (?:law )?clinic|teaching clinic)\b/.test(
-      hay,
-    ) &&
-    !/\b(advice|helpline|casework|representation)\b/.test(hay) &&
-    (understood.caseArea === "immigration" ||
-      understood.caseArea === "benefits" ||
-      isParkingPenaltyStory(story)) &&
-    !/\b(immigration|asylum|visa|benefits?|welfare|parking|consumer)\b/.test(hay)
-  ) {
-    return true;
-  }
   // Clinical / medical negligence / medical accident specialists are the wrong remits
   // for benefits, debt, parking, or immigration.
   if (
@@ -1401,16 +1395,6 @@ function looksLikeWrongAudienceGroup(hay: string, story: string, understood: Mat
   ) {
     return true;
   }
-  // Funding / costs information (how to pay for a lawyer) is not case advice.
-  if (
-    /\b(paying (?:for )?legal costs|legal costs? (?:guide|information)|help with (?:the )?cost of (?:a )?lawyer|funding (?:your )?case)\b/.test(
-      hay,
-    ) &&
-    !/\b(advice|helpline|casework)\b/.test(hay) &&
-    !/\b(complain(?:t)? about (?:my |a |the )?solicitor|overcharged)\b/.test(story)
-  ) {
-    return true;
-  }
   // Youth homelessness specialists need youth + homelessness signals.
   if (/\b(young \(16-25\) homeless|young homeless|youth homelessness|16-25.*homeless)\b/.test(hay)) {
     return !(understood.signals.youthMentioned && understood.signals.homelessnessRisk);
@@ -1419,65 +1403,20 @@ function looksLikeWrongAudienceGroup(hay: string, story: string, understood: Mat
 }
 
 /**
- * When a service name or blurb clearly self-describes as a single UK nation
- * (e.g. "… Cymru", "Scotland only", "for Northern Ireland"), prefer that over an
- * overstated multi-nation tag. Returns null when there is no clear self-description.
+ * Role check: umbrella / directory that finds teaching clinics, or a funding-information
+ * guide about how to pay a lawyer. Neither is a service that helps with the user's problem.
+ * Match on role wording in the blurb/name, not organisation brands.
  */
-function nationsImpliedByServiceText(service: {
-  name?: string;
-  blurb?: string;
-  url?: string;
-}): string[] | null {
-  const nameUrl = `${service.name || ""} ${service.url || ""}`.toLowerCase();
-  const blurb = `${service.blurb || ""}`.toLowerCase();
-  const hay = `${nameUrl} ${blurb}`;
-  if (/\b(england and wales|uk[- ]wide|united kingdom|all (?:four )?nations|across the uk)\b/i.test(hay)) {
-    return null;
-  }
-  const onlyMarkers: Array<{ nation: string; re: RegExp }> = [
-    { nation: "wales", re: /\b(wales only|welsh[- ]only|for wales|in wales only|wales residents?)\b/i },
-    { nation: "scotland", re: /\b(scotland only|scottish[- ]only|for scotland|in scotland only|scotland residents?)\b/i },
-    {
-      nation: "northern_ireland",
-      re: /\b(northern ireland only|for northern ireland|in northern ireland only|ni only)\b/i,
-    },
-    { nation: "england", re: /\b(england only|for england|in england only|\(england\))\b/i },
-  ];
-  const found = new Set<string>();
-  for (const m of onlyMarkers) {
-    if (m.re.test(hay)) found.add(m.nation);
-  }
-  // Nation demonym in the organisation name or host (Shelter Cymru, CAS Scotland).
-  if (found.size === 0) {
-    const nameDemonym: Array<{ nation: string; re: RegExp }> = [
-      { nation: "wales", re: /\bcymru\b|\.wales\b/i },
-      { nation: "scotland", re: /\bscotland\b|\.scot\b/i },
-      { nation: "northern_ireland", re: /\bnorthern ireland\b/i },
-    ];
-    for (const m of nameDemonym) {
-      if (m.re.test(nameUrl)) found.add(m.nation);
-    }
-  }
-  if (found.size === 1) return [...found];
-  return null;
-}
-
-/** Declared nations, narrowed by clear self-description when that is stricter. */
-export function effectiveServiceNations(service: {
-  name?: string;
-  blurb?: string;
-  url?: string;
-  nations?: readonly string[];
-}): string[] | null {
-  const declared =
-    Array.isArray(service.nations) && service.nations.length > 0 ? [...service.nations] : null;
-  const implied = nationsImpliedByServiceText(service);
-  if (implied && declared) {
-    const narrowed = declared.filter((n) => implied.includes(n));
-    return narrowed.length > 0 ? narrowed : implied;
-  }
-  if (implied) return implied;
-  return declared;
+function looksLikeIndirectSignpostNotCaseHelp(hay: string): boolean {
+  const clinicDirectory =
+    (/\b(umbrella body|directory|finder|network)\b/.test(hay) &&
+      /\b(university law clinics?|law clinics?|student clinics?)\b/.test(hay)) ||
+    /\b(find a (?:local )?(?:law )?clinic near you|use it to find a clinic)\b/.test(hay);
+  const fundingGuide =
+    /\b(guide|ways of|how to pay)\b/.test(hay) &&
+    /\b(paying for legal|legal costs|cost of (?:a )?lawyer|funding (?:a |your )?case)\b/.test(hay) &&
+    !/\b(helpline|advice line|casework|representation)\b/.test(hay);
+  return clinicDirectory || fundingGuide;
 }
 
 /**
@@ -1503,6 +1442,7 @@ export function serviceFitsUnderstanding(
   if (looksLikeGovInfoPageNotAdviser(hay)) return false;
   if (looksLikeRegulatorEnforcementOrCourtBody(hay, story, understood.signals)) return false;
   if (looksLikeWrongAudienceGroup(hay, story, understood)) return false;
+  if (looksLikeIndirectSignpostNotCaseHelp(hay)) return false;
 
   // Eviction-prevention schemes only when eviction / possession is live.
   if (/\b(housing loss prevention|possession prevention|eviction prevention)\b/.test(hay)) {
@@ -1522,11 +1462,9 @@ export function serviceFitsUnderstanding(
       /\b(barrister|represent(?:ation)?|pro bono barrister|advocacy)\b/i.test(story)
     );
   }
-  // Nation coverage: declared `nations`, narrowed by the service's own description
-  // of where it operates (name / blurb / URL), not a hard-coded org exclusion list.
-  if (nation && nation !== "unknown") {
-    const effective = effectiveServiceNations(service);
-    if (effective && effective.length > 0 && !effective.includes(nation)) return false;
+  // Structured nation coverage only: trust the directory `nations` field.
+  if (nation && nation !== "unknown" && Array.isArray(service.nations) && service.nations.length > 0) {
+    if (!service.nations.includes(nation)) return false;
   }
   // Local homelessness portals when the story is a repair with no homelessness signal.
   if (

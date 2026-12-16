@@ -752,7 +752,15 @@ function factTokens(text: string): Set<string> {
     .replace(/\b(still locks|locks?|secure|security risk|security)\b/g, "doorsecure")
     .replace(/\bpersonal independence payment\b/g, "pip")
     .replace(/\bpip claim\b/g, "pip")
-    .replace(/\b(worried|fears?|scared|afraid)\s+(?:of\s+|about\s+)?(?:removal|deport(?:ation|ed)?)\b/g, "removalfear");
+    .replace(/\b(worried|fears?|scared|afraid)\s+(?:of\s+|about\s+)?(?:removal|deport(?:ation|ed)?)\b/g, "removalfear")
+    .replace(
+      /\b(length of (?:employment|service)|how long (?:you |they )?(?:had |have )?worked|worked there before)\b/g,
+      "emplength",
+    )
+    .replace(
+      /\b(formal notices?|parking fine notice|parking notice|proof of .{0,24}notice|notices? arrived)\b/g,
+      "parkingnotice",
+    );
   // PIP refusal / points paraphrases share one token cluster.
   if (/\bpip\b/.test(normalised) || /\b(0|zero)\s*points?\b/.test(normalised)) {
     normalised = normalised

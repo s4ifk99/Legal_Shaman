@@ -16,7 +16,6 @@ import { filterOffTopicProbateServices, freeServicesForKind } from "../free-serv
 import { filterRelevantHits } from "../advocate-relevance";
 import { nationLabel } from "../pro-bono-guide-knowledge";
 import {
-  effectiveServiceNations,
   filterServicesForUnderstanding,
   filterUnknownsAgainstNextQuestion,
   fuzzyCanoniseToken,
@@ -24,6 +23,7 @@ import {
   normaliseUserStory,
   retrievalQueryForUnderstanding,
   understandMatter,
+  dedupeUnknowns,
 } from "../understand-matter";
 import type { HelpRouting } from "../advocate-types";
 
@@ -836,8 +836,14 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
           category: "Immigration",
         },
         {
-          title: "If your visa application is delayed",
-          summary: "Delayed applications",
+          title: "If you've overstayed your visa or leave",
+          summary: "Overstaying",
+          score: 78,
+          category: "Immigration",
+        },
+        {
+          title: "Losing your job if you have a Health and Care Worker visa",
+          summary: "Job loss on a work visa",
           score: 75,
           category: "Immigration",
         },
@@ -845,7 +851,10 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
       ["home office refused my visa renewal and i am scared of removal", "immigration / visa refusal"],
     );
     assert.ok(immHits.some((h) => /refusals and appeals/i.test(h.title)), JSON.stringify(immHits));
-    assert.ok(!immHits.some((h) => /evisa|delayed/i.test(h.title)), JSON.stringify(immHits));
+    assert.ok(
+      !immHits.some((h) => /evisa|overstayed|health and care worker/i.test(h.title)),
+      JSON.stringify(immHits),
+    );
 
     const parkingHits = filterRelevantHits(
       [
@@ -856,25 +865,22 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
           category: "Consumer",
         },
         {
-          title: "Parking charge for a place I never visited, appeal deadline missed: who helps?",
-          summary: "Never visited car park",
-          score: 80,
+          title: "Stop being chased for a parking ticket",
+          summary: "Stopping parking enforcement",
+          score: 85,
           category: "Consumer",
         },
         {
-          title: "Private parking charge for a car I never owned: who helps?",
-          summary: "Wrong vehicle",
-          score: 75,
+          title: "PayByPhone vs Pay By Phone parking fine: who helps?",
+          summary: "Payment app parking dispute",
+          score: 80,
           category: "Consumer",
         },
       ],
       ["bailiffs came and clamped my car over a parking fine i never got", "consumer / parking"],
     );
-    assert.ok(parkingHits.some((h) => /first steps/i.test(h.title)), JSON.stringify(parkingHits));
-    assert.ok(
-      !parkingHits.some((h) => /never visited|never owned/i.test(h.title)),
-      JSON.stringify(parkingHits),
-    );
+    assert.ok(parkingHits.some((h) => /first steps|stop being chased/i.test(h.title)), JSON.stringify(parkingHits));
+    assert.ok(!parkingHits.some((h) => /paybyphone|vs/i.test(h.title)), JSON.stringify(parkingHits));
   });
 
   test("merges PIP and removal-fear paraphrases; unknowns use you not they", () => {
@@ -954,16 +960,7 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
     assert.match(aligned.nextQuestion || "", /within the last 2 years/i);
   });
 
-  test("nation coverage: Cymru-named service not shown for England when tag overstates", () => {
-    const nations = effectiveServiceNations({
-      id: "pb-both-parents-matter-cymru",
-      name: "Both Parents Matter Cymru",
-      blurb: "Assists parents after separation with child arrangements.",
-      url: "https://bpmuk.org/",
-      nations: ["england", "wales"],
-    });
-    assert.deepEqual(nations, ["wales"]);
-
+  test("nation coverage uses structured nations data (Both Parents Matter is Wales-only)", () => {
     const family = understandMatter("ex wont let me see the kids this weekend");
     const kept = filterServicesForUnderstanding(
       [
@@ -972,7 +969,7 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
           name: "Both Parents Matter Cymru",
           blurb: "Assists parents after separation with child arrangements.",
           url: "https://bpmuk.org/",
-          nations: ["england", "wales"],
+          nations: ["wales"],
         },
         {
           id: "fmc",
@@ -984,8 +981,63 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
       family,
       "england",
     );
-    assert.ok(!kept.some((s) => /cymru/i.test(s.name || "")));
+    assert.ok(!kept.some((s) => /both parents matter/i.test(s.name || "")));
     assert.ok(kept.some((s) => /mediation/i.test(s.name || "")));
+  });
+
+  test("who can help: clinic directories and funding guides are not case help", () => {
+    const imm = understandMatter("home office refused my visa renewal and i am scared of removal");
+    const kept = filterServicesForUnderstanding(
+      [
+        {
+          id: "law-centres",
+          name: "Law Centres Network",
+          blurb: "Local legal help including immigration",
+          url: "https://www.lawcentres.org.uk/",
+          nations: ["england", "wales"],
+        },
+        {
+          id: "pb-clinical-legal-education-organisation-university-law-clinics",
+          name: "Clinical Legal Education Organisation (CLEO) — university law clinics",
+          blurb:
+            "Umbrella body for university law clinics — most law schools run free advice clinics staffed by supervised students. Use it to find a clinic near you.",
+          url: "https://www.cleo-uk.org/",
+          nations: ["england", "wales"],
+        },
+        {
+          id: "pb-law-society-help-with-paying-legal-costs",
+          name: "Law Society — help with paying legal costs",
+          blurb:
+            "Law Society guide to ways of paying for legal help — legal aid, no-win no-fee, legal expenses insurance, fixed fees and free advice.",
+          url: "https://www.lawsociety.org.uk/public/for-public-visitors/using-a-solicitor/help-with-paying-legal-costs",
+          nations: ["england", "wales"],
+        },
+      ],
+      imm,
+      "england",
+    );
+    assert.ok(kept.some((s) => /law centres/i.test(s.name || "")));
+    assert.ok(!kept.some((s) => /cleo|university law clinics|paying legal costs/i.test(`${s.name} ${s.blurb}`)));
+  });
+
+  test("merges employment length and parking notice unknown paraphrases", () => {
+    const empMerged = dedupeUnknowns([
+      "Whether you are an employee, a worker, or self-employed",
+      "How long you had worked there before the dismissal",
+      "Length of employment before dismissal",
+      "Whether ACAS Early Conciliation has started",
+    ]);
+    assert.equal(
+      empMerged.filter((u) => /length|how long|worked/i.test(u)).length,
+      1,
+      JSON.stringify(empMerged),
+    );
+
+    const parkingMerged = dedupeUnknowns([
+      "Whether any formal notices arrived before the clamp or bailiff visit",
+      "Proof of parking fine notice",
+    ]);
+    assert.equal(parkingMerged.length, 1, JSON.stringify(parkingMerged));
   });
 
   test("probate off-topic filter uses remit/audience, not brand names", () => {

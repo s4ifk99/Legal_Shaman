@@ -215,31 +215,14 @@ function rejectsForMatter(hit: RelevanceHit, contextParts: Array<string | undefi
     }
     // Soft listicle / "revealed" blog pages are a weak fit for a live refusal.
     if (/\b\d+\s+common reasons\b/.test(title) || /\brevealed\b/.test(title)) return true;
-    // Spousal / entry routes when the story is a renewal refusal + removal fear.
-    if (
-      /\b(spousal|spouse visa|fiancé|fiance|visit(?:or)? visa|student visa)\b/.test(title) &&
-      !/\b(spouse|husband|wife|fiancé|fiance|visit|student)\b/.test(userStory)
-    ) {
-      return true;
-    }
-    // Refusal / removal stories need refusal, appeal, or removal pages — not status or delay guides.
+    // Positive gate from the understood problem: a refusal story needs a refusal /
+    // appeal / removal page — other immigration scenarios (overstay, job-linked visas,
+    // status apps) do not fit even when they share "visa" wording.
     const refusalStory =
-      /\b(refus|refused|rejection)\b/.test(userStory) ||
-      understood.subtype === "visa refusal";
+      /\b(refus|refused|rejection)\b/.test(userStory) || understood.subtype === "visa refusal";
     if (refusalStory) {
-      const aboutRefusalOrRemoval = /\b(refus|appeal|removal|deport|challenge|reconsider|administrative review)\b/.test(
-        title,
-      );
-      const aboutStatusOrDelay =
-        /\b(evisa|online immigration status|application is delayed|visa application is delayed|biometric|share code)\b/.test(
-          title,
-        );
-      if (aboutStatusOrDelay && !aboutRefusalOrRemoval) return true;
-      if (
-        !aboutRefusalOrRemoval &&
-        /\b(status|delay|evisa|visa application)\b/.test(title) &&
-        !/\b(refus|appeal|removal)\b/.test(blob)
-      ) {
+      // Stem match: "refusal(s)", "appeals", "removal" all count.
+      if (!/\b(refus|appeal|remov|deport|administrative review|reconsider)/.test(title)) {
         return true;
       }
     }
@@ -274,15 +257,20 @@ function rejectsForMatter(hit: RelevanceHit, contextParts: Array<string | undefi
   }
   if (understood.caseArea === "consumer" || understood.disputeKind === "consumer") {
     if (/\b(parking|pcn|clamp)\b/.test(userStory)) {
-      if (!/\b(parking|pcn|clamp|tow|motoring|bailiff)\b/.test(title)) return true;
-      // Drop pages framed around a different parking scenario than the story.
-      const storyNeverVisited = /\b(never visited|place i never|wrong (?:car park|location))\b/.test(userStory);
-      const storyNeverOwned = /\b(never owned|not my (?:car|vehicle)|wrong (?:car|vehicle|keeper))\b/.test(userStory);
-      const storyMissedDeadline = /\b(missed|passed).{0,24}deadline|deadline.{0,24}missed\b/.test(userStory);
-      if (/\b(never visited|place i never)\b/.test(title) && !storyNeverVisited) return true;
-      if (/\b(never owned|car i never)\b/.test(title) && !storyNeverOwned) return true;
-      if (/\b(appeal deadline missed|missed (?:the )?deadline)\b/.test(title) && !storyMissedDeadline) {
-        return true;
+      if (!/\b(parking|pcn|clamp|tow|motoring|bailiff|ticket)\b/.test(title)) return true;
+      // Product-comparison pages ("X vs Y") are a different dispute unless the story is that comparison.
+      if (/\bvs\b/.test(title) && !/\bvs\b/.test(userStory)) return true;
+      // Positive gate from the understood parking problem (clamp / enforcement / notice).
+      const clampStory = /\bclamp/.test(userStory);
+      const neverReceivedNotice = /\b(never got|didn't get|did not get|not received|never received)\b/.test(
+        userStory,
+      );
+      if (clampStory || neverReceivedNotice) {
+        const aboutThisProblem =
+          /\b(clamp|tow|bailiff|enforcement|notice|first steps|stop(?:ping)? being chased|challeng|appeal)\b/.test(
+            title,
+          ) || /\bparking (?:fine|charge|ticket|pcn)\b.{0,48}\b(first steps|appeal|challeng|enforcement)\b/.test(title);
+        if (!aboutThisProblem) return true;
       }
     }
   }
