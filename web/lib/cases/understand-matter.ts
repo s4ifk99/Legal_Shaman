@@ -5,6 +5,10 @@
  * read of the matter: kind, area, subtype, goal, urgency, unknowns, and signals
  * that change who can help. Downstream reply, sources, noted matter type, summary,
  * open questions, and Who can help should all consume this instead of guessing alone.
+ *
+ * Messy input: we do not keep a static typo→word list. Tokens are fuzzy-matched
+ * against the triage lexicon (the same stems detectors use), and common missing
+ * apostrophes in contractions are restored with a general rule.
  */
 
 import type { CaseArea } from "@/lib/cases/advocate-types";
@@ -22,10 +26,13 @@ export type MatterSignals = {
   repairIssue: boolean;
   reportedMentioned: boolean;
   vulnerabilityMentioned: boolean;
+  youthMentioned: boolean;
+  homelessnessRisk: boolean;
+  courtProcess: boolean;
 };
 
 export type MatterUnderstanding = {
-  /** Normalised story used for classification (typos expanded). */
+  /** Normalised story used for classification (fuzzy lexicon + contractions). */
   normalisedStory: string;
   disputeKind: DisputeKind;
   caseArea: CaseArea;
@@ -42,35 +49,184 @@ export type MatterUnderstanding = {
   matterLabel: string;
 };
 
-/** Common UK chat typos and informal spellings → canonical tokens. */
-const TYPO_MAP: Array<[RegExp, string]> = [
-  [/\blandlod\b/gi, "landlord"],
-  [/\blandord\b/gi, "landlord"],
-  [/\blandloard\b/gi, "landlord"],
-  [/\blandlor\b/gi, "landlord"],
-  [/\blanlord\b/gi, "landlord"],
-  [/\btenent\b/gi, "tenant"],
-  [/\btennant\b/gi, "tenant"],
-  [/\beviciton\b/gi, "eviction"],
-  [/\bevicit\w*\b/gi, "eviction"],
-  [/\bwont\b/gi, "won't"],
-  [/\bcant\b/gi, "can't"],
-  [/\bdont\b/gi, "don't"],
-  [/\bim\b/gi, "I'm"],
-  [/\bu\b/gi, "you"],
-  [/\bur\b/gi, "your"],
-  [/\bsolictor\b/gi, "solicitor"],
-  [/\bsoliciter\b/gi, "solicitor"],
-  [/\bcounsil\b/gi, "council"],
-  [/\bhousing assoc(?:iation)?\b/gi, "housing association"],
-  [/\bha\b(?=\s+(?:landlord|won't|wont|refuses?))/gi, "housing association"],
+/**
+ * Stems the triage detectors care about. This is the domain vocabulary for
+ * classification, not a list of known misspellings. Messy tokens are pulled
+ * toward these stems by edit distance.
+ */
+const TRIAGE_LEXICON: readonly string[] = [
+  "landlord",
+  "landlords",
+  "tenant",
+  "tenants",
+  "tenancy",
+  "tenancies",
+  "eviction",
+  "evictions",
+  "solicitor",
+  "solicitors",
+  "council",
+  "councils",
+  "deposit",
+  "deposits",
+  "arrears",
+  "bailiff",
+  "bailiffs",
+  "tribunal",
+  "tribunals",
+  "redundancy",
+  "dismissal",
+  "benefits",
+  "sanction",
+  "sanctions",
+  "probate",
+  "executor",
+  "executors",
+  "immigration",
+  "asylum",
+  "disrepair",
+  "homeless",
+  "homelessness",
+  "mortgage",
+  "mediation",
+  "custody",
+  "divorce",
+  "neighbour",
+  "neighbors",
+  "neighbor",
+  "neighbours",
+  "warranty",
+  "guarantee",
+  "overtime",
+  "grievance",
+  "payslip",
+  "wages",
+  "employer",
+  "employers",
+  "employee",
+  "housing",
+  "association",
+  "associations",
+  "universal",
+  "credit",
+  "possession",
+  "repossession",
+  "damp",
+  "mould",
+  "mold",
+  "boiler",
+  "heating",
+  "repairs",
+  "repair",
+  "consumer",
+  "refund",
+  "faulty",
+  "delivery",
+  "collector",
+  "collectors",
+  "creditor",
+  "creditors",
+  "bankruptcy",
+  "pregnancy",
+  "pregnant",
+  "discrimination",
+  "harassment",
 ];
 
-export function normaliseUserStory(story: string): string {
-  let out = story.replace(/\s+/g, " ").trim();
-  for (const [re, replacement] of TYPO_MAP) {
-    out = out.replace(re, replacement);
+/** Levenshtein distance with early exit when over `max`. */
+export function editDistance(a: string, b: string, max = Infinity): number {
+  if (a === b) return 0;
+  const la = a.length;
+  const lb = b.length;
+  if (Math.abs(la - lb) > max) return max + 1;
+  if (la === 0) return lb;
+  if (lb === 0) return la;
+  let prev = new Array<number>(lb + 1);
+  let cur = new Array<number>(lb + 1);
+  for (let j = 0; j <= lb; j += 1) prev[j] = j;
+  for (let i = 1; i <= la; i += 1) {
+    cur[0] = i;
+    let rowMin = cur[0]!;
+    const ca = a.charCodeAt(i - 1);
+    for (let j = 1; j <= lb; j += 1) {
+      const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+      const del = prev[j]! + 1;
+      const ins = cur[j - 1]! + 1;
+      const sub = prev[j - 1]! + cost;
+      const v = Math.min(del, ins, sub);
+      cur[j] = v;
+      if (v < rowMin) rowMin = v;
+    }
+    if (rowMin > max) return max + 1;
+    const swap = prev;
+    prev = cur;
+    cur = swap;
   }
+  return prev[lb]!;
+}
+
+function maxEditsFor(word: string): number {
+  if (word.length <= 4) return 0;
+  if (word.length <= 6) return 1;
+  return 2;
+}
+
+/** Map a single token onto the closest triage lexicon stem when close enough. */
+export function fuzzyCanoniseToken(token: string): string {
+  const raw = token.trim();
+  if (!raw || /^\d+$/.test(raw)) return raw;
+  const lower = raw.toLowerCase();
+  if (TRIAGE_LEXICON.includes(lower)) return lower;
+  let best: string | null = null;
+  let bestDist = Infinity;
+  for (const stem of TRIAGE_LEXICON) {
+    const max = Math.min(maxEditsFor(lower), maxEditsFor(stem));
+    if (max <= 0) continue;
+    if (Math.abs(lower.length - stem.length) > max) continue;
+    const d = editDistance(lower, stem, max);
+    if (d <= max && d > 0 && d < bestDist) {
+      bestDist = d;
+      best = stem;
+    }
+  }
+  return best ?? raw;
+}
+
+/**
+ * General English contraction repair (missing apostrophe), not legal-term typos.
+ * "wont" → "won't", "dont" → "don't", "im" → "I'm".
+ */
+export function restoreContractions(text: string): string {
+  return text
+    .replace(
+      /\b(can|won|don|isn|aren|wasn|weren|haven|hasn|hadn|wouldn|couldn|shouldn|didn|doesn|mustn)t\b/gi,
+      (_m, stem: string) => `${stem}'t`,
+    )
+    .replace(/\bim\b/gi, "I'm")
+    .replace(/\b(you|we|they)re\b/gi, (_m, stem: string) => `${stem}'re`)
+    .replace(/\b(i|you|we|they)ve\b/gi, (_m, stem: string) =>
+      stem.toLowerCase() === "i" ? "I've" : `${stem}'ve`,
+    )
+    .replace(/\b(i|you|we|they)ll\b/gi, (_m, stem: string) =>
+      stem.toLowerCase() === "i" ? "I'll" : `${stem}'ll`,
+    );
+}
+
+/** Normalise whitespace, restore contractions, fuzzy-map tokens onto triage lexicon. */
+export function normaliseUserStory(story: string): string {
+  let out = String(story || "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!out) return "";
+  out = restoreContractions(out);
+  out = out.replace(/[A-Za-z][A-Za-z']*/g, (tok) => {
+    const canon = fuzzyCanoniseToken(tok);
+    // Preserve simple capitalisation of the first letter when the user had it.
+    if (canon === tok.toLowerCase() && /^[A-Z]/.test(tok) && canon.length > 0) {
+      return canon.charAt(0).toUpperCase() + canon.slice(1);
+    }
+    return canon;
+  });
   return out;
 }
 
@@ -94,13 +250,17 @@ function looksLikeNextStepGoal(goal: string): boolean {
 
 function inferHousingGoal(t: string): string {
   if (/\b(deposit|bond)\b/.test(t)) return "Get the tenancy deposit returned or resolved";
-  if (/\b(section\s*21|section\s*8|evict|possession|notice to quit)\b/.test(t)) {
+  if (/\b(section\s*21|section\s*8|evict(?:ion|ed|ing)?|possession|notice to quit)\b/.test(t)) {
     return "Challenge or respond to the eviction or possession notice";
   }
   if (/\b(homeless|nowhere to (?:go|sleep)|locked out)\b/.test(t)) {
     return "Secure safe housing tonight";
   }
-  if (/\b(disrepair|damp|mould|repairs?|won't fix|wont fix|broken|front door|back door|boiler|heating|leak)\b/.test(t)) {
+  if (
+    /\b(disrepair|damp|mould|mold|repairs?|won't fix|broken|front door|back door|boiler|heating|leak)\b/.test(
+      t,
+    )
+  ) {
     return "Get the landlord to carry out the repair";
   }
   return "Resolve the housing problem with the landlord";
@@ -116,7 +276,7 @@ function inferGoal(area: CaseArea, kind: DisputeKind, t: string): string {
   if (area === "housing" || kind === "housing") return inferHousingGoal(t);
   if (area === "employment" || kind === "employment") {
     if (/\b(wages?|pay|holiday pay)\b/.test(t)) return "Recover unpaid wages or holiday pay";
-    if (/\b(dismiss|fired|redundan)\b/.test(t)) return "Challenge the dismissal or redundancy";
+    if (/\b(dismiss|fired|redundan|sacked)\b/.test(t)) return "Challenge the dismissal or redundancy";
     return "Resolve the workplace dispute";
   }
   if (area === "debt" || kind === "debt") return "Get control of the debt and stop harmful collection";
@@ -129,7 +289,11 @@ function inferGoal(area: CaseArea, kind: DisputeKind, t: string): string {
 }
 
 function detectLandlordType(t: string): LandlordTypeSignal {
-  if (/\b(council|local authority|housing association|housing assoc|social landlord|almo|registered provider)\b/.test(t)) {
+  if (
+    /\b(council|local authority|housing association|housing assoc|social landlord|almo|registered provider)\b/.test(
+      t,
+    )
+  ) {
     return "social";
   }
   if (/\b(private landlord|private rented|assured shorthold|ast\b|letting agent)\b/.test(t)) {
@@ -140,13 +304,15 @@ function detectLandlordType(t: string): LandlordTypeSignal {
 
 function detectDisputeKindFromNormalised(t: string): DisputeKind {
   if (
-    /\b(divorce|dissolution|separat(?:e|ing|ion)|ex[- ]?(?:husband|wife|spouse|partner)|end(?:ing)? (?:our |the )?marriage)\b/.test(t) ||
+    /\b(divorce|dissolution|separat(?:e|ing|ion)|ex[- ]?(?:husband|wife|spouse|partner)|end(?:ing)? (?:our |the )?marriage)\b/.test(
+      t,
+    ) ||
     (/\bex\b/.test(t) && /\b(kids?|children|child|contact|custody)\b/.test(t))
   ) {
     return "divorce";
   }
   if (
-    /\b(landlord|tenant|tenancy|deposit|evict|eviction|rent arrears|housing association|section 21|section 8|disrepair|damp|mould|repairs?|homeless|council housing|front door|back door|boiler)\b/.test(
+    /\b(landlord|tenant|tenancy|deposit|evict|eviction|rent arrears|housing association|section 21|section 8|disrepair|damp|mould|mold|repairs?|homeless|council housing|front door|back door|boiler)\b/.test(
       t,
     )
   ) {
@@ -181,7 +347,9 @@ function detectDisputeKindFromNormalised(t: string): DisputeKind {
 function detectCaseAreaFromNormalised(t: string, kind: DisputeKind): CaseArea {
   // Noun "will" only: "the will", "mum's will", "copy of will". Never the verb in "mum will evict".
   if (
-    /\b(probate|executor|beneficiary|intestacy|inheritance|estate dispute|caveat|letters? of administration)\b/.test(t) ||
+    /\b(probate|executor|beneficiary|intestacy|inheritance|estate dispute|caveat|letters? of administration)\b/.test(
+      t,
+    ) ||
     /\b(?:the|a|an|last|valid|invalid|new|old|contested|disputed|copy\s+of(?:\s+the|\s+a)?)\s+will\b/.test(t) ||
     /\b(?:father|mother|dad|mum|mom|parent|husband|wife|partner|brother|sister)(?:'|\u2019)s\s+will\b/.test(t) ||
     /\b(?:my|his|her|their|our)\s+will\b(?!\s+(?:be|not|never|evict|sack|dismiss|fire|take|make|get|go|come|have|do|try|kick|throw|stop|pay|give|want|need|let|call|send|serve|change|sell|move|tell|say|see|know|help|find|start|keep|put|lose|win|sue|report|charge|cut|refuse|chase|end|ask|text|ring|contact|visit|look|use)\b)/.test(
@@ -214,7 +382,7 @@ function inferSubtype(area: CaseArea, t: string, signals: MatterSignals): string
     return "housing dispute";
   }
   if (area === "employment") {
-    if (/\b(dismiss|fired|redundan)\b/.test(t)) return "dismissal or redundancy";
+    if (/\b(dismiss|fired|redundan|sacked)\b/.test(t)) return "dismissal or redundancy";
     if (/\b(wages?|pay|holiday pay)\b/.test(t)) return "unpaid wages";
     return "workplace dispute";
   }
@@ -271,14 +439,20 @@ function buildQualifyingQuestions(area: CaseArea, signals: MatterSignals, unknow
       qs.push("Does the door still lock, or is the home insecure right now?");
     }
   } else if (unknowns[0]) {
-    qs.push(unknowns[0].endsWith("?") ? unknowns[0] : `Can you tell me: ${unknowns[0].replace(/^Whether\b/i, "whether")}?`);
+    qs.push(
+      unknowns[0].endsWith("?")
+        ? unknowns[0]
+        : `Can you tell me: ${unknowns[0].replace(/^Whether\b/i, "whether")}?`,
+    );
   }
   return qs.slice(0, 2);
 }
 
 function detectUrgency(t: string, signals: MatterSignals): MatterUrgency {
   if (
-    /\b(in danger now|immediate danger|homeless tonight|locked out tonight|sleeping rough|nowhere to sleep)\b/.test(t) ||
+    /\b(in danger now|immediate danger|homeless tonight|locked out tonight|sleeping rough|nowhere to sleep)\b/.test(
+      t,
+    ) ||
     (signals.securityRisk && /\b(tonight|right now|unsafe)\b/.test(t))
   ) {
     return "emergency";
@@ -300,8 +474,42 @@ function matterLabelFor(area: CaseArea, kind: DisputeKind, subtype?: string): st
   return "general";
 }
 
+/** Short, clean fact lines derived from understanding (never raw user echo). */
+export function structuredFactsFromUnderstanding(understood: MatterUnderstanding): string[] {
+  const t = understood.normalisedStory.toLowerCase();
+  const facts: string[] = [];
+  if (understood.caseArea === "housing" && understood.signals.repairIssue) {
+    let detail = "a reported repair";
+    if (/\bfront door\b/.test(t)) detail = "the front door";
+    else if (/\bback door\b/.test(t)) detail = "the back door";
+    else if (/\b(damp|mould|mold)\b/.test(t)) detail = "damp or mould";
+    else if (/\b(boiler|heating)\b/.test(t)) detail = "heating or the boiler";
+    else if (/\b(roof|leak|window)\b/.test(t)) detail = "a structural repair";
+    facts.push(`Landlord has not fixed ${detail}`);
+  }
+  if (understood.signals.landlordType === "social") {
+    facts.push("Landlord appears to be a social landlord (council or housing association)");
+  } else if (understood.signals.landlordType === "private") {
+    facts.push("Landlord appears to be a private landlord");
+  }
+  if (understood.caseArea === "employment") {
+    if (understood.subtype === "dismissal or redundancy") {
+      facts.push("Employment ended after a dismissal or redundancy");
+    } else if (understood.subtype === "unpaid wages") {
+      facts.push("Employer has not paid wages or holiday pay owed");
+    }
+  }
+  if (understood.caseArea === "debt") {
+    facts.push("Person is being chased about debt");
+  }
+  if (understood.caseArea === "benefits") {
+    facts.push("A benefits decision or payment is in dispute");
+  }
+  return facts;
+}
+
 /**
- * Single understanding pass over the user's story (typo-tolerant).
+ * Single understanding pass over the user's story (fuzzy lexicon + contractions).
  * Safe to call on every turn; sticky fields should be merged by the caller when needed.
  */
 export function understandMatter(story: string): MatterUnderstanding {
@@ -309,16 +517,28 @@ export function understandMatter(story: string): MatterUnderstanding {
   const t = normalisedStory.toLowerCase();
 
   const repairIssue =
-    /\b(disrepair|damp|mould|repairs?|won't fix|broken|front door|back door|boiler|heating|leak|roof|window)\b/.test(t);
+    /\b(disrepair|damp|mould|mold|repairs?|won't fix|broken|front door|back door|boiler|heating|leak|roof|window)\b/.test(
+      t,
+    );
   const evictionRisk = /\b(evict|eviction|section\s*21|section\s*8|possession notice|notice to quit)\b/.test(t);
-  const possessionHearing = /\b(possession hearing|court hearing|bailiff)\b/.test(t) && /\b(evict|possession|rent|landlord)\b/.test(t);
+  const possessionHearing =
+    /\b(possession hearing|court hearing|bailiff)\b/.test(t) && /\b(evict|possession|rent|landlord)\b/.test(t);
+  // Insecurity needs a lock / forced entry signal, not only "won't fix the door".
   const securityRisk =
-    /\b(doesn't lock|does not lock|won't lock|wont lock|can't lock|cant lock|insecure|broken lock|no lock|forced entry)\b/.test(t) ||
-    (repairIssue && /\b(front door|back door|door)\b/.test(t) && /\b(broken|won't fix|wont fix|smashed)\b/.test(t));
+    /\b(doesn't lock|does not lock|won't lock|can't lock|insecure|broken lock|no lock|forced entry|smashed (?:the )?door)\b/.test(
+      t,
+    );
   const reportedMentioned =
     /\b(reported|told (?:them|him|her|the landlord)|emailed|wrote|complained|raised (?:it|a repair)|logged)\b/.test(t);
   const vulnerabilityMentioned =
     /\b(disabled|disability|pregnant|child(?:ren)?|baby|elderly|vulnerable|asthma|mental health)\b/.test(t);
+  const youthMentioned = /\b(16|17|18|19|2[0-5]\b|young(?:ster)?|youth|teen(?:ager)?)\b/.test(t);
+  const homelessnessRisk =
+    /\b(homeless|sofa.?surf|nowhere to (?:go|sleep)|rough.?sleep|sleeping rough|locked out|hostel)\b/.test(t);
+  const courtProcess =
+    /\b(court|hearing|litigant|judge|claim form|\bn1\b|possession hearing|tribunal hearing|county court|royal courts)\b/.test(
+      t,
+    );
 
   const signals: MatterSignals = {
     landlordType: detectLandlordType(t),
@@ -328,6 +548,9 @@ export function understandMatter(story: string): MatterUnderstanding {
     repairIssue,
     reportedMentioned,
     vulnerabilityMentioned,
+    youthMentioned,
+    homelessnessRisk,
+    courtProcess,
   };
 
   const disputeKind = detectDisputeKindFromNormalised(t);
@@ -369,7 +592,10 @@ export function preferOutcomeHeadline(
   const model = (modelHeadline || "").trim();
   if (!model || looksLikeNextStepGoal(model) || /\bdocument(?:ing|ation)?\b/i.test(model)) {
     if (understood.caseArea === "housing" && understood.signals.repairIssue) {
-      return "Landlord has not repaired the front door";
+      const t = understood.normalisedStory.toLowerCase();
+      if (/\bfront door\b/.test(t)) return "Landlord has not repaired the front door";
+      if (/\b(damp|mould|mold)\b/.test(t)) return "Landlord has not fixed damp or mould";
+      return "Landlord has not carried out the repair";
     }
     if (understood.caseArea !== "other") {
       return `${understood.caseArea.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase())}${
@@ -403,7 +629,8 @@ export function dedupeUnknowns(unknowns: string[], limit = 5): string[] {
 
 /**
  * Drop services that only help in situations we have not established
- * (e.g. Housing Ombudsman without a social landlord; HLPAS without eviction risk).
+ * (e.g. Housing Ombudsman without a social landlord; HLPAS without eviction risk;
+ * Centrepoint without youth homelessness; RCJ / Advocate without court or referral need).
  */
 export function serviceFitsUnderstanding(
   service: { id?: string; name?: string; blurb?: string; url?: string },
@@ -416,15 +643,79 @@ export function serviceFitsUnderstanding(
   if (/housing loss prevention|\bhlpas\b|get-housing-loss-advice/.test(hay)) {
     return understood.signals.evictionRisk || understood.signals.possessionHearing;
   }
-  if (/leasehold|lease advice|\blease\b/.test(hay) && understood.signals.repairIssue && !/leasehold|service charge|freeholder/.test(understood.normalisedStory.toLowerCase())) {
+  if (
+    /leasehold|lease advice|\blease\b/.test(hay) &&
+    understood.signals.repairIssue &&
+    !/leasehold|service charge|freeholder/.test(understood.normalisedStory.toLowerCase())
+  ) {
     return false;
+  }
+  // Youth homelessness specialists (Centrepoint and similar).
+  if (/centrepoint|depaul|centrepoint\.org|young \(16-25\) homeless|young homeless/.test(hay)) {
+    return understood.signals.youthMentioned && understood.signals.homelessnessRisk;
+  }
+  // Court-building advice desks need a live court process.
+  if (/\brcj advice|support through court|royal courts of justice|rcjadvice/.test(hay)) {
+    return understood.signals.courtProcess || understood.signals.possessionHearing;
+  }
+  // Bar / advocate pro bono units are referral-stage, not first triage for routine repairs.
+  if (/weareadvocate|advocate \(bar|bar pro bono|free legal services unit|faculty of advocates/.test(hay)) {
+    return (
+      understood.signals.courtProcess ||
+      /\b(barrister|represent(?:ation)?|pro bono barrister|advocacy)\b/i.test(understood.normalisedStory)
+    );
   }
   return true;
 }
 
+/** Prefer a specialist Citizens Advice door over a duplicate generic CA entry. */
+function citizensAdviceSpecificity(service: { name?: string; url?: string; id?: string }): number {
+  const hay = `${service.id || ""} ${service.name || ""} ${service.url || ""}`.toLowerCase();
+  if (!/citizens.?advice|citizensadvice\.org|cas\.org\.uk|advicelink/.test(hay)) return -1;
+  let score = 0;
+  if (/housing|benefits|debt|consumer|help to claim|\/housing|\/benefits|\/debt|\/consumer/.test(hay)) score += 3;
+  if (/—|-/.test(service.name || "")) score += 1;
+  if (/guide-citizens-advice$|pb-citizens-advice$|^citizens-advice$/.test(service.id || "")) score -= 1;
+  return score;
+}
+
+function serviceOrgFamilyKey(service: { name?: string; url?: string; id?: string }): string | null {
+  const hay = `${service.id || ""} ${service.name || ""} ${service.url || ""}`.toLowerCase();
+  if (/citizens.?advice|citizensadvice\.org|cas\.org\.uk/.test(hay)) return "citizens-advice";
+  if (/shelter/.test(hay) && /shelter\.org|sheltercymru/.test(hay)) {
+    if (/cymru|wales/.test(hay)) return "shelter-wales";
+    if (/scotland/.test(hay)) return "shelter-scotland";
+    return "shelter-england";
+  }
+  if (/law centres?/.test(hay) || /lawcentres\.org/.test(hay)) return "law-centres";
+  return null;
+}
+
+/** Drop eligibility-mismatched doors, then collapse duplicate org families. */
 export function filterServicesForUnderstanding<T extends { id?: string; name?: string; blurb?: string; url?: string }>(
   services: T[],
   understood: MatterUnderstanding,
 ): T[] {
-  return services.filter((s) => serviceFitsUnderstanding(s, understood));
+  const fitted = services.filter((s) => serviceFitsUnderstanding(s, understood));
+  const out: T[] = [];
+  const familyBest = new Map<string, { idx: number; score: number }>();
+  for (const s of fitted) {
+    const family = serviceOrgFamilyKey(s);
+    if (!family) {
+      out.push(s);
+      continue;
+    }
+    const score =
+      family === "citizens-advice" ? citizensAdviceSpecificity(s) : /—|\//.test(s.name || "") ? 2 : 1;
+    const existing = familyBest.get(family);
+    if (!existing) {
+      familyBest.set(family, { idx: out.length, score });
+      out.push(s);
+    } else if (score > existing.score) {
+      out[existing.idx] = s;
+      familyBest.set(family, { idx: existing.idx, score });
+    }
+    // else: keep the stronger existing entry, skip this duplicate
+  }
+  return out;
 }

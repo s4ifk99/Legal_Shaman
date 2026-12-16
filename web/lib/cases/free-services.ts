@@ -137,6 +137,15 @@ const HOUSING: FreeServiceLead[] = [
     nations: ENGLAND_WALES,
   },
   {
+    id: "justice-for-tenants",
+    name: "Justice for Tenants",
+    blurb:
+      "Free advice and representation for tenants on disrepair and landlord repair failures. Does not replace an emergency homelessness call.",
+    url: "https://www.justicefortenants.org/",
+    phone: "020 3476 5548",
+    nations: ENGLAND_WALES,
+  },
+  {
     id: "law-centres-housing",
     name: "Law Centres Network",
     blurb: "Local law centres often help with housing rights, notices, and serious disrepair.",

@@ -15,6 +15,7 @@ import { freeServicesForKind } from "../free-services";
 import { filterRelevantHits } from "../advocate-relevance";
 import { nationLabel } from "../pro-bono-guide-knowledge";
 import {
+  fuzzyCanoniseToken,
   isUiActionText,
   normaliseUserStory,
   understandMatter,
@@ -29,11 +30,54 @@ const baseRouting: HelpRouting = {
   reasons: ["Free housing advice first"],
 };
 
+function frontDoorSummary(story: string) {
+  return buildNeutralCaseSummary({
+    modelSummary: {
+      headline: "User seeks guidance on documenting repair requests to landlord",
+      category: { area: "housing", subtype: "repairs", nation: "England" },
+      parties: [{ role: "Landlord" }],
+      keyFacts: [
+        "Landlord wont fix",
+        'User said: "Landlod wont fix my front door"',
+        'User said: "Tell me more about: Document all requests made to landlord about the door"',
+        "User wants to write down each repair request with date and time",
+      ],
+      timeline: [],
+      documents: { have: [], missing: [] },
+      unknowns: [
+        "Whether repair requests were documented",
+        "Proof of repair requests made to landlord",
+        "Whether user has existing records of repair requests",
+        "Tenancy agreement terms",
+      ],
+      userGoal: "Write down each repair request with date and time",
+      urgency: "standard",
+      deadlines: [],
+      stepsAlreadyTaken: [],
+      suggestedHelp: ["free-advice"],
+    },
+    facts: { matterType: "general", goal: "Write down each repair request with date and time" },
+    area: "housing",
+    nation: "england",
+    story,
+    routing: baseRouting,
+  });
+}
+
 describe("messy message understanding (landlod front door)", () => {
   const story = "Landlod wont fix my front door";
 
-  test("typo landlod still classifies as housing / repairs", () => {
+  test("fuzzy lexicon maps landlod → landlord without a static typo list", () => {
+    assert.equal(fuzzyCanoniseToken("landlod"), "landlord");
+    assert.equal(fuzzyCanoniseToken("solictor"), "solicitor");
     assert.match(normaliseUserStory(story), /landlord/i);
+    assert.match(normaliseUserStory(story), /won't/i);
+    // Exact known words are left alone.
+    assert.equal(fuzzyCanoniseToken("landlord"), "landlord");
+    assert.equal(fuzzyCanoniseToken("boss"), "boss");
+  });
+
+  test("typo landlod still classifies as housing / repairs", () => {
     assert.equal(detectDisputeKind(story), "housing");
     assert.equal(classifyCaseArea(story), "housing");
     assert.equal(inferSubtype("housing", story), "disrepair");
@@ -47,36 +91,7 @@ describe("messy message understanding (landlod front door)", () => {
   });
 
   test("summary title and goal reflect getting the door fixed, not documenting requests", () => {
-    const summary = buildNeutralCaseSummary({
-      modelSummary: {
-        headline: "User seeks guidance on documenting repair requests to landlord",
-        category: { area: "housing", subtype: "repairs", nation: "England" },
-        parties: [{ role: "Landlord" }],
-        keyFacts: [
-          'User said: "Landlod wont fix my front door"',
-          'User said: "Tell me more about: Document all requests made to landlord about the door"',
-          "User wants to write down each repair request with date and time",
-        ],
-        timeline: [],
-        documents: { have: [], missing: [] },
-        unknowns: [
-          "Whether repair requests were documented",
-          "Proof of repair requests made to landlord",
-          "Whether user has existing records of repair requests",
-          "Tenancy agreement terms",
-        ],
-        userGoal: "Write down each repair request with date and time",
-        urgency: "standard",
-        deadlines: [],
-        stepsAlreadyTaken: [],
-        suggestedHelp: ["free-advice"],
-      },
-      facts: { matterType: "general", goal: "Write down each repair request with date and time" },
-      area: "housing",
-      nation: "england",
-      story,
-      routing: baseRouting,
-    });
+    const summary = frontDoorSummary(story);
 
     assert.ok(!/document/i.test(summary.headline), summary.headline);
     assert.match(summary.userGoal, /repair/i);
@@ -93,12 +108,39 @@ describe("messy message understanding (landlod front door)", () => {
     assert.ok(recordish.length <= 1, JSON.stringify(summary.unknowns));
   });
 
+  test("key facts are distinct clean statements, not raw misspelled echoes", () => {
+    const summary = frontDoorSummary(story);
+    const facts = summary.keyFacts;
+    assert.ok(facts.length >= 1 && facts.length <= 4, JSON.stringify(facts));
+    // No raw / misspelled user echo.
+    assert.ok(!facts.some((f) => /landlod/i.test(f)), JSON.stringify(facts));
+    assert.ok(!facts.some((f) => /^landlod wont fix my front door$/i.test(f.trim())), JSON.stringify(facts));
+    assert.ok(!facts.some((f) => /^landlord wont fix$/i.test(f.trim())), JSON.stringify(facts));
+    // One clear repair fact, not three near-duplicates.
+    const repairish = facts.filter((f) => /landlord|fix|repair|door/i.test(f));
+    assert.ok(repairish.length === 1, JSON.stringify(facts));
+    assert.match(repairish[0]!, /landlord has not fixed/i);
+  });
+
   test("who can help: Shelter/CA path, no Ombudsman without social landlord, no HLPAS without eviction", () => {
     const services = freeServicesForKind("general", story, "england");
     const names = services.map((s) => s.name);
     assert.ok(names.some((n) => /shelter/i.test(n)), names.join(", "));
     assert.ok(!names.some((n) => /housing ombudsman/i.test(n)), names.join(", "));
     assert.ok(!names.some((n) => /housing loss prevention|\bhlpas\b/i.test(n)), names.join(", "));
+  });
+
+  test("who can help: no duplicate Citizens Advice, no Centrepoint/RCJ/Advocate for a repair", () => {
+    const services = freeServicesForKind("general", story, "england");
+    const names = services.map((s) => s.name);
+    const caCount = names.filter((n) => /citizens advice/i.test(n)).length;
+    assert.equal(caCount, 1, `duplicate CA: ${names.join(", ")}`);
+    assert.ok(names.some((n) => /citizens advice/i.test(n) && /housing/i.test(n)), names.join(", "));
+    assert.ok(!names.some((n) => /centrepoint/i.test(n)), names.join(", "));
+    assert.ok(!names.some((n) => /\brcj advice\b/i.test(n)), names.join(", "));
+    assert.ok(!names.some((n) => /advocate \(bar|bar pro bono/i.test(n)), names.join(", "));
+    // Directory-relevant disrepair doors should surface.
+    assert.ok(names.some((n) => /justice for tenants|shelter|law centres/i.test(n)), names.join(", "));
   });
 
   test("sources: parcel-at-front-door page is rejected for landlord repair", () => {
@@ -128,14 +170,57 @@ describe("messy message understanding (landlod front door)", () => {
   });
 });
 
-describe("messy messages across areas", () => {
-  const cases: Array<{ msg: string; kind: string; area: string }> = [
-    { msg: "boss sacked me after i asked about overtime pay", kind: "employment", area: "employment" },
-    { msg: "uc sanction for missing appointment, what do i do", kind: "benefits", area: "benefits" },
-    { msg: "debt collectors calling every day about credit card", kind: "debt", area: "debt" },
-    { msg: "bought a phone online, arrived broken, seller ghosting me", kind: "consumer", area: "consumer" },
-    { msg: "ex wont let me see the kids this weekend", kind: "divorce", area: "family" },
-    { msg: "neighbour keeps blocking my drive with his van", kind: "neighbour", area: "other" },
+describe("messy messages across areas (fuzzy, no typo map)", () => {
+  const cases: Array<{ msg: string; kind: string; area: string; goalRe: RegExp }> = [
+    {
+      msg: "boss sacked me after i asked about overtime pay",
+      kind: "employment",
+      area: "employment",
+      goalRe: /dismiss|redundan|workplace|wages|pay/i,
+    },
+    {
+      msg: "uc sanction for missing appointment, what do i do",
+      kind: "benefits",
+      area: "benefits",
+      goalRe: /benefit/i,
+    },
+    {
+      msg: "debt collectors calling every day about credit card",
+      kind: "debt",
+      area: "debt",
+      goalRe: /debt/i,
+    },
+    {
+      msg: "bought a phone online, arrived broken, seller ghosting me",
+      kind: "consumer",
+      area: "consumer",
+      goalRe: /refund|repair|trader/i,
+    },
+    {
+      msg: "ex wont let me see the kids this weekend",
+      kind: "divorce",
+      area: "family",
+      goalRe: /family|separat/i,
+    },
+    {
+      msg: "neighbour keeps blocking my drive with his van",
+      kind: "neighbour",
+      area: "other",
+      goalRe: /neighbour/i,
+    },
+    // Misspelled employment / debt stems still triage.
+    {
+      msg: "my solictor lost my papers",
+      kind: "general",
+      area: "other",
+      goalRe: /./,
+    },
+    {
+      msg: "eviciton notice taped to my door from landord",
+      kind: "housing",
+      area: "housing",
+      goalRe: /evict|possession|housing/i,
+    },
   ];
 
   for (const c of cases) {
@@ -145,8 +230,27 @@ describe("messy messages across areas", () => {
       const u = understandMatter(c.msg);
       assert.ok(u.goal.length > 5);
       assert.ok(!isUiActionText(u.goal));
+      assert.match(u.goal, c.goalRe);
     });
   }
+
+  test("debt who-can-help stays on debt doors", () => {
+    const services = freeServicesForKind("debt", "bailifs keep calling about my loan", "england");
+    const names = services.map((s) => s.name).join(", ");
+    assert.ok(/debt|stepchange|national debtline|citizens advice/i.test(names), names);
+    assert.ok(!/centrepoint|rcj advice|advocate \(bar/i.test(names), names);
+  });
+
+  test("employment who-can-help stays on workplace doors", () => {
+    const services = freeServicesForKind(
+      "employment",
+      "boss sacked me after i asked about overtime",
+      "england",
+    );
+    const names = services.map((s) => s.name).join(", ");
+    assert.ok(/acas/i.test(names), names);
+    assert.ok(!/centrepoint|housing ombudsman/i.test(names), names);
+  });
 });
 
 describe("upload paywall helper contract", () => {

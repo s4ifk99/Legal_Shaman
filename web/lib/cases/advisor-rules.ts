@@ -20,8 +20,10 @@ import { NATION_NAMES } from "@/lib/cases/nation";
 import {
   dedupeUnknowns,
   isUiActionText,
+  normaliseUserStory,
   preferOutcomeGoal,
   preferOutcomeHeadline,
+  structuredFactsFromUnderstanding,
   understandMatter,
 } from "@/lib/cases/understand-matter";
 
@@ -724,6 +726,10 @@ const FACT_SYNONYMS: Record<string, string> = {
   orders: "order", exists: "exist", established: "exist",
   whereabouts: "locat", location: "locat", located: "locat", where: "locat", address: "locat",
   executor: "executor", executors: "executor", father: "father", dad: "father", mother: "mother", mum: "mother",
+  // Repair / landlord refusal cluster so near-duplicate key facts collapse.
+  fix: "fix", fixed: "fix", fixing: "fix", repairs: "fix", repair: "fix", repaired: "fix",
+  wont: "not", "won't": "not", refuse: "not", refuses: "not", refused: "not",
+  structure: "door", doors: "door", reported: "report",
 };
 
 function factTokens(text: string): Set<string> {
@@ -798,6 +804,33 @@ function extractDocsUserConfirmedHaving(story: string): string[] {
   return found;
 }
 
+/**
+ * True when a "fact" is basically the user's own line restated (incl. misspellings).
+ * Compare against individual lines only — token overlap with the whole transcript
+ * would wipe legitimate paraphrases on multi-line matters.
+ */
+function isRawStoryEcho(fact: string, rawStory: string, normalisedStory: string): boolean {
+  const f = normaliseKey(fact);
+  if (!f || f.length < 8) return false;
+  const lines = [
+    ...String(rawStory || "").split(/\n+/),
+    ...String(normalisedStory || "").split(/\n+/),
+    // Single-line stories also compare as a whole.
+    String(rawStory || ""),
+    String(normalisedStory || ""),
+  ]
+    .map((s) => normaliseKey(s.trim()))
+    .filter((s) => s.length >= 8 && s.length <= 160);
+
+  for (const line of lines) {
+    if (f === line) return true;
+    const shorter = f.length <= line.length ? f : line;
+    const longer = f.length <= line.length ? line : f;
+    if (longer.includes(shorter) && shorter.length / longer.length >= 0.78) return true;
+  }
+  return false;
+}
+
 export function buildNeutralCaseSummary(input: {
   modelSummary?: CaseSummary | null;
   facts: CaseFacts;
@@ -827,19 +860,13 @@ export function buildNeutralCaseSummary(input: {
     inferSubtype(input.area, input.story);
 
   const understood = understandMatter(input.story);
-  const storyLines = input.story
-    .split(/\n+/)
-    .map((s) => s.trim())
-    .filter(
-      (s) =>
-        s.length >= 16 &&
-        !isSmallTalk(s) &&
-        !isVagueAnswer(s) &&
-        !isUiActionText(s),
-    );
+  const normalisedStory = understood.normalisedStory || normaliseUserStory(input.story);
+  const structuredSeeds = structuredFactsFromUnderstanding(understood);
 
   const factCandidates = mergeUniqueStrings(
     [
+      // Structured understanding first so clean facts win over raw echoes.
+      structuredSeeds,
       basePrior?.keyFacts,
       model?.keyFacts,
       input.facts.location ? [`Location: ${input.facts.location}`] : [],
@@ -850,7 +877,7 @@ export function buildNeutralCaseSummary(input: {
       input.facts.stage ? [`Current stage: ${input.facts.stage}`] : [],
       (input.facts.documentsHeld || []).map((d) => `Document held: ${d}`),
     ],
-    8,
+    12,
   ).filter((f) => !isUiActionText(f) && !/^user\s+said:\s*"?tell me more about\b/i.test(f));
 
   const userSaidMissing = /\b(missing|don'?t\s+have|do\s+not\s+have|haven'?t\s+got|lost|no\s+copy)\b/i.test(input.story);
@@ -865,19 +892,22 @@ export function buildNeutralCaseSummary(input: {
     const needle = normaliseKey(m[1]!);
     return !dedupedFacts.some((o) => o !== f && normaliseKey(o).includes(needle));
   });
-  // Drop verbatim "User said" quotes: paraphrase into neutral facts when possible.
+  // Drop verbatim "User said" quotes: never keep the raw quote as a key fact.
   dedupedFacts = dedupedFacts
     .map((f) => {
       const m = f.match(/^user\s+said:\s*"?(.*?)"?\s*$/i);
       if (!m) return f;
-      const raw = (m[1] || "").trim();
-      if (!raw || isUiActionText(raw)) return "";
-      // Prefer a short neutral paraphrase over a quote dump.
-      if (raw.length <= 110 && !/^tell me more about\b/i.test(raw)) return raw;
+      // Quotes are echoes; structured seeds already cover the matter.
       return "";
     })
     .filter(Boolean);
-  dedupedFacts = dedupedFacts.slice(0, 8);
+  // Drop near-verbatim copies of the user's message (incl. misspellings).
+  dedupedFacts = dedupedFacts.filter((f) => !isRawStoryEcho(f, input.story, normalisedStory));
+  // Drop next-step / documenting tips that slipped into key facts.
+  dedupedFacts = dedupedFacts.filter(
+    (f) => !/\b(write\s+down|document(?:ing|ation)?|photograph|keep\s+records?)\b/i.test(f),
+  );
+
   const anyDocHeld =
     (input.facts.documentsHeld || []).length > 0 ||
     (basePrior?.documents?.have || []).length > 0 ||
@@ -886,32 +916,28 @@ export function buildNeutralCaseSummary(input: {
   if (anyDocHeld) {
     dedupedFacts = dedupedFacts.filter((f) => !/^no\s+documents?\b/i.test(f.trim()));
   }
-  factCandidates.length = 0;
-  factCandidates.push(...dedupedFacts);
 
-  // Seed concrete facts from understanding when the model left the summary thin.
-  if (factCandidates.length < 3 && understood.caseArea === "housing") {
-    if (understood.signals.repairIssue) {
-      factCandidates.push("Landlord has not fixed a reported repair (door / structure)");
-    }
-    if (understood.signals.landlordType === "social") {
-      factCandidates.push("Landlord appears to be a social landlord (council or housing association)");
-    } else if (understood.signals.landlordType === "private") {
-      factCandidates.push("Landlord appears to be a private landlord");
-    }
-  }
-
-  if (factCandidates.length < 3) {
-    for (const line of storyLines) {
-      if (factCandidates.length >= 4) break;
-      if (isUiActionText(line)) continue;
-      const raw = line.length > 130 ? `${line.slice(0, 127)}…` : line;
-      // Neutral fact line: no "User said" wrapper.
-      if (!factCandidates.some((f) => normaliseKey(f) === normaliseKey(raw))) {
-        factCandidates.push(raw);
+  // Final semantic collapse, then cap.
+  dedupedFacts = dedupeFacts(dedupedFacts, 8);
+  // If understanding gave a clean repair fact, ensure it is present and unique.
+  if (structuredSeeds.length) {
+    for (const seed of structuredSeeds) {
+      if (!dedupedFacts.some((f) => normaliseKey(f) === normaliseKey(seed))) {
+        // Only prepend when nothing similar already survived dedupe.
+        const seedToks = factTokens(seed);
+        const similar = dedupedFacts.some((f) => {
+          const o = factTokens(f);
+          const inter = Array.from(seedToks).filter((x) => o.has(x)).length;
+          return inter >= Math.min(2, seedToks.size);
+        });
+        if (!similar) dedupedFacts.unshift(seed);
       }
     }
+    dedupedFacts = dedupeFacts(dedupedFacts, 6);
   }
+
+  factCandidates.length = 0;
+  factCandidates.push(...dedupedFacts.slice(0, 6));
 
   // Merge parties incrementally so prior roles (e.g. "User") and relationships (e.g. "estranged") are preserved
   const partyMap = new Map<string, { role: string; relationship?: string }>();
