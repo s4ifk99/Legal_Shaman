@@ -19,10 +19,12 @@ import type { Nation } from "@/lib/cases/nation";
 import { NATION_NAMES } from "@/lib/cases/nation";
 import {
   dedupeUnknowns,
+  filterUnknownsAgainstNextQuestion,
   isUiActionText,
   normaliseUserStory,
   preferOutcomeGoal,
   preferOutcomeHeadline,
+  stripUserFramingFromText,
   structuredFactsFromUnderstanding,
   understandMatter,
 } from "@/lib/cases/understand-matter";
@@ -807,18 +809,18 @@ function extractDocsUserConfirmedHaving(story: string): string[] {
   return found;
 }
 
-/** Remove "User was / User has / User wants" framing from key facts. */
+/** Remove "User …" framing from key facts (start or mid-sentence). */
 function stripUserFramingFromFact(fact: string): string {
   let out = fact.trim();
-  out = out.replace(/^user\s+wants\s+to\s+/i, "");
-  out = out.replace(/^user\s+experiencing\s+/i, "");
-  out = out.replace(/^user\s+was\s+/i, "");
-  out = out.replace(/^user\s+has\s+(?:a\s+)?/i, "");
-  out = out.replace(/^user\s+cannot\s+/i, "Cannot ");
-  out = out.replace(/^user\s+can'?t\s+/i, "Cannot ");
-  out = out.replace(/^user\s+/i, "");
+  // Common mid-sentence patterns before a blanket strip.
+  out = out.replace(/\bnot allowing user to see\b/gi, "not allowing contact with");
+  out = out.replace(/\buser to see\b/gi, "contact with");
+  out = out.replace(/\ballowing user to\b/gi, "allowing");
+  out = stripUserFramingFromText(out);
+  out = out.replace(/\bnot allowing\s+to see\b/gi, "not allowing contact with");
+  out = out.replace(/\s{2,}/g, " ").trim();
   if (out && /^[a-z]/.test(out)) out = out.charAt(0).toUpperCase() + out.slice(1);
-  return out.trim();
+  return out;
 }
 
 /**
@@ -856,6 +858,8 @@ export function buildNeutralCaseSummary(input: {
   story: string;
   routing: HelpRouting;
   priorSummary?: CaseSummary | null;
+  /** Live next question — unknowns must not restate it. */
+  nextQuestion?: string | null;
 }): CaseSummary {
   const prior = input.priorSummary || null;
   const model = input.modelSummary || null;
@@ -1054,7 +1058,20 @@ export function buildNeutralCaseSummary(input: {
     20,
   ).filter((u) => notHave(u) && !missingDocs.some((d) => docMatches(u, d)) && !isUiActionText(u));
   // Prefer unknown-aware paraphrase collapse (statement over question) before fact-token dedupe.
-  const unknowns = dedupeFacts(dedupeUnknowns(unknownsRaw, 8), 5);
+  // Also drop unknowns that only restate the next question.
+  // Drop "which nation" when the session already has a UK nation.
+  const unknownsAfterNation = unknownsRaw.filter((u) => {
+    if (input.nation && input.nation !== "unknown" && /\bnation of the uk\b|\bwhich (?:nation|country|part of the uk)\b/i.test(u)) {
+      return false;
+    }
+    return true;
+  });
+  const unknowns = filterUnknownsAgainstNextQuestion(
+    dedupeFacts(dedupeUnknowns(unknownsAfterNation, 8), 5),
+    input.nextQuestion ||
+      input.facts.missing?.find((u) => /\?$/.test(String(u).trim())) ||
+      null,
+  );
 
   const deadlines = mergeUniqueStrings(
     [basePrior?.deadlines, model?.deadlines, input.facts.deadlines],

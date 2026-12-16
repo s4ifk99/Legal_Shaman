@@ -117,32 +117,38 @@ function rejectsForMatter(hit: RelevanceHit, contextParts: Array<string | undefi
   const understood = understandMatter(joined);
   const title = hit.title.toLowerCase();
   const blob = `${hit.title} ${hit.summary || ""} ${hit.category || ""}`.toLowerCase();
+  // User message only — matter labels must not invent story facts (e.g. "redundancy").
+  const userStory = String(contextParts[0] || "").toLowerCase();
 
   if (understood.caseArea === "housing" || understood.disputeKind === "housing") {
     if (/\b(parcel|package|courier|delivery|stolen|not delivered|left outside)\b/.test(title)) return true;
     if (understood.signals.repairIssue && /\b(parking|pcn|holiday|flight|energy supplier|direct debit)\b/.test(title)) {
       return true;
     }
-    // Social-housing complaint pages need a known social landlord.
+    // Social-housing / right-to-repair-for-social-tenants pages need a known social landlord.
     if (
       understood.signals.landlordType === "unknown" &&
-      /\b(social housing|housing association|council tenant)\b/.test(title) &&
-      /\bcomplain/.test(title)
+      (/\b(social housing|housing association|council tenant)\b/.test(title) ||
+        /\bright to repair\b/.test(title)) &&
+      (/\bcomplain/.test(title) || /\bsocial housing\b/.test(title) || /\bright to repair\b/.test(title))
     ) {
       return true;
     }
-    // Require a housing cue somewhere on the page when the story is housing.
     if (!/\b(landlord|tenant|tenancy|housing|disrepair|repair|deposit|evict|homeless|shelter|rent)\b/.test(blob)) {
+      return true;
+    }
+  }
+  if (understood.disputeKind === "debt" || understood.caseArea === "debt") {
+    // Do not keep pages that assume the debt is not owed unless the user said that.
+    if (/\bif you don'?t owe|do not owe the debt|don'?t owe the debt\b/.test(title) && !/\b(don'?t owe|do not owe|not my debt|wrong person)\b/.test(userStory)) {
       return true;
     }
   }
   if (understood.disputeKind === "employment" || understood.caseArea === "employment") {
     if (/\b(landlord|tenancy|parking|pcn|parcel)\b/.test(title)) return true;
-    // Use the user message only: matter labels like "dismissal or redundancy" must not
-    // keep redundancy-pay pages for an ordinary sacking story.
-    const userStory = String(contextParts[0] || "").toLowerCase();
     const storyHasRedundancy = /\bredundan\w*\b/.test(userStory);
-    // Redundancy-pay pages are off-topic for ordinary dismissal / sackings.
+    const dismissalPrimary =
+      /\b(dismiss\w*|sacked|sack(?:ed|ing)?|fired)\b/.test(userStory) && !storyHasRedundancy;
     if (/\bredundancy pay\b/.test(title) && !storyHasRedundancy) return true;
     if (
       /\bredundancy\b/.test(title) &&
@@ -151,6 +157,38 @@ function rejectsForMatter(hit: RelevanceHit, contextParts: Array<string | undefi
     ) {
       return true;
     }
+    // Dismissal is the primary problem: drop unpaid-overtime / holiday-pay / jury-service angles.
+    if (dismissalPrimary) {
+      if (/\bunpaid overtime|claim back unpaid overtime\b/.test(title) && !/\bdismiss|sack|unfair\b/.test(title)) {
+        return true;
+      }
+      if (/\bjury service\b/.test(title)) return true;
+      if (/\bholiday pay\b/.test(title) && !/\bdismiss|sack|unfair\b/.test(title)) return true;
+      // Employer-facing liability guides are not the worker's dismissal page.
+      if (/\bfor employers\b/.test(title)) return true;
+    }
+  }
+  if (understood.caseArea === "family" || understood.disputeKind === "divorce") {
+    const contactStory = /\b(kids?|children|child|contact|custody|weekend)\b/.test(userStory);
+    if (contactStory) {
+      // Divorce/finance pages without a children/contact cue are off-topic for contact disputes.
+      if (
+        /\b(divorce|separation|financ)\b/.test(title) &&
+        !/\b(child|children|contact|custody|parenting|arrangements)\b/.test(blob)
+      ) {
+        return true;
+      }
+    }
+  }
+  if (understood.caseArea === "immigration") {
+    if (!/\b(visa|asylum|immigration|home office|leave to remain|removal|deport|refugee|settlement)\b/.test(blob)) {
+      return true;
+    }
+    // Soft listicle / "revealed" blog pages are a weak fit for a live refusal.
+    if (/\b\d+\s+common reasons\b/.test(title) || /\brevealed\b/.test(title)) return true;
+  }
+  if (understood.caseArea === "benefits") {
+    if (/^other types of benefits$/i.test(title.trim())) return true;
   }
   if (understood.disputeKind === "consumer" && understood.signals.repairIssue === false) {
     if (/\b(landlord|tenancy|eviction)\b/.test(title) && !/\b(refund|trader|faulty|consumer)\b/.test(blob)) {

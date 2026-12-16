@@ -201,7 +201,13 @@ describe("messy messages across areas (fuzzy, no typo map)", () => {
       msg: "ex wont let me see the kids this weekend",
       kind: "divorce",
       area: "family",
-      goalRe: /family|separat/i,
+      goalRe: /children|weekend|contact|see/i,
+    },
+    {
+      msg: "home office refused my visa renewal and i am scared of removal",
+      kind: "general",
+      area: "immigration",
+      goalRe: /visa|refusal|removal|immigration/i,
     },
     {
       msg: "neighbour keeps blocking my drive with his van",
@@ -403,7 +409,7 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
     assert.ok(u.qualifyingQuestions.every((q) => q.endsWith("?") && !/^can you tell me:/i.test(q)));
   });
 
-  test("who can help: drop Cardiff for England, ELAAS/Rachel's Voice, GOV.UK/LAA/Turn2Us leftovers", () => {
+  test("who can help: general rules drop wrong nation, wrong stage, gov info, wrong audience", () => {
     const housing = understandMatter("Landlod wont fix my front door");
     const housingKept = filterServicesForUnderstanding(
       [
@@ -423,19 +429,34 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
     const employment = understandMatter("boss sacked me after i asked about overtime pay");
     const empKept = filterServicesForUnderstanding(
       [
-        { id: "acas", name: "ACAS", url: "https://www.acas.org.uk/" },
-        { id: "elaas", name: "ELAAS", url: "https://www.elba.org.uk/elaas", blurb: "Employment Appeal Tribunal" },
+        { id: "acas", name: "ACAS", url: "https://www.acas.org.uk/", blurb: "Free workplace rights guidance" },
         {
-          id: "rachels-voice",
-          name: "Rachel's Voice",
+          id: "eat-desk",
+          name: "Employment appeal tribunal hearing desk",
+          blurb: "Volunteer advocates for Employment Appeal Tribunal hearings only",
+          url: "https://example.org/eat-desk",
+        },
+        {
+          id: "bereave-charity",
+          name: "Bereavement learning disability charity",
           blurb: "Bereaved families of people with learning disabilities",
+        },
+        {
+          id: "fwa",
+          name: "Fair Work Agency (formerly GLAA)",
+          blurb: "Enforcement body for labour abuse and gangmasters licensing",
+        },
+        {
+          id: "whistle",
+          name: "Whistleblowing advice line",
+          blurb: "Advice on whistleblowing and public interest disclosure",
         },
       ],
       employment,
       "england",
     );
     assert.ok(empKept.some((s) => /acas/i.test(s.name || "")));
-    assert.ok(!empKept.some((s) => /elaas|rachel/i.test(s.name || "")));
+    assert.ok(!empKept.some((s) => /appeal tribunal|bereave|fair work|whistleblow/i.test(`${s.name} ${s.blurb}`)));
 
     const benefits = understandMatter("uc sanction for missing appointment, what do i do");
     const benKept = filterServicesForUnderstanding(
@@ -446,26 +467,87 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
           name: "Challenge a benefits decision (mandatory reconsideration)",
           url: "https://www.gov.uk/mandatory-reconsideration",
         },
-        { id: "fs-legal-aid-agency", name: "Legal Aid Agency", url: "https://www.gov.uk/legal-aid" },
+        {
+          id: "gov-business",
+          name: "Get help and support for your business - GOV.UK",
+          url: "https://www.gov.uk/business-support-helpline",
+          blurb: "Get help and support for your business",
+        },
         {
           id: "exa-advicefinder-1",
-          name: "Turn2Us - Advice Finder - Summary for user query",
-          url: "https://advicefinder.turn2us.org.uk/",
+          name: "Advice Finder - Summary for user query",
+          url: "https://advicefinder.example.org/",
         },
       ],
       benefits,
       "england",
     );
     assert.ok(benKept.some((s) => /citizens advice/i.test(s.name || "")));
-    assert.ok(!benKept.some((s) => /mandatory-reconsideration|legal aid agency|turn2us/i.test(`${s.name} ${s.url}`)));
+    assert.ok(!benKept.some((s) => /mandatory-reconsideration|business|summary for user query/i.test(`${s.name} ${s.url}`)));
+
+    const family = understandMatter("ex wont let me see the kids this weekend");
+    const famKept = filterServicesForUnderstanding(
+      [
+        { id: "fmc", name: "Family Mediation Council — find a mediator", url: "https://www.familymediationcouncil.org.uk/" },
+        {
+          id: "cafcass",
+          name: "Cafcass (Children and Family Court Advisory Service)",
+          blurb: "Court children's service that advises family courts",
+        },
+        {
+          id: "adoption",
+          name: "Intercountry Adoption Centre",
+          blurb: "Advice on intercountry adoption",
+        },
+        {
+          id: "advicenow-divorce",
+          name: "Advicenow — divorce & separation guides",
+          blurb: "Plain-English guides on divorce, children, and money arrangements.",
+          url: "https://www.advicenow.org.uk/",
+        },
+      ],
+      family,
+      "england",
+    );
+    assert.ok(famKept.some((s) => /mediation/i.test(s.name || "")));
+    assert.ok(!famKept.some((s) => /cafcass|adoption|divorce & separation/i.test(`${s.name} ${s.blurb}`)));
+
+    const imm = understandMatter("home office refused my visa renewal and i am scared of removal");
+    assert.match(imm.goal, /visa|refusal|removal/i);
+    assert.ok(!/^clarify options/i.test(imm.goal), imm.goal);
+    assert.ok(imm.qualifyingQuestions.every((q) => !/^what outcome/i.test(q)), JSON.stringify(imm.qualifyingQuestions));
+    const immKept = filterServicesForUnderstanding(
+      [
+        { id: "law-centres", name: "Law Centres Network", url: "https://www.lawcentres.org.uk/", blurb: "Local legal help including immigration" },
+        {
+          id: "kind",
+          name: "KIND",
+          blurb: "Free immigration advice for children and young people",
+        },
+        {
+          id: "settled",
+          name: "Settled",
+          blurb: "Support for people on Ukraine schemes",
+        },
+        {
+          id: "insolvency",
+          name: "Company insolvency pro bono scheme",
+          blurb: "Pro bono help with company insolvency",
+        },
+      ],
+      imm,
+      "england",
+    );
+    assert.ok(immKept.some((s) => /law centres/i.test(s.name || "")));
+    assert.ok(!immKept.some((s) => /young people|ukraine|insolvency/i.test(`${s.name} ${s.blurb}`)));
   });
 
-  test("sources: social-housing complaint and redundancy-pay pages rejected when off-topic", () => {
+  test("sources: reject off-topic pages by problem type, not title lists", () => {
     const housingHits = filterRelevantHits(
       [
         {
-          title: "Complaining about your landlord's failure to make repairs if you are a social housing tenant",
-          summary: "Social housing complaint path",
+          title: "Right To Repair Scheme Guide For Social Housing Tenants",
+          summary: "Social housing right to repair",
           score: 90,
           category: "Home and Housing",
         },
@@ -478,15 +560,21 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
       ],
       ["Landlod wont fix my front door", "housing", "repairs"],
     );
-    assert.ok(!housingHits.some((h) => /social housing/i.test(h.title)), JSON.stringify(housingHits));
+    assert.ok(!housingHits.some((h) => /social housing|right to repair/i.test(h.title)), JSON.stringify(housingHits));
     assert.ok(housingHits.some((h) => /getting your landlord to do repairs/i.test(h.title)), JSON.stringify(housingHits));
 
     const empHits = filterRelevantHits(
       [
         {
-          title: "What Happens If My Employer Doesn't Pay My Redundancy Pay?",
-          summary: "Redundancy pay only",
+          title: "How to Claim Back Unpaid Overtime in the UK",
+          summary: "Unpaid overtime claims",
           score: 90,
+          category: "Work and Employment",
+        },
+        {
+          title: "Jury service: can my employer refuse me time off or stop my pay?",
+          summary: "Jury service pay",
+          score: 80,
           category: "Work and Employment",
         },
         {
@@ -496,10 +584,93 @@ describe("story-specific goals, headlines, facts, and natural questions", () => 
           category: "Work and Employment",
         },
       ],
-      // Matter label includes "redundancy" but the user story does not.
       ["boss sacked me after i asked about overtime pay", "employment / dismissal or redundancy"],
     );
-    assert.ok(!empHits.some((h) => /redundancy pay/i.test(h.title)), JSON.stringify(empHits));
+    assert.ok(!empHits.some((h) => /unpaid overtime|jury service/i.test(h.title)), JSON.stringify(empHits));
+
+    const familyHits = filterRelevantHits(
+      [
+        {
+          title: "Can You Divorce Without Sorting Out Finances?",
+          summary: "Divorce and finances",
+          score: 90,
+          category: "Family",
+        },
+        {
+          title: "Child contact arrangements when parents separate",
+          summary: "Child contact and parenting",
+          score: 70,
+          category: "Family",
+        },
+      ],
+      ["ex wont let me see the kids this weekend", "family / child arrangements"],
+    );
+    assert.ok(!familyHits.some((h) => /financ/i.test(h.title)), JSON.stringify(familyHits));
+    assert.ok(familyHits.some((h) => /child contact/i.test(h.title)), JSON.stringify(familyHits));
+
+    const debtHits = filterRelevantHits(
+      [
+        {
+          title: "Stopping bailiffs if you don't owe the debt",
+          summary: "Bailiffs when debt is not owed",
+          score: 90,
+          category: "Debt",
+        },
+        {
+          title: "Negotiating your debt with bailiffs",
+          summary: "Bailiff contact and negotiation",
+          score: 70,
+          category: "Debt",
+        },
+      ],
+      ["bailifs keep calling about my credit card, cant sleep", "debt"],
+    );
+    assert.ok(!debtHits.some((h) => /don'?t owe/i.test(h.title)), JSON.stringify(debtHits));
+  });
+
+  test("family and immigration: outcome goals, no generic outcome question, no user in facts", () => {
+    const familyStory = "ex wont let me see the kids this weekend";
+    const fam = understandMatter(familyStory);
+    assert.match(fam.goal, /children|weekend/i);
+    assert.ok(!fam.qualifyingQuestions.some((q) => /^what outcome/i.test(q)));
+    assert.ok(!fam.unknowns.some((u) => /^what outcome/i.test(u)));
+    const famBuilt = buildNeutralCaseSummary({
+      modelSummary: {
+        headline: "Ex-partner blocking child contact this weekend",
+        category: { area: "family", subtype: "child arrangements", nation: "England" },
+        parties: [],
+        keyFacts: ["Ex-partner is not allowing user to see children this weekend"],
+        timeline: [],
+        documents: { have: [], missing: [] },
+        unknowns: [
+          "What outcome the person wants",
+          "Whether any court order or mediated agreement already covers contact",
+        ],
+        userGoal: "See the children this weekend",
+        urgency: "standard",
+        deadlines: [],
+        stepsAlreadyTaken: [],
+        suggestedHelp: ["free-advice"],
+      },
+      facts: { matterType: "family", goal: "See the children this weekend" },
+      area: "family",
+      nation: "england",
+      story: familyStory,
+      routing,
+      nextQuestion: "Is there already a court order or mediated agreement about contact?",
+    });
+    assert.ok(famBuilt.keyFacts.every((f) => !/\buser\b/i.test(f)), JSON.stringify(famBuilt.keyFacts));
+    assert.ok(!famBuilt.unknowns.some((u) => /^what outcome/i.test(u)));
+    assert.ok(
+      !famBuilt.unknowns.some((u) => /court order|mediated agreement/i.test(u)),
+      "unknown should not restate next question: " + JSON.stringify(famBuilt.unknowns),
+    );
+
+    const immStory = "home office refused my visa renewal and i am scared of removal";
+    const imm = understandMatter(immStory);
+    assert.match(imm.goal, /visa|refusal|removal/i);
+    assert.ok(!/^clarify options/i.test(imm.goal));
+    assert.ok(!imm.qualifyingQuestions.some((q) => /^what outcome/i.test(q)));
   });
 });
 
