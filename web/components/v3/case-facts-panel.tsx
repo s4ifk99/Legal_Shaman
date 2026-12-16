@@ -17,7 +17,7 @@ export function CaseFactsPanel({ facts, onFactEdit }: Props) {
   }
 
   return (
-    <div className="rounded-2xl border border-primary/30 bg-background/80 p-4 shadow-sm backdrop-blur-sm">
+    <div className="mb-1 rounded-2xl border border-primary/30 bg-background/95 p-4 shadow-sm backdrop-blur-sm">
       <h3 className="mb-3 font-semibold text-foreground">What I've noted so far</h3>
       <div className="space-y-2.5 text-sm">
         {facts.goal && (

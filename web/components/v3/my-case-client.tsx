@@ -193,9 +193,9 @@ export function MyCaseClient() {
 
   if (!user) {
     return (
-      <div className="rounded-3xl border-2 border-gold/30 bg-card/90 p-8 text-center shadow-sm">
-        <h1 className="font-serif text-3xl font-semibold text-foreground">Your results</h1>
-        <p className="mt-3 text-muted-foreground">
+      <div className="rounded-3xl border-2 border-gold/30 bg-card/90 p-5 text-center shadow-sm sm:p-8">
+        <h1 className="font-serif text-2xl font-semibold text-foreground sm:text-3xl">Your results</h1>
+        <p className="mt-3 text-sm text-muted-foreground sm:text-base">
           Create a free account to open your plan, free services, and a branded PDF brief for your
           lawyer. Your chat on this device is kept until you sign in.
         </p>
@@ -221,9 +221,9 @@ export function MyCaseClient() {
 
   if (!row) {
     return (
-      <div className="rounded-3xl border-2 border-gold/30 bg-card/90 p-8 text-center shadow-sm">
-        <h1 className="font-serif text-3xl font-semibold text-foreground">Your results</h1>
-        <p className="mt-3 text-muted-foreground">
+      <div className="rounded-3xl border-2 border-gold/30 bg-card/90 p-5 text-center shadow-sm sm:p-8">
+        <h1 className="font-serif text-2xl font-semibold text-foreground sm:text-3xl">Your results</h1>
+        <p className="mt-3 text-sm text-muted-foreground sm:text-base">
           No plan saved yet. Finish the conversation and we’ll show your options, money path, and
           free services here.
         </p>
@@ -243,13 +243,13 @@ export function MyCaseClient() {
 
   return (
     <div className="space-y-8 pb-10">
-      <header className="rounded-3xl border border-gold/25 bg-card/90 px-5 py-6 shadow-sm md:px-7">
+      <header className="rounded-3xl border border-gold/25 bg-card/90 px-4 py-5 shadow-sm sm:px-5 sm:py-6 md:px-7">
         <p className="text-sm font-medium text-primary">Your results</p>
         <input
           defaultValue={row.title}
           onBlur={(e) => void saveTitle(e.target.value)}
           disabled={savingTitle || row.id === "local-snapshot"}
-          className="mt-2 w-full border-0 border-b-2 border-transparent bg-transparent font-serif text-3xl font-semibold text-foreground outline-none focus:border-primary/40 md:text-4xl"
+          className="mt-2 w-full border-0 border-b-2 border-transparent bg-transparent font-serif text-2xl font-semibold text-foreground outline-none focus:border-primary/40 sm:text-3xl md:text-4xl"
           aria-label="Case title"
         />
         {row.summary ? (

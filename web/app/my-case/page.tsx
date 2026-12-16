@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 export default function MyCasePage() {
   const simple = isV3SimpleShellEnabled();
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-dvh flex-col bg-background">
       {simple ? <SimpleHeader /> : <Header />}
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 md:max-w-4xl md:py-12">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-3 py-6 sm:px-4 sm:py-8 md:max-w-4xl md:py-12">
         <MyCaseClient />
       </main>
       {simple ? <SimpleFooter /> : <Footer />}
