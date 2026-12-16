@@ -1,0 +1,13 @@
+[Unit]
+Description=Legal Shaman Organic Partners: renewal reminders and expiry
+After=network-online.target legal-shaman-web.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Follows the live prod symlink so it reads the deployed .env.local (ORGANIC_PARTNER_CRON_SECRET).
+WorkingDirectory=%h/.local/lib/legal-shaman-web
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/env bash %h/.local/lib/legal-shaman-web/scripts/organic-partners-tick.sh
+TimeoutStartSec=5min
+Nice=10

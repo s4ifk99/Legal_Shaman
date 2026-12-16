@@ -1,7 +1,19 @@
 /** People and services before SRA firms. Signposting only. */
-export type HelpToolName = 'match_free_help' | 'match_legal_aid' | 'signpost_category' | 'search_sra'
+export type HelpToolName =
+  | 'match_free_help'
+  | 'match_legal_aid'
+  | 'signpost_category'
+  | 'search_sra'
+  | 'match_organic_partner'
 
-export type HelpDoorKind = 'duty' | 'law_centre' | 'cab' | 'regulator' | 'specialist' | 'firm'
+export type HelpDoorKind =
+  | 'duty'
+  | 'law_centre'
+  | 'cab'
+  | 'regulator'
+  | 'specialist'
+  | 'partner'
+  | 'firm'
 
 export type HelpDoor = {
   id: string
@@ -19,12 +31,16 @@ const KIND_ORDER: Record<HelpDoorKind, number> = {
   cab: 2,
   regulator: 3,
   specialist: 4,
-  firm: 5,
+  /** Organic referral partners: after free/specialist help, before generic SRA firms. */
+  partner: 5,
+  firm: 6,
 }
 
 export function classifyHelpDoorKind(title: string, type = '', tool: HelpToolName): HelpDoorKind {
+  if (tool === 'match_organic_partner') return 'partner'
   if (tool === 'search_sra') return 'firm'
   const hay = `${title} ${type}`.toLowerCase()
+  if (/organic referral partner/.test(hay)) return 'partner'
   if (/duty solicitor|police station advice|duty scheme/.test(hay)) return 'duty'
   if (/law centre|civil legal advice|\bcla\b/.test(hay)) return 'law_centre'
   if (/financial ombudsman/.test(hay)) return 'duty'
