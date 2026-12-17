@@ -1,0 +1,33 @@
+{
+  "queryKeys": [
+    "Can I buy a puppy or kitten from a pet shop or online seller for Christmas?",
+    "I saw a puppy advertised online as a Christmas present in England, and the seller wants to meet at a motorway service station. Can I buy a puppy or kitten from a pet shop or online seller for Christmas. Who helps.",
+    "Can I buy a puppy or kitten from a pet shop or online seller for Christmas"
+  ],
+  "title": "Can I buy a puppy or kitten from a pet shop or online seller for Christmas",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/Can I buy a puppy or kitten from a pet shop or online seller for Christmas",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/Can%20I%20buy%20a%20puppy%20or%20kitten%20from%20a%20pet%20shop%20or%20online%20seller%20for%20Christmas",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer advice on problems with purchases, including animals bought from a trader. Can pass complaints about traders to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-gov-find-local-council",
+      "title": "Find your local council (GOV.UK)",
+      "type": "Official helpline",
+      "blurb": "Find the council that licenses pet sellers and dog breeders and can look into sellers who break the licensing rules.",
+      "url": "https://www.gov.uk/find-local-council",
+      "topicKeys": [],
+      "score": 99
+    }
+  ],
+  "publishedAt": "2026-12-17T12:27:49.687Z",
+  "stage": "published"
+}

@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-17",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 17 Dec 2026 (returning sale items, carrying over unused holiday, pets in rented homes, buying a puppy or kitten, grandparents seeing grandchildren at Christmas, Cold Weather Payments and missing Winter Fuel Payments). Fact checked against official sources on 17 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand where the matcher returned doors that did not fit. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-return-sale-item-changed-mind.md",
+      "title": "Can I return something I bought in the sale if I change my mind?",
+      "demandRef": "return-sale-items-change-of-mind",
+      "matter": "consumer",
+      "why": "Seasonal search around the Boxing Day and January sales. Sale items have the same rights as full price items if faulty, but there is no change of mind right for shop purchases. Earlier guides cover returns without a receipt and personalised presents, not sale items.",
+      "matchFile": "matches/01-return-sale-item-changed-mind.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-carry-over-unused-holiday-next-year.md",
+      "title": "Can I carry over unused holiday into next year?",
+      "demandRef": "carry-over-unused-holiday-leave-year",
+      "matter": "employment",
+      "why": "Seasonal search at the end of December when many leave years end. The rules on carrying over leave, including sickness and family leave, are not covered by an existing guide.",
+      "matchFile": "matches/02-carry-over-unused-holiday-next-year.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-landlord-refuse-keep-pet-rented-home.md",
+      "title": "Can my landlord refuse to let me keep a pet in my rented home?",
+      "demandRef": "landlord-refuse-pet-rented-home",
+      "matter": "housing",
+      "why": "Seasonal search around Christmas, when pets are popular presents. Since 1 May 2026 most private tenants in England can ask to keep a pet and the landlord cannot unreasonably refuse. No existing wiki guide covers pets in rented homes.",
+      "matchFile": "matches/03-landlord-refuse-keep-pet-rented-home.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-buy-puppy-kitten-pet-shop-online-seller.md",
+      "title": "Can I buy a puppy or kitten from a pet shop or online seller for Christmas?",
+      "demandRef": "lucys-law-puppy-kitten-third-party-sale",
+      "matter": "consumer",
+      "why": "Seasonal search in December when puppies and kittens are sold as Christmas presents. Rules known as Lucy's Law stop licensed sellers selling puppies or kittens they did not breed. No existing guide covers this.",
+      "matchFile": "matches/04-buy-puppy-kitten-pet-shop-online-seller.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-grandparents-apply-see-grandchildren-christmas.md",
+      "title": "Can grandparents apply to see their grandchildren at Christmas?",
+      "demandRef": "grandparents-contact-grandchildren-christmas",
+      "matter": "family",
+      "why": "Seasonal search in December from grandparents who have lost contact. Most grandparents need the court's permission to apply for a child arrangements order. The earlier Christmas child arrangements guide is for parents.",
+      "matchFile": "matches/05-grandparents-apply-see-grandchildren-christmas.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-qualify-cold-weather-payment.md",
+      "title": "Do I qualify for a Cold Weather Payment on benefits?",
+      "demandRef": "cold-weather-payment-eligibility",
+      "matter": "other",
+      "why": "Seasonal search during winter cold snaps. Cold Weather Payments are £25 for each 7 day cold period between 1 November 2026 and 31 March 2027. No existing guide covers them.",
+      "matchFile": "matches/06-qualify-cold-weather-payment.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-not-received-winter-fuel-payment.md",
+      "title": "I have not received my Winter Fuel Payment: what should I do about this benefit?",
+      "demandRef": "winter-fuel-payment-not-received",
+      "matter": "other",
+      "why": "Seasonal search in December when most Winter Fuel Payments have been paid. Covers missing payments, claiming by 31 March 2027 and the £35,000 income rule. No existing guide covers Winter Fuel Payments.",
+      "matchFile": "matches/07-not-received-winter-fuel-payment.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

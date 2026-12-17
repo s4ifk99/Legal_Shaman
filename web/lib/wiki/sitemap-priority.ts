@@ -176,6 +176,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Consumer Rights/Faulty Goods and Services/Do I need a TV licence to watch Netflix or YouTube",
   "Areas/Consumer Rights/Travel and Holidays/Can I take my child on holiday abroad without the other parent's permission",
   "Areas/Consumer Rights/Faulty Goods and Services/Money was paid into my bank account by mistake: can I keep it",
+  "Areas/Consumer Rights/Faulty Goods and Services/Can I return something I bought in the sale if I change my mind",
+  "Areas/Consumer Rights/Travel and Holidays/Can I carry over unused holiday into next year",
+  "Areas/Home and Housing/Renting/Can my landlord refuse to let me keep a pet in my rented home",
+  "Areas/Consumer Rights/Faulty Goods and Services/Can I buy a puppy or kitten from a pet shop or online seller for Christmas",
+  "Areas/Courts and Disputes/Starting a Claim/Can grandparents apply to see their grandchildren at Christmas",
+  "Areas/Money, Benefits and Debt/Benefits and Universal Credit/Do I qualify for a Cold Weather Payment on benefits",
+  "Areas/Money, Benefits and Debt/Benefits and Universal Credit/I have not received my Winter Fuel Payment: what should I do about this benefit",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

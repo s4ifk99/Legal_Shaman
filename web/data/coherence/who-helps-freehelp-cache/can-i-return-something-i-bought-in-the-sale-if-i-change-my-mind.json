@@ -1,0 +1,25 @@
+{
+  "queryKeys": [
+    "Can I return something I bought in the sale if I change my mind",
+    "Can I return something I bought in the sale if I change my mind?",
+    "I bought a coat in the Boxing Day sales in a shop in England and it does not fit, and the shop has a sign saying no refunds on sale items. Can I return something I bought in the sale if I change my mind. Who helps.",
+    "I bought a coat in the Boxing Day sales in a shop in England and it does not fit, and the shop has a sign saying no refunds on sale items. Can I return something I bought in the sale if I change my mind. Who helps."
+  ],
+  "title": "Can I return something I bought in the sale if I change my mind",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/Can I return something I bought in the sale if I change my mind",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/Can%20I%20return%20something%20I%20bought%20in%20the%20sale%20if%20I%20change%20my%20mind",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer advice on refunds, returns and faulty goods, including sale items. Can pass complaints about traders to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 100
+    }
+  ],
+  "publishedAt": "2026-12-17T12:27:34.764Z",
+  "stage": "published"
+}

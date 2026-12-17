@@ -1,0 +1,43 @@
+{
+  "queryKeys": [
+    "Can my landlord refuse to let me keep a pet in my rented home?",
+    "I rent a flat in England and my family want to give me a kitten for Christmas, but my tenancy agreement says no pets. Can my landlord refuse to let me keep a pet in my rented home. Who helps.",
+    "Can my landlord refuse to let me keep a pet in my rented home"
+  ],
+  "title": "Can my landlord refuse to let me keep a pet in my rented home",
+  "wikiId": "Areas/Home and Housing/Renting/Can my landlord refuse to let me keep a pet in my rented home",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Home%20and%20Housing/Renting/Can%20my%20landlord%20refuse%20to%20let%20me%20keep%20a%20pet%20in%20my%20rented%20home",
+  "freeHelp": [
+    {
+      "id": "fs-shelter",
+      "title": "Shelter (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice online and by webchat for tenants in England, including problems with landlords.",
+      "url": "https://england.shelter.org.uk/get_help",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on housing and renting problems, and routes to local help",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on housing and renting problems, and routes to local help",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 98
+    }
+  ],
+  "publishedAt": "2026-12-17T12:27:44.638Z",
+  "stage": "published"
+}

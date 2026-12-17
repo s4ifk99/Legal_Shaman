@@ -1,0 +1,53 @@
+{
+  "queryKeys": [
+    "Can grandparents apply to see their grandchildren at Christmas?",
+    "My son and his ex partner separated and I have not seen my grandchildren for months. I live in England and want to see them at Christmas. Can grandparents apply to see their grandchildren at Christmas. Who helps.",
+    "Can grandparents apply to see their grandchildren at Christmas"
+  ],
+  "title": "Can grandparents apply to see their grandchildren at Christmas",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/Can grandparents apply to see their grandchildren at Christmas",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/Can%20grandparents%20apply%20to%20see%20their%20grandchildren%20at%20Christmas",
+  "freeHelp": [
+    {
+      "id": "signpost-childlawadvice-org-uk-coram-children-s-legal-centre-s-c",
+      "title": "Coram Child Law Advice",
+      "type": "Free advice · charity",
+      "blurb": "Free family law information and initial legal advice by phone, email and webchat for people in England, including child arrangements.",
+      "url": "https://www.childlawadvice.org.uk/",
+      "phone": "0300 330 5480",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-fmc-find-mediator",
+      "title": "Find a family mediator (Family Mediation Council)",
+      "type": "Regulator register",
+      "blurb": "Find an accredited family mediator for a Mediation Information and Assessment Meeting and mediation.",
+      "url": "https://www.familymediationcouncil.org.uk/find-local-mediator/",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "curated-support-through-court",
+      "title": "Support Through Court",
+      "type": "Free advice · charity",
+      "blurb": "Free practical and emotional support for people facing the family court without a lawyer in England and Wales, including help with forms.",
+      "url": "https://supportthroughcourt.org/locations/national-helpline/",
+      "phone": "0300 081 0006",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on family problems and routes to local help",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 97
+    }
+  ],
+  "publishedAt": "2026-12-17T12:27:54.649Z",
+  "stage": "published"
+}

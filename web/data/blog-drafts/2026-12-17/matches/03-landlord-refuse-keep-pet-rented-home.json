@@ -1,0 +1,69 @@
+{
+  "query": "I rent a flat in England and my family want to give me a kitten for Christmas, but my tenancy agreement says no pets. Can my landlord refuse to let me keep a pet in my rented home. Who helps.",
+  "title": "Can my landlord refuse to let me keep a pet in my rented home",
+  "matter": "housing",
+  "matterType": "housing",
+  "freeHelp": [
+    {
+      "id": "fs-shelter",
+      "title": "Shelter (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice online and by webchat for tenants in England, including problems with landlords.",
+      "url": "https://england.shelter.org.uk/get_help",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on housing and renting problems, and routes to local help",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on housing and renting problems, and routes to local help",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 98
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-shelter",
+      "title": "Shelter (England)",
+      "blurb": "Free housing advice online and by webchat for tenants in England, including problems with landlords.",
+      "url": "https://england.shelter.org.uk/get_help",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "blurb": "Free phone advice on housing and renting problems, and routes to local help",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "blurb": "Free phone advice in Wales on housing and renting problems, and routes to local help",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "3 free doors, curated after matcher review (matcher returned: see log)",
+  "generatedAt": "2026-12-17T12:24:40.997Z"
+}

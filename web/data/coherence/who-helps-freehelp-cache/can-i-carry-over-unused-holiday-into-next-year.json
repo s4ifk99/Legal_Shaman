@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "Can I carry over unused holiday into next year?",
+    "My leave year ends on 31 December and I still have 6 days of holiday left because work was too busy in England. Can I carry over unused holiday into next year. Who helps.",
+    "Can I carry over unused holiday into next year"
+  ],
+  "title": "Can I carry over unused holiday into next year",
+  "wikiId": "Areas/Consumer Rights/Travel and Holidays/Can I carry over unused holiday into next year",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Travel%20and%20Holidays/Can%20I%20carry%20over%20unused%20holiday%20into%20next%20year",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "ACAS helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free, impartial advice on employment rights, including holiday entitlement and carrying over leave, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact/get-advice",
+      "phone": "0300 123 1100",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on employment rights, holiday and pay, and routes to local help",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on employment rights, holiday and pay, and routes to local help",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 98
+    }
+  ],
+  "publishedAt": "2026-12-17T12:27:39.713Z",
+  "stage": "published"
+}

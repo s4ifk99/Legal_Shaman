@@ -1,0 +1,55 @@
+{
+  "queryKeys": [
+    "I have not received my Winter Fuel Payment: what should I do about this benefit",
+    "I have not received my Winter Fuel Payment: what should I do about this benefit?",
+    "I am 74 and live in Wales and my Winter Fuel Payment has not arrived, although my neighbour got hers in November. I have not received my Winter Fuel Payment: what should I do. Who helps.",
+    "I am 74 and live in Wales and my Winter Fuel Payment has not arrived, although my neighbour got hers in November. I have not received my Winter Fuel Payment: what should I do. Who helps."
+  ],
+  "title": "I have not received my Winter Fuel Payment: what should I do about this benefit",
+  "wikiId": "Areas/Money, Benefits and Debt/Benefits and Universal Credit/I have not received my Winter Fuel Payment: what should I do about this benefit",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Money%2C%20Benefits%20and%20Debt/Benefits%20and%20Universal%20Credit/I%20have%20not%20received%20my%20Winter%20Fuel%20Payment%3A%20what%20should%20I%20do%20about%20this%20benefit",
+  "freeHelp": [
+    {
+      "id": "curated-gov-winter-fuel-payment",
+      "title": "Winter Fuel Payment Centre (GOV.UK)",
+      "type": "Official helpline",
+      "blurb": "The DWP office that handles Winter Fuel Payment claims. Contact it if you did not get a letter or the money has not arrived by 27 January 2027.",
+      "url": "https://www.gov.uk/winter-fuel-payment/how-to-claim",
+      "phone": "0800 731 0160",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "curated-age-uk-advice-line",
+      "title": "Age UK Advice Line",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice for older people and their families on benefits such as Winter Fuel Payment and Pension Credit.",
+      "url": "https://www.ageuk.org.uk/services/age-uk-advice-line/",
+      "phone": "0800 678 1602",
+      "topicKeys": [],
+      "score": 99
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on benefits and help checking what you can claim",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 98
+    },
+    {
+      "id": "fs-cab-adviceline-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice in Wales on benefits and help checking what you can claim",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 97
+    }
+  ],
+  "publishedAt": "2026-12-17T12:28:05.374Z",
+  "stage": "published"
+}
