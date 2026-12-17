@@ -24,7 +24,7 @@ export default function AdminCaseManagerReview() {
 
   return (
     <main className="mx-auto max-w-3xl space-y-4 p-6">
-      <h1 className="font-serif text-2xl font-bold">Case Manager: review queue</h1>
+      <h1 className="font-serif text-2xl font-bold">SIA: review queue</h1>
       {err ? <p className="text-sm">{err}</p> : null}
       {items && items.length === 0 ? <p className="text-sm">Nothing to review.</p> : null}
       {items?.map((m) => (

@@ -6,8 +6,9 @@ import { isV3SimpleShellEnabled } from "@/lib/v3/feature";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 
+/** Root layout template already appends "| Legal Shaman". */
 export const metadata: Metadata = {
-  title: "Account settings | Legal Shaman",
+  title: "Account settings",
   robots: { index: false, follow: false },
 };
 

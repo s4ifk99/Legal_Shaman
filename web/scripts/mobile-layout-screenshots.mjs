@@ -24,7 +24,7 @@ const messages = [
   {
     id: "m1",
     role: "shaman",
-    text: "Tell me what happened in a sentence or two.",
+    text: "Tell me what happened in a sentence or two. I will give you a practical checklist and free services straight away, then we can narrow it down together.",
   },
   {
     id: "m2",

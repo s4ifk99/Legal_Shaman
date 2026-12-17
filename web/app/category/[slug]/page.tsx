@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!info) return {};
   const empty = getCategoryListings(slug).length === 0;
   return {
-    title: `${info.name} | Legal Shaman`,
+    title: info.name,
     // Empty categories are hidden from navigation and the sitemap; keep them out of search engines too.
     ...(empty ? { robots: { index: false, follow: true } } : {}),
   };

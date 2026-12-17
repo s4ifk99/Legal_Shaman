@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 export const metadata = {
-  title: "Your case | Legal Shaman",
+  title: "Your case",
   description: "Your plan of action and saved providers.",
   robots: { index: false, follow: false },
 };

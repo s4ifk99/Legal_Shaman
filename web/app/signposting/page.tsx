@@ -4,7 +4,7 @@ import { mergeGuideResourcesIntoSignposting } from "@/lib/probono/signposting-me
 import SignpostingView from "./signposting-view";
 
 export const metadata = {
-  title: "Signpost | Legal Shaman",
+  title: "Signpost",
   description:
     "National signposting by area of law — housing, family, work, debt, immigration, and courts. Wiki guides plus Citizens Advice, Shelter, legal aid, pro bono clinics, and Wales and Scotland services.",
 };

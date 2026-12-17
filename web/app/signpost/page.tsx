@@ -8,7 +8,7 @@ import { SignpostWidget } from "@/components/signpost/signpost-widget";
 import { ShamanSearch } from "@/components/signpost/shaman-search";
 
 export const metadata: Metadata = {
-  title: "Signpost | Legal Shaman",
+  title: "Signpost",
   description:
     "Signpost lets law firms send and receive client referrals directly through Legal Shaman — useful contacts to start your legal search.",
 };

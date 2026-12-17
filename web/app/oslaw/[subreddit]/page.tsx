@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps) {
   const { subreddit } = await params;
   const config = OSLAW_SUBREDDITS.find((s) => s.name.toLowerCase() === subreddit.toLowerCase());
   return {
-    title: config ? `${config.displayName} — OSLAW | Legal Shaman` : "Subreddit — OSLAW",
+    title: config ? `${config.displayName} — OSLAW` : "Subreddit — OSLAW",
   };
 }
 

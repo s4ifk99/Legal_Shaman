@@ -17,7 +17,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import {
   advanceFlow,
-  applyDocumentBrief,
   applyExplanation,
   createInitialFlow,
   localOptionsExplanation,
@@ -29,12 +28,10 @@ import {
 } from "@/lib/cases/flow";
 import {
   advocateModeEnabled,
-  createAdvocateWelcome,
   advanceAdvocateFlow,
   extractFactsFromState,
 } from "@/lib/cases/advocate-flow";
 import type { ActionPlanSolicitor, CaseRecord } from "@/lib/cases/types";
-import type { DocumentBrief } from "@/lib/cases/document-brief";
 import { freeServicesForKind } from "@/lib/cases/free-services";
 import { nationFromAnswers } from "@/lib/cases/nation";
 import { jurisdictionForNation } from "@/lib/coherence/serviceCoverage";
@@ -46,7 +43,6 @@ import {
   markResultsIntent,
   saveFlowResume,
 } from "@/lib/cases/flow-resume";
-import { validateUploadFile } from "@/lib/cases/upload-safety";
 import { resolveApiUrl } from "@/lib/site/api-url";
 import { captureProductEvent } from "@/components/analytics/posthog-provider";
 import { JOURNEY_EVENTS } from "@/lib/analytics/journey-events";
@@ -439,7 +435,6 @@ export function ThirdEyeShell() {
   const [flow, setFlow] = useState<FlowState>(() => createInitialFlow(true, advocateMode));
   const [caseId, setCaseId] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
-  const [uploadNote, setUploadNote] = useState<string | null>(null);
   const [typing, setTyping] = useState(false);
   /** Measured research / explain in flight — hourglass + Rothko cycling. */
   const [researching, setResearching] = useState(false);
@@ -785,7 +780,6 @@ export function ThirdEyeShell() {
     setFlow(fresh);
     setCaseId(null);
     setStatus(null);
-    setUploadNote(null);
     setTyping(false);
     setResearching(false);
     setRothkoPulse((n) => n + 1);
@@ -829,7 +823,6 @@ export function ThirdEyeShell() {
       submittingRef.current = true;
       isNearBottomRef.current = true;
       setCustomPlaceholder(null);
-      setUploadNote(null);
       setStatus(null);
       const fromPhase = flowRef.current.phase;
       const isFirstSearch =
@@ -949,103 +942,13 @@ export function ThirdEyeShell() {
     })();
   }, [hydrated, loading, runExplain, onSubmit]);
 
-  const onUpload = useCallback(
-    async (file: File) => {
-      const safety = await validateUploadFile(file);
-      if (!safety.ok) {
-        setUploadNote(safety.error);
-        return;
-      }
-
-      setUploadNote(`Reading “${safety.safeName}”…`);
-      setStatus("Reading document…");
-
-      const body = new FormData();
-      body.append("file", file);
-      let chatText = "";
-      let brief: DocumentBrief | null = null;
-      let storySeed = "";
-      try {
-        const res = await fetch(resolveApiUrl("/api/cases/analyze-document"), {
-          method: "POST",
-          body,
-        });
-        const data = (await res.json().catch(() => ({}))) as {
-          error?: string;
-          chatText?: string;
-          storySeed?: string;
-          brief?: DocumentBrief;
-          dataUrl?: string;
-        };
-        if (!res.ok) {
-          setUploadNote(data.error || "Couldn’t read that file — try another photo or PDF.");
-          setStatus(null);
-          return;
-        }
-        chatText = data.chatText || "";
-        brief = data.brief || null;
-        storySeed = data.storySeed || "";
-
-        if (brief && chatText) {
-          const next = applyDocumentBrief(flowRef.current, {
-            chatText,
-            brief,
-            fileName: safety.safeName,
-            storySeed,
-          });
-          flowRef.current = next;
-          setFlow(next);
-          saveFlowResume(next, caseIdRef.current);
-          saveCaseSnapshot(next);
-          setRothkoPulse((n) => n + 1);
-          captureProductEvent(JOURNEY_EVENTS.shamanDocumentUploaded, {
-            phase: next.phase,
-            dispute_kind: next.disputeKind || next.answers.disputeKind || null,
-            file_kind: safety.safeName.split(".").pop() || "file",
-            signed_in: signedIn,
-          });
-        }
-
-        // Persist to case when signed in (vault + brief).
-        if (signedIn) {
-          let id = caseId;
-          if (!id) {
-            id = await withTimeout(persistCase(flowRef.current, null), PERSIST_MS, null);
-            if (id) setCaseId(id);
-          }
-          if (id) {
-            const attachBody = new FormData();
-            attachBody.append("file", file);
-            if (brief) {
-              attachBody.append("extractedBrief", JSON.stringify(brief));
-            }
-            await fetch(resolveApiUrl(`/api/cases/${id}/attachments`), {
-              method: "POST",
-              body: attachBody,
-            }).catch(() => null);
-            setUploadNote(`Read and saved “${safety.safeName}” to Your case.`);
-          } else {
-            setUploadNote(`Read “${safety.safeName}”. Sign in to save it on Your case.`);
-          }
-        } else {
-          setUploadNote(
-            `Read “${safety.safeName}”. Sign in anytime to save uploads on Your case.`,
-          );
-        }
-      } catch {
-        setUploadNote("Upload failed — check your connection and try again.");
-      } finally {
-        setStatus(null);
-      }
-    },
-    [signedIn, caseId, revealBurst],
-  );
-
   const quickReplies = quickRepliesForPhase(flow);
   const latestChecklist = [...flow.messages]
     .reverse()
     .find((m) => m.role === "shaman" && m.checklist && m.checklist.length > 0)?.checklist;
   const hasResults = Boolean(flow.actionPlan);
+  /** User has sent at least one message: hide suggested topics on mobile so the composer stays clear. */
+  const conversationStarted = flow.messages.some((m) => m.role === "you");
   /** Mobile mid-chat stays messages + input only; panels wait until a plan exists. */
   const showThreadExtras = hasResults;
   const collectedSources = useMemo(() => {
@@ -1372,7 +1275,7 @@ export function ThirdEyeShell() {
             <>
             {!researching ? (
               <div
-                className={`mb-2 flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] md:flex-wrap [&::-webkit-scrollbar]:hidden ${hasResults ? "hidden md:flex" : ""}`}
+                className={`mb-2 flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] md:flex-wrap [&::-webkit-scrollbar]:hidden ${conversationStarted ? "hidden md:flex" : ""}`}
                 role="group"
                 aria-label="Quick reply options"
               >
@@ -1401,8 +1304,6 @@ export function ThirdEyeShell() {
 
             <ThirdEyeInput
               onSubmit={onSubmit}
-              onUpload={(f) => onUpload(f)}
-              allowUpload
               useAdvocateMode={advocateMode}
               placeholder={customPlaceholder || shamanPromptForPhase(flow)}
               focusSignal={focusSignal}
@@ -1422,9 +1323,6 @@ export function ThirdEyeShell() {
                   status
                 )}
               </p>
-            ) : null}
-            {uploadNote ? (
-              <p className="mt-1.5 text-center text-xs text-primary">{uploadNote}</p>
             ) : null}
             <p className="mt-1.5 hidden text-center text-[11px] text-foreground/65 md:block">
               Signposting and access to justice tool, not a solicitor or legal advice.

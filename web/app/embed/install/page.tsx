@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { SignpostInstallPanel } from "@/components/signpost/signpost-install-panel";
 
 export const metadata: Metadata = {
-  title: "Install Signpost Widget | Legal Shaman",
+  title: "Install Signpost Widget",
   description: "Copy-paste embed code for the Legal Shaman Signpost widget.",
 };
 
