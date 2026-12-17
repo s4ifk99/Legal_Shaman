@@ -4,7 +4,7 @@ import { SpiralBackground } from "@/components/spiral-decoration";
 import { MAINTENANCE_MESSAGE } from "@/lib/maintenance";
 
 export const metadata: Metadata = {
-  title: "Maintenance | Legal Shaman",
+  title: "Maintenance",
   description: MAINTENANCE_MESSAGE,
   robots: { index: false, follow: false },
 };

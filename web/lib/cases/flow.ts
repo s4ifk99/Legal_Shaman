@@ -170,7 +170,7 @@ export function createInitialFlow(_signedIn = true, advocateMode = false): FlowS
       {
         id: "welcome-4",
         role: "shaman",
-        text: "Tell me what’s going on in your own words — or upload a letter, PCN, or photo.",
+        text: "Tell me what’s going on in your own words.",
       },
       {
         id: "welcome-5",
@@ -1396,7 +1396,7 @@ export function advanceFlow(state: FlowState, userText: string): FlowAdvanceResu
       const burst = withBurst(messages, [building, doneLine]);
       next.messages = burst.messages;
       shamanBurst = burst.shamanBurst;
-      next.inputHint = "Anything to add? Use the mic or upload a letter";
+      next.inputHint = "Anything to add? Use the mic or type below";
       shouldPersist = true;
       planReady = true;
       break;
@@ -1405,11 +1405,11 @@ export function advanceFlow(state: FlowState, userText: string): FlowAdvanceResu
     case "building_plan":
     case "done": {
       const burst = withBurst(messages, [
-        "Your plan is on Your case. You can upload letters or photos below, or tell me what changed. " + MIC,
+        "Your plan is on Your case. Tell me what changed, or ask another question. " + MIC,
       ]);
       next.messages = burst.messages;
       shamanBurst = burst.shamanBurst;
-      next.inputHint = "Add a note or upload a document";
+      next.inputHint = "Add a note or ask another question";
       break;
     }
   }

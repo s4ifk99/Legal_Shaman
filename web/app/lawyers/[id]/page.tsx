@@ -16,9 +16,9 @@ type PageProps = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const lawyer = await getLawyerById(id);
-  if (!lawyer) return { title: "Lawyer not found | Legal Shaman" };
+  if (!lawyer) return { title: "Lawyer not found" };
   return {
-    title: `${lawyer.name} | Legal Shaman`,
+    title: lawyer.name,
     description: lawyer.bio.slice(0, 160),
   };
 }

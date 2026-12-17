@@ -7,7 +7,7 @@ type PageProps = {
 };
 
 export const metadata = {
-  title: "Legal Search | Legal Shaman",
+  title: "Legal Search",
   description:
     "Exa-style semantic search over UK legal guidance — see how your query is understood, then get cited sources and directory signposting.",
 };

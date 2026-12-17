@@ -9,6 +9,7 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from "react";
+import { Mic, Square } from "lucide-react";
 import { useDictation } from "@/lib/coherence/hooks/useDictation";
 import { useDictationV2 } from "@/lib/coherence/hooks/useDictationV2";
 
@@ -187,7 +188,7 @@ export function ThirdEyeInput({
                   ? "Stop listening"
                   : "Start dictation"
             }
-            className={`inline-flex h-12 min-w-[4rem] flex-1 items-center justify-center gap-1.5 rounded-2xl border px-3 text-xs font-semibold transition sm:flex-none sm:text-sm disabled:cursor-not-allowed disabled:opacity-50 ${
+            className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition disabled:cursor-not-allowed disabled:opacity-50 ${
               listening
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border/80 bg-background/80 text-foreground hover:border-primary/40"
@@ -195,7 +196,11 @@ export function ThirdEyeInput({
             aria-pressed={listening}
             aria-label={listening ? "Stop dictation" : "Dictate with microphone"}
           >
-            {listening ? "Stop" : "Mic"}
+            {listening ? (
+              <Square className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Mic className="h-4 w-4" aria-hidden="true" />
+            )}
           </button>
           <button
             type="submit"
@@ -218,7 +223,7 @@ export function ThirdEyeInput({
         </p>
       ) : status === "unsupported" ? (
         <p className="mt-1.5 text-center text-[11px] text-muted-foreground" role="status">
-          Mic is not available in this browser. You can still type or Upload.
+          Mic is not available in this browser. You can still type.
         </p>
       ) : null}
     </form>

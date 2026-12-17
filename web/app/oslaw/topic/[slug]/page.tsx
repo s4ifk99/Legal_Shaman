@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps) {
   const data = getOslawTrendingData();
   const topic = data.trendingTopics.find((t) => t.slug === slug);
   return {
-    title: topic ? `${topic.label} — OSLAW | Legal Shaman` : "Topic — OSLAW",
+    title: topic ? `${topic.label} — OSLAW` : "Topic — OSLAW",
   };
 }
 
