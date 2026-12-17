@@ -3,6 +3,8 @@
  * Tone: human adviser shaping a matter so the client can find the right people.
  */
 
+import { understandMatter } from "@/lib/cases/understand-matter";
+
 export type DisputeKind =
   | "divorce"
   | "housing"
@@ -150,35 +152,8 @@ const GENERAL: DisputePack = {
 };
 
 export function detectDisputeKind(story: string): DisputeKind {
-  const t = story.toLowerCase();
-  if (/\b(divorce|dissolution|separat(?:e|ing|ion)|ex[- ]?(?:husband|wife|spouse)|end(ing)? (our |the )?marriage)\b/.test(t)) {
-    return "divorce";
-  }
-  if (
-    /\b(landlord|tenant|deposit|evict|rent arrears|housing association|section 21|section 8|disrepair)\b/.test(t)
-  ) {
-    return "housing";
-  }
-  if (/\b(employer|dismiss|fired|redundan|workplace|wages?|payslip|tribunal|acas)\b/.test(t)) {
-    return "employment";
-  }
-  if (/\b(refund|faulty|bought|seller|delivery|consumer|guarantee|warranty)\b/.test(t)) {
-    return "consumer";
-  }
-  if (
-    /\b(universal credit|\buc\b|uc (?:claim|appeal|sanction|journal|payment)|dwp|mandatory reconsideration|benefits? (?:appeal|sanction|tribunal)|pip (?:appeal|refused)|esa (?:appeal|refused))\b/.test(
-      t,
-    )
-  ) {
-    return "benefits";
-  }
-  if (/\b(debt|bailiff|collector|owes? money|credit card|loan arrears)\b/.test(t)) {
-    return "debt";
-  }
-  if (/\b(neighbour|neighbor|boundary|fence|noise complaint|shared drive)\b/.test(t)) {
-    return "neighbour";
-  }
-  return "general";
+  // Typo-tolerant understanding (landlod → landlord, repairs/doors → housing).
+  return understandMatter(story).disputeKind;
 }
 
 /** True when the client named a category but hasn’t told the story yet. */

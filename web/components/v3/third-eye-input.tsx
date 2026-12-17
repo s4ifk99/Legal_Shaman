@@ -9,14 +9,17 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from "react";
+import { Phone } from "lucide-react";
 import { useDictation } from "@/lib/coherence/hooks/useDictation";
 import { useDictationV2 } from "@/lib/coherence/hooks/useDictationV2";
+import { isSpeechRecognitionSupported } from "@/lib/coherence/speech";
 
 type Props = {
   onSubmit: (value: string) => void;
   onUpload?: (file: File) => void | Promise<void>;
   disabled?: boolean;
   placeholder?: string;
+  /** Case Manager subscribers only: show the file upload control. */
   allowUpload?: boolean;
   useAdvocateMode?: boolean; // Use improved mic with fallback
   /** Incrementing this focuses the textarea (e.g. when clicking "Other"). */
@@ -35,6 +38,7 @@ export function ThirdEyeInput({
   const [value, setValue] = useState("");
   const [uploading, setUploading] = useState(false);
   const [sending, setSending] = useState(false);
+  const [speechApiOk, setSpeechApiOk] = useState(false);
   const baseBeforeInterimRef = useRef("");
   const valueRef = useRef(value);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -45,6 +49,10 @@ export function ThirdEyeInput({
   useEffect(() => {
     valueRef.current = value;
   }, [value]);
+
+  useEffect(() => {
+    setSpeechApiOk(isSpeechRecognitionSupported());
+  }, []);
 
   // Auto-grow textarea smoothly between 1 line and ~6 lines so the composer stays compact and pinned.
   useEffect(() => {
@@ -81,7 +89,8 @@ export function ThirdEyeInput({
     setValue(next);
   }, []);
 
-  // Use V2 (with MediaRecorder fallback) when advocate mode is on, otherwise legacy
+  // Prefer Web Speech API (Chrome/Edge; Safari where available). V2 may fall back to
+  // MediaRecorder + /api/transcribe when Speech API is missing or fails.
   const dictationV2 = useDictationV2({
     lang: "en-GB",
     onTranscript: handleTranscript,
@@ -95,6 +104,10 @@ export function ThirdEyeInput({
   const { listening, supported, errorMessage, toggle, stop, status, method } = useAdvocateMode
     ? dictationV2
     : { ...dictationV1, method: null };
+
+  // Show the control when Speech API exists, or when advocate V2 has any supported path.
+  // Hide entirely when nothing can produce dictation (typical Firefox without fallback wiring).
+  const showSpeak = Boolean(supported || speechApiOk);
 
   function submit() {
     const trimmed = value.trim();
@@ -135,6 +148,8 @@ export function ThirdEyeInput({
     }
   }
 
+  const speakLabel = listening ? "Stop listening" : "Speak instead of typing";
+
   return (
     <form onSubmit={onFormSubmit} className="w-full">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
@@ -147,7 +162,7 @@ export function ThirdEyeInput({
           }}
           onKeyDown={onKeyDown}
           rows={1}
-          placeholder={placeholder || "Type here, or use the microphone"}
+          placeholder={placeholder || (showSpeak ? "Type here, or speak instead of typing" : "Type here")}
           className="min-h-[3rem] max-h-[9.5rem] flex-1 resize-none rounded-2xl border-2 border-gold/35 bg-background/85 px-4 py-2.5 text-sm leading-relaxed text-foreground shadow-sm backdrop-blur-sm placeholder:text-muted-foreground/75 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 md:text-base"
           aria-label="Tell us what’s going on"
         />
@@ -172,31 +187,33 @@ export function ThirdEyeInput({
               </button>
             </>
           ) : null}
-          <button
-            type="button"
-            onClick={() => {
-              if (!supported) return;
-              if (!listening) baseBeforeInterimRef.current = valueRef.current;
-              toggle();
-            }}
-            disabled={!supported}
-            title={
-              !supported
-                ? errorMessage || "Voice not available in this browser"
-                : listening
-                  ? "Stop listening"
-                  : "Start dictation"
-            }
-            className={`inline-flex h-12 min-w-[4rem] flex-1 items-center justify-center gap-1.5 rounded-2xl border px-3 text-xs font-semibold transition sm:flex-none sm:text-sm disabled:cursor-not-allowed disabled:opacity-50 ${
-              listening
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border/80 bg-background/80 text-foreground hover:border-primary/40"
-            }`}
-            aria-pressed={listening}
-            aria-label={listening ? "Stop dictation" : "Dictate with microphone"}
-          >
-            {listening ? "Stop" : "Mic"}
-          </button>
+          {showSpeak ? (
+            <button
+              type="button"
+              onClick={() => {
+                if (!supported) return;
+                if (!listening) baseBeforeInterimRef.current = valueRef.current;
+                toggle();
+              }}
+              disabled={!supported}
+              title={
+                !supported
+                  ? errorMessage || "Voice not available in this browser (Safari and Firefox support varies)"
+                  : speakLabel
+              }
+              className={`inline-flex h-12 min-w-[3.25rem] flex-1 items-center justify-center gap-1.5 rounded-2xl border px-3 text-xs font-semibold transition sm:flex-none sm:text-sm disabled:cursor-not-allowed disabled:opacity-50 ${
+                listening
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border/80 bg-background/80 text-foreground hover:border-primary/40"
+              }`}
+              aria-pressed={listening}
+              aria-label={speakLabel}
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">{speakLabel}</span>
+              {listening ? <span aria-hidden="true">Stop</span> : null}
+            </button>
+          ) : null}
           <button
             type="submit"
             disabled={sendBlocked || !value.trim()}
@@ -214,11 +231,12 @@ export function ThirdEyeInput({
         <p className="mt-1.5 text-center text-xs text-foreground/80" role="status">
           {method === "media-recorder"
             ? "Recording. Tap Stop when done to transcribe."
-            : "Listening. Your words appear above. Tap Stop when finished."}
+            : "Listening. Your words appear above so you can edit before sending. Tap Stop when finished."}
         </p>
-      ) : status === "unsupported" ? (
+      ) : status === "unsupported" && showSpeak === false ? (
         <p className="mt-1.5 text-center text-[11px] text-muted-foreground" role="status">
-          Mic is not available in this browser. You can still type or Upload.
+          Speak instead of typing is not available in this browser. You can still type
+          {allowUpload ? " or Upload" : ""}.
         </p>
       ) : null}
     </form>

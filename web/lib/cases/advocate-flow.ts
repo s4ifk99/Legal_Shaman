@@ -14,6 +14,7 @@ import { buildActionPlan } from "@/lib/cases/build-action-plan";
 import { detectDisputeKind } from "@/lib/cases/dispute-context";
 import { deriveNationAnswers, nationFromAnswers } from "@/lib/cases/nation";
 import { isVagueAnswer, locationWasAsked } from "@/lib/cases/advisor-rules";
+import { isUiActionText, understandMatter } from "@/lib/cases/understand-matter";
 
 /** Chip shown instead of re-asking for a location once we have asked once. */
 export const ADD_TOWN_CHIP = "Add my town for local matches";
@@ -24,12 +25,15 @@ export function advocateModeEnabled(): boolean {
   return process.env.NEXT_PUBLIC_V3_ADVOCATE === "1" || process.env.NEXT_PUBLIC_V3_ADVOCATE === "true";
 }
 
-export function createAdvocateWelcome(): FlowMessage[] {
+export function createAdvocateWelcome(opts?: { allowUpload?: boolean }): FlowMessage[] {
+  const uploadHint = opts?.allowUpload
+    ? ", or upload a letter or photo"
+    : "";
   return [
     {
       id: "welcome-advocate-1",
       role: "shaman",
-      text: "Tell me what happened in a sentence or two, or upload a letter or photo. I will give you a practical checklist and free services straight away, then we can narrow it down together.",
+      text: `Tell me what happened in a sentence or two${uploadHint}. I will give you a practical checklist and free services straight away, then we can narrow it down together.`,
     },
   ];
 }
@@ -43,23 +47,22 @@ export function extractFactsFromState(state: FlowState): CaseFacts {
     ...(state.answers.caseFacts || {}),
   };
   
-  // Auto-detect matter type if not already set
-  if (!facts.matterType && kind) {
+  // Auto-detect matter type / goal from understanding (typo-tolerant).
+  if (story && !isUiActionText(story)) {
+    const understood = understandMatter(story);
+    if (!facts.matterType || facts.matterType === "general") {
+      facts.matterType = understood.matterLabel || kind || facts.matterType;
+    }
+    if (!facts.goal) {
+      facts.goal = understood.goal;
+    }
+  } else if (!facts.matterType && kind) {
     facts.matterType = kind;
   }
   
   // Extract location if mentioned
   if (!facts.location && state.answers.solicitorLocation) {
     facts.location = state.answers.solicitorLocation;
-  }
-  
-  // Extract goal if mentioned
-  if (!facts.goal && story) {
-    // Simple heuristic extraction — LLM will refine
-    const goalMatch = story.match(/(?:I want to|need to|trying to|goal is to)\s+([^.!?]{5,80})/i);
-    if (goalMatch) {
-      facts.goal = goalMatch[1]!.trim();
-    }
   }
   
   return facts;
@@ -184,8 +187,11 @@ export async function advanceAdvocateFlow(
     messages,
   };
 
-  // Update story and detect kind
-  const story = (state.answers.disputeStory || "") + (state.answers.disputeStory ? "\n\n" : "") + text;
+  // Update story and detect kind (skip UI chip clicks as story substance).
+  const priorStory = state.answers.disputeStory || "";
+  const story = isUiActionText(text)
+    ? priorStory || text
+    : priorStory + (priorStory ? "\n\n" : "") + text;
   const kind = detectDisputeKind(story);
   
   next.answers = {

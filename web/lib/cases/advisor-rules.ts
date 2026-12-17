@@ -17,6 +17,17 @@ import type {
 } from "@/lib/cases/advocate-types";
 import type { Nation } from "@/lib/cases/nation";
 import { NATION_NAMES } from "@/lib/cases/nation";
+import {
+  dedupeUnknowns,
+  filterUnknownsAgainstNextQuestion,
+  isUiActionText,
+  normaliseUserStory,
+  preferOutcomeGoal,
+  preferOutcomeHeadline,
+  stripUserFramingFromText,
+  structuredFactsFromUnderstanding,
+  understandMatter,
+} from "@/lib/cases/understand-matter";
 
 const SMALL_TALK_RE =
   /^\s*(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|how\s+are\s+you|hello\s+how\s+are\s+you|hi\s+how\s+are\s+you|hey\s+how\s+are\s+you|hi\s+there|hey\s+there|thanks?(?:\s+you)?(?:\s+(?:very\s+much|so\s+much|a\s+lot))?|thank\s+you(?:\s+(?:very\s+much|so\s+much))?|ok(?:ay)?|cool|great|cheers|bye|goodbye|test(?:ing)?)(?:\s+(?:today|now|mate|friend|there|please|bot|shaman|legal\s+shaman|everyone|guys|doing))?[!?. ,]*$/i;
@@ -54,8 +65,10 @@ export function isExplicitPersonRequest(text: string): boolean {
 
 export function classifyCaseArea(story: string, modelArea?: CaseArea | null): CaseArea {
   if (modelArea && modelArea !== "other") return modelArea;
-  const t = story.toLowerCase();
+  const understood = understandMatter(story);
+  if (understood.caseArea !== "other") return understood.caseArea;
 
+  const t = understood.normalisedStory.toLowerCase();
   if (
     WILL_NOUN_RE.test(t) ||
     /\b(probate|executor|beneficiary|intestacy|inheritance|estate\s+dispute|caveat|letters?\s+of\s+administration)\b/.test(
@@ -65,25 +78,11 @@ export function classifyCaseArea(story: string, modelArea?: CaseArea | null): Ca
     return "wills-probate";
   }
   if (
-    /\b(section\s*21|section\s*8|evict\w*|possession\s+notice|landlord|tenant|tenancy|deposit|disrepair|homeless|housing\s+association|rent\s+arrears)\b/.test(
-      t,
-    )
-  ) {
-    return "housing";
-  }
-  if (
     /\b(child\s+arrangements?|divorce|separation|custody|contact\s+with\s+(?:my|our)\s+child|family\s+court|domestic\s+abuse|non[- ]?molestation|consent\s+order|ex[- ]?(?:husband|wife|partner|spouse))\b/.test(
       t,
     )
   ) {
     return "family";
-  }
-  if (
-    /\b(employer|dismiss\w*|fired|redundan\w*|workplace|wages?|payslip|tribunal|acas|grievance|unfair\s+dismissal|zero\s+hours)\b/.test(
-      t,
-    )
-  ) {
-    return "employment";
   }
   if (/\b(visa|asylum|immigration|home\s+office|deport|indefinite\s+leave|brp)\b/.test(t)) {
     return "immigration";
@@ -91,20 +90,11 @@ export function classifyCaseArea(story: string, modelArea?: CaseArea | null): Ca
   if (/\b(arrest|police\s+interview|charged\s+with|magistrates|crown\s+court|criminal|offence|bail\s+conditions)\b/.test(t)) {
     return "crime";
   }
-  if (/\b(universal\s+credit|\buc\b|dwp|mandatory\s+reconsideration|pip|esa|benefit\s+(?:appeal|sanction|overpayment))\b/.test(t)) {
-    return "benefits";
-  }
   if (/\b(ehcp|school\s+exclusion|sendist|special\s+educational\s+needs|university\s+appeal)\b/.test(t)) {
     return "education";
   }
   if (/\b(personal\s+injury|whiplash|medical\s+negligence|clinical\s+negligence|accident\s+at\s+work|road\s+traffic\s+accident)\b/.test(t)) {
     return "personal-injury";
-  }
-  if (/\b(bailiff|debt\s+collector|ccj|council\s+tax\s+arrears|credit\s+card\s+debt|breathing\s+space|iva|bankruptcy)\b/.test(t)) {
-    return "debt";
-  }
-  if (/\b(refund|faulty|bought|seller|trader|builder|delivery|chargeback|section\s*75|warranty|consumer)\b/.test(t)) {
-    return "consumer";
   }
   return "other";
 }
@@ -134,7 +124,9 @@ export function resolveCaseArea(input: {
 }
 
 export function inferSubtype(area: CaseArea, story: string): string | undefined {
-  const t = story.toLowerCase();
+  const understood = understandMatter(story);
+  if (understood.caseArea === area && understood.subtype) return understood.subtype;
+  const t = understood.normalisedStory.toLowerCase();
   if (area === "wills-probate") {
     if (/\b(executor|not\s+communicat|refus\w*\s+to\s+share|won'?t\s+show)\b/.test(t)) {
       return "executor not communicating";
@@ -149,7 +141,7 @@ export function inferSubtype(area: CaseArea, story: string): string | undefined 
   if (area === "housing") {
     if (/\b(section\s*21|section\s*8|evict|possession)\b/.test(t)) return "eviction or possession notice";
     if (/\bdeposit\b/.test(t)) return "tenancy deposit";
-    if (/\b(disrepair|damp|mould|repairs?)\b/.test(t)) return "disrepair";
+    if (/\b(disrepair|damp|mould|repairs?|front door|back door|boiler)\b/.test(t)) return "disrepair";
     return "housing dispute";
   }
   if (area === "family") {
@@ -736,12 +728,50 @@ const FACT_SYNONYMS: Record<string, string> = {
   orders: "order", exists: "exist", established: "exist",
   whereabouts: "locat", location: "locat", located: "locat", where: "locat", address: "locat",
   executor: "executor", executors: "executor", father: "father", dad: "father", mother: "mother", mum: "mother",
+  // Repair / landlord refusal cluster so near-duplicate key facts collapse.
+  fix: "fix", fixed: "fix", fixing: "fix", repairs: "fix", repair: "fix", repaired: "fix",
+  wont: "not", "won't": "not", refuse: "refus", refuses: "refus", refused: "refus", refusal: "refus",
+  structure: "door", doors: "door", reported: "report",
+  dismissed: "dismiss", dismissal: "dismiss", sacked: "dismiss", fired: "dismiss",
+  sanctioned: "sanction", sanction: "sanction", imposed: "sanction",
+  missed: "miss", missing: "miss", appointment: "appoint", appointments: "appoint",
+  // Door security paraphrases.
+  locks: "doorsecure", lock: "doorsecure", secure: "doorsecure", security: "doorsecure",
+  insecure: "doorsecure", risk: "doorsecure",
+  // Removal fear cluster.
+  worried: "removalfear", worries: "removalfear", fears: "removalfear", fear: "removalfear",
+  scared: "removalfear", afraid: "removalfear", removal: "removalfear", deport: "removalfear",
+  deported: "removalfear", deportation: "removalfear",
 };
 
 function factTokens(text: string): Set<string> {
+  let normalised = text
+    .toLowerCase()
+    .replace(/\buniversal credit\b/g, "ucben")
+    .replace(/\buc\b/g, "ucben")
+    .replace(/\b(still locks|locks?|secure|security risk|security)\b/g, "doorsecure")
+    .replace(/\bpersonal independence payment\b/g, "pip")
+    .replace(/\bpip claim\b/g, "pip")
+    .replace(/\b(worried|fears?|scared|afraid)\s+(?:of\s+|about\s+)?(?:removal|deport(?:ation|ed)?)\b/g, "removalfear")
+    .replace(
+      /\b(length of (?:employment|service)|how long (?:you |they )?(?:had |have )?worked|worked there before)\b/g,
+      "emplength",
+    )
+    .replace(
+      /\b(formal notices?|parking fine notice|parking notice|proof of .{0,24}notice|notices? arrived)\b/g,
+      "parkingnotice",
+    );
+  // PIP refusal / points paraphrases share one token cluster.
+  if (/\bpip\b/.test(normalised) || /\b(0|zero)\s*points?\b/.test(normalised)) {
+    normalised = normalised
+      .replace(/\b(0|zero)\s*points?\b/g, "pip zeropoints")
+      .replace(/\bpoints?\b/g, "zeropoints")
+      .replace(/\bscored?\b/g, "zeropoints")
+      .replace(/\bletter\b/g, "pip")
+      .replace(/\bstates?\b/g, "pip");
+  }
   return new Set(
-    text
-      .toLowerCase()
+    normalised
       .replace(/[^a-z0-9\s]/g, " ")
       .split(/\s+/)
       .map((w) => FACT_SYNONYMS[w] || w)
@@ -749,7 +779,7 @@ function factTokens(text: string): Set<string> {
         (w) =>
           w.length >= 3 &&
           !STOPWORDS.has(w) &&
-          !["user", "users", "late", "is", "are", "the", "whether", "showing", "details", "status", "any", "yet", "provided"].includes(w),
+          !["user", "users", "late", "is", "are", "the", "whether", "showing", "details", "status", "any", "yet", "provided", "due", "home", "current", "stage"].includes(w),
       )
       .map((w) => w.replace(/ies$/, "y").replace(/(?:'s|s)$/, "")),
   );
@@ -773,8 +803,8 @@ function dedupeFacts(facts: string[], max: number): string[] {
       if (
         inter === t.size ||
         inter === o.size ||
-        inter / union >= 0.6 ||
-        (minSize >= 3 && inter / minSize >= 0.66)
+        inter / union >= 0.5 ||
+        (minSize >= 3 && inter / minSize >= 0.6)
       ) {
         dupIdx = i;
         break;
@@ -810,6 +840,47 @@ function extractDocsUserConfirmedHaving(story: string): string[] {
   return found;
 }
 
+/** Remove "User …" framing from key facts (start or mid-sentence). */
+function stripUserFramingFromFact(fact: string): string {
+  let out = fact.trim();
+  // Common mid-sentence patterns before a blanket strip.
+  out = out.replace(/\bnot allowing user to see\b/gi, "not allowing contact with");
+  out = out.replace(/\buser to see\b/gi, "contact with");
+  out = out.replace(/\ballowing user to\b/gi, "allowing");
+  out = stripUserFramingFromText(out);
+  out = out.replace(/\bnot allowing\s+to see\b/gi, "not allowing contact with");
+  out = out.replace(/\s{2,}/g, " ").trim();
+  if (out && /^[a-z]/.test(out)) out = out.charAt(0).toUpperCase() + out.slice(1);
+  return out;
+}
+
+/**
+ * True when a "fact" is basically the user's own line restated (incl. misspellings).
+ * Compare against individual lines only — token overlap with the whole transcript
+ * would wipe legitimate paraphrases on multi-line matters.
+ */
+function isRawStoryEcho(fact: string, rawStory: string, normalisedStory: string): boolean {
+  const f = normaliseKey(fact);
+  if (!f || f.length < 8) return false;
+  const lines = [
+    ...String(rawStory || "").split(/\n+/),
+    ...String(normalisedStory || "").split(/\n+/),
+    // Single-line stories also compare as a whole.
+    String(rawStory || ""),
+    String(normalisedStory || ""),
+  ]
+    .map((s) => normaliseKey(s.trim()))
+    .filter((s) => s.length >= 8 && s.length <= 160);
+
+  for (const line of lines) {
+    if (f === line) return true;
+    const shorter = f.length <= line.length ? f : line;
+    const longer = f.length <= line.length ? line : f;
+    if (longer.includes(shorter) && shorter.length / longer.length >= 0.78) return true;
+  }
+  return false;
+}
+
 export function buildNeutralCaseSummary(input: {
   modelSummary?: CaseSummary | null;
   facts: CaseFacts;
@@ -818,6 +889,8 @@ export function buildNeutralCaseSummary(input: {
   story: string;
   routing: HelpRouting;
   priorSummary?: CaseSummary | null;
+  /** Live next question — unknowns must not restate it. */
+  nextQuestion?: string | null;
 }): CaseSummary {
   const prior = input.priorSummary || null;
   const model = input.modelSummary || null;
@@ -838,13 +911,14 @@ export function buildNeutralCaseSummary(input: {
     basePrior?.category?.subtype ||
     inferSubtype(input.area, input.story);
 
-  const storyLines = input.story
-    .split(/\n+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length >= 16 && !isSmallTalk(s) && !isVagueAnswer(s));
+  const understood = understandMatter(input.story);
+  const normalisedStory = understood.normalisedStory || normaliseUserStory(input.story);
+  const structuredSeeds = structuredFactsFromUnderstanding(understood);
 
   const factCandidates = mergeUniqueStrings(
     [
+      // Structured understanding first so clean facts win over raw echoes.
+      structuredSeeds,
       basePrior?.keyFacts,
       model?.keyFacts,
       input.facts.location ? [`Location: ${input.facts.location}`] : [],
@@ -855,8 +929,8 @@ export function buildNeutralCaseSummary(input: {
       input.facts.stage ? [`Current stage: ${input.facts.stage}`] : [],
       (input.facts.documentsHeld || []).map((d) => `Document held: ${d}`),
     ],
-    8,
-  );
+    12,
+  ).filter((f) => !isUiActionText(f) && !/^user\s+said:\s*"?tell me more about\b/i.test(f));
 
   const userSaidMissing = /\b(missing|don'?t\s+have|do\s+not\s+have|haven'?t\s+got|lost|no\s+copy)\b/i.test(input.story);
   let dedupedFacts = dedupeFacts(
@@ -870,11 +944,26 @@ export function buildNeutralCaseSummary(input: {
     const needle = normaliseKey(m[1]!);
     return !dedupedFacts.some((o) => o !== f && normaliseKey(o).includes(needle));
   });
-  // A verbatim "User said" line is only a fallback for thin summaries.
-  if (dedupedFacts.filter((f) => !/^user\s+said:/i.test(f)).length >= 3) {
-    dedupedFacts = dedupedFacts.filter((f) => !/^user\s+said:/i.test(f));
-  }
-  dedupedFacts = dedupedFacts.slice(0, 8);
+  // Drop verbatim "User said" quotes: never keep the raw quote as a key fact.
+  dedupedFacts = dedupedFacts
+    .map((f) => {
+      const m = f.match(/^user\s+said:\s*"?(.*?)"?\s*$/i);
+      if (!m) return f;
+      // Quotes are echoes; structured seeds already cover the matter.
+      return "";
+    })
+    .filter(Boolean);
+  // Drop near-verbatim copies of the user's message (incl. misspellings).
+  dedupedFacts = dedupedFacts.filter((f) => !isRawStoryEcho(f, input.story, normalisedStory));
+  // Drop next-step / documenting tips that slipped into key facts.
+  dedupedFacts = dedupedFacts.filter(
+    (f) => !/\b(write\s+down|document(?:ing|ation)?|photograph|keep\s+records?)\b/i.test(f),
+  );
+  // Strip "User …" framing from key facts (keep the substance).
+  dedupedFacts = dedupedFacts
+    .map((f) => stripUserFramingFromFact(f))
+    .filter(Boolean);
+
   const anyDocHeld =
     (input.facts.documentsHeld || []).length > 0 ||
     (basePrior?.documents?.have || []).length > 0 ||
@@ -883,19 +972,35 @@ export function buildNeutralCaseSummary(input: {
   if (anyDocHeld) {
     dedupedFacts = dedupedFacts.filter((f) => !/^no\s+documents?\b/i.test(f.trim()));
   }
-  factCandidates.length = 0;
-  factCandidates.push(...dedupedFacts);
 
-  if (factCandidates.length < 3) {
-    for (const line of storyLines) {
-      if (factCandidates.length >= 4) break;
-      const raw = line.length > 130 ? `${line.slice(0, 127)}…` : line;
-      const clipped = `User said: "${raw}"`;
-      if (!factCandidates.some((f) => normaliseKey(f) === normaliseKey(clipped))) {
-        factCandidates.push(clipped);
+  // Final semantic collapse, then cap.
+  dedupedFacts = dedupeFacts(dedupedFacts, 8);
+  // Drop bare "Current stage: Decision received" when a decision/refusal fact already exists.
+  dedupedFacts = dedupedFacts.filter((f) => {
+    if (!/^current\s+stage\s*:\s*decision received$/i.test(f.trim())) return true;
+    return !dedupedFacts.some(
+      (o) => o !== f && /\b(refus|decision|sanction|award|points?)\b/i.test(o),
+    );
+  });
+  // If understanding gave a clean repair fact, ensure it is present and unique.
+  if (structuredSeeds.length) {
+    for (const seed of structuredSeeds) {
+      if (!dedupedFacts.some((f) => normaliseKey(f) === normaliseKey(seed))) {
+        // Only prepend when nothing similar already survived dedupe.
+        const seedToks = factTokens(seed);
+        const similar = dedupedFacts.some((f) => {
+          const o = factTokens(f);
+          const inter = Array.from(seedToks).filter((x) => o.has(x)).length;
+          return inter >= Math.min(2, seedToks.size);
+        });
+        if (!similar) dedupedFacts.unshift(seed);
       }
     }
+    dedupedFacts = dedupeFacts(dedupedFacts, 6);
   }
+
+  factCandidates.length = 0;
+  factCandidates.push(...dedupedFacts.slice(0, 6));
 
   // Merge parties incrementally so prior roles (e.g. "User") and relationships (e.g. "estranged") are preserved
   const partyMap = new Map<string, { role: string; relationship?: string }>();
@@ -980,10 +1085,37 @@ export function buildNeutralCaseSummary(input: {
   );
 
   const unknownsRaw = mergeUniqueStrings(
-    [basePrior?.unknowns, model?.unknowns, input.facts.missing, unconfirmedDocs, hedgedDocs],
+    [
+      understood.unknowns,
+      basePrior?.unknowns,
+      model?.unknowns,
+      input.facts.missing,
+      unconfirmedDocs,
+      hedgedDocs,
+    ],
     20,
-  ).filter((u) => notHave(u) && !missingDocs.some((d) => docMatches(u, d)));
-  const unknowns = dedupeFacts(unknownsRaw, 5);
+  ).filter((u) => notHave(u) && !missingDocs.some((d) => docMatches(u, d)) && !isUiActionText(u));
+  // Prefer unknown-aware paraphrase collapse (statement over question) before fact-token dedupe.
+  // Also drop unknowns that only restate the next question.
+  // Drop "which nation" when the session already has a UK nation.
+  const unknownsAfterNation = unknownsRaw.filter((u) => {
+    if (input.nation && input.nation !== "unknown" && /\bnation of the uk\b|\bwhich (?:nation|country|part of the uk)\b/i.test(u)) {
+      return false;
+    }
+    return true;
+  });
+  const unknowns = filterUnknownsAgainstNextQuestion(
+    dedupeFacts(
+      dedupeUnknowns(
+        unknownsAfterNation.map((u) => addressUnknownToYou(u)),
+        8,
+      ),
+      5,
+    ),
+    input.nextQuestion ||
+      input.facts.missing?.find((u) => /\?$/.test(String(u).trim())) ||
+      null,
+  );
 
   const deadlines = mergeUniqueStrings(
     [basePrior?.deadlines, model?.deadlines, input.facts.deadlines],
@@ -994,16 +1126,18 @@ export function buildNeutralCaseSummary(input: {
     8,
   );
 
-  const headline =
-    model?.headline?.trim() ||
-    basePrior?.headline?.trim() ||
-    `${input.area.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase())}${subtype ? `: ${subtype}` : ""}`;
+  const fallbackHeadline = `${input.area.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase())}${
+    subtype ? `: ${subtype}` : ""
+  }`;
+  const headline = preferOutcomeHeadline(
+    model?.headline?.trim() || basePrior?.headline?.trim() || fallbackHeadline,
+    understood,
+  );
 
-  const userGoal =
-    model?.userGoal?.trim() ||
-    input.facts.goal?.trim() ||
-    basePrior?.userGoal?.trim() ||
-    "Clarify options and next steps";
+  const userGoal = preferOutcomeGoal(
+    model?.userGoal?.trim() || input.facts.goal?.trim() || basePrior?.userGoal?.trim() || understood.goal,
+    understood,
+  );
 
   const suggestedHelp = Array.from(
     new Set([
@@ -1034,6 +1168,79 @@ export function buildNeutralCaseSummary(input: {
     stepsAlreadyTaken,
     suggestedHelp,
   };
+}
+
+/** Unknowns and facts address the person as "you", not third person. */
+export function addressUnknownToYou(text: string): string {
+  return text
+    .replace(/\bWhether they are\b/gi, "Whether you are")
+    .replace(/\bHow long they had\b/gi, "How long you had")
+    .replace(/\bHow long they have\b/gi, "How long you have")
+    .replace(/\bWhether they have\b/gi, "Whether you have")
+    .replace(/\bWhether they had\b/gi, "Whether you had")
+    .replace(/\bIf they are\b/gi, "If you are")
+    .replace(/\bwhat they want\b/gi, "what you want")
+    .replace(/\bthe person wants\b/gi, "you want")
+    .replace(/\bWhether the person\b/gi, "Whether you")
+    .replace(/\bthey are an employee\b/gi, "you are an employee")
+    .replace(/\bthey had worked\b/gi, "you had worked");
+}
+
+/**
+ * Quick replies must answer the question asked. When chips answer a different
+ * question (e.g. tenure bands for a date question), rewrite the question to
+ * match the chips, or supply date-style chips for a date question.
+ */
+export function alignQuickRepliesWithQuestion(
+  nextQuestion: string | null | undefined,
+  quickReplies: string[] | null | undefined,
+): { nextQuestion?: string; quickReplies: string[] } {
+  const q = (nextQuestion || "").trim();
+  const chips = (quickReplies || []).map((c) => c.trim()).filter(Boolean);
+  if (!q) return { quickReplies: chips };
+
+  const asksDate = /\b(date of your dismissal|when (?:were|was) you (?:dismissed|sacked|fired)|what (?:was|is) the date)\b/i.test(
+    q,
+  );
+  const chipsLookLikeTenure =
+    chips.length > 0 &&
+    chips.filter((c) =>
+      /\b(within last|over \d+ years|years? ago|recently|unsure when|last 2 years|2 years)\b/i.test(c),
+    ).length >= Math.min(2, chips.length);
+
+  if (asksDate && chipsLookLikeTenure) {
+    return {
+      nextQuestion: "Were you dismissed within the last 2 years?",
+      quickReplies: chips.slice(0, 3),
+    };
+  }
+  if (asksDate && chips.length === 0) {
+    return {
+      nextQuestion: q,
+      quickReplies: [
+        "Dismissed within last 2 years",
+        "Dismissed over 2 years ago",
+        "Dismissed recently but unsure when",
+      ],
+    };
+  }
+  // Tenure question with mismatched chips: keep question, supply tenure chips.
+  if (
+    /\b(within the last 2 years|how long ago were you dismissed)\b/i.test(q) &&
+    chips.length > 0 &&
+    !chipsLookLikeTenure &&
+    !chips.every((c) => /^(yes|no|not sure)\b/i.test(c))
+  ) {
+    return {
+      nextQuestion: q,
+      quickReplies: [
+        "Dismissed within last 2 years",
+        "Dismissed over 2 years ago",
+        "Dismissed recently but unsure when",
+      ],
+    };
+  }
+  return { nextQuestion: q || undefined, quickReplies: chips };
 }
 
 const LOCATION_QUESTION_RE =

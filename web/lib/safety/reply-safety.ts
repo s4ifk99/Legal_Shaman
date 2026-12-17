@@ -380,5 +380,15 @@ export function sanitiseMeritsLanguage(text: string): string {
     /\byou\s+(?:should|must)\s+(?:file|lodge|issue|bring|start)\s+(?:a\s+)?(?:claim|proceedings|lawsuit)\b/gi,
     "a solicitor or adviser can explain your options on formal claims",
   );
+  out = out.replace(
+    /\bparents have a right to see their children(?:\s+unless a court order says otherwise)?\b/gi,
+    "child contact is usually agreed between parents or decided by a court",
+  );
+  out = out.replace(
+    /\byou (?:are|have a) (?:right|entitled) to see (?:your|the) children\b/gi,
+    "a free family adviser can explain how child contact usually works",
+  );
+  // Drop trailing generic outcome questions when the story already states a goal.
+  out = out.replace(/\s*What outcome are you hoping for(?:\s+now)?\??\s*$/i, "").trim();
   return out;
 }

@@ -14,6 +14,7 @@ import {
   type Nation,
   type NationCoverage,
 } from "@/lib/cases/nation";
+import { normaliseUserStory } from "@/lib/cases/understand-matter";
 import type { GuideResourceTopic } from "@/lib/probono/guide-dataset";
 import guideServicesData from "@/data/pro-bono-guide-services.json";
 
@@ -69,7 +70,9 @@ export function nationLabel(nation: UkGuideNation): string {
     case "northern_ireland":
       return "Northern Ireland";
     default:
-      return "England & Wales (default) — tell us if you’re in Scotland or Wales";
+      // Unknown nation still serves England doors; keep the label quiet.
+      // The Scotland/Wales ask lives in guideSignpostNotes / a single qualifying question.
+      return "England & Wales";
   }
 }
 
@@ -538,14 +541,15 @@ const TOPIC_PATTERNS: Array<[GuideTopic, RegExp]> = [
   ["solicitor_complaint", /\b(complain(t)? about (my|a|the) (solicitor|lawyer)|solicitor (overcharged|ignored|negligen))\b/i],
   ["courts", /\b(court hearing|small claims|litigant in person|represent myself|tribunal hearing|county court)\b/i],
   ["employment", /\b(employer|dismiss|sacked|redundan|tribunal|wages|grievance|zero[- ]hours)\b/i],
-  ["housing", /\b(landlord|evict|tenan|homeless|rent|deposit|repairs|mould|section 21|council housing)\b/i],
+  ["housing", /\b(landlord|evict|tenan|homeless|rent|deposit|repairs?|mould|mold|damp|disrepair|section 21|council housing|front door|back door|boiler)\b/i],
   ["benefits", /\b(universal credit|benefit|pip\b|esa\b|dwp|sanction|mandatory reconsideration)\b/i],
   ["debt", /\b(debt|bailiff|enforcement agent|arrears|ccj|bankrupt|iva\b|creditor|loan)\b/i],
   ["consumer", /\b(refund|faulty|consumer|retailer|trader|airline|energy (bill|supplier)|broadband)\b/i],
 ];
 
 export function detectGuideTopics(text: string | null | undefined): GuideTopic[] {
-  const t = text || "";
+  // Fuzzy lexicon normalisation so messy spellings still hit topic stems.
+  const t = normaliseUserStory(text || "");
   if (!t.trim()) return [];
   const out: GuideTopic[] = [];
   for (const [topic, re] of TOPIC_PATTERNS) {

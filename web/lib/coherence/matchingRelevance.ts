@@ -4,6 +4,8 @@
  * parked off this list for now. Citizens Advice is one fallback, at the end.
  */
 
+import { normaliseUserStory } from "@/lib/cases/understand-matter";
+
 export type DisputeLens =
   | "neighbour"
   | "tenancy"
@@ -24,11 +26,11 @@ export type DisputeContext = {
 
 const NEIGHBOUR = /\b(neighbour|neighbor|boundary|fence|nuisance|party wall|right of way|driveway)\b/i;
 const TENANCY =
-  /\b(evict|eviction|section\s*21|section\s*8|possession|landlord|tenan|deposit|disrepair|leasehold|service charge)\b/i;
+  /\b(evict|eviction|section\s*21|section\s*8|possession|landlord|tenan|deposit|disrepair|repairs?|mould|mold|damp|front door|leasehold|service charge)\b/i;
 
 export function disputeLens(input: DisputeContext): DisputeLens {
   const slug = `${input.necessitySlug || ""} ${input.taxonomySlug || ""}`.toLowerCase();
-  const text = input.text || "";
+  const text = normaliseUserStory(input.text || "");
   const matter = input.matterType || "";
   if (
     input.necessitySlug === "neighbour-disputes" ||
