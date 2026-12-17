@@ -64,15 +64,29 @@ export function servicesArchetype(kind: DisputeKind | null, story: string): stri
 
 function sessionFromStory(kind: DisputeKind | null, story: string): SessionState {
   const solicitor = isSolicitorComplaintStory(story);
+  const understood = understandMatter(story);
+  const parking =
+    understood.caseArea === "consumer" &&
+    /parking|clamp|pcn|penalty charge|private land/i.test(understood.subtype || understood.normalisedStory);
+  let matterType = matterFromKind(kind);
+  if (understood.caseArea === "immigration") matterType = "immigration";
+  else if (understood.caseArea === "family" || understood.disputeKind === "divorce") matterType = "family";
+  const authorityAnswers: string[] = [];
+  if (solicitor) authorityAnswers.push("topic:sra_legal_ombudsman");
+  if (understood.caseArea === "immigration") authorityAnswers.push("topic:immigration_visas");
+  if (parking) authorityAnswers.push("topic:motoring_parking_rta");
+  if (understood.disputeKind === "benefits" || understood.caseArea === "benefits") {
+    authorityAnswers.push("topic:benefits_council_tax");
+  }
   return {
     rawInputs: [story],
     events: [],
     whatHappened: story,
     howCaused: "",
-    goal: story.slice(0, 120),
+    goal: understood.goal || story.slice(0, 120),
     parties: [],
     documents: [],
-    matterType: matterFromKind(kind),
+    matterType,
     jurisdiction: "england_wales",
     locationHint: "",
     mode: "pathfinder",
@@ -81,8 +95,8 @@ function sessionFromStory(kind: DisputeKind | null, story: string): SessionState
     softFlags: solicitor ? ["solicitor_complaint"] : [],
     safetyRisk: false,
     answeredPromptIds: [],
-    taxonomySlug: solicitor ? "solicitor_complaint" : null,
-    authorityAnswers: solicitor ? ["topic:sra_legal_ombudsman"] : [],
+    taxonomySlug: solicitor ? "solicitor_complaint" : parking ? "parking_pcn" : null,
+    authorityAnswers,
   } as SessionState;
 }
 
@@ -140,11 +154,11 @@ function searchQueryFor(kind: DisputeKind | null, story: string, nation: Nation 
 export type RecommendServicesResult = {
   services: FreeServiceLead[];
   source:
-    | "curated"
-    | "curated+index"
-    | "curated+index+offline"
-    | "curated+index+cache"
-    | "curated+index+exa";
+    | "directory"
+    | "directory+index"
+    | "directory+index+offline"
+    | "directory+index+cache"
+    | "directory+index+exa";
   archetype: string;
   liveExa: boolean;
   /** The nation the services were chosen for (null = not known). */
@@ -171,10 +185,12 @@ export async function recommendServicesForMatter(input: {
         : input.kind;
   const nation = resolveNation({ explicit: input.nation, location: input.location, story }).nation;
   const archetype = servicesArchetype(kind, story);
-  const curated = freeServicesForKind(kind, story, nation); // Pro Bono Week guide doors, gated by nation
+  // Directory match (tagged guides + freeServicesIndex), already nation + eligibility gated.
+  const directory = freeServicesForKind(kind, story, nation);
 
   let indexed: FreeServiceLead[] = [];
   try {
+    // Extra index pass with the same understanding-shaped session (fills gaps Exa may also cover).
     indexed = filterByNation(
       matchFreeServices(sessionFromStory(kind, story), 8).map(hitToLead),
       nation,
@@ -287,7 +303,7 @@ export async function recommendServicesForMatter(input: {
   const services = filterServicesForUnderstanding(
     filterOffTopicProbateServices(
       orderForNation(
-        filterByNation(mergeFreeServiceLeads(curated, [...indexed, ...exaLeads], FREE_SERVICES_LIMIT), nation),
+        filterByNation(mergeFreeServiceLeads(directory, [...indexed, ...exaLeads], FREE_SERVICES_LIMIT), nation),
         nation,
       ),
       story,
@@ -296,11 +312,11 @@ export async function recommendServicesForMatter(input: {
     nation,
   );
 
-  let source: RecommendServicesResult["source"] = "curated";
-  if (liveHits.length) source = "curated+index+exa";
-  else if (cachedHits.length) source = "curated+index+cache";
-  else if (offlineHits.length) source = "curated+index+offline";
-  else if (indexed.length) source = "curated+index";
+  let source: RecommendServicesResult["source"] = "directory";
+  if (liveHits.length) source = "directory+index+exa";
+  else if (cachedHits.length) source = "directory+index+cache";
+  else if (offlineHits.length) source = "directory+index+offline";
+  else if (indexed.length) source = "directory+index";
 
   return {
     services,

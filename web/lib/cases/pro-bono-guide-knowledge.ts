@@ -14,7 +14,11 @@ import {
   type Nation,
   type NationCoverage,
 } from "@/lib/cases/nation";
-import { normaliseUserStory } from "@/lib/cases/understand-matter";
+import {
+  normaliseUserStory,
+  type MatterUnderstanding,
+  understandMatter,
+} from "@/lib/cases/understand-matter";
 import type { GuideResourceTopic } from "@/lib/probono/guide-dataset";
 import guideServicesData from "@/data/pro-bono-guide-services.json";
 
@@ -95,6 +99,168 @@ function topicForKind(kind: DisputeKind | null | undefined): GuideTopic {
     default:
       return "general";
   }
+}
+
+/** Prefer the understood case area over a coarse DisputeKind when they differ (e.g. immigration). */
+function primaryTopicForMatter(
+  kind: DisputeKind | null | undefined,
+  understood: MatterUnderstanding,
+): GuideTopic {
+  const area = (understood.caseArea || "").toLowerCase();
+  if (area === "immigration") return "immigration";
+  if (area === "family") return "family";
+  if (area === "housing") return "housing";
+  if (area === "employment") return "employment";
+  if (area === "debt") return "debt";
+  if (area === "consumer") return "consumer";
+  if (area === "benefits") return "benefits";
+  if (area === "neighbour" || area === "antisocial") return "neighbour";
+  return topicForKind(kind !== "general" ? kind : understood.disputeKind);
+}
+
+/** Tokens describing the specific problem (subtype + story cues), not just the broad area. */
+function specificProblemTokens(understood: MatterUnderstanding, story: string): string[] {
+  const bits = [
+    understood.subtype || "",
+    understood.matterLabel || "",
+    understood.caseArea || "",
+    understood.goal || "",
+    story,
+  ]
+    .join(" ")
+    .toLowerCase();
+  const tokens = bits
+    .split(/[^a-z0-9+]+/)
+    .filter((t) => t.length > 2)
+    .filter(
+      (t) =>
+        ![
+          "the",
+          "and",
+          "for",
+          "with",
+          "that",
+          "this",
+          "from",
+          "have",
+          "been",
+          "will",
+          "what",
+          "about",
+          "after",
+          "into",
+          "they",
+          "them",
+          "their",
+          "your",
+          "you",
+          "are",
+          "was",
+          "were",
+          "not",
+          "can",
+          "cant",
+          "dont",
+          "wont",
+          "my",
+          "me",
+          "i",
+          "a",
+          "an",
+          "of",
+          "to",
+          "in",
+          "on",
+          "or",
+          "is",
+          "it",
+          "other",
+          "general",
+          "help",
+          "support",
+          "advice",
+          "service",
+          "services",
+          "legal",
+          "free",
+          "uk",
+          "england",
+          "wales",
+          "scotland",
+          "get",
+          "who",
+          "how",
+          "when",
+          "where",
+          "which",
+          "case",
+          "area",
+          "goal",
+          "need",
+          "wants",
+          "want",
+        ].includes(t),
+    );
+  // Prefer distinctive problem words first.
+  const preferred = tokens.filter((t) =>
+    /visa|refusal|removal|asylum|immig|refugee|migrant|parking|clamp|pcn|popla|bailiff|pip|sanction|universal|overtime|sacked|dismiss|repair|disrepair|door|contact|child|children|custody|mediation|debt|credit|ombudsman|tribunal/.test(
+      t,
+    ),
+  );
+  return [...new Set([...preferred, ...tokens])].slice(0, 40);
+}
+
+function serviceStructuredHay(s: GuideService): string {
+  return `${(s.topics || []).join(" ")} ${s.blurb || ""} ${s.eligibility || ""} ${s.name || ""}`.toLowerCase();
+}
+
+/**
+ * Eligibility that limits who the service helps. If the story does not establish that
+ * audience, the service should rank lower or drop (handled by scoring / understanding).
+ */
+export function eligibilityAudienceMismatch(
+  eligibility: string | null | undefined,
+  story: string,
+  understood?: MatterUnderstanding,
+): boolean {
+  const elig = (eligibility || "").toLowerCase().trim();
+  if (!elig) return false;
+  const t = `${story} ${understood?.normalisedStory || ""}`.toLowerCase();
+
+  const motherOnly =
+    /\bmothers?\b/.test(elig) && !/\bfathers?\b/.test(elig) && !/\bparents?\b/.test(elig);
+  if (motherOnly && !/\b(mother|mum|mom|i am a (?:woman| mum|mom)|as a mother)\b/.test(t)) {
+    return true;
+  }
+  const fatherOnly =
+    /\bfathers?\b/.test(elig) && !/\bmothers?\b/.test(elig) && !/\bparents?\b/.test(elig);
+  if (fatherOnly && !/\b(father|dad|i am a (?:man|dad|father)|as a father)\b/.test(t)) {
+    return true;
+  }
+  if (/\bveterans?\b/.test(elig) && !/\b(veteran|armed forces|army|navy|raf|military)\b/.test(t)) {
+    return true;
+  }
+  if (
+    /\b(students?|undergraduates?)\b/.test(elig) &&
+    !/\b(student|university|college|undergraduate)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (
+    /\b(women|woman)\b/.test(elig) &&
+    !/\b(men|man|anyone|all genders|parents?)\b/.test(elig) &&
+    !/\b(woman|women|i am a (?:woman|girl)|female|mother|mum|mom|wife|girlfriend)\b/.test(t)
+  ) {
+    return true;
+  }
+  // Local-only eligibility without a matching place in the story.
+  const local = elig.match(/\blocal service\s*[—–-]\s*([^.,;]+)/i);
+  if (local?.[1]) {
+    const place = local[1].trim().toLowerCase();
+    const placeToken = place.split(/[^a-z0-9]+/).filter((x) => x.length > 2)[0];
+    if (placeToken && !t.includes(placeToken)) return true;
+  }
+  return false;
 }
 
 function nationMatches(
@@ -294,6 +460,24 @@ export const GUIDE_SERVICES: GuideService[] = [
 
   // —— Benefits (E&W guide § Benefits) ——
   {
+    id: "guide-gov-mandatory-reconsideration",
+    name: "GOV.UK — Mandatory reconsideration",
+    blurb: "Official steps to ask DWP to look at a benefit decision again.",
+    url: "https://www.gov.uk/mandatory-reconsideration",
+    nations: ["england", "wales", "scotland"],
+    topics: ["benefits"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-gov-appeal-benefit",
+    name: "GOV.UK — Appeal a benefit decision",
+    blurb: "How to appeal to the tribunal after mandatory reconsideration.",
+    url: "https://www.gov.uk/appeal-benefit-decision",
+    nations: ["england", "wales", "scotland"],
+    topics: ["benefits"],
+    guideSource: "england_wales_2025",
+  },
+  {
     id: "guide-help-to-claim-england",
     name: "Citizens Advice — Help to Claim (England)",
     blurb: "Free help applying for Universal Credit in England.",
@@ -358,11 +542,31 @@ export const GUIDE_SERVICES: GuideService[] = [
   // —— Housing England ——
   {
     id: "guide-shelter-england",
-    name: "Shelter",
+    name: "Shelter England",
     blurb:
-      "Free housing advice for England — eviction risk, homelessness and serious disrepair. Also see Housing Loss Prevention Advice Service via legal aid for possession hearings.",
+      "Free housing advice for England: repairs and disrepair, deposit problems, homelessness risk, and landlord duties.",
     url: "https://england.shelter.org.uk/get_help",
     phone: "0808 800 4444",
+    nations: ["england"],
+    topics: ["housing"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-justice-for-tenants",
+    name: "Justice for Tenants",
+    blurb:
+      "Free advice and representation for tenants on disrepair and landlord repair failures. Does not replace an emergency homelessness call.",
+    url: "https://www.justicefortenants.org/",
+    phone: "020 3476 5548",
+    nations: ["england", "wales"],
+    topics: ["housing"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-housing-ombudsman",
+    name: "Housing Ombudsman",
+    blurb: "For many social landlords after you have completed their complaints process.",
+    url: "https://www.housing-ombudsman.org.uk/",
     nations: ["england"],
     topics: ["housing"],
     guideSource: "england_wales_2025",
@@ -387,6 +591,15 @@ export const GUIDE_SERVICES: GuideService[] = [
     url: "https://www.acas.org.uk/",
     phone: "0300 123 1100",
     nations: ["england", "wales", "scotland"],
+    topics: ["employment"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-lra-ni",
+    name: "Labour Relations Agency",
+    blurb: "Free workplace advice and conciliation in Northern Ireland (the NI equivalent of Acas).",
+    url: "https://www.lra.org.uk/",
+    nations: ["northern_ireland"],
     topics: ["employment"],
     guideSource: "england_wales_2025",
   },
@@ -442,6 +655,33 @@ export const GUIDE_SERVICES: GuideService[] = [
     topics: ["consumer"],
     guideSource: "england_wales_2025",
   },
+  {
+    id: "guide-resolver",
+    name: "Resolver",
+    blurb: "Free tool to complain to traders and keep a clear timeline.",
+    url: "https://www.resolver.co.uk/",
+    nations: ["uk"],
+    topics: ["consumer"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-fos",
+    name: "Financial Ombudsman Service",
+    blurb: "For many bank, insurance, and finance complaints after the firm’s final response.",
+    url: "https://www.financial-ombudsman.org.uk/",
+    nations: ["uk"],
+    topics: ["debt", "consumer"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-advice-direct-scotland",
+    name: "Advice Direct Scotland",
+    blurb: "Free consumer and money advice for people in Scotland.",
+    url: "https://advicedirect.scot/",
+    nations: ["scotland"],
+    topics: ["consumer", "debt", "general"],
+    guideSource: "scotland_2024",
+  },
 
   // —— Family ——
   {
@@ -462,6 +702,194 @@ export const GUIDE_SERVICES: GuideService[] = [
     nations: ["uk"],
     topics: ["family", "benefits"],
     guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-relationships-scotland",
+    name: "Relationships Scotland",
+    blurb: "Family mediation and relationship support across Scotland.",
+    url: "https://www.relationships-scotland.org.uk/",
+    nations: ["scotland"],
+    topics: ["family"],
+    guideSource: "scotland_2024",
+  },
+  {
+    id: "guide-scottish-mediation",
+    name: "Scottish Mediation",
+    blurb: "Find a mediator in Scotland.",
+    url: "https://www.scottishmediation.org.uk/",
+    nations: ["scotland"],
+    topics: ["family", "neighbour", "general"],
+    guideSource: "scotland_2024",
+  },
+
+  // —— Neighbours ——
+  {
+    id: "guide-local-council-asb",
+    name: "Your local council",
+    blurb: "Noise and antisocial behaviour teams can investigate before you pay for private letters.",
+    nations: ["uk"],
+    topics: ["neighbour"],
+    guideSource: "england_wales_2025",
+  },
+
+  // —— Wills / probate ——
+  {
+    id: "guide-ca-wills-probate",
+    name: "Citizens Advice — Wills and probate",
+    blurb:
+      "Free guidance on wills, executors, probate, and challenging a will. Explains your options and points to next steps.",
+    url: "https://www.citizensadvice.org.uk/family/death-and-wills/wills/",
+    phone: "0800 144 8848",
+    nations: ["england", "wales"],
+    topics: ["bereavement", "family"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-hmcts-probate",
+    name: "Probate Registry helpline (HMCTS)",
+    blurb:
+      "Official court helpline for checking whether a grant of probate has been issued, ordering a copy of a will, or entering a caveat.",
+    url: "https://www.gov.uk/applying-for-probate",
+    phone: "0300 303 0648",
+    nations: ["england", "wales"],
+    topics: ["bereavement"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-law-society-find",
+    name: "The Law Society — Find a Solicitor",
+    blurb:
+      "Official directory to search regulated wills, probate, and contentious probate solicitors across England and Wales.",
+    url: "https://solicitors.lawsociety.org.uk/",
+    nations: ["england", "wales"],
+    topics: ["bereavement", "general"],
+    guideSource: "england_wales_2025",
+  },
+
+  // —— Solicitor complaints ——
+  {
+    id: "guide-legal-ombudsman",
+    name: "Legal Ombudsman",
+    blurb:
+      "For poor service, delays, communication failures, lost papers, or bill disputes after you have complained to the firm (or waited 8 weeks).",
+    url: "https://www.legalombudsman.org.uk/how-to-complain/",
+    phone: "0300 555 0333",
+    nations: ["england", "wales"],
+    topics: ["solicitor_complaint"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-sra-report",
+    name: "Solicitors Regulation Authority (SRA)",
+    blurb:
+      "Report serious conduct concerns: dishonesty, misuse of money, discrimination, or rule breaches. Not for ordinary delays or fee arguments.",
+    url: "https://www.sra.org.uk/consumers/problems/report-solicitor/",
+    nations: ["england", "wales"],
+    topics: ["solicitor_complaint"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-govuk-complain-legal",
+    name: "GOV.UK — Complain about a legal adviser",
+    blurb: "Official overview of the firm’s complaints process first, then Legal Ombudsman if unresolved.",
+    url: "https://www.gov.uk/complain-about-legal-adviser",
+    nations: ["england", "wales"],
+    topics: ["solicitor_complaint"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-slcc",
+    name: "Scottish Legal Complaints Commission",
+    blurb: "Handles service complaints about Scottish solicitors after you have complained to the firm.",
+    url: "https://www.scottishlegalcomplaints.org.uk/",
+    nations: ["scotland"],
+    topics: ["solicitor_complaint"],
+    guideSource: "scotland_2024",
+  },
+  {
+    id: "guide-lawscot-complaints",
+    name: "Law Society of Scotland",
+    blurb: "Regulates Scottish solicitors and takes conduct concerns.",
+    url: "https://www.lawscot.org.uk/",
+    nations: ["scotland"],
+    topics: ["solicitor_complaint", "general"],
+    guideSource: "scotland_2024",
+  },
+  {
+    id: "guide-lawsoc-ni",
+    name: "Law Society of Northern Ireland",
+    blurb: "Regulates solicitors in Northern Ireland and takes complaints.",
+    url: "https://lawsoc-ni.org/",
+    nations: ["northern_ireland"],
+    topics: ["solicitor_complaint", "general"],
+    guideSource: "england_wales_2025",
+  },
+
+  // —— Northern Ireland front doors (tagged; not a per-matter shortlist) ——
+  {
+    id: "guide-law-centre-ni",
+    name: "Law Centre NI",
+    blurb: "Free legal advice on benefits, employment, housing and more in Northern Ireland.",
+    url: "https://www.lawcentreni.org/",
+    nations: ["northern_ireland"],
+    topics: ["general", "benefits", "employment", "housing", "debt"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-advice-ni",
+    name: "Advice NI",
+    blurb: "Independent advice network across Northern Ireland.",
+    url: "https://www.adviceni.net/",
+    nations: ["northern_ireland"],
+    topics: ["general", "benefits", "debt", "housing", "employment", "consumer"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-housing-rights-ni",
+    name: "Housing Rights",
+    blurb: "Free housing advice in Northern Ireland.",
+    url: "https://www.housingrights.org.uk/housing-advice",
+    nations: ["northern_ireland"],
+    topics: ["housing"],
+    guideSource: "england_wales_2025",
+  },
+  {
+    id: "guide-nidirect-legal-aid",
+    name: "nidirect — legal aid",
+    blurb: "Official guide to legal aid in Northern Ireland.",
+    url: "https://www.nidirect.gov.uk/articles/legal-aid-information",
+    nations: ["northern_ireland"],
+    topics: ["legal_aid", "general"],
+    guideSource: "england_wales_2025",
+  },
+
+  // —— Scotland public services / legal aid ——
+  {
+    id: "guide-slab",
+    name: "Scottish Legal Aid Board",
+    blurb: "Runs legal aid in Scotland and lists solicitors who do legal aid work.",
+    url: "https://www.slab.org.uk/",
+    nations: ["scotland"],
+    topics: ["legal_aid", "general"],
+    guideSource: "scotland_2024",
+  },
+  {
+    id: "guide-mygov-legal-aid",
+    name: "mygov.scot — legal aid",
+    blurb: "The Scottish Government's guide to who can get legal aid.",
+    url: "https://www.mygov.scot/legal-aid",
+    nations: ["scotland"],
+    topics: ["legal_aid", "general"],
+    guideSource: "scotland_2024",
+  },
+  {
+    id: "guide-spso",
+    name: "Scottish Public Services Ombudsman",
+    blurb: "Final stage for complaints about councils and social landlords in Scotland.",
+    url: "https://www.spso.org.uk/",
+    nations: ["scotland"],
+    topics: ["housing", "neighbour", "general"],
+    guideSource: "scotland_2024",
   },
 ];
 
@@ -538,7 +966,10 @@ const TOPIC_PATTERNS: Array<[GuideTopic, RegExp]> = [
   ["environment", /\b(pollution|environmental|contaminat)\b/i],
   ["driving", /\b(parking|pcn|car crash|road (traffic|accident)|driving|motor)\b/i],
   ["data_protection", /\b(data protection|gdpr|subject access|personal data)\b/i],
-  ["solicitor_complaint", /\b(complain(t)? about (my|a|the) (solicitor|lawyer)|solicitor (overcharged|ignored|negligen))\b/i],
+  [
+    "solicitor_complaint",
+    /\b(complain(?:t|ed|ing)? about (?:my|a|the) (?:solicitor|lawyer)|(?:solicitor|lawyer) (?:overcharged|ignored|negligen|lost|missed|delayed)|unhappy with (?:my|a|the) (?:solicitor|lawyer)|poor service from (?:my|a|the) (?:solicitor|lawyer))\b/i,
+  ],
   ["courts", /\b(court hearing|small claims|litigant in person|represent myself|tribunal hearing|county court)\b/i],
   ["employment", /\b(employer|dismiss|sacked|redundan|tribunal|wages|grievance|zero[- ]hours)\b/i],
   ["housing", /\b(landlord|evict|tenan|homeless|rent|deposit|repairs?|mould|mold|damp|disrepair|section 21|council housing|front door|back door|boiler)\b/i],
@@ -561,43 +992,196 @@ export function detectGuideTopics(text: string | null | undefined): GuideTopic[]
 const TIER_SCORE: Record<"A" | "B" | "C", number> = { A: 3, B: 2, C: 0 };
 
 /**
- * Guide doors for a matter: coarse topic from the claim type plus specialist
- * topics detected in the client's story; nation-gated; Tier A nationals first.
+ * Guide doors for a matter: understood area + subtype matched against structured
+ * topics, categories (via topics), eligibility, and blurb; nation-gated via the
+ * `nations` field (not brand-name demotions).
  */
 export function guideServicesFor(
   kind: DisputeKind | null | undefined,
   nation: UkGuideNation,
   limit = 6,
   story?: string | null,
+  understoodHint?: MatterUnderstanding | null,
 ): FreeServiceLead[] {
-  const topic = topicForKind(kind);
-  const storyTopics = detectGuideTopics(story).filter((t) => t !== topic);
+  const text = story || "";
+  const understood = understoodHint || understandMatter(text);
+  const topic = primaryTopicForMatter(kind, understood);
+  const detected = detectGuideTopics(text);
+  // Specialist story topics (solicitor complaint, immigration, DA…) rank with the claim type.
+  const storyTopics = detected.filter((t) => t !== topic);
+  const primaryTopics = new Set<GuideTopic>([topic, ...storyTopics.slice(0, 3)]);
+  const solicitorComplaint = storyTopics.includes("solicitor_complaint") || isSolicitorComplaintStorySafe(text);
+  const domesticAbuse = storyTopics.includes("domestic_abuse") || primaryTopics.has("domestic_abuse");
+  const problemTokens = specificProblemTokens(understood, text);
+  const subtype = (understood.subtype || "").toLowerCase();
+  const parkingProblem = /parking|clamp|pcn|penalty charge|private land/.test(subtype) || /parking|clamp|pcn/.test(text.toLowerCase());
+  const immigrationProblem = topic === "immigration" || understood.caseArea === "immigration";
+  const childContactProblem =
+    /child arrangements|contact|custody/.test(subtype) ||
+    (understood.caseArea === "family" && /\b(kids?|children|child)\b/.test(text.toLowerCase()) && !domesticAbuse);
+  const probateProblem =
+    storyTopics.includes("bereavement") ||
+    /\b(will|probate|estate|executor|intestacy)\b/i.test(text);
+
   const scored = allGuideServices()
     .filter((s) => nationMatches(s, nation))
     .map((s) => {
       let score = 0;
+      const hay = serviceStructuredHay(s);
+      if (eligibilityAudienceMismatch(s.eligibility, text, understood)) {
+        return { s, score: 0 };
+      }
+      // Mirror understanding remit gates so filtered specialists do not consume top slots.
+      if (guideRemitMismatch(hay, text, understood)) {
+        return { s, score: 0 };
+      }
+
       const kindHit = s.topics.includes(topic);
       const storyHits = storyTopics.filter((t) => s.topics.includes(t)).length;
+      const anyPrimary = s.topics.some((t) => primaryTopics.has(t));
+      const solicitorHit = s.topics.includes("solicitor_complaint");
       if (kindHit) score += 5;
-      score += Math.min(storyHits, 2) * 4;
-      if (!kindHit && storyHits === 0) {
-        // Off-topic: only generic front doors may fill the list.
-        if (!s.topics.includes("general")) return { s, score: 0 };
-        score += 1;
-      } else {
-        if (s.topics.includes("general")) score += 1;
+      score += Math.min(storyHits, 2) * 5;
+
+      // Specific-problem overlap with structured blurb / eligibility / topics.
+      let problemHits = 0;
+      for (const tok of problemTokens) {
+        if (tok.length < 4) continue;
+        if (hay.includes(tok)) problemHits += 1;
       }
-      // A specialist for exactly this topic (Shelter Cymru for housing) beats broad hubs.
-      if (s.topics.length === 1 && s.topics[0] === topic) score += 3;
-      if (s.topics.includes("pro_bono") && topic === "general") score += 2;
+      score += Math.min(problemHits, 6) * 3;
+
+      if (solicitorComplaint) {
+        // Solicitor-complaint stories: specialist complaint doors first, then general front doors.
+        if (solicitorHit) score += 12;
+        else if (!s.topics.includes("general") && !s.topics.includes("legal_aid") && !s.topics.includes("pro_bono")) {
+          return { s, score: 0 };
+        } else {
+          score += 1;
+        }
+      } else if (!kindHit && storyHits === 0 && problemHits === 0) {
+        // Off-topic: only generic front doors may fill the list.
+        if (!s.topics.includes("general") && !s.topics.includes("legal_aid") && !s.topics.includes("pro_bono")) {
+          return { s, score: 0 };
+        }
+        score += 1;
+      } else if (!kindHit && storyHits === 0 && problemHits > 0) {
+        // Weak token overlap alone must not promote an unrelated specialist remit.
+        const onlyForeignSpecialist =
+          s.topics.length > 0 &&
+          s.topics.every((t) => t !== "general" && t !== "legal_aid" && t !== "pro_bono" && t !== topic);
+        if (onlyForeignSpecialist && problemHits < 3) {
+          return { s, score: 0 };
+        }
+        score += Math.min(problemHits, 2);
+      } else if (s.topics.includes("general") || s.topics.includes("pro_bono") || s.topics.includes("legal_aid")) {
+        // Broad hubs stay available but lose to specialists with problem overlap.
+        score += problemHits > 0 ? 1 : 0;
+      }
+
+      // Narrow topic specialist for this area beats multi-topic consumer hubs.
+      if (s.topics.length === 1 && primaryTopics.has(s.topics[0]!)) {
+        score += 8;
+      } else if (s.topics.length <= 2 && s.topics.some((t) => primaryTopics.has(t) && t !== "general")) {
+        score += 4;
+      }
+
+      // Help-to-claim / new UC claim remits lose to decision-challenge doors for sanctions / PIP refusals.
+      if (
+        (understood.caseArea === "benefits" || topic === "benefits") &&
+        /\b(help to claim|applying for universal credit)\b/.test(hay) &&
+        /\b(sanction|refused|scored|0 points|mandatory reconsideration|pip decision)\b/.test(
+          `${subtype} ${text}`.toLowerCase(),
+        ) &&
+        !/\b(new claim|apply(?:ing)? for (?:universal credit|uc)|first claim|help to claim)\b/.test(text.toLowerCase())
+      ) {
+        return { s, score: 0 };
+      }
+
+      // Parking / motoring: require problem fit; demote unrelated consumer remits.
+      if (parkingProblem) {
+        const parkingFit = /\b(parking|pcn|clamp|motoring|vehicle|car park|traffic|penalty charge|bailiff|enforcement)\b/.test(
+          hay,
+        );
+        const unrelatedConsumerRemit =
+          /\b(water (?:company|bill)|sewerage|double glazing|conservatory|broadband|energy supplier|ofgem|ofcom|flight|holiday|atol)\b/.test(
+            hay,
+          );
+        if (parkingFit) score += 14;
+        if (unrelatedConsumerRemit && !parkingFit) return { s, score: 0 };
+        if (kindHit && !parkingFit && problemHits < 2) score -= 8;
+      }
+
+      // Immigration: prefer immigration-tagged doors; demote remits with no immigration cues.
+      if (immigrationProblem) {
+        const immFit = /\b(immig|asylum|visa|refugee|migrant|home office|leave to remain|deport|removal)\b/.test(hay);
+        if (immFit || s.topics.includes("immigration")) score += 14;
+        if (!immFit && !s.topics.includes("immigration") && !s.topics.includes("general") && !s.topics.includes("legal_aid")) {
+          return { s, score: 0 };
+        }
+        if (!immFit && (s.topics.includes("general") || s.topics.includes("pro_bono"))) score -= 2;
+      }
+
+      // Domestic abuse: specialist DA remits beat generic family mediation / parenting doors.
+      if (domesticAbuse) {
+        const daFit =
+          s.topics.includes("domestic_abuse") ||
+          /\b(domestic abuse|non[- ]molestation|coercive control|refuge|economic abuse|forced marriage|honour)\b/.test(
+            hay,
+          );
+        if (daFit) score += 16;
+        if (/\b(family mediation|parenting|bonding with your new baby|sexual health)\b/.test(hay) && !daFit) {
+          score -= 12;
+        }
+        if (!daFit && !s.topics.includes("general") && !s.topics.includes("family") && !s.topics.includes("legal_aid")) {
+          return { s, score: 0 };
+        }
+      }
+
+      // Child contact: prefer mediation / parenting / children topics over finance-only family doors.
+      if (childContactProblem) {
+        const contactFit = /\b(child|children|contact|custody|parenting|mediation|arrangements|family court)\b/.test(hay);
+        if (contactFit) score += 6;
+        if (
+          /\b(divorce|financ|money arrangement)\b/.test(hay) &&
+          !contactFit &&
+          !/\b(child|children|mediation)\b/.test(hay)
+        ) {
+          score -= 6;
+        }
+      }
+
+      // Wills / probate: prefer probate / estate / clinic remits over unrelated bereavement charities.
+      if (probateProblem) {
+        const probateFit = /\b(probate|will|wills|estate|executor|inherit|letters of administration|lawworks|free legal advice clinic)\b/.test(
+          hay,
+        );
+        const wrongAudience =
+          /\b(insolvency|liquidation|asylum|refugee|immigration|cancer support|kids? in need|child death|murdered|homicide|learning disabilit)\b/.test(
+            hay,
+          ) && !probateFit;
+        if (probateFit) score += 12;
+        if (s.topics.includes("pro_bono") || s.topics.includes("legal_aid")) score += 6;
+        if (wrongAudience) return { s, score: 0 };
+      }
+
+      if (s.topics.includes("pro_bono") && topic === "general" && storyHits === 0 && problemHits === 0) {
+        score += 2;
+      }
+      if (solicitorComplaint && !anyPrimary && !s.topics.includes("general") && !solicitorHit) {
+        return { s, score: 0 };
+      }
+
       score += TIER_SCORE[s.tier ?? "A"];
       if (s.national) score += 1;
-      // Prefer nation-specific over UK-wide when nation known; built only for this nation ranks highest.
+      // Prefer nation-specific over UK-wide when nation known (structured `nations` only).
       if (nation !== "unknown" && nationMatches(s, nation)) {
         const coverage = guideCoverage(s);
         if (coverage.length === 1) score += 4;
         else if (coverage.length < ALL_NATIONS.length) score += 2;
       }
+      // England users: prefer doors that include England and are not Wales/Scotland-only.
+      // nationMatches already drops Wales-only / Scotland-only when nation is England.
       return { s, score };
     })
     .filter((x) => x.score > 0)
@@ -605,9 +1189,11 @@ export function guideServicesFor(
 
   const out: FreeServiceLead[] = [];
   const seen = new Set<string>();
+  // Dedupe by id only here. Host-level collapse happens after eligibility / remit
+  // filters so a dropped Help-to-Claim door does not erase Citizens Advice benefits.
   for (const { s } of scored) {
-    const key = (s.url || s.id).toLowerCase().replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-    if (seen.has(key)) continue;
+    const key = (s.id || s.name).toLowerCase();
+    if (!key || seen.has(key)) continue;
     seen.add(key);
     out.push({
       id: s.id,
@@ -616,10 +1202,166 @@ export function guideServicesFor(
       url: s.url,
       phone: s.phone,
       nations: guideCoverage(s),
+      topics: s.topics,
+      eligibility: s.eligibility,
     });
     if (out.length >= limit) break;
   }
   return out;
+}
+
+function isSolicitorComplaintStorySafe(story: string): boolean {
+  try {
+    // Lazy require pattern avoided: use the same light heuristics as TOPIC_PATTERNS.
+    return /\b(complain(?:t|ed|ing)? about (?:my|a|the) (?:solicitor|lawyer)|(?:solicitor|lawyer) (?:overcharged|ignored|negligen|lost|missed|delayed))\b/i.test(
+      story,
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Structured remit / audience mismatches that should not occupy ranking slots.
+ * Aligns with filterServicesForUnderstanding so Who can help keeps usable front doors.
+ */
+function guideRemitMismatch(hay: string, story: string, understood: MatterUnderstanding): boolean {
+  const t = story.toLowerCase();
+  // Gov information pages are not adviser doors (CLA-style helplines excepted).
+  if (
+    /\b(gov\.uk|mygov\.scot|nidirect)\b/.test(hay) &&
+    !/\b(civil legal advice|\bcla\b|helpline|advice line|adviceline|0800|0345)\b/.test(hay)
+  ) {
+    return true;
+  }
+  if (/\b(for advisers|advisers in not-for-profit|advice line is for advisers)\b/.test(hay)) return true;
+  if (/\b(sports? persons?|sport tribunals?|athletes?)\b/.test(hay) && !/\b(sport|athlete|football|rugby)\b/.test(t)) {
+    return true;
+  }
+  if (/\b(deaf(?:ness|ened)?|childhood deafness)\b/.test(hay) && !/\b(deaf|hearing)\b/.test(t)) return true;
+  if (/\b(dementia|alzheimer)\b/.test(hay) && !/\b(dementia|alzheimer)\b/.test(t)) return true;
+  if (
+    /\b(armed forces community|members of the armed forces|veterans?)\b/.test(hay) &&
+    !/\b(veteran|armed forces|army|navy|raf|military)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (/\b(modern slavery|human trafficking)\b/.test(hay) && !/\b(slavery|traffick|exploit)\b/.test(t)) return true;
+  if (/\b(no recourse to public funds|nrpf)\b/.test(hay) && !/\b(no recourse|nrpf|public funds)\b/.test(t)) {
+    return true;
+  }
+  if (
+    /\b(town planning|planning advice|planning permission|volunteer planners)\b/.test(hay) &&
+    !/\b(planning|permission|extension|development)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (
+    /\b(child abduction|abduct(?:ed|ion)|international child)\b/.test(hay) &&
+    !/\b(abduct|kidnap|taken abroad|overseas|hague)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (
+    (understood.caseArea === "benefits" || understood.disputeKind === "benefits") &&
+    /sanction/i.test(understood.subtype || t) &&
+    /\b(disabilit(?:y|ies)|disabled people|dementia|deaf(?:ness)?)\b/.test(hay) &&
+    !/\b(disab|pip\b|dla\b|personal independence|health condition)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (
+    /\bmothers?\b/.test(hay) &&
+    !/\bfathers?\b/.test(hay) &&
+    !/\bparents?\b/.test(hay) &&
+    /who it'?s for|living apart from (?:their|her) children|mothers living apart/i.test(hay) &&
+    !/\b(mother|mum|mom)\b/.test(t)
+  ) {
+    return true;
+  }
+  // Community / language-specific centres need a matching cue in the story.
+  if (
+    /\b(chinese|filipino|east european|latin american|polish|romanian|tamil)\b/.test(hay) &&
+    !/\b(chinese|filipino|east european|latin american|polish|romanian|tamil|interpreter|translation)\b/.test(t)
+  ) {
+    return true;
+  }
+  // Rough-sleeping / homelessness-only remits are wrong for a pure repair story.
+  // Keep dual housing advisers whose blurb also covers repairs / tenants.
+  if (
+    understood.signals.repairIssue &&
+    !understood.signals.homelessnessRisk &&
+    !/\b(homeless|rough sleep|nowhere to (?:go|stay)|sofa surf)\b/.test(t) &&
+    /\b(rough sleep(?:ing|er)|streetlink|night shelter|st mungo)\b/.test(hay) &&
+    !/\b(repair|disrepair|tenant advice|landlord|housing advice)\b/.test(hay)
+  ) {
+    return true;
+  }
+  if (
+    /\b(child (?:abuse|protection|sexual)|nspcc|stop it now|safeguarding children)\b/.test(hay) &&
+    !/\b(abuse|safeguard|hurt (?:my|the) (?:child|kid)|sexual|groom)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (/\b(blind(?:ness)?|visually impair|rnib)\b/.test(hay) && !/\b(blind|visually impair|sight loss|eye)\b/.test(t)) {
+    return true;
+  }
+  if (
+    /\b(lgbt|lgbtq|lesbian|gay|bisexual|trans(?:gender)?|rainbow migration)\b/.test(hay) &&
+    !/\b(lgbt|lgbtq|lesbian|gay|bisexual|trans(?:gender)?|rainbow)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (
+    /\b(maternity|pregnant|pregnancy)\b/.test(hay) &&
+    !/\b(pregnan|maternity|baby|birth|mother-to-be)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (
+    /\b(sexual health|sti\b|contraception|genitourinary)\b/.test(hay) &&
+    !/\b(sexual health|sti\b|contraception|sexually transmitted)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (
+    /\b(child death|death of a child|homicide|murdered)\b/.test(hay) &&
+    !/\b(child (?:died|death)|murder|homicide|killed)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (
+    /\b(youth advocacy|national youth|for young people|nyas)\b/.test(hay) &&
+    !understood.signals.youthMentioned &&
+    !/\b(young person|teenager|under.?18)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (/\b(torture|trauma from torture)\b/.test(hay) && !/\b(torture|persecut|trauma)\b/.test(t)) return true;
+  if (/\b(gambling|gamcare)\b/.test(hay) && !/\b(gambl|betting|casino)\b/.test(t)) return true;
+  if (
+    /\b(older people|elder abuse|hourglass)\b/.test(hay) &&
+    !/\b(older|elderly|elder|pensioner|grandparent)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (/\b(penal reform|prisoners?|howard league)\b/.test(hay) && !/\b(prison|inmate|custody|sentence)\b/.test(t)) {
+    return true;
+  }
+  if (
+    /\b(home education|education otherwise|elective home education)\b/.test(hay) &&
+    !/\b(home educat|home school|education otherwise)\b/.test(t)
+  ) {
+    return true;
+  }
+  if (
+    /\b(water (?:company|bill)|sewerage|consumer council for water)\b/.test(hay) &&
+    understood.caseArea !== "consumer" &&
+    !/\b(water|sewer|sewage|throttle|supply)\b/.test(t)
+  ) {
+    return true;
+  }
+  return false;
 }
 
 export function guideSignpostNotes(nation: UkGuideNation): string[] {

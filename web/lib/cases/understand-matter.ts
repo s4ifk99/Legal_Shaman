@@ -1399,6 +1399,157 @@ function looksLikeWrongAudienceGroup(hay: string, story: string, understood: Mat
   if (/\b(young \(16-25\) homeless|young homeless|youth homelessness|16-25.*homeless)\b/.test(hay)) {
     return !(understood.signals.youthMentioned && understood.signals.homelessnessRisk);
   }
+  // Limited-audience eligibility in the service text (or "Who it's for:" blurb).
+  // Mothers-only / fathers-only / veterans-only doors drop when the story does not establish that audience.
+  if (
+    /\bmothers?\b/.test(hay) &&
+    !/\bfathers?\b/.test(hay) &&
+    !/\bparents?\b/.test(hay) &&
+    /who it'?s for|living apart from (?:their|her) children|mothers living apart/i.test(hay) &&
+    !/\b(mother|mum|mom|i am a (?:woman|mum|mom)|as a mother)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\bfathers?\b/.test(hay) &&
+    !/\bmothers?\b/.test(hay) &&
+    !/\bparents?\b/.test(hay) &&
+    /who it'?s for|fathers? (?:living )?apart|for fathers\b/i.test(hay) &&
+    !/\b(father|dad|i am a (?:man|dad|father)|as a father)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Narrow remits described in blurb/eligibility: require the story to establish that niche.
+  if (/\b(sports? persons?|sport tribunals?|athletes?)\b/.test(hay) && !/\b(sport|athlete|football|rugby|cricket)\b/.test(story)) {
+    return true;
+  }
+  if (
+    /\b(deaf(?:ness|ened)?|childhood deafness|hearing (?:loss|impair))\b/.test(hay) &&
+    !/\b(deaf|hearing (?:loss|impair)|hard of hearing)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(dementia|alzheimer)\b/.test(hay) &&
+    !/\b(dementia|alzheimer|memory (?:loss|problem))\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(armed forces community|members of the armed forces|veterans?)\b/.test(hay) &&
+    !/\b(veteran|armed forces|army|navy|raf|military|legion)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(modern slavery|human trafficking|traffick(?:ing|ed))\b/.test(hay) &&
+    !/\b(slavery|traffick|exploit(?:ed|ation)|forced labour)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(no recourse to public funds|nrpf)\b/.test(hay) &&
+    !/\b(no recourse|nrpf|public funds|destitut)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(town planning|planning advice|planning permission|volunteer planners)\b/.test(hay) &&
+    !/\b(planning|permission|extension|development|building control)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(child abduction|abduct(?:ed|ion)|international child|hague convention)\b/.test(hay) &&
+    !/\b(abduct|kidnap|taken abroad|overseas|hague)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    understood.signals.repairIssue &&
+    !understood.signals.homelessnessRisk &&
+    !/\b(homeless|rough sleep|nowhere to (?:go|stay)|sofa surf)\b/.test(story) &&
+    /\b(rough sleep(?:ing|er)|streetlink|night shelter)\b/.test(hay) &&
+    !/\b(repair|disrepair|tenant advice|landlord|housing advice)\b/.test(hay)
+  ) {
+    return true;
+  }
+  if (
+    /\b(child (?:abuse|protection|sexual)|safeguarding children|stop it now)\b/.test(hay) &&
+    !/\b(abuse|safeguard|hurt (?:my|the) (?:child|kid)|sexual|groom)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (/\b(blind(?:ness)?|visually impair)\b/.test(hay) && !/\b(blind|visually impair|sight loss)\b/.test(story)) {
+    return true;
+  }
+  if (
+    /\b(lgbtq?|lesbian|gay|bisexual|trans(?:gender)?)\b/.test(hay) &&
+    !/\b(lgbtq?|lesbian|gay|bisexual|trans(?:gender)?)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (/\b(torture)\b/.test(hay) && !/\b(torture|persecut)\b/.test(story)) return true;
+  if (/\b(gambling)\b/.test(hay) && !/\b(gambl|betting)\b/.test(story)) return true;
+  if (
+    /\b(sexual health|sti\b|contraception|genitourinary)\b/.test(hay) &&
+    !/\b(sexual health|sti\b|contraception|sexually transmitted)\b/.test(story)
+  ) {
+    return true;
+  }
+  if (
+    /\b(child death|death of a child|homicide|murdered)\b/.test(hay) &&
+    !/\b(child (?:died|death)|murder|homicide|killed)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Advice-line for advisers only is the wrong door for a member of the public.
+  if (
+    /\b(for advisers|advisers in not-for-profit|advice line is for advisers)\b/.test(hay) &&
+    !/\b(i am an adviser|as an adviser|for my client)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Pensions remits are wrong for ordinary consumer credit or bailiff debt.
+  if (
+    (understood.caseArea === "debt" || understood.disputeKind === "debt") &&
+    /\b(pension|occupational pension|pension scheme)\b/.test(hay) &&
+    !/\b(debt advice|bailiff|creditor|arrears|money advice|budgeting)\b/.test(hay) &&
+    !/\b(pension)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Financial-regulator complaint routes need a product/firm complaint, not just bailiff chase.
+  if (
+    (understood.caseArea === "debt" || understood.disputeKind === "debt") &&
+    /\b(financial conduct|financial regulators?|complain about a financial product)\b/.test(hay) &&
+    !/\b(mis-?sold|ppi|bank (?:account|charge)|financial product|complaint about (?:my )?(?:bank|lender))\b/.test(story) &&
+    /\b(bailiff|enforcement|credit card|cant sleep|can't sleep)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Disability-condition specialists need a disability / PIP cue when the matter is a UC sanction.
+  if (
+    understood.caseArea === "benefits" &&
+    /sanction/i.test(understood.subtype || story) &&
+    /\b(disabilit(?:y|ies)|disabled people|dementia|deaf(?:ness)?|hearing link)\b/.test(hay) &&
+    !/\b(disab|pip\b|dla\b|personal independence|sick|ill(?:ness)?|health condition|limited capability)\b/.test(story)
+  ) {
+    return true;
+  }
+  // Help-to-claim / new-claim remits are the wrong door for sanctions or PIP refusals.
+  if (
+    understood.caseArea === "benefits" &&
+    /\b(help to claim|applying for universal credit|new (?:universal credit )?claim|making a (?:new )?claim for universal credit)\b/.test(
+      hay,
+    ) &&
+    /\b(sanction|refused|scored|mandatory reconsideration|appeal a benefit|pip decision|0 points)\b/.test(
+      `${understood.subtype || ""} ${story}`,
+    ) &&
+    !/\b(new claim|apply(?:ing)? for (?:universal credit|uc)|first claim|help to claim)\b/.test(story)
+  ) {
+    return true;
+  }
   return false;
 }
 
