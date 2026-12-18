@@ -31,3 +31,13 @@ test("V3 Ask the Shaman emits b2c_search_started on first submit", () => {
   assert.match(shell, /b2cSearchStarted/);
   assert.match(shell, /isFirstSearch/);
 });
+
+test("guide search A/B registers exposure and prompt click journey events", () => {
+  const events = readFileSync(join(root, "lib/analytics/journey-events.ts"), "utf8");
+  const ab = readFileSync(join(root, "components/wiki/guide-search-ab.tsx"), "utf8");
+  assert.match(events, /guide_search_ab_exposed/);
+  assert.match(events, /guide_search_prompt_clicked/);
+  assert.match(ab, /guideSearchAbExposed/);
+  assert.match(ab, /guideSearchPromptClicked/);
+  assert.match(ab, /posthog\.register/);
+});

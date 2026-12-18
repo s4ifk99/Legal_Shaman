@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/header";
@@ -15,6 +16,7 @@ import { resolveWikiSlugRedirect } from "@/lib/wiki/slug-redirects";
 import { getWikiHub, wikiBreadcrumbs, WIKI_HUB_ROOT } from "@/lib/wiki/hubs";
 import { WikiBreadcrumbs } from "@/components/wiki/wiki-breadcrumbs";
 import { WikiHubView } from "@/components/wiki/wiki-hub-view";
+import { GuideSearchAb } from "@/components/wiki/guide-search-ab";
 
 function ExtraSection({ title, section }: { title: string; section: WikiExtraSection | null }) {
   if (!section) return null;
@@ -112,6 +114,14 @@ export default async function WikiArticlePage({ params }: PageProps) {
   const siblings = listSiblingWikiPages(page.id, 8).filter((item) => !linkedIds.has(item.id)).slice(0, 5);
   const extra = extractWikiExtraSections(page.content);
   const mid = extractWikiMidSections(page.content);
+  const hasHowWeHelp = Boolean(extra.howWeHelp) || mid.some((row) => row.title === WIKI_EXTRA_HEADINGS.howWeHelp);
+  const hasNextStep = Boolean(extra.nextStep);
+  const guideAbProps = {
+    guideId: page.id,
+    guideTitle: page.title,
+    hasHowWeHelp,
+    hasNextStep,
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -147,6 +157,14 @@ export default async function WikiArticlePage({ params }: PageProps) {
               </p>
             </section>
           ) : null}
+
+          {/*
+            A/B search prompts mount client-side only (Suspense for useSearchParams).
+            SSR HTML stays identical for control and crawlers: no cloaking of guide body.
+          */}
+          <Suspense fallback={null}>
+            <GuideSearchAb {...guideAbProps} slot="top" />
+          </Suspense>
 
           {page.keyInformation.length ? (
             <section>
@@ -223,6 +241,10 @@ export default async function WikiArticlePage({ params }: PageProps) {
               </CardContent>
             </Card>
           ) : null}
+
+          <Suspense fallback={null}>
+            <GuideSearchAb {...guideAbProps} slot="bottom" />
+          </Suspense>
 
           {page.sources.length ? (
             <Card className="border-gold/20">
