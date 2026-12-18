@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-18",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 18 Dec 2026 (expired gift cards and insolvent retailers, unpaid or late wages, changing your name by deed poll, neighbour CCTV and smart doorbells, challenging a veterinary bill, employer contact during holiday or sick leave, and the 2026 to 2027 Warm Home Discount Scheme). Fact checked against official sources on 18 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand where the matcher returned doors that did not fit. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-gift-card-expired-or-shop-went-bust.md",
+      "title": "My gift card expired or the shop went bust: can I get my money back?",
+      "demandRef": "gift-card-expired-or-shop-went-bust",
+      "matter": "consumer",
+      "why": "Seasonal search around Christmas and January when people try to spend gift cards or vouchers. No existing wiki guide covers expired gift cards or insolvent retailers.",
+      "matchFile": "matches/01-gift-card-expired-or-shop-went-bust.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-employer-not-paid-wages-on-time.md",
+      "title": "My employer has not paid my wages on time: what can I do?",
+      "demandRef": "employer-not-paid-wages-on-time",
+      "matter": "employment",
+      "why": "High search employment question covering unlawful deduction from wages, bank charge recovery, HMRC minimum wage reporting, and the 6 months less 1 day tribunal time limit from 1 October 2026.",
+      "matchFile": "matches/02-employer-not-paid-wages-on-time.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-change-name-by-deed-poll.md",
+      "title": "How do I legally change my name by deed poll in England and Wales?",
+      "demandRef": "change-name-by-deed-poll",
+      "matter": "other",
+      "why": "High search evergreen question in England and Wales; existing wiki only covers name changes after marriage. Includes the current £53.05 High Court enrolment fee and free unenrolled deed poll wording.",
+      "matchFile": "matches/03-change-name-by-deed-poll.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-neighbour-cctv-doorbell-camera-garden.md",
+      "title": "My neighbour's CCTV or doorbell camera points at my garden: is that legal?",
+      "demandRef": "neighbour-cctv-doorbell-camera-garden",
+      "matter": "housing",
+      "why": "High search everyday neighbour and privacy question with no existing wiki guide. Covers UK GDPR, ICO home CCTV rules and harassment law.",
+      "matchFile": "matches/04-neighbour-cctv-doorbell-camera-garden.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-vet-bill-higher-than-quote-dispute.md",
+      "title": "My vet bill was much higher than the quote: can I challenge it?",
+      "demandRef": "vet-bill-higher-than-quote-dispute",
+      "matter": "consumer",
+      "why": "High search consumer question with no existing wiki guide. Covers Consumer Rights Act 2015, VCMS free mediation, RCVS conduct rules and the 22 September 2026 CMA veterinary market investigation order.",
+      "matchFile": "matches/05-vet-bill-higher-than-quote-dispute.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-employer-contact-me-on-holiday-or-sick.md",
+      "title": "Can my employer contact me while I am on holiday or off sick?",
+      "demandRef": "employer-contact-me-on-holiday-or-sick",
+      "matter": "employment",
+      "why": "Seasonal and evergreen employment question covering Working Time Regulations 1998, Acas keeping in touch rules, Equality Act 2010 and the 6 months less 1 day tribunal time limit.",
+      "matchFile": "matches/06-employer-contact-me-on-holiday-or-sick.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-qualify-warm-home-discount-scheme.md",
+      "title": "Do I qualify for the £150 Warm Home Discount on my energy bill?",
+      "demandRef": "qualify-warm-home-discount-scheme",
+      "matter": "other",
+      "why": "Seasonal winter benefits search with no existing wiki guide. Covers 2026 to 2027 England and Wales eligibility on 23 August 2026, the 26 February 2027 helpline deadline and 31 March 2027 supplier deadline.",
+      "matchFile": "matches/07-qualify-warm-home-discount-scheme.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

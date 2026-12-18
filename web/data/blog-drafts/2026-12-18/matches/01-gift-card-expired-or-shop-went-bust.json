@@ -1,0 +1,52 @@
+{
+  "query": "I have a £120 gift card for a shop in England that just went into administration, and another voucher that expired last month. My gift card expired or the shop went bust: can I get my money back. Who helps.",
+  "title": "My gift card expired or the shop went bust: can I get my money back",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer advice on refunds, gift cards, service contracts and unfair terms in England and Wales. Can pass complaints about traders to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-financial-ombudsman",
+      "title": "Financial Ombudsman Service",
+      "type": "Free ombudsman · statutory",
+      "blurb": "Free, independent ombudsman for complaints if a bank or credit card provider turns down a Section 75 or chargeback claim.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "topicKeys": [],
+      "score": 95
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "blurb": "Free consumer advice on refunds, gift cards, service contracts and unfair terms in England and Wales. Can pass complaints about traders to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-financial-ombudsman",
+      "title": "Financial Ombudsman Service",
+      "blurb": "Free, independent ombudsman for complaints if a bank or credit card provider turns down a Section 75 or chargeback claim.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "kind": "ombudsman",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "2 free doors, curated after matcher review",
+  "generatedAt": "2026-12-18T12:07:34.466Z"
+}

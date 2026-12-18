@@ -1,0 +1,71 @@
+{
+  "query": "My manager in England keeps calling and texting me on my personal phone while I am signed off sick with stress and also expects me to check emails on holiday. Can my employer contact me while I am on holiday or off sick. Who helps.",
+  "title": "Can my employer contact me while I am on holiday or off sick",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "fs-acas-helpline",
+      "title": "ACAS helpline",
+      "type": "Free advice · statutory body",
+      "blurb": "Free, impartial employment advice on unpaid wages, holiday and sick leave rights, and early conciliation before an employment tribunal claim.",
+      "url": "https://www.acas.org.uk/contact/get-advice",
+      "phone": "0300 123 1100",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 95
+    },
+    {
+      "id": "fs-cab-advicelink-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in Wales.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 90
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-acas-helpline",
+      "title": "ACAS helpline",
+      "blurb": "Free, impartial employment advice on unpaid wages, holiday and sick leave rights, and early conciliation before an employment tribunal claim.",
+      "url": "https://www.acas.org.uk/contact/get-advice",
+      "phone": "0300 123 1100",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "kind": "general",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-advicelink-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in Wales.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "kind": "general",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "3 free doors, curated after matcher review",
+  "generatedAt": "2026-12-18T12:07:34.466Z"
+}

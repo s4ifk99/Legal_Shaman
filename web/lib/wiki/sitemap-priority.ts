@@ -183,6 +183,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Courts and Disputes/Starting a Claim/Can grandparents apply to see their grandchildren at Christmas",
   "Areas/Money, Benefits and Debt/Benefits and Universal Credit/Do I qualify for a Cold Weather Payment on benefits",
   "Areas/Money, Benefits and Debt/Benefits and Universal Credit/I have not received my Winter Fuel Payment: what should I do about this benefit",
+  "Areas/Consumer Rights/Faulty Goods and Services/My gift card expired or the shop went bust: can I get my money back",
+  "Areas/Work and Employment/Your Rights at Work/My employer has not paid my wages on time: what can I do",
+  "Areas/Courts and Disputes/Starting a Claim/How do I legally change my name by deed poll in England and Wales",
+  "Areas/Home and Housing/Renting/My neighbour's CCTV or doorbell camera points at my garden: is that legal",
+  "Areas/Consumer Rights/Faulty Goods and Services/My vet bill was much higher than the quote: can I challenge it",
+  "Areas/Consumer Rights/Travel and Holidays/Can my employer contact me while I am on holiday or off sick",
+  "Areas/Money, Benefits and Debt/Tax and Bills/Do I qualify for the £150 Warm Home Discount on my energy bill",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

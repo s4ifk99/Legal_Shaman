@@ -1,0 +1,54 @@
+{
+  "queryKeys": [
+    "Do I qualify for the £150 Warm Home Discount on my energy bill?",
+    "I receive Universal Credit in England and my name is on the electricity bill, but I have not had a letter yet. Do I qualify for the £150 Warm Home Discount on my energy bill. Who helps.",
+    "Do I qualify for the £150 Warm Home Discount on my energy bill"
+  ],
+  "title": "Do I qualify for the £150 Warm Home Discount on my energy bill",
+  "wikiId": "Areas/Money, Benefits and Debt/Tax and Bills/Do I qualify for the £150 Warm Home Discount on my energy bill",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Money%2C%20Benefits%20and%20Debt/Tax%20and%20Bills/Do%20I%20qualify%20for%20the%20%C2%A3150%20Warm%20Home%20Discount%20on%20my%20energy%20bill",
+  "freeHelp": [
+    {
+      "id": "fs-govuk-warm-home-discount",
+      "title": "Warm Home Discount Scheme helpline",
+      "type": "Official helpline · government",
+      "blurb": "Official helpline to check 2026 to 2027 Warm Home Discount eligibility or provide extra details before 26 February 2027 if no letter arrives by early January 2027.",
+      "url": "https://www.gov.uk/the-warm-home-discount-scheme",
+      "phone": "0800 030 9322",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 95
+    },
+    {
+      "id": "fs-cab-advicelink-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in Wales.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 90
+    },
+    {
+      "id": "fs-age-uk-advice-line",
+      "title": "Age UK Advice Line",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice for older people on Pension Credit, energy bills and winter support including the Warm Home Discount.",
+      "url": "https://www.ageuk.org.uk/services/age-uk-advice-line/",
+      "phone": "0800 678 1602",
+      "topicKeys": [],
+      "score": 85
+    }
+  ],
+  "publishedAt": "2026-12-18T12:08:14.020Z",
+  "stage": "published"
+}

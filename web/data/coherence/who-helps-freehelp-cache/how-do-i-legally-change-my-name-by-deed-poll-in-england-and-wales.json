@@ -1,0 +1,43 @@
+{
+  "queryKeys": [
+    "How do I legally change my name by deed poll in England and Wales?",
+    "I am 24 and live in Wales and want to change my surname without paying a private agency. How do I legally change my name by deed poll in England and Wales. Who helps.",
+    "How do I legally change my name by deed poll in England and Wales"
+  ],
+  "title": "How do I legally change my name by deed poll in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/How do I legally change my name by deed poll in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/How%20do%20I%20legally%20change%20my%20name%20by%20deed%20poll%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-govuk-deed-poll",
+      "title": "GOV.UK Change your name by deed poll",
+      "type": "Official guidance · government",
+      "blurb": "Official free unenrolled deed poll wording and the online and postal forms to enrol a deed poll with the High Court in England and Wales.",
+      "url": "https://www.gov.uk/change-name-deed-poll",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 95
+    },
+    {
+      "id": "fs-cab-advicelink-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in Wales.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 90
+    }
+  ],
+  "publishedAt": "2026-12-18T12:07:54.208Z",
+  "stage": "published"
+}

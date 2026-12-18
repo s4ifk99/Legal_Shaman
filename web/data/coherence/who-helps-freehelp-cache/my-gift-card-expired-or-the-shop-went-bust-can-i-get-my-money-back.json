@@ -1,0 +1,34 @@
+{
+  "queryKeys": [
+    "My gift card expired or the shop went bust: can I get my money back?",
+    "I have a £120 gift card for a shop in England that just went into administration, and another voucher that expired last month. My gift card expired or the shop went bust: can I get my money back. Who helps.",
+    "My gift card expired or the shop went bust: can I get my money back"
+  ],
+  "title": "My gift card expired or the shop went bust: can I get my money back",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/My gift card expired or the shop went bust: can I get my money back",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/My%20gift%20card%20expired%20or%20the%20shop%20went%20bust%3A%20can%20I%20get%20my%20money%20back",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer advice on refunds, gift cards, service contracts and unfair terms in England and Wales. Can pass complaints about traders to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-financial-ombudsman",
+      "title": "Financial Ombudsman Service",
+      "type": "Free ombudsman · statutory",
+      "blurb": "Free, independent ombudsman for complaints if a bank or credit card provider turns down a Section 75 or chargeback claim.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "topicKeys": [],
+      "score": 95
+    }
+  ],
+  "publishedAt": "2026-12-18T12:07:44.338Z",
+  "stage": "published"
+}

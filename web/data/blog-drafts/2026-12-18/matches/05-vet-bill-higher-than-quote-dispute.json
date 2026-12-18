@@ -1,0 +1,71 @@
+{
+  "query": "My vet in England quoted £400 for my dog's procedure and then billed me £1,150 without calling me to agree extra work. My vet bill was much higher than the quote: can I challenge it. Who helps.",
+  "title": "My vet bill was much higher than the quote: can I challenge it",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "fs-vcms",
+      "title": "Veterinary Client Mediation Service (VCMS)",
+      "type": "Free mediation · RCVS funded",
+      "blurb": "Free, impartial mediation for pet owners and veterinary practices in the UK to resolve fee, communication and service complaints.",
+      "url": "https://www.vetmediation.co.uk/",
+      "phone": "0345 040 5834",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-rcvs-concerns",
+      "title": "Royal College of Veterinary Surgeons (RCVS)",
+      "type": "Regulator · statutory body",
+      "blurb": "Regulator for UK veterinary surgeons and veterinary nurses. Investigates serious professional misconduct concerns rather than ordinary fee disputes.",
+      "url": "https://www.rcvs.org.uk/concerns/",
+      "phone": "020 7202 0789",
+      "topicKeys": [],
+      "score": 95
+    },
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer advice on refunds, gift cards, service contracts and unfair terms in England and Wales. Can pass complaints about traders to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 90
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-vcms",
+      "title": "Veterinary Client Mediation Service (VCMS)",
+      "blurb": "Free, impartial mediation for pet owners and veterinary practices in the UK to resolve fee, communication and service complaints.",
+      "url": "https://www.vetmediation.co.uk/",
+      "phone": "0345 040 5834",
+      "kind": "ombudsman",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-rcvs-concerns",
+      "title": "Royal College of Veterinary Surgeons (RCVS)",
+      "blurb": "Regulator for UK veterinary surgeons and veterinary nurses. Investigates serious professional misconduct concerns rather than ordinary fee disputes.",
+      "url": "https://www.rcvs.org.uk/concerns/",
+      "phone": "020 7202 0789",
+      "kind": "regulator",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "blurb": "Free consumer advice on refunds, gift cards, service contracts and unfair terms in England and Wales. Can pass complaints about traders to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "3 free doors, curated after matcher review",
+  "generatedAt": "2026-12-18T12:07:34.466Z"
+}

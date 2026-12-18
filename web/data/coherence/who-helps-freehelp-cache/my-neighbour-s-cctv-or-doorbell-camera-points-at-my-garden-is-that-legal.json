@@ -1,0 +1,45 @@
+{
+  "queryKeys": [
+    "My neighbour's CCTV or doorbell camera points at my garden: is that legal",
+    "My neighbour's CCTV or doorbell camera points at my garden: is that legal?",
+    "My neighbour installed a fixed CCTV camera and a smart doorbell that point straight into my back garden in England and record sound. My neighbour's CCTV or doorbell camera points at my garden: is that legal. Who helps.",
+    "My neighbour installed a fixed CCTV camera and a smart doorbell that point straight into my back garden in England and record sound. My neighbour's CCTV or doorbell camera points at my garden: is that legal. Who helps."
+  ],
+  "title": "My neighbour's CCTV or doorbell camera points at my garden: is that legal",
+  "wikiId": "Areas/Home and Housing/Renting/My neighbour's CCTV or doorbell camera points at my garden: is that legal",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Home%20and%20Housing/Renting/My%20neighbour%27s%20CCTV%20or%20doorbell%20camera%20points%20at%20my%20garden%3A%20is%20that%20legal",
+  "freeHelp": [
+    {
+      "id": "fs-ico-home-cctv",
+      "title": "Information Commissioner's Office (ICO)",
+      "type": "Free regulator · statutory body",
+      "blurb": "UK data protection regulator providing guidance and a complaints route when a neighbour's CCTV or smart doorbell captures beyond their property boundary.",
+      "url": "https://ico.org.uk/for-the-public/home-cctv-systems/",
+      "phone": "0303 123 1113",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 95
+    },
+    {
+      "id": "fs-cab-advicelink-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in Wales.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 90
+    }
+  ],
+  "publishedAt": "2026-12-18T12:07:59.098Z",
+  "stage": "published"
+}

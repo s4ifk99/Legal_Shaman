@@ -1,0 +1,69 @@
+{
+  "query": "I am 24 and live in Wales and want to change my surname without paying a private agency. How do I legally change my name by deed poll in England and Wales. Who helps.",
+  "title": "How do I legally change my name by deed poll in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "fs-govuk-deed-poll",
+      "title": "GOV.UK Change your name by deed poll",
+      "type": "Official guidance · government",
+      "blurb": "Official free unenrolled deed poll wording and the online and postal forms to enrol a deed poll with the High Court in England and Wales.",
+      "url": "https://www.gov.uk/change-name-deed-poll",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 95
+    },
+    {
+      "id": "fs-cab-advicelink-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in Wales.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 90
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-govuk-deed-poll",
+      "title": "GOV.UK Change your name by deed poll",
+      "blurb": "Official free unenrolled deed poll wording and the online and postal forms to enrol a deed poll with the High Court in England and Wales.",
+      "url": "https://www.gov.uk/change-name-deed-poll",
+      "kind": "official",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "kind": "general",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-advicelink-wales",
+      "title": "Citizens Advice Advicelink (Wales)",
+      "blurb": "Free general advice on employment, housing, benefits, consumer and everyday legal rights in Wales.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "kind": "general",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "3 free doors, curated after matcher review",
+  "generatedAt": "2026-12-18T12:07:34.466Z"
+}
