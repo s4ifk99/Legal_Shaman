@@ -18,6 +18,8 @@ type Props = {
   onUpload?: (file: File) => void | Promise<void>;
   disabled?: boolean;
   placeholder?: string;
+  /** One-shot composer prefill from `/ask-the-shaman?q=…` (does not auto-send). */
+  initialValue?: string;
   allowUpload?: boolean;
   useAdvocateMode?: boolean; // Use improved mic with fallback
   /** Incrementing this focuses the textarea (e.g. when clicking "Other"). */
@@ -29,23 +31,40 @@ export function ThirdEyeInput({
   onUpload,
   disabled,
   placeholder,
+  initialValue = "",
   allowUpload,
   useAdvocateMode,
   focusSignal,
 }: Props) {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(() => initialValue.trim());
   const [uploading, setUploading] = useState(false);
   const [sending, setSending] = useState(false);
-  const baseBeforeInterimRef = useRef("");
+  const baseBeforeInterimRef = useRef(initialValue.trim());
   const valueRef = useRef(value);
   const fileRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const appliedPrefillRef = useRef(Boolean(initialValue.trim()));
   // Textarea stays editable; only Send is briefly gated so long async work never freezes typing.
   const sendBlocked = Boolean(disabled) || sending;
 
   useEffect(() => {
     valueRef.current = value;
   }, [value]);
+
+  // Apply deep-link / guide A/B prefill once if the composer was still empty.
+  // Also re-apply when the parent passes a new draft after the sign-in gate opens.
+  useEffect(() => {
+    const next = initialValue.trim();
+    if (!next) return;
+    if (appliedPrefillRef.current && valueRef.current.trim()) return;
+    if (valueRef.current.trim() && valueRef.current.trim() !== next) {
+      appliedPrefillRef.current = true;
+      return;
+    }
+    appliedPrefillRef.current = true;
+    baseBeforeInterimRef.current = next;
+    setValue(next);
+  }, [initialValue]);
 
   // Auto-grow textarea smoothly between 1 line and ~6 lines so the composer stays compact and pinned.
   useEffect(() => {

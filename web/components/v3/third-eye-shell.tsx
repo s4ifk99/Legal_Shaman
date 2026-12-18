@@ -52,6 +52,28 @@ import { CHAT_SIGNIN_REASON } from "@/lib/privacy/chat-disclosure";
 const PERSIST_MS = 12_000;
 /** Loop budget is ~45s server-side; headroom for compile + network. */
 const EXPLAIN_MS = 70_000;
+/** Deep-link / guide A/B draft kept across the sign-in gate. */
+const GUIDE_ASK_PREFILL_KEY = "ls_guide_ask_prefill";
+
+function readGuideAskPrefill(): string {
+  if (typeof window === "undefined") return "";
+  try {
+    return (sessionStorage.getItem(GUIDE_ASK_PREFILL_KEY) || "").trim();
+  } catch {
+    return "";
+  }
+}
+
+function writeGuideAskPrefill(text: string) {
+  if (typeof window === "undefined") return;
+  try {
+    const trimmed = text.trim();
+    if (trimmed) sessionStorage.setItem(GUIDE_ASK_PREFILL_KEY, trimmed);
+    else sessionStorage.removeItem(GUIDE_ASK_PREFILL_KEY);
+  } catch {
+    /* private mode / quota */
+  }
+}
 
 function saveCaseSnapshot(state: FlowState) {
   try {
@@ -428,7 +450,7 @@ async function enrichPlanServices(state: FlowState): Promise<FlowState> {
   return next;
 }
 
-export function ThirdEyeShell() {
+export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } = {}) {
   const router = useRouter();
   const { user, loading, openAuth } = useBookmarks();
   const advocateMode = advocateModeEnabled();
@@ -442,6 +464,7 @@ export function ThirdEyeShell() {
   const [hydrated, setHydrated] = useState(false);
   const [focusSignal, setFocusSignal] = useState(0);
   const [customPlaceholder, setCustomPlaceholder] = useState<string | null>(null);
+  const [prefillQuery, setPrefillQuery] = useState(() => initialQuery.trim());
   const [hasNewBelow, setHasNewBelow] = useState(false);
   const flowRef = useRef(flow);
   const caseIdRef = useRef(caseId);
@@ -490,6 +513,15 @@ export function ThirdEyeShell() {
 
   // Restore in-progress chat (guest or returning user).
   useEffect(() => {
+    const fromUrl = initialQuery.trim();
+    if (fromUrl) {
+      writeGuideAskPrefill(fromUrl);
+      setPrefillQuery(fromUrl);
+    } else {
+      const stored = readGuideAskPrefill();
+      if (stored) setPrefillQuery(stored);
+    }
+
     const resumed = loadFlowResume();
     const onlyWelcome =
       resumed?.state &&
@@ -508,7 +540,7 @@ export function ThirdEyeShell() {
       flowRef.current = fresh;
     }
     setHydrated(true);
-  }, [advocateMode]);
+  }, [advocateMode, initialQuery]);
 
   // Signed in + consented: import a local-only chat, or resume the latest server chat on a new device.
   useEffect(() => {
@@ -840,7 +872,9 @@ export function ThirdEyeShell() {
         message_len: trimmed.length,
         signed_in: signedIn,
         advocate_mode: advocateMode,
+        from_guide_prefill: Boolean(readGuideAskPrefill()),
       });
+      writeGuideAskPrefill("");
       
       // Use advocate flow when enabled, otherwise legacy flow
       const resultPromise = advocateMode
@@ -1239,6 +1273,14 @@ export function ThirdEyeShell() {
           <div className="shrink-0 border-t border-white/35 bg-background/85 px-3 py-2 backdrop-blur-md md:bg-background/65 md:px-4 md:py-3">
             {composerGate === "signin" ? (
               <div className="space-y-2 py-1 text-center">
+                {prefillQuery ? (
+                  <div className="mx-auto max-w-xl rounded-xl border border-gold/30 bg-background/80 px-3 py-2 text-left">
+                    <p className="text-[11px] font-medium uppercase tracking-wide text-gold">
+                      Your question from the guide
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-foreground">{prefillQuery}</p>
+                  </div>
+                ) : null}
                 <p className="text-sm text-foreground/85">{CHAT_SIGNIN_REASON}</p>
                 <div className="flex justify-center gap-2">
                   <button
@@ -1306,6 +1348,7 @@ export function ThirdEyeShell() {
               onSubmit={onSubmit}
               useAdvocateMode={advocateMode}
               placeholder={customPlaceholder || shamanPromptForPhase(flow)}
+              initialValue={prefillQuery}
               focusSignal={focusSignal}
             />
             </>

@@ -20,6 +20,10 @@ export const JOURNEY_EVENTS = {
   /** First real question/story submit (matches PostHog goal `b2c_search_started`). */
   b2cSearchStarted: "b2c_search_started",
   shamanMessageSent: "shaman_message_sent",
+
+  /** Wiki guide search A/B (`guide_search_ab_v1`) */
+  guideSearchAbExposed: "guide_search_ab_exposed",
+  guideSearchPromptClicked: "guide_search_prompt_clicked",
   shamanPhaseChanged: "shaman_phase_changed",
   shamanDocumentUploaded: "shaman_document_uploaded",
   shamanOptionsShown: "shaman_options_shown",

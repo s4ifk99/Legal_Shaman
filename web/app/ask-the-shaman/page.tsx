@@ -122,8 +122,9 @@ export default async function AskTheShamanPage({ searchParams }: PageProps) {
 
   // V3 agent is always on /ask-the-shaman (homepage is the What is landing).
   // Escape hatches: ?classic=1, ?guided=1.
+  // `q` prefills the composer (used by the wiki guide search A/B).
   if (isV3SimpleShellEnabled() && !forceClassic && !showGuided) {
-    return <AskTheShamanV3 belowFold={<LatestGuides />} />;
+    return <AskTheShamanV3 belowFold={<LatestGuides />} initialQuery={initialQuery} />;
   }
 
   const hdrs = await headers();
