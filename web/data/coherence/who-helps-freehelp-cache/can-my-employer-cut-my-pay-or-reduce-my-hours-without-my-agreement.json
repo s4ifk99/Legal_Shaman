@@ -1,0 +1,35 @@
+{
+  "queryKeys": [
+    "Can my employer cut my pay or reduce my hours without my agreement",
+    "Can my employer cut my pay or reduce my hours without my agreement?",
+    "My employer in England told me they are cutting my contracted hours from 37.5 to 25 hours a week and reducing my hourly pay next month without my agreement. Can my employer cut my pay or reduce my hours without my agreement. Who helps.",
+    "My employer in England told me they are cutting my contracted hours from 37.5 to 25 hours a week and reducing my hourly pay next month without my agreement. Can my employer cut my pay or reduce my hours without my agreement. Who helps."
+  ],
+  "title": "Can my employer cut my pay or reduce my hours without my agreement",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/Can my employer cut my pay or reduce my hours without my agreement",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/Can%20my%20employer%20cut%20my%20pay%20or%20reduce%20my%20hours%20without%20my%20agreement",
+  "freeHelp": [
+    {
+      "id": "fs-acas-helpline",
+      "title": "Acas Helpline",
+      "type": "Free advice · statutory",
+      "blurb": "Free, impartial employment rights advice on unilateral contract changes, unlawful wage deductions, grievances and mandatory early conciliation in England and Wales.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Explain employment rights, help you write a grievance or protest letter, and route you to local free legal advice.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 90
+    }
+  ],
+  "publishedAt": "2026-12-19T12:14:35.644Z",
+  "stage": "published"
+}

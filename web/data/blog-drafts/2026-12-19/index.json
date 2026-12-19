@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-19",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 19 Dec 2026 (unilateral pay cuts and reduced hours, landlord entering without permission or notice, UK261 flight delay and cancellation compensation, Council Tax discounts and exemptions, defective builder or tradesperson work, garden fence ownership myth, and declaring spent convictions on job applications). Fact checked against official sources on 19 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand where the matcher returned doors that did not fit. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-employer-cut-pay-or-reduce-hours.md",
+      "title": "Can my employer cut my pay or reduce my hours without my agreement?",
+      "demandRef": "employer-cut-pay-or-reduce-hours",
+      "matter": "employment",
+      "why": "High search employment question covering unlawful deduction from wages, working under protest, and the 6 months minus 1 day tribunal time limit from 1 October 2026.",
+      "matchFile": "matches/01-employer-cut-pay-or-reduce-hours.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-landlord-enter-rented-home-without-permission.md",
+      "title": "Can my landlord enter my rented home without my permission or notice?",
+      "demandRef": "landlord-enter-rented-home-without-permission",
+      "matter": "housing",
+      "why": "High search private renting question covering quiet enjoyment, 24 hours written notice in England and Wales, and criminal harassment under the Protection from Eviction Act 1977.",
+      "matchFile": "matches/02-landlord-enter-rented-home-without-permission.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-flight-delayed-cancelled-uk-compensation.md",
+      "title": "My flight was delayed or cancelled: how much compensation can I claim in the UK?",
+      "demandRef": "flight-delayed-cancelled-uk-compensation",
+      "matter": "consumer",
+      "why": "Seasonal Christmas and evergreen travel question covering UK261 compensation rates, right to care, 6 year limitation period, and free CAA approved ADR escalation.",
+      "matchFile": "matches/03-flight-delayed-cancelled-uk-compensation.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-council-tax-discount-or-exemption.md",
+      "title": "Do I qualify for a Council Tax discount or exemption in England and Wales?",
+      "demandRef": "council-tax-discount-or-exemption",
+      "matter": "benefits",
+      "why": "High search household bills question covering 25% and 50% discounts, disregarded adults, 100% exemptions, Council Tax Reduction, and Valuation Tribunal appeals.",
+      "matchFile": "matches/04-council-tax-discount-or-exemption.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-builder-or-tradesperson-bad-job-rights.md",
+      "title": "A builder or tradesperson did a bad job on my home: can I refuse to pay?",
+      "demandRef": "builder-or-tradesperson-bad-job-rights",
+      "matter": "consumer",
+      "why": "High search consumer services dispute covering Consumer Rights Act 2015 sections 49 to 56, repeat performance, price reduction, withholding payment safely, and Section 75.",
+      "matchFile": "matches/05-builder-or-tradesperson-bad-job-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-whose-fence-is-it-left-or-right.md",
+      "title": "Whose fence is it on the left or right in England and Wales?",
+      "demandRef": "whose-fence-is-it-left-or-right",
+      "matter": "neighbours",
+      "why": "Classic evergreen England and Wales neighbour question debunking the left or right fence myth, with updated £7 HM Land Registry deed fees and T mark guidance.",
+      "matchFile": "matches/06-whose-fence-is-it-left-or-right.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-declare-spent-conviction-job-application.md",
+      "title": "Do I have to declare a spent conviction when applying for a job?",
+      "demandRef": "declare-spent-conviction-job-application",
+      "matter": "employment",
+      "why": "High search employment and criminal record disclosure question covering the Rehabilitation of Offenders Act 1974 as amended on 28 October 2023 and Basic versus Enhanced DBS checks.",
+      "matchFile": "matches/07-declare-spent-conviction-job-application.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

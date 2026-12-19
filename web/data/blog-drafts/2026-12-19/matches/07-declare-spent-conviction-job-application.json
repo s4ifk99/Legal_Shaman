@@ -1,0 +1,52 @@
+{
+  "query": "I have a conviction from 6 years ago in England that is now spent and I am applying for an office job that only asks for a Basic DBS check. Do I have to declare a spent conviction when applying for a job. Who helps.",
+  "title": "Do I have to declare a spent conviction when applying for a job",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "fs-unlock-helpline",
+      "title": "Unlock Helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential specialist advice for people with criminal records on spent convictions, DBS checks and job disclosure in England and Wales.",
+      "url": "https://unlock.org.uk/contact/",
+      "phone": "01634 247350",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-acas-helpline",
+      "title": "Acas Helpline",
+      "type": "Free advice · statutory",
+      "blurb": "Free, impartial employment rights advice if an employer withdraws a job offer or dismisses you over a criminal record issue.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [],
+      "score": 95
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-unlock-helpline",
+      "title": "Unlock Helpline",
+      "blurb": "Free, confidential specialist advice for people with criminal records on spent convictions, DBS checks and job disclosure in England and Wales.",
+      "url": "https://unlock.org.uk/contact/",
+      "phone": "01634 247350",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-acas-helpline",
+      "title": "Acas Helpline",
+      "blurb": "Free, impartial employment rights advice if an employer withdraws a job offer or dismisses you over a criminal record issue.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "2 free doors, curated after matcher review",
+  "generatedAt": "2026-12-19T12:13:19.060Z"
+}

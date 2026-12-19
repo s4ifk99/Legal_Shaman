@@ -1,0 +1,52 @@
+{
+  "query": "I live in England with my adult daughter who is a full time university student and I am paying a full Council Tax bill. Do I qualify for a Council Tax discount or exemption in England and Wales. Who helps.",
+  "title": "Do I qualify for a Council Tax discount or exemption in England and Wales",
+  "matter": "benefits",
+  "matterType": "benefits",
+  "freeHelp": [
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Check eligibility for Council Tax discounts, exemptions and Council Tax Reduction, and help you challenge a wrong bill.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper (MaPS)",
+      "type": "Free guidance · statutory",
+      "blurb": "Free, impartial money guidance on Council Tax bills, budgeting and local support schemes across England and Wales.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "phone": "0800 011 3797",
+      "topicKeys": [],
+      "score": 95
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "blurb": "Check eligibility for Council Tax discounts, exemptions and Council Tax Reduction, and help you challenge a wrong bill.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "kind": "general",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper (MaPS)",
+      "blurb": "Free, impartial money guidance on Council Tax bills, budgeting and local support schemes across England and Wales.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "phone": "0800 011 3797",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "2 free doors, curated after matcher review",
+  "generatedAt": "2026-12-19T12:13:19.060Z"
+}

@@ -1,0 +1,35 @@
+{
+  "queryKeys": [
+    "Do I have to declare a spent conviction when applying for a job",
+    "Do I have to declare a spent conviction when applying for a job?",
+    "I have a conviction from 6 years ago in England that is now spent and I am applying for an office job that only asks for a Basic DBS check. Do I have to declare a spent conviction when applying for a job. Who helps.",
+    "I have a conviction from 6 years ago in England that is now spent and I am applying for an office job that only asks for a Basic DBS check. Do I have to declare a spent conviction when applying for a job. Who helps."
+  ],
+  "title": "Do I have to declare a spent conviction when applying for a job",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/Do I have to declare a spent conviction when applying for a job",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/Do%20I%20have%20to%20declare%20a%20spent%20conviction%20when%20applying%20for%20a%20job",
+  "freeHelp": [
+    {
+      "id": "fs-unlock-helpline",
+      "title": "Unlock Helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential specialist advice for people with criminal records on spent convictions, DBS checks and job disclosure in England and Wales.",
+      "url": "https://unlock.org.uk/contact/",
+      "phone": "01634 247350",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-acas-helpline",
+      "title": "Acas Helpline",
+      "type": "Free advice · statutory",
+      "blurb": "Free, impartial employment rights advice if an employer withdraws a job offer or dismisses you over a criminal record issue.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [],
+      "score": 95
+    }
+  ],
+  "publishedAt": "2026-12-19T12:15:04.474Z",
+  "stage": "published"
+}

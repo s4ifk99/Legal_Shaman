@@ -1,0 +1,52 @@
+{
+  "query": "My employer in England told me they are cutting my contracted hours from 37.5 to 25 hours a week and reducing my hourly pay next month without my agreement. Can my employer cut my pay or reduce my hours without my agreement. Who helps.",
+  "title": "Can my employer cut my pay or reduce my hours without my agreement",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "fs-acas-helpline",
+      "title": "Acas Helpline",
+      "type": "Free advice · statutory",
+      "blurb": "Free, impartial employment rights advice on unilateral contract changes, unlawful wage deductions, grievances and mandatory early conciliation in England and Wales.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Explain employment rights, help you write a grievance or protest letter, and route you to local free legal advice.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 90
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-acas-helpline",
+      "title": "Acas Helpline",
+      "blurb": "Free, impartial employment rights advice on unilateral contract changes, unlawful wage deductions, grievances and mandatory early conciliation in England and Wales.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "blurb": "Explain employment rights, help you write a grievance or protest letter, and route you to local free legal advice.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "kind": "general",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "2 free doors, curated after matcher review",
+  "generatedAt": "2026-12-19T12:13:19.060Z"
+}

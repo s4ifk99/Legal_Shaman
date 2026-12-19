@@ -1,0 +1,52 @@
+{
+  "query": "The garden fence on the left side of my house in England blew down in a storm and my neighbour says it is mine to fix. Whose fence is it on the left or right in England and Wales. Who helps.",
+  "title": "Whose fence is it on the left or right in England and Wales",
+  "matter": "neighbours",
+  "matterType": "neighbours",
+  "freeHelp": [
+    {
+      "id": "fs-hm-land-registry",
+      "title": "HM Land Registry",
+      "type": "Official registry · government",
+      "blurb": "Provides property summaries (free), title registers and title plans (£7 each online), and explains how to record a boundary agreement in England and Wales.",
+      "url": "https://www.gov.uk/guidance/contact-hm-land-registry",
+      "phone": "0300 006 0411",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Explain neighbour and boundary rights, help you prepare to talk to your neighbour, and signpost to local mediation services.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 90
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-hm-land-registry",
+      "title": "HM Land Registry",
+      "blurb": "Provides property summaries (free), title registers and title plans (£7 each online), and explains how to record a boundary agreement in England and Wales.",
+      "url": "https://www.gov.uk/guidance/contact-hm-land-registry",
+      "phone": "0300 006 0411",
+      "kind": "official",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "blurb": "Explain neighbour and boundary rights, help you prepare to talk to your neighbour, and signpost to local mediation services.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "kind": "general",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "2 free doors, curated after matcher review",
+  "generatedAt": "2026-12-19T12:13:19.060Z"
+}

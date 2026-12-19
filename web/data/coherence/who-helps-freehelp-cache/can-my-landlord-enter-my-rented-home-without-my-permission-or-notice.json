@@ -1,0 +1,35 @@
+{
+  "queryKeys": [
+    "Can my landlord enter my rented home without my permission or notice",
+    "Can my landlord enter my rented home without my permission or notice?",
+    "My landlord in England used a spare key to walk into my rented flat while I was out without asking or giving 24 hours notice. Can my landlord enter my rented home without my permission or notice. Who helps.",
+    "My landlord in England used a spare key to walk into my rented flat while I was out without asking or giving 24 hours notice. Can my landlord enter my rented home without my permission or notice. Who helps."
+  ],
+  "title": "Can my landlord enter my rented home without my permission or notice",
+  "wikiId": "Areas/Home and Housing/Renting/Can my landlord enter my rented home without my permission or notice",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Home%20and%20Housing/Renting/Can%20my%20landlord%20enter%20my%20rented%20home%20without%20my%20permission%20or%20notice",
+  "freeHelp": [
+    {
+      "id": "fs-shelter-england",
+      "title": "Shelter England",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice on quiet enjoyment, landlord access, harassment and tenant rights in England (urgent helpline for people at risk of harm or homelessness).",
+      "url": "https://england.shelter.org.uk/get_help/helpline",
+      "phone": "0808 800 4444",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-shelter-cymru",
+      "title": "Shelter Cymru",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice on occupation contracts, 24 hours notice rules and landlord harassment in Wales.",
+      "url": "https://sheltercymru.org.uk/housing-advice/telephone-advice/",
+      "phone": "08000 495 495",
+      "topicKeys": [],
+      "score": 95
+    }
+  ],
+  "publishedAt": "2026-12-19T12:14:40.362Z",
+  "stage": "published"
+}

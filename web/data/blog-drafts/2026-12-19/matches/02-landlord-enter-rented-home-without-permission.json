@@ -1,0 +1,52 @@
+{
+  "query": "My landlord in England used a spare key to walk into my rented flat while I was out without asking or giving 24 hours notice. Can my landlord enter my rented home without my permission or notice. Who helps.",
+  "title": "Can my landlord enter my rented home without my permission or notice",
+  "matter": "housing",
+  "matterType": "housing",
+  "freeHelp": [
+    {
+      "id": "fs-shelter-england",
+      "title": "Shelter England",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice on quiet enjoyment, landlord access, harassment and tenant rights in England (urgent helpline for people at risk of harm or homelessness).",
+      "url": "https://england.shelter.org.uk/get_help/helpline",
+      "phone": "0808 800 4444",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-shelter-cymru",
+      "title": "Shelter Cymru",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice on occupation contracts, 24 hours notice rules and landlord harassment in Wales.",
+      "url": "https://sheltercymru.org.uk/housing-advice/telephone-advice/",
+      "phone": "08000 495 495",
+      "topicKeys": [],
+      "score": 95
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-shelter-england",
+      "title": "Shelter England",
+      "blurb": "Free housing advice on quiet enjoyment, landlord access, harassment and tenant rights in England (urgent helpline for people at risk of harm or homelessness).",
+      "url": "https://england.shelter.org.uk/get_help/helpline",
+      "phone": "0808 800 4444",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-shelter-cymru",
+      "title": "Shelter Cymru",
+      "blurb": "Free housing advice on occupation contracts, 24 hours notice rules and landlord harassment in Wales.",
+      "url": "https://sheltercymru.org.uk/housing-advice/telephone-advice/",
+      "phone": "08000 495 495",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "2 free doors, curated after matcher review",
+  "generatedAt": "2026-12-19T12:13:19.060Z"
+}

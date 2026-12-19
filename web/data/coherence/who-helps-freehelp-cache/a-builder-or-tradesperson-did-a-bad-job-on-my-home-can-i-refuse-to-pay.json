@@ -1,0 +1,35 @@
+{
+  "queryKeys": [
+    "A builder or tradesperson did a bad job on my home: can I refuse to pay",
+    "A builder or tradesperson did a bad job on my home: can I refuse to pay?",
+    "A builder in England fitted a new kitchen and left leaking pipes and crooked cabinets, and is demanding the final £1,800 payment. A builder or tradesperson did a bad job on my home: can I refuse to pay. Who helps.",
+    "A builder in England fitted a new kitchen and left leaking pipes and crooked cabinets, and is demanding the final £1,800 payment. A builder or tradesperson did a bad job on my home: can I refuse to pay. Who helps."
+  ],
+  "title": "A builder or tradesperson did a bad job on my home: can I refuse to pay",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/A builder or tradesperson did a bad job on my home: can I refuse to pay",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/A%20builder%20or%20tradesperson%20did%20a%20bad%20job%20on%20my%20home%3A%20can%20I%20refuse%20to%20pay",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer advice on Consumer Rights Act remedies for poor building work in England and Wales; can refer rogue traders to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-financial-ombudsman",
+      "title": "Financial Ombudsman Service",
+      "type": "Free ombudsman · statutory",
+      "blurb": "Free, independent ombudsman if your bank or credit card provider unfairly rejects a Section 75 or chargeback claim for botched building work.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "topicKeys": [],
+      "score": 95
+    }
+  ],
+  "publishedAt": "2026-12-19T12:14:54.804Z",
+  "stage": "published"
+}

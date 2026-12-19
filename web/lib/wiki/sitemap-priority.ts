@@ -190,6 +190,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Consumer Rights/Faulty Goods and Services/My vet bill was much higher than the quote: can I challenge it",
   "Areas/Consumer Rights/Travel and Holidays/Can my employer contact me while I am on holiday or off sick",
   "Areas/Money, Benefits and Debt/Tax and Bills/Do I qualify for the £150 Warm Home Discount on my energy bill",
+  "Areas/Work and Employment/Your Rights at Work/Can my employer cut my pay or reduce my hours without my agreement",
+  "Areas/Home and Housing/Renting/Can my landlord enter my rented home without my permission or notice",
+  "Areas/Consumer Rights/Travel and Holidays/My flight was delayed or cancelled: how much compensation can I claim in the UK",
+  "Areas/Courts and Disputes/Starting a Claim/Do I qualify for a Council Tax discount or exemption in England and Wales",
+  "Areas/Consumer Rights/Faulty Goods and Services/A builder or tradesperson did a bad job on my home: can I refuse to pay",
+  "Areas/Neighbours and Property/Boundaries and Rights/Whose fence is it on the left or right in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/Do I have to declare a spent conviction when applying for a job",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

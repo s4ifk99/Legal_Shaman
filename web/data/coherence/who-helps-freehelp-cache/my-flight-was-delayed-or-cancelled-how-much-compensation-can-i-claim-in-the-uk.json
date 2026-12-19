@@ -1,0 +1,35 @@
+{
+  "queryKeys": [
+    "My flight was delayed or cancelled: how much compensation can I claim in the UK",
+    "My flight was delayed or cancelled: how much compensation can I claim in the UK?",
+    "My flight from London Heathrow to Madrid was delayed by 4 hours due to an airline technical fault. My flight was delayed or cancelled: how much compensation can I claim in the UK. Who helps.",
+    "My flight from London Heathrow to Madrid was delayed by 4 hours due to an airline technical fault. My flight was delayed or cancelled: how much compensation can I claim in the UK. Who helps."
+  ],
+  "title": "My flight was delayed or cancelled: how much compensation can I claim in the UK",
+  "wikiId": "Areas/Consumer Rights/Travel and Holidays/My flight was delayed or cancelled: how much compensation can I claim in the UK",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Travel%20and%20Holidays/My%20flight%20was%20delayed%20or%20cancelled%3A%20how%20much%20compensation%20can%20I%20claim%20in%20the%20UK",
+  "freeHelp": [
+    {
+      "id": "fs-caa-pact",
+      "title": "Civil Aviation Authority (CAA)",
+      "type": "Free regulator · statutory",
+      "blurb": "Directs passengers to the free CAA approved Alternative Dispute Resolution scheme for their airline (such as AviationADR or CEDR), or reviews complaints via PACT if the airline is not in ADR.",
+      "url": "https://www.caa.co.uk/passengers-and-public/resolving-travel-problems/how-the-caa-can-help/how-to-make-a-complaint/",
+      "phone": "",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer advice on UK261 flight claims, package holiday refunds and airline disputes in England and Wales.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 90
+    }
+  ],
+  "publishedAt": "2026-12-19T12:14:45.054Z",
+  "stage": "published"
+}
