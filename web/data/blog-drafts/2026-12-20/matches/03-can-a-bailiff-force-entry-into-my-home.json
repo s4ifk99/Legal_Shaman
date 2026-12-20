@@ -1,0 +1,71 @@
+{
+  "query": "I received a bailiff letter for unpaid Council Tax in England and I am worried they will break in. Can a bailiff force entry into my home in England and Wales. Who helps.",
+  "title": "Can a bailiff force entry into my home in England and Wales",
+  "matter": "debt",
+  "matterType": "debt",
+  "freeHelp": [
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential debt advice on bailiff powers, the 14 clear days Notice of Enforcement rule, vulnerability protections and affordable payment plans.",
+      "url": "https://nationaldebtline.org/",
+      "phone": "0808 808 4000",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-stepchange",
+      "title": "StepChange Debt Charity",
+      "type": "Free advice · charity",
+      "blurb": "Free debt advice, budgeting support and formal debt solutions including Breathing Space to pause most bailiff enforcement for up to 60 days.",
+      "url": "https://www.stepchange.org/",
+      "phone": "0800 138 1111",
+      "topicKeys": [],
+      "score": 95
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Check whether a bailiff acted lawfully, help challenge unlawful fees or conduct, and signpost to local debt advisers.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 85
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "blurb": "Free, confidential debt advice on bailiff powers, the 14 clear days Notice of Enforcement rule, vulnerability protections and affordable payment plans.",
+      "url": "https://nationaldebtline.org/",
+      "phone": "0808 808 4000",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-stepchange",
+      "title": "StepChange Debt Charity",
+      "blurb": "Free debt advice, budgeting support and formal debt solutions including Breathing Space to pause most bailiff enforcement for up to 60 days.",
+      "url": "https://www.stepchange.org/",
+      "phone": "0800 138 1111",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "blurb": "Check whether a bailiff acted lawfully, help challenge unlawful fees or conduct, and signpost to local debt advisers.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "kind": "general",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "3 free doors, curated after matcher review",
+  "generatedAt": "2026-12-20T12:15:11.642Z"
+}

@@ -1,0 +1,52 @@
+{
+  "query": "A neighbour's visitor parked across my dropped kerb in England and blocked my car on my driveway. Someone parked in front of my driveway or dropped kerb: what can I do in England and Wales. Who helps.",
+  "title": "Someone parked in front of my driveway or dropped kerb: what can I do in England and Wales",
+  "matter": "property",
+  "matterType": "property",
+  "freeHelp": [
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Explain your rights on blocked driveways, council dropped kerb PCN enforcement, neighbour disputes and civil trespass in England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 95
+    },
+    {
+      "id": "fs-cab-advicelink-wales",
+      "title": "Citizens Advice Advicelink Cymru (Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free advice for residents in Wales on blocked driveways, local council parking enforcement, neighbour disputes and next steps.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "topicKeys": [],
+      "score": 90
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "blurb": "Explain your rights on blocked driveways, council dropped kerb PCN enforcement, neighbour disputes and civil trespass in England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "kind": "general",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-advicelink-wales",
+      "title": "Citizens Advice Advicelink Cymru (Wales)",
+      "blurb": "Free advice for residents in Wales on blocked driveways, local council parking enforcement, neighbour disputes and next steps.",
+      "url": "https://www.citizensadvice.org.uk/wales/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "kind": "general",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "2 free doors, curated after matcher review",
+  "generatedAt": "2026-12-20T12:15:11.642Z"
+}

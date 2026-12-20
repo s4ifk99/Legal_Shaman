@@ -1,0 +1,34 @@
+{
+  "queryKeys": [
+    "My energy supplier sent a back bill for over 12 months ago: do I have to pay it",
+    "My energy supplier sent a back bill for over 12 months ago: do I have to pay it?",
+    "My gas and electricity supplier in England sent a catch up bill for energy used 18 months ago. My energy supplier sent a back bill for over 12 months ago: do I have to pay it. Who helps."
+  ],
+  "title": "My energy supplier sent a back bill for over 12 months ago: do I have to pay it",
+  "wikiId": "Areas/Money, Benefits and Debt/Tax and Bills/My energy supplier sent a back bill for over 12 months ago: do I have to pay it",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Money%2C%20Benefits%20and%20Debt/Tax%20and%20Bills/My%20energy%20supplier%20sent%20a%20back%20bill%20for%20over%2012%20months%20ago%3A%20do%20I%20have%20to%20pay%20it",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free energy advice on Ofgem 12 month back billing rules under Standard Licence Condition 21BA, challenging bills and passing urgent cases to suppliers.",
+      "url": "https://www.citizensadvice.org.uk/about-us/information/contact-the-consumer-service/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-energy-ombudsman",
+      "title": "Energy Ombudsman",
+      "type": "Ombudsman / appeals",
+      "blurb": "Free, independent investigation of unresolved energy back billing complaints after 8 weeks or a deadlock letter, with power to cancel unlawful charges.",
+      "url": "https://www.energyombudsman.org/contact-us",
+      "phone": "0330 440 1624",
+      "topicKeys": [],
+      "score": 95
+    }
+  ],
+  "publishedAt": "2026-12-20T12:15:44.140Z",
+  "stage": "published"
+}

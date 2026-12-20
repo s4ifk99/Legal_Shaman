@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "Can I record a phone call or conversation without telling the other person in England and Wales",
+    "Can I record a phone call or conversation without telling the other person in England and Wales?",
+    "I want to record a difficult phone call or meeting at work in England without telling the other person. Can I record a phone call or conversation without telling the other person in England and Wales. Who helps."
+  ],
+  "title": "Can I record a phone call or conversation without telling the other person in England and Wales",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/Can I record a phone call or conversation without telling the other person in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/Can%20I%20record%20a%20phone%20call%20or%20conversation%20without%20telling%20the%20other%20person%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-ico-helpline",
+      "title": "Information Commissioner's Office (ICO) Helpline",
+      "type": "Free advice · statutory",
+      "blurb": "Explain UK GDPR and Data Protection Act 2018 rules on recording calls, personal household exemptions, and sharing recordings in England and Wales.",
+      "url": "https://ico.org.uk/global/contact-us/contact-us-public/public-advice/",
+      "phone": "0303 123 1113",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-acas-helpline",
+      "title": "Acas Helpline",
+      "type": "Free advice · statutory",
+      "blurb": "Free, impartial employment rights advice on recording workplace meetings, grievances, disciplinary policies and tribunal procedures.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "topicKeys": [],
+      "score": 95
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Explain general privacy, workplace and consumer rights and signpost to free local legal advice clinics.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "topicKeys": [],
+      "score": 85
+    }
+  ],
+  "publishedAt": "2026-12-20T12:15:26.357Z",
+  "stage": "published"
+}

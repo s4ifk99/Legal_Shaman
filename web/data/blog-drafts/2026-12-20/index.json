@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-20",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 20 Dec 2026 (shops refusing cash and legal tender myth, recording phone calls and conversations without permission, bailiffs forcing entry and 14 day notice rule, parking across a driveway or dropped kerb, Ofgem 12 month energy back billing rule, cancelling auto renewing subscriptions and the 1 January 2027 DMCCA rules, and National Rail Delay Repay compensation). Fact checked against official sources on 20 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand where the matcher returned doors that did not fit. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-can-a-shop-refuse-to-accept-cash.md",
+      "title": "Can a shop refuse to accept cash in England and Wales?",
+      "demandRef": "can-a-shop-refuse-to-accept-cash",
+      "matter": "consumer",
+      "why": "High search consumer question covering Bank of England legal tender rules, Coinage Act 1971 coin limits, freedom of contract, and Equality Act 2010 reasonable adjustments.",
+      "matchFile": "matches/01-can-a-shop-refuse-to-accept-cash.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-record-phone-call-or-conversation-without-permission.md",
+      "title": "Can I record a phone call or conversation without telling the other person in England and Wales?",
+      "demandRef": "record-phone-call-or-conversation-without-permission",
+      "matter": "employment",
+      "why": "High search privacy and workplace question covering personal recording under Investigatory Powers Act 2016, UK GDPR household exemption, sharing risks, and tribunal admissibility.",
+      "matchFile": "matches/02-record-phone-call-or-conversation-without-permission.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-can-a-bailiff-force-entry-into-my-home.md",
+      "title": "Can a bailiff force entry into my home in England and Wales?",
+      "demandRef": "can-a-bailiff-force-entry-into-my-home",
+      "matter": "debt",
+      "why": "High search debt enforcement question covering peaceful entry rules, the 14 clear days Notice of Enforcement rule, narrow forced entry exceptions, and £1,350 work tools exemption.",
+      "matchFile": "matches/03-can-a-bailiff-force-entry-into-my-home.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-someone-parked-in-front-of-my-driveway-or-dropped-kerb.md",
+      "title": "Someone parked in front of my driveway or dropped kerb: what can I do in England and Wales?",
+      "demandRef": "someone-parked-in-front-of-my-driveway-or-dropped-kerb",
+      "matter": "property",
+      "why": "High search neighbour and motoring question covering Traffic Management Act 2004 section 86 dropped kerb PCNs, police obstruction powers, and the Protection of Freedoms Act 2012 clamping ban.",
+      "matchFile": "matches/04-someone-parked-in-front-of-my-driveway-or-dropped-kerb.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-energy-supplier-back-bill-over-12-months-old.md",
+      "title": "My energy supplier sent a back bill for over 12 months ago: do I have to pay it?",
+      "demandRef": "energy-supplier-back-bill-over-12-months-old",
+      "matter": "consumer",
+      "why": "High search winter household bills question covering Ofgem Standard Licence Condition 21BA 12 month back billing protection, unreasonable behaviour exceptions, and free Energy Ombudsman escalation.",
+      "matchFile": "matches/05-energy-supplier-back-bill-over-12-months-old.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-cancel-auto-renewing-subscription-or-free-trial.md",
+      "title": "Can I cancel a subscription or free trial that auto renewed without warning?",
+      "demandRef": "cancel-auto-renewing-subscription-or-free-trial",
+      "matter": "consumer",
+      "why": "High search consumer question covering continuous payment authority cancellation via banks, Consumer Rights Act 2015 unfair terms, and the DMCCA 2024 subscription regime taking effect on 1 January 2027.",
+      "matchFile": "matches/06-cancel-auto-renewing-subscription-or-free-trial.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-train-delayed-or-cancelled-delay-repay-rights.md",
+      "title": "My train was delayed or cancelled: how much Delay Repay can I claim in England and Wales?",
+      "demandRef": "train-delayed-or-cancelled-delay-repay-rights",
+      "matter": "consumer",
+      "why": "Seasonal Christmas travel and evergreen rail question covering National Rail Conditions of Travel Condition 30 fee free refunds, Delay Repay 15 and 30 tiers, 28 day deadline, and the Rail Ombudsman.",
+      "matchFile": "matches/07-train-delayed-or-cancelled-delay-repay-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

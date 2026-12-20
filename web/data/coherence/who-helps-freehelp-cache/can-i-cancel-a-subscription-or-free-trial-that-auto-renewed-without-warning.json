@@ -1,0 +1,34 @@
+{
+  "queryKeys": [
+    "Can I cancel a subscription or free trial that auto renewed without warning",
+    "Can I cancel a subscription or free trial that auto renewed without warning?",
+    "A free trial auto renewed into a £99 annual subscription without warning and the company will not cancel it. Can I cancel a subscription or free trial that auto renewed without warning. Who helps."
+  ],
+  "title": "Can I cancel a subscription or free trial that auto renewed without warning",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/Can I cancel a subscription or free trial that auto renewed without warning",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/Can%20I%20cancel%20a%20subscription%20or%20free%20trial%20that%20auto%20renewed%20without%20warning",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer advice on challenging unfair auto renewal terms, demanding refunds and reporting subscription traps to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/about-us/information/contact-the-consumer-service/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "signpost-financial-ombudsman-org-uk-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Ombudsman / appeals",
+      "blurb": "Free, independent investigation if your bank or card issuer refuses to cancel a continuous payment authority or refuses a chargeback or refund.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "topicKeys": [],
+      "score": 95
+    }
+  ],
+  "publishedAt": "2026-12-20T12:15:49.821Z",
+  "stage": "published"
+}

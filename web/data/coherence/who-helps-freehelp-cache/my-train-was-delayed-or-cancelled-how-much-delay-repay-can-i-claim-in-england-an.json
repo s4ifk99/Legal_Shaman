@@ -1,0 +1,34 @@
+{
+  "queryKeys": [
+    "My train was delayed or cancelled: how much Delay Repay can I claim in England and Wales",
+    "My train was delayed or cancelled: how much Delay Repay can I claim in England and Wales?",
+    "My National Rail train in England was delayed by 45 minutes and the operator rejected my claim. My train was delayed or cancelled: how much Delay Repay can I claim in England and Wales. Who helps."
+  ],
+  "title": "My train was delayed or cancelled: how much Delay Repay can I claim in England and Wales",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/My train was delayed or cancelled: how much Delay Repay can I claim in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/My%20train%20was%20delayed%20or%20cancelled%3A%20how%20much%20Delay%20Repay%20can%20I%20claim%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-rail-ombudsman",
+      "title": "Rail Ombudsman",
+      "type": "Ombudsman / appeals",
+      "blurb": "Free, independent investigation of unresolved Delay Repay, ticket refund and rail service complaints against participating train companies.",
+      "url": "https://www.railombudsman.org/",
+      "phone": "0330 094 0362",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free, impartial consumer advice on rail ticket refunds under Condition 30, split tickets and escalating a rejected Delay Repay claim.",
+      "url": "https://www.citizensadvice.org.uk/about-us/information/contact-the-consumer-service/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 90
+    }
+  ],
+  "publishedAt": "2026-12-20T12:15:55.077Z",
+  "stage": "published"
+}

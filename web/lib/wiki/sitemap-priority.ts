@@ -197,6 +197,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Consumer Rights/Faulty Goods and Services/A builder or tradesperson did a bad job on my home: can I refuse to pay",
   "Areas/Neighbours and Property/Boundaries and Rights/Whose fence is it on the left or right in England and Wales",
   "Areas/Work and Employment/Your Rights at Work/Do I have to declare a spent conviction when applying for a job",
+  "Areas/Consumer Rights/Faulty Goods and Services/Can a shop refuse to accept cash in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/Can I record a phone call or conversation without telling the other person in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Can a bailiff force entry into my home in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Someone parked in front of my driveway or dropped kerb: what can I do in England and Wales",
+  "Areas/Money, Benefits and Debt/Tax and Bills/My energy supplier sent a back bill for over 12 months ago: do I have to pay it",
+  "Areas/Consumer Rights/Faulty Goods and Services/Can I cancel a subscription or free trial that auto renewed without warning",
+  "Areas/Consumer Rights/Faulty Goods and Services/My train was delayed or cancelled: how much Delay Repay can I claim in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

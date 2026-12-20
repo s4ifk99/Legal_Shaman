@@ -1,0 +1,52 @@
+{
+  "query": "My gas and electricity supplier in England sent a catch up bill for energy used 18 months ago. My energy supplier sent a back bill for over 12 months ago: do I have to pay it. Who helps.",
+  "title": "My energy supplier sent a back bill for over 12 months ago: do I have to pay it",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free energy advice on Ofgem 12 month back billing rules under Standard Licence Condition 21BA, challenging bills and passing urgent cases to suppliers.",
+      "url": "https://www.citizensadvice.org.uk/about-us/information/contact-the-consumer-service/",
+      "phone": "0808 223 1133",
+      "topicKeys": [],
+      "score": 100
+    },
+    {
+      "id": "fs-energy-ombudsman",
+      "title": "Energy Ombudsman",
+      "type": "Ombudsman / appeals",
+      "blurb": "Free, independent investigation of unresolved energy back billing complaints after 8 weeks or a deadlock letter, with power to cancel unlawful charges.",
+      "url": "https://www.energyombudsman.org/contact-us",
+      "phone": "0330 440 1624",
+      "topicKeys": [],
+      "score": 95
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "blurb": "Free energy advice on Ofgem 12 month back billing rules under Standard Licence Condition 21BA, challenging bills and passing urgent cases to suppliers.",
+      "url": "https://www.citizensadvice.org.uk/about-us/information/contact-the-consumer-service/",
+      "phone": "0808 223 1133",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-energy-ombudsman",
+      "title": "Energy Ombudsman",
+      "blurb": "Free, independent investigation of unresolved energy back billing complaints after 8 weeks or a deadlock letter, with power to cancel unlawful charges.",
+      "url": "https://www.energyombudsman.org/contact-us",
+      "phone": "0330 440 1624",
+      "kind": "specialist",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "2 free doors, curated after matcher review",
+  "generatedAt": "2026-12-20T12:15:11.642Z"
+}
