@@ -72,10 +72,6 @@ export function OrganicPartnerOffer() {
         </p>
 
         <p className="mt-6 text-lg font-medium text-foreground">{ORGANIC_PARTNER_PRICE_LABEL}</p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          £299 ex VAT, plus 20% VAT (£358.80 total). Stripe Checkout collects your business name,
-          billing address and VAT number, and emails a VAT invoice.
-        </p>
 
         <form
           onSubmit={(e) => void startCheckout(e)}
