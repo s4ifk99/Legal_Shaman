@@ -204,6 +204,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Money, Benefits and Debt/Tax and Bills/My energy supplier sent a back bill for over 12 months ago: do I have to pay it",
   "Areas/Consumer Rights/Faulty Goods and Services/Can I cancel a subscription or free trial that auto renewed without warning",
   "Areas/Consumer Rights/Faulty Goods and Services/My train was delayed or cancelled: how much Delay Repay can I claim in England and Wales",
+  "Areas/Consumer Rights/Faulty Goods and Services/My bank froze or closed my account without warning: what are my rights in England and Wales",
+  "Areas/Work and Employment/Redundancy and Dismissal/Can I be sacked while off sick from work in England and Wales",
+  "Areas/Neighbours and Property/Noise and Nuisance/My neighbour plays loud music or makes constant noise: what can I do in England and Wales",
+  "Areas/Consumer Rights/Faulty Goods and Services/My parcel was lost or damaged by a courier: who is responsible in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/My employer overpaid my wages by mistake: do I have to pay it back in England and Wales",
+  "Areas/Consumer Rights/Travel and Holidays/My travel company or airline went bust: how do I get my money back in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/What is the legal age to leave a child home alone in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

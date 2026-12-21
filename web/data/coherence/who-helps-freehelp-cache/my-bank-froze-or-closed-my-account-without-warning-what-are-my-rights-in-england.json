@@ -1,0 +1,41 @@
+{
+  "queryKeys": [
+    "My bank froze or closed my account without warning: what are my rights in England and Wales",
+    "My bank froze or closed my account without warning: what are my rights in England and Wales?",
+    "My bank froze or closed my account without warning: what are my rights in England and Wales?. England. Who helps?"
+  ],
+  "title": "My bank froze or closed my account without warning: what are my rights in England and Wales",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/My bank froze or closed my account without warning: what are my rights in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/My%20bank%20froze%20or%20closed%20my%20account%20without%20warning%3A%20what%20are%20my%20rights%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Free ombudsman · statutory",
+      "blurb": "Free independent ombudsman for complaints against UK banks, card providers and financial firms.",
+      "phone": "0800 023 4567",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "score": 95
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, employment, housing, family and debt rights in England.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 90
+    },
+    {
+      "id": "fs-advicelink-cymru-wales",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, employment, housing and family rights across Wales.",
+      "phone": "0800 702 2020",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 85
+    }
+  ],
+  "publishedAt": "2026-12-21T12:10:58.144Z",
+  "stage": "published"
+}

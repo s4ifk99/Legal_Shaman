@@ -1,0 +1,41 @@
+{
+  "queryKeys": [
+    "My neighbour plays loud music or makes constant noise: what can I do in England and Wales",
+    "My neighbour plays loud music or makes constant noise: what can I do in England and Wales?",
+    "My neighbour plays loud music or makes constant noise: what can I do in England and Wales?. England. Who helps?"
+  ],
+  "title": "My neighbour plays loud music or makes constant noise: what can I do in England and Wales",
+  "wikiId": "Areas/Neighbours and Property/Noise and Nuisance/My neighbour plays loud music or makes constant noise: what can I do in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Neighbours%20and%20Property/Noise%20and%20Nuisance/My%20neighbour%20plays%20loud%20music%20or%20makes%20constant%20noise%3A%20what%20can%20I%20do%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-govuk-report-noise-nuisance",
+      "title": "Local Council Environmental Health (GOV.UK finder)",
+      "type": "Free statutory enforcement · local council",
+      "blurb": "Official GOV.UK finder to report neighbour noise nuisance to your local council in England and Wales.",
+      "phone": "",
+      "url": "https://www.gov.uk/report-noise-pollution-to-council",
+      "score": 95
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, employment, housing, family and debt rights in England.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 90
+    },
+    {
+      "id": "fs-advicelink-cymru-wales",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, employment, housing and family rights across Wales.",
+      "phone": "0800 702 2020",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 85
+    }
+  ],
+  "publishedAt": "2026-12-21T12:11:08.338Z",
+  "stage": "published"
+}

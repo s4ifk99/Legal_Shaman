@@ -1,0 +1,68 @@
+{
+  "query": "Can I be sacked while off sick from work in England and Wales?. England. Who helps?",
+  "title": "Can I be sacked while off sick from work in England and Wales",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "fs-acas-helpline",
+      "title": "Acas Helpline",
+      "type": "Free advice · statutory body",
+      "blurb": "Free impartial workplace advice on employment rights, dismissals, pay deductions and Early Conciliation.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact/get-advice",
+      "score": 95
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, employment, housing, family and debt rights in England.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 90
+    },
+    {
+      "id": "fs-advicelink-cymru-wales",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, employment, housing and family rights across Wales.",
+      "phone": "0800 702 2020",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 85
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-acas-helpline",
+      "title": "Acas Helpline",
+      "kind": "statutory",
+      "blurb": "Free impartial workplace advice on employment rights, dismissals, pay deductions and Early Conciliation.",
+      "url": "https://www.acas.org.uk/contact/get-advice",
+      "phone": "0300 123 1100",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "cab",
+      "blurb": "Free phone advice on consumer, employment, housing, family and debt rights in England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-advicelink-cymru-wales",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "kind": "cab",
+      "blurb": "Free phone advice on consumer, employment, housing and family rights across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 21 December 2026",
+  "generatedAt": "2026-12-21T12:10:51.041Z"
+}

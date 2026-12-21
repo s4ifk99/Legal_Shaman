@@ -1,0 +1,41 @@
+{
+  "queryKeys": [
+    "My travel company or airline went bust: how do I get my money back in England and Wales?",
+    "My travel company or airline went bust: how do I get my money back in England and Wales?. England. Who helps?",
+    "My travel company or airline went bust: how do I get my money back in England and Wales"
+  ],
+  "title": "My travel company or airline went bust: how do I get my money back in England and Wales",
+  "wikiId": "Areas/Consumer Rights/Travel and Holidays/My travel company or airline went bust: how do I get my money back in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Travel%20and%20Holidays/My%20travel%20company%20or%20airline%20went%20bust%3A%20how%20do%20I%20get%20my%20money%20back%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-caa-atol-claims-portal",
+      "title": "Civil Aviation Authority ATOL Claims Portal",
+      "type": "Free statutory scheme · CAA",
+      "blurb": "Official Civil Aviation Authority portal for free ATOL refunds and repatriation when a licensed travel firm fails.",
+      "phone": "",
+      "url": "https://atolclaims.caa.co.uk/",
+      "score": 95
+    },
+    {
+      "id": "fs-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Free ombudsman · statutory",
+      "blurb": "Free independent ombudsman for complaints against UK banks, card providers and financial firms.",
+      "phone": "0800 023 4567",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "score": 90
+    },
+    {
+      "id": "fs-citizens-advice-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · consumer helpline",
+      "blurb": "Free specialist consumer helpline for England and Wales on faulty or missing goods, travel collapses and Trading Standards referrals.",
+      "phone": "0808 223 1133",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "score": 85
+    }
+  ],
+  "publishedAt": "2026-12-21T12:11:24.546Z",
+  "stage": "published"
+}

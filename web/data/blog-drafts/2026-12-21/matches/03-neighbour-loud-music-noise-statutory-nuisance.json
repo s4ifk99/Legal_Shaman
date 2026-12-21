@@ -1,0 +1,68 @@
+{
+  "query": "My neighbour plays loud music or makes constant noise: what can I do in England and Wales?. England. Who helps?",
+  "title": "My neighbour plays loud music or makes constant noise: what can I do in England and Wales",
+  "matter": "neighbours",
+  "matterType": "housing",
+  "freeHelp": [
+    {
+      "id": "fs-govuk-report-noise-nuisance",
+      "title": "Local Council Environmental Health (GOV.UK finder)",
+      "type": "Free statutory enforcement · local council",
+      "blurb": "Official GOV.UK finder to report neighbour noise nuisance to your local council in England and Wales.",
+      "phone": "",
+      "url": "https://www.gov.uk/report-noise-pollution-to-council",
+      "score": 95
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, employment, housing, family and debt rights in England.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 90
+    },
+    {
+      "id": "fs-advicelink-cymru-wales",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, employment, housing and family rights across Wales.",
+      "phone": "0800 702 2020",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 85
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-govuk-report-noise-nuisance",
+      "title": "Local Council Environmental Health (GOV.UK finder)",
+      "kind": "statutory",
+      "blurb": "Official GOV.UK finder to report neighbour noise nuisance to your local council in England and Wales.",
+      "url": "https://www.gov.uk/report-noise-pollution-to-council",
+      "phone": "",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "cab",
+      "blurb": "Free phone advice on consumer, employment, housing, family and debt rights in England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-advicelink-cymru-wales",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "kind": "cab",
+      "blurb": "Free phone advice on consumer, employment, housing and family rights across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 21 December 2026",
+  "generatedAt": "2026-12-21T12:10:51.041Z"
+}

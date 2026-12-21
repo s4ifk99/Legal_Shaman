@@ -1,0 +1,50 @@
+{
+  "query": "My parcel was lost or damaged by a courier: who is responsible in England and Wales?. England. Who helps?",
+  "title": "My parcel was lost or damaged by a courier: who is responsible in England and Wales",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "fs-citizens-advice-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · consumer helpline",
+      "blurb": "Free specialist consumer helpline for England and Wales on faulty or missing goods, travel collapses and Trading Standards referrals.",
+      "phone": "0808 223 1133",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "score": 95
+    },
+    {
+      "id": "fs-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Free ombudsman · statutory",
+      "blurb": "Free independent ombudsman for complaints against UK banks, card providers and financial firms.",
+      "phone": "0800 023 4567",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "score": 90
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-citizens-advice-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "kind": "cab",
+      "blurb": "Free specialist consumer helpline for England and Wales on faulty or missing goods, travel collapses and Trading Standards referrals.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "phone": "0808 223 1133",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "kind": "ombudsman",
+      "blurb": "Free independent ombudsman for complaints against UK banks, card providers and financial firms.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 21 December 2026",
+  "generatedAt": "2026-12-21T12:10:51.042Z"
+}

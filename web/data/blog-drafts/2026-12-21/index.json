@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-21",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 21 Dec 2026 (bank account frozen or closed without warning and the April 2026 90 day notice rules, being sacked while off sick from work and the 6 months tribunal limit, neighbour loud music and statutory noise nuisance, lost or damaged courier parcels under Consumer Rights Act 2015, employer wage overpayments under section 14 Employment Rights Act 1996, travel company or airline collapse under ATOL and Section 75, and the legal age to leave a child home alone). Fact checked against official sources on 21 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand where the matcher returned doors that did not fit. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-bank-froze-or-closed-my-account-rights.md",
+      "title": "My bank froze or closed my account without warning: what are my rights in England and Wales?",
+      "demandRef": "bank-froze-or-closed-my-account-rights",
+      "matter": "consumer",
+      "why": "High search banking question covering April 2026 90 day notice rules under the Payment Services Regulations, Proceeds of Crime Act 2002 freeze exceptions, FCA BCOBS fairness duties, and free Financial Ombudsman Service escalation.",
+      "matchFile": "matches/01-bank-froze-or-closed-my-account-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-sacked-while-off-sick-from-work.md",
+      "title": "Can I be sacked while off sick from work in England and Wales?",
+      "demandRef": "sacked-while-off-sick-from-work",
+      "matter": "employment",
+      "why": "High search employment question covering capability dismissals under section 98 Employment Rights Act 1996, Equality Act 2010 disability protections, the 6 months less 1 day employment tribunal time limit since 1 October 2026, and the 1 January 2027 unfair dismissal qualifying period change.",
+      "matchFile": "matches/02-sacked-while-off-sick-from-work.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-neighbour-loud-music-noise-statutory-nuisance.md",
+      "title": "My neighbour plays loud music or makes constant noise: what can I do in England and Wales?",
+      "demandRef": "neighbour-loud-music-noise-statutory-nuisance",
+      "matter": "neighbours",
+      "why": "High search neighbour dispute question covering Environmental Protection Act 1990 statutory nuisance abatement notices, Noise Act 1996 night hours from 11pm to 7am, and section 82 magistrates' court applications.",
+      "matchFile": "matches/03-neighbour-loud-music-noise-statutory-nuisance.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-parcel-lost-or-damaged-by-courier-rights.md",
+      "title": "My parcel was lost or damaged by a courier: who is responsible in England and Wales?",
+      "demandRef": "parcel-lost-or-damaged-by-courier-rights",
+      "matter": "consumer",
+      "why": "High search December delivery question covering Consumer Rights Act 2015 section 29 passing of risk, section 28 30 day delivery rule, unauthorised safe places, and Section 75 or chargeback claims.",
+      "matchFile": "matches/04-parcel-lost-or-damaged-by-courier-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-employer-overpaid-my-wages-by-mistake.md",
+      "title": "My employer overpaid my wages by mistake: do I have to pay it back in England and Wales?",
+      "demandRef": "employer-overpaid-my-wages-by-mistake",
+      "matter": "employment",
+      "why": "High search pay question covering section 14(1) Employment Rights Act 1996 overpayment deduction exception, Acas repayment plan guidance, common law change of position defence, and the 6 year limitation period.",
+      "matchFile": "matches/05-employer-overpaid-my-wages-by-mistake.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-travel-company-went-bust-atol-section-75.md",
+      "title": "My travel company or airline went bust: how do I get my money back in England and Wales?",
+      "demandRef": "travel-company-went-bust-atol-section-75",
+      "matter": "consumer",
+      "why": "High search travel rights question covering CAA ATOL protection for flight packages, Package Travel Regulations 2018, Section 75 Consumer Credit Act 1974 (£100 to £30,000), and chargeback for standalone airline failures.",
+      "matchFile": "matches/06-travel-company-went-bust-atol-section-75.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-legal-age-leave-child-home-alone.md",
+      "title": "What is the legal age to leave a child home alone in England and Wales?",
+      "demandRef": "legal-age-leave-child-home-alone",
+      "matter": "family",
+      "why": "High search parenting law question covering the absence of a fixed statutory age, section 1 Children and Young Persons Act 1933 neglect offence for children under 16, and official GOV.UK and NSPCC age guidance.",
+      "matchFile": "matches/07-legal-age-leave-child-home-alone.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

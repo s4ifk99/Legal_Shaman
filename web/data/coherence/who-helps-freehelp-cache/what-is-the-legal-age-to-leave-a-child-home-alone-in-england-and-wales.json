@@ -1,0 +1,41 @@
+{
+  "queryKeys": [
+    "What is the legal age to leave a child home alone in England and Wales?",
+    "What is the legal age to leave a child home alone in England and Wales?. England. Who helps?",
+    "What is the legal age to leave a child home alone in England and Wales"
+  ],
+  "title": "What is the legal age to leave a child home alone in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/What is the legal age to leave a child home alone in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/What%20is%20the%20legal%20age%20to%20leave%20a%20child%20home%20alone%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-nspcc-helpline",
+      "title": "NSPCC Helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free confidential safeguarding guidance for parents, carers and anyone worried about a child left home alone.",
+      "phone": "0808 800 5000",
+      "url": "https://www.nspcc.org.uk/keeping-children-safe/in-the-home/home-alone/",
+      "score": 95
+    },
+    {
+      "id": "fs-childline",
+      "title": "Childline",
+      "type": "Free 24 hour helpline · charity",
+      "blurb": "Free 24 hour confidential support for children and young people under 19 who feel worried or unsafe.",
+      "phone": "0800 1111",
+      "url": "https://www.childline.org.uk/",
+      "score": 90
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, employment, housing, family and debt rights in England.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 85
+    }
+  ],
+  "publishedAt": "2026-12-21T12:11:29.653Z",
+  "stage": "published"
+}
