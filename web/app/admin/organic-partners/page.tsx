@@ -1,13 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ORGANIC_PARTNER_PRACTICE_AREAS } from "@/lib/organic-partners/config";
+import {
+  ORGANIC_PARTNER_PRACTICE_AREAS,
+  isOrganicPartnerInvoiceRequestBlurb,
+} from "@/lib/organic-partners/config";
 
 type Partner = {
   id: string;
   firmName: string;
   contactName: string | null;
   contactEmail: string;
+  blurb: string | null;
   status: string;
   effectiveStatus: string;
   practiceAreas: string[];
@@ -249,6 +253,9 @@ export default function AdminOrganicPartnersPage() {
               {p.firmName}{" "}
               <span className="text-xs font-normal text-muted-foreground">
                 ({p.effectiveStatus})
+                {isOrganicPartnerInvoiceRequestBlurb(p.blurb) && !p.stripeInvoiceId
+                  ? " · invoice request"
+                  : ""}
               </span>
             </p>
             <p className="text-xs text-muted-foreground">

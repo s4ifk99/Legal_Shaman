@@ -6,8 +6,10 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  ORGANIC_PARTNER_INVOICE_REQUEST_BLURB,
   ORGANIC_PARTNER_PLAN,
   ORGANIC_PARTNER_UNIT_AMOUNT_PENCE,
+  isOrganicPartnerInvoiceRequestBlurb,
 } from "@/lib/organic-partners/config";
 import {
   buildOrganicPartnerCheckoutSessionParams,
@@ -31,6 +33,12 @@ describe("product constants", () => {
   it("prices the listing at £299 ex VAT", () => {
     assert.equal(ORGANIC_PARTNER_UNIT_AMOUNT_PENCE, 29900);
     assert.equal(ORGANIC_PARTNER_PLAN, "organic_referral_partner_299");
+  });
+
+  it("marks /for-firms invoice request blurbs for admin", () => {
+    assert.equal(isOrganicPartnerInvoiceRequestBlurb(ORGANIC_PARTNER_INVOICE_REQUEST_BLURB), true);
+    assert.equal(isOrganicPartnerInvoiceRequestBlurb(null), false);
+    assert.equal(isOrganicPartnerInvoiceRequestBlurb("ordinary blurb"), false);
   });
 });
 
