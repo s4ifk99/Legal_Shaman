@@ -1,6 +1,13 @@
+import { cn } from "@/lib/utils";
+
 type Props = {
   /** full = mark + wordmark + motto; mark = spiral sun only */
   variant?: "full" | "mark";
+  /**
+   * default keeps brand teal/black fills.
+   * onDark flattens the lockup to white for green/dark surfaces (e.g. site footer).
+   */
+  tone?: "default" | "onDark";
   className?: string;
   priority?: boolean;
   alt?: string;
@@ -12,6 +19,7 @@ type Props = {
  */
 export function LegalShamanLogo({
   variant = "full",
+  tone = "default",
   className,
   priority = false,
   alt = "Legal Shaman",
@@ -29,7 +37,7 @@ export function LegalShamanLogo({
       alt={alt}
       width={size.width}
       height={size.height}
-      className={className}
+      className={cn(tone === "onDark" && "brightness-0 invert", className)}
       decoding="async"
       {...(priority ? { fetchPriority: "high" as const } : {})}
     />
