@@ -35,6 +35,23 @@ describe("ask polish", () => {
     assert.match(shell, /conversationStarted \? "hidden md:flex"/);
   });
 
+  test("Ask the Shaman V3 is full viewport chat with previous chats, no Latest guides", () => {
+    const page = readFileSync(join(root, "app/ask-the-shaman/page.tsx"), "utf8");
+    const shell = readFileSync(join(root, "components/v3/ask-the-shaman-v3.tsx"), "utf8");
+    const eye = readFileSync(join(root, "components/v3/third-eye-shell.tsx"), "utf8");
+    const history = readFileSync(join(root, "components/v3/chat-history-panel.tsx"), "utf8");
+    assert.match(page, /<AskTheShamanV3 initialQuery=\{initialQuery\} \/>/);
+    assert.doesNotMatch(page, /AskTheShamanV3 belowFold=\{<LatestGuides/);
+    assert.doesNotMatch(shell, /belowFold/);
+    assert.doesNotMatch(shell, /SimpleFooter/);
+    assert.match(shell, /h-dvh max-h-dvh/);
+    assert.match(eye, /ChatHistoryPanel/);
+    assert.match(eye, /\/api\/chats/);
+    assert.match(eye, /openPreviousChat/);
+    assert.match(history, /Previous chats/);
+    assert.match(history, /New chat/);
+  });
+
   test("Ask the Shaman mic control is an icon button with aria-label", () => {
     const input = readFileSync(join(root, "components/v3/third-eye-input.tsx"), "utf8");
     assert.match(input, /from "lucide-react"/);
