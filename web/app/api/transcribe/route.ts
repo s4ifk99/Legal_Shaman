@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import { OpenAI } from "openai";
+import {
+  isSupportedAudioUpload,
+  normalizeAudioMimeType,
+  SUPPORTED_AUDIO_MIME_TYPES,
+} from "@/lib/transcribe/audio-format";
 
 const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25MB (Whisper limit)
 
@@ -51,23 +56,13 @@ export async function POST(req: Request) {
   }
 
   // Whisper supports: flac, m4a, mp3, mp4, mpeg, mpga, oga, ogg, wav, webm
-  const supportedTypes = [
-    "audio/flac",
-    "audio/m4a",
-    "audio/mp3",
-    "audio/mp4",
-    "audio/mpeg",
-    "audio/mpga",
-    "audio/oga",
-    "audio/ogg",
-    "audio/wav",
-    "audio/webm",
-    "audio/x-m4a",
-  ];
-
-  if (!supportedTypes.includes(file.type)) {
+  // Browsers often label MediaRecorder blobs as "audio/webm;codecs=opus" etc.
+  if (!isSupportedAudioUpload(file.type, file.name)) {
+    const declared = normalizeAudioMimeType(file.type) || file.type || "(empty)";
     return NextResponse.json(
-      { error: `Unsupported audio format: ${file.type}. Supported: ${supportedTypes.join(", ")}` },
+      {
+        error: `Unsupported audio format: ${declared}. Supported: ${SUPPORTED_AUDIO_MIME_TYPES.join(", ")}`,
+      },
       { status: 400 }
     );
   }
