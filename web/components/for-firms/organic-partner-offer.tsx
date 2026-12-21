@@ -62,39 +62,14 @@ export function OrganicPartnerOffer() {
   return (
     <section className="relative py-12 md:py-16">
       <div className="relative mx-auto max-w-4xl px-4">
-        <p className="text-sm font-medium text-gold">Primary offer</p>
-        <h2 className="mt-2 font-serif text-2xl font-bold text-foreground md:text-3xl">
+        <h2 className="font-serif text-2xl font-bold text-foreground md:text-3xl">
           Organic referral partner listing
         </h2>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          A 12 month listing for law firms and advice partners. When Matching Help finds your
-          practice areas and locations, Legal Shaman may direct that visitor toward your team.
-          Listings are labelled as organic referral partners. Not sponsored ranking above free help.
+          A 12 month listing for the legal industry. When a visitor matches your practice areas and
+          locations, Legal Shaman can direct them to your team. Labelled as an organic referral
+          partner. Free help still comes first.
         </p>
-
-        <ul className="mt-6 max-w-2xl space-y-3 text-muted-foreground">
-          <li className="flex gap-3">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
-            <span>
-              Reach people who already came to Legal Shaman looking for a next step, then matched
-              your areas and locations.
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
-            <span>
-              Free help and legal aid still come first. Your listing sits after those doors, clearly
-              labelled so the person knows who you are.
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
-            <span>
-              You set the practice areas and places you cover. Matching Help only surfaces you when
-              the matter fits.
-            </span>
-          </li>
-        </ul>
 
         <p className="mt-6 text-lg font-medium text-foreground">{ORGANIC_PARTNER_PRICE_LABEL}</p>
         <p className="mt-1 text-sm text-muted-foreground">
