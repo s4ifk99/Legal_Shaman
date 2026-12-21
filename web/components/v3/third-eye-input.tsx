@@ -171,7 +171,7 @@ export function ThirdEyeInput({
           className="min-h-[3rem] max-h-[9.5rem] flex-1 resize-none rounded-2xl border-2 border-gold/35 bg-background/85 px-4 py-2.5 text-sm leading-relaxed text-foreground shadow-sm backdrop-blur-sm placeholder:text-muted-foreground/75 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 md:text-base"
           aria-label="Tell us what’s going on"
         />
-        <div className="flex shrink-0 gap-1.5">
+        <div className="flex shrink-0 justify-end gap-1.5">
           {allowUpload ? (
             <>
               <input
@@ -185,7 +185,7 @@ export function ThirdEyeInput({
                 type="button"
                 onClick={() => fileRef.current?.click()}
                 disabled={uploading || !onUpload}
-                className="inline-flex h-12 min-w-[4.5rem] flex-1 items-center justify-center rounded-2xl border border-border/80 bg-background/80 px-3 text-xs font-semibold text-foreground transition hover:border-primary/40 disabled:opacity-40 sm:flex-none sm:text-sm"
+                className="inline-flex h-12 min-w-[4.5rem] items-center justify-center rounded-2xl border border-border/80 bg-background/80 px-3 text-xs font-semibold text-foreground transition hover:border-primary/40 disabled:opacity-40 sm:text-sm"
                 aria-label="Upload a letter, photo, or document"
               >
                 {uploading ? "…" : "Upload"}
@@ -207,7 +207,7 @@ export function ThirdEyeInput({
                   ? "Stop listening"
                   : "Start dictation"
             }
-            className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition disabled:cursor-not-allowed disabled:opacity-50 ${
+            className={`relative z-20 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition disabled:cursor-not-allowed disabled:opacity-50 ${
               listening
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border/80 bg-background/80 text-foreground hover:border-primary/40"
@@ -224,7 +224,7 @@ export function ThirdEyeInput({
           <button
             type="submit"
             disabled={sendBlocked || !value.trim()}
-            className="inline-flex h-12 min-w-[4.5rem] flex-1 items-center justify-center rounded-2xl border border-primary bg-primary px-4 text-xs font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-40 sm:flex-none sm:text-sm"
+            className="inline-flex h-12 min-w-[4.5rem] items-center justify-center rounded-2xl border border-primary bg-primary px-4 text-xs font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-40 sm:text-sm"
           >
             Send
           </button>

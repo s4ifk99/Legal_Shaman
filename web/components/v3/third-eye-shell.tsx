@@ -30,7 +30,6 @@ import {
   applyExplanation,
   createInitialFlow,
   localOptionsExplanation,
-  quickRepliesForPhase,
   shamanPromptForPhase,
   typingDelayMs,
   type FlowMessage,
@@ -472,8 +471,7 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
   const [researching, setResearching] = useState(false);
   const [rothkoPulse, setRothkoPulse] = useState(0);
   const [hydrated, setHydrated] = useState(false);
-  const [focusSignal, setFocusSignal] = useState(0);
-  const [customPlaceholder, setCustomPlaceholder] = useState<string | null>(null);
+  const [focusSignal] = useState(0);
   const [prefillQuery, setPrefillQuery] = useState(() => initialQuery.trim());
   const [hasNewBelow, setHasNewBelow] = useState(false);
   const [chatList, setChatList] = useState<ChatListItem[]>([]);
@@ -971,7 +969,6 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
 
       submittingRef.current = true;
       isNearBottomRef.current = true;
-      setCustomPlaceholder(null);
       setStatus(null);
       const fromPhase = flowRef.current.phase;
       const isFirstSearch =
@@ -1093,13 +1090,10 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
     })();
   }, [hydrated, loading, runExplain, onSubmit]);
 
-  const quickReplies = quickRepliesForPhase(flow);
   const latestChecklist = [...flow.messages]
     .reverse()
     .find((m) => m.role === "shaman" && m.checklist && m.checklist.length > 0)?.checklist;
   const hasResults = Boolean(flow.actionPlan);
-  /** User has sent at least one message: hide suggested topics on mobile so the composer stays clear. */
-  const conversationStarted = flow.messages.some((m) => m.role === "you");
   /** Mobile mid-chat stays messages + input only; panels wait until a plan exists. */
   const showThreadExtras = hasResults;
   const collectedSources = useMemo(() => {
@@ -1141,16 +1135,8 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
         highlightInput
       />
 
-      <div className="relative z-10 flex min-h-0 w-full flex-1">
-        <aside
-          className="hidden w-[17.5rem] shrink-0 flex-col border-r border-white/25 bg-background/35 backdrop-blur-[2px] md:flex lg:w-72"
-          aria-label="Previous chats"
-        >
-          {renderHistoryPanel()}
-        </aside>
-
-        <div className="mx-auto flex min-h-0 min-w-0 w-full max-w-3xl flex-1 flex-col px-0 md:px-4 md:py-3">
-        {/* Desktop title band. Mobile: slim bar + history + overflow menu. */}
+      {/* Width matches Rothko colour blocks via .ls-ask-chat-width (same insets as .ls-rothko__zone). */}
+      <div className="ls-ask-chat-width relative z-10 mx-auto flex min-h-0 flex-1 flex-col px-0 md:py-3">
         <header className="relative hidden shrink-0 px-1 pb-2 text-center md:block">
           <p className="font-serif text-xs font-medium tracking-wide text-primary drop-shadow-sm">
             Legal Shaman
@@ -1173,50 +1159,45 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
           <h1 className="min-w-0 truncate font-serif text-lg font-bold text-foreground">
             Ask the Shaman
           </h1>
-          <div className="flex shrink-0 items-center gap-1.5">
-            <button
-              type="button"
-              aria-label="Previous chats"
-              onClick={() => setHistoryOpen(true)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/40 bg-background/70 text-foreground shadow-sm"
-            >
-              <History className="h-5 w-5" aria-hidden />
-            </button>
-            {canRestart || (signedIn && flow.chatId) ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    aria-label="Chat options"
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/40 bg-background/70 text-foreground shadow-sm"
+          {canRestart || (signedIn && flow.chatId) ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Chat options"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/40 bg-background/70 text-foreground shadow-sm"
+                >
+                  <MoreHorizontal className="h-5 w-5" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-[11rem]">
+                {canRestart ? (
+                  <DropdownMenuItem onSelect={() => restartChat()}>New chat</DropdownMenuItem>
+                ) : null}
+                {signedIn && flow.chatId ? (
+                  <DropdownMenuItem
+                    className="text-destructive focus:text-destructive"
+                    onSelect={() => void deleteThisChat()}
                   >
-                    <MoreHorizontal className="h-5 w-5" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="min-w-[11rem]">
-                  {canRestart ? (
-                    <DropdownMenuItem onSelect={() => restartChat()}>New chat</DropdownMenuItem>
-                  ) : null}
-                  {signedIn && flow.chatId ? (
-                    <DropdownMenuItem
-                      className="text-destructive focus:text-destructive"
-                      onSelect={() => void deleteThisChat()}
-                    >
-                      Delete this chat
-                    </DropdownMenuItem>
-                  ) : null}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : null}
-          </div>
+                    Delete this chat
+                  </DropdownMenuItem>
+                ) : null}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : null}
         </div>
 
         <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
-          <SheetContent side="left" className="w-[min(20rem,92vw)] p-0">
+          <SheetContent
+            side="left"
+            className="w-[min(20rem,92vw)] max-w-[92vw] gap-0 p-0 sm:max-w-sm"
+          >
             <SheetHeader className="sr-only">
               <SheetTitle>Previous chats</SheetTitle>
             </SheetHeader>
-            {renderHistoryPanel()}
+            <div className="flex h-full min-h-0 w-full flex-col overflow-y-auto">
+              {renderHistoryPanel()}
+            </div>
           </SheetContent>
         </Sheet>
 
@@ -1463,39 +1444,30 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
               </div>
             ) : (
             <>
-            {!researching ? (
-              <div
-                className={`mb-2 flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] md:flex-wrap [&::-webkit-scrollbar]:hidden ${conversationStarted ? "hidden md:flex" : ""}`}
-                role="group"
-                aria-label="Quick reply options"
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setHistoryOpen(true)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/40 bg-background/80 px-3 text-xs font-medium text-foreground shadow-sm hover:bg-background"
               >
-                {quickReplies.options.map((opt) => (
-                  <button
-                    key={opt.label}
-                    type="button"
-                    onClick={() => onSubmit(opt.value)}
-                    className="shrink-0 rounded-full border border-primary/35 bg-background/90 px-3 py-1.5 text-xs font-medium text-foreground shadow-xs transition hover:border-primary hover:bg-primary hover:text-primary-foreground"
-                  >
-                    {opt.label}
-                  </button>
-                ))}
+                <History className="h-4 w-4" aria-hidden />
+                Previous chats
+              </button>
+              {canRestart ? (
                 <button
                   type="button"
-                  onClick={() => {
-                    setCustomPlaceholder(quickReplies.otherPlaceholder);
-                    setFocusSignal((n) => n + 1);
-                  }}
-                  className="shrink-0 rounded-full border border-border/80 bg-background/65 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+                  onClick={restartChat}
+                  className="inline-flex h-9 items-center rounded-xl border border-white/40 bg-background/60 px-3 text-xs font-medium text-foreground/85 hover:bg-background/90 md:hidden"
                 >
-                  {quickReplies.otherLabel}
+                  New chat
                 </button>
-              </div>
-            ) : null}
+              ) : null}
+            </div>
 
             <ThirdEyeInput
               onSubmit={onSubmit}
               useAdvocateMode={advocateMode}
-              placeholder={customPlaceholder || shamanPromptForPhase(flow)}
+              placeholder={shamanPromptForPhase(flow)}
               initialValue={prefillQuery}
               focusSignal={focusSignal}
             />
@@ -1519,7 +1491,6 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
               Signposting and access to justice tool, not a solicitor or legal advice.
             </p>
           </div>
-        </div>
         </div>
       </div>
     </div>
