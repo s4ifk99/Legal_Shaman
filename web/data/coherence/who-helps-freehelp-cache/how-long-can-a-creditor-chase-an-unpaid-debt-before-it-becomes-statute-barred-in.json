@@ -1,0 +1,51 @@
+{
+  "queryKeys": [
+    "How long can a creditor chase an unpaid debt before it becomes statute barred in England and Wales?",
+    "How long can a creditor chase an unpaid debt before it becomes statute barred in England and Wales",
+    "How long can a creditor chase an unpaid debt before it becomes statute barred in England and Wales?. England. Who helps?",
+    "How long can a creditor chase an unpaid debt before it becomes statute barred in England and Wales. England. Who helps?"
+  ],
+  "title": "How long can a creditor chase an unpaid debt before it becomes statute barred in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/How long can a creditor chase an unpaid debt before it becomes statute barred in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/How%20long%20can%20a%20creditor%20chase%20an%20unpaid%20debt%20before%20it%20becomes%20statute%20barred%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "type": "Free advice · charity",
+      "blurb": "Free, independent, confidential debt advice for England and Wales, including statute barred debt checks and template letters.",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "score": 96,
+      "phone": "0808 808 4000"
+    },
+    {
+      "id": "fs-stepchange",
+      "title": "StepChange Debt Charity",
+      "type": "Free advice · charity",
+      "blurb": "Free, impartial debt advice and practical debt solutions across the UK.",
+      "url": "https://www.stepchange.org/contact-us.aspx",
+      "score": 94,
+      "phone": "0800 138 1111"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 88,
+      "phone": "0800 144 8848"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 86,
+      "phone": "0800 702 2020"
+    }
+  ],
+  "publishedAt": "2026-12-22T12:13:30.321Z",
+  "stage": "published"
+}

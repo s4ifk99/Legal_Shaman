@@ -211,6 +211,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Work and Employment/Your Rights at Work/My employer overpaid my wages by mistake: do I have to pay it back in England and Wales",
   "Areas/Consumer Rights/Travel and Holidays/My travel company or airline went bust: how do I get my money back in England and Wales",
   "Areas/Courts and Disputes/Starting a Claim/What is the legal age to leave a child home alone in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/Can my employer monitor my emails, messages or CCTV at work in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/Can my former employer give me a bad or unfair job reference in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/Can my employer make me work unpaid overtime in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/How long can a creditor chase an unpaid debt before it becomes statute barred in England and Wales",
+  "Areas/Consumer Rights/Faulty Goods and Services/There is a mistake or wrong default on my credit report: how do I get it removed in England and Wales",
+  "Areas/Driving and Parking/Parking and PCNs/I got a private parking ticket in a supermarket or retail car park: do I have to pay it in England and Wales",
+  "Areas/Neighbours and Property/Boundaries and Rights/My neighbour's high hedge is blocking my light: can I make them cut it in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

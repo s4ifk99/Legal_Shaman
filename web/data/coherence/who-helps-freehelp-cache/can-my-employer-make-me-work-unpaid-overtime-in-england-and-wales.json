@@ -1,0 +1,50 @@
+{
+  "queryKeys": [
+    "Can my employer make me work unpaid overtime in England and Wales?",
+    "Can my employer make me work unpaid overtime in England and Wales",
+    "Can my employer make me work unpaid overtime in England and Wales?. England. Who helps?",
+    "Can my employer make me work unpaid overtime in England and Wales. England. Who helps?"
+  ],
+  "title": "Can my employer make me work unpaid overtime in England and Wales",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/Can my employer make me work unpaid overtime in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/Can%20my%20employer%20make%20me%20work%20unpaid%20overtime%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "Acas Helpline",
+      "type": "Free advice · statutory",
+      "blurb": "Free, impartial employment rights advice for workers and employers in England and Wales, plus mandatory Early Conciliation before tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 96,
+      "phone": "0300 123 1100"
+    },
+    {
+      "id": "fs-hmrc-pay-work-rights",
+      "title": "HMRC Pay and Work Rights Complaints",
+      "type": "Free enforcement · government",
+      "blurb": "Confidential online reporting service where HMRC investigates National Minimum Wage underpayments on behalf of the Fair Work Agency.",
+      "url": "https://www.gov.uk/government/publications/pay-and-work-rights-complaints",
+      "score": 94
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 88,
+      "phone": "0800 144 8848"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 86,
+      "phone": "0800 702 2020"
+    }
+  ],
+  "publishedAt": "2026-12-22T12:13:26.060Z",
+  "stage": "published"
+}

@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-22",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 22 Dec 2026 (employer monitoring of emails, messages and CCTV under UK GDPR, bad or unfair job references, unpaid overtime and April 2026 National Minimum Wage rates, statute barred debts under Limitation Act 1980, credit report mistakes and wrong defaults under CCA 1974 section 159, private parking tickets in supermarket and retail car parks under POFA 2012 Schedule 4, and neighbour high hedges blocking light under Anti-social Behaviour Act 2003 Part 8). Fact checked against official sources on 22 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand where the matcher returned doors that did not fit. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-employer-monitor-emails-messages-cctv-at-work.md",
+      "title": "Can my employer monitor my emails, messages or CCTV at work in England and Wales?",
+      "demandRef": "employer-monitor-emails-messages-cctv-at-work",
+      "matter": "employment",
+      "why": "High search workplace privacy question covering UK GDPR, Data Protection Act 2018, ICO monitoring workers guidance, Human Rights Act 1998 Article 8, covert monitoring limits, and free ICO and Acas help.",
+      "matchFile": "matches/01-employer-monitor-emails-messages-cctv-at-work.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-bad-or-unfair-job-reference-rights.md",
+      "title": "Can my former employer give me a bad or unfair job reference in England and Wales?",
+      "demandRef": "bad-or-unfair-job-reference-rights",
+      "matter": "employment",
+      "why": "High search employment question covering whether employers must give a reference, the duty of care to be true, accurate and fair, Equality Act 2010 victimisation, Subject Access Request exemptions, and Acas and EASS free help.",
+      "matchFile": "matches/02-bad-or-unfair-job-reference-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-unpaid-overtime-minimum-wage-rights.md",
+      "title": "Can my employer make me work unpaid overtime in England and Wales?",
+      "demandRef": "unpaid-overtime-minimum-wage-rights",
+      "matter": "employment",
+      "why": "High search employment pay question covering unpaid overtime, April 2026 National Minimum Wage rates (£12.71 NLW), Working Time Regulations 1998 48 hour average limit, Employment Rights Act 1996 unlawful deductions, 6 months less 1 day tribunal limit, and free Acas and HMRC help.",
+      "matchFile": "matches/03-unpaid-overtime-minimum-wage-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-statute-barred-debt-six-year-rule.md",
+      "title": "How long can a creditor chase an unpaid debt before it becomes statute barred in England and Wales?",
+      "demandRef": "statute-barred-debt-six-year-rule",
+      "matter": "debt",
+      "why": "High search debt question covering the Limitation Act 1980 6 year rule for unsecured debts, 12 year rule for mortgage shortfalls, what resets the clock, exceptions like council tax and benefits, FCA CONC rules, and free National Debtline and StepChange help.",
+      "matchFile": "matches/04-statute-barred-debt-six-year-rule.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-mistake-or-wrong-default-on-credit-report.md",
+      "title": "There is a mistake or wrong default on my credit report: how do I get it removed in England and Wales?",
+      "demandRef": "mistake-or-wrong-default-on-credit-report",
+      "matter": "consumer",
+      "why": "High search credit file question covering Consumer Credit Act 1974 section 159 (28 day response and 200 word Notice of Correction), UK GDPR Article 16 right to rectification, complaining to the lender, and free Financial Ombudsman Service and ICO help.",
+      "matchFile": "matches/05-mistake-or-wrong-default-on-credit-report.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-private-parking-ticket-supermarket-retail-car-park.md",
+      "title": "I got a private parking ticket in a supermarket or retail car park: do I have to pay it in England and Wales?",
+      "demandRef": "private-parking-ticket-supermarket-retail-car-park",
+      "matter": "parking",
+      "why": "High search parking question covering private Parking Charge Notices in supermarket and retail parks, contract law, Protection of Freedoms Act 2012 Schedule 4 keeper liability (14 day ANPR rule and 28 to 56 day windscreen rule), POPLA vs IAS free appeals, and Citizens Advice consumer helpline.",
+      "matchFile": "matches/06-private-parking-ticket-supermarket-retail-car-park.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-neighbour-high-hedge-blocking-light-rights.md",
+      "title": "My neighbour's high hedge is blocking my light: can I make them cut it in England and Wales?",
+      "demandRef": "neighbour-high-hedge-blocking-light-rights",
+      "matter": "neighbours",
+      "why": "High search neighbour dispute question covering Anti-social Behaviour Act 2003 Part 8 high hedge complaints (2 metres, evergreen or semi-evergreen, 2 or more trees/shrubs), council remedial notices, 28 day appeals, level 3 criminal fine, and free Citizens Advice help.",
+      "matchFile": "matches/07-neighbour-high-hedge-blocking-light-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

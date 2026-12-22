@@ -1,0 +1,51 @@
+{
+  "queryKeys": [
+    "There is a mistake or wrong default on my credit report: how do I get it removed in England and Wales?",
+    "There is a mistake or wrong default on my credit report: how do I get it removed in England and Wales",
+    "There is a mistake or wrong default on my credit report: how do I get it removed in England and Wales?. England. Who helps?",
+    "There is a mistake or wrong default on my credit report: how do I get it removed in England and Wales. England. Who helps?"
+  ],
+  "title": "There is a mistake or wrong default on my credit report: how do I get it removed in England and Wales",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/There is a mistake or wrong default on my credit report: how do I get it removed in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/There%20is%20a%20mistake%20or%20wrong%20default%20on%20my%20credit%20report%3A%20how%20do%20I%20get%20it%20removed%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Free ombudsman · statutory",
+      "blurb": "Free independent ombudsman for complaints against UK banks, lenders and credit reference agencies, with power to order credit file fixes and compensation.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "score": 96,
+      "phone": "0800 023 4567"
+    },
+    {
+      "id": "fs-ico",
+      "title": "Information Commissioner's Office (ICO)",
+      "type": "Free regulator · statutory",
+      "blurb": "UK data protection regulator offering free guidance on UK GDPR rights and handling workplace monitoring, credit file and Subject Access Request complaints.",
+      "url": "https://ico.org.uk/global/contact-us/",
+      "score": 96,
+      "phone": "0303 123 1113"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 88,
+      "phone": "0800 144 8848"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 86,
+      "phone": "0800 702 2020"
+    }
+  ],
+  "publishedAt": "2026-12-22T12:13:34.500Z",
+  "stage": "published"
+}

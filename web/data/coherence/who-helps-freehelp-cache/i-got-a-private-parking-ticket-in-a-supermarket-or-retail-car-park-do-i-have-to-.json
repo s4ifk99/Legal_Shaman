@@ -1,0 +1,40 @@
+{
+  "queryKeys": [
+    "I got a private parking ticket in a supermarket or retail car park: do I have to pay it in England and Wales?",
+    "I got a private parking ticket in a supermarket or retail car park: do I have to pay it in England and Wales",
+    "I got a private parking ticket in a supermarket or retail car park: do I have to pay it in England and Wales?. England. Who helps?",
+    "I got a private parking ticket in a supermarket or retail car park: do I have to pay it in England and Wales. England. Who helps?"
+  ],
+  "title": "I got a private parking ticket in a supermarket or retail car park: do I have to pay it in England and Wales",
+  "wikiId": "Areas/Driving and Parking/Parking and PCNs/I got a private parking ticket in a supermarket or retail car park: do I have to pay it in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/I%20got%20a%20private%20parking%20ticket%20in%20a%20supermarket%20or%20retail%20car%20park%3A%20do%20I%20have%20to%20pay%20it%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-popla",
+      "title": "POPLA (Parking on Private Land Appeals)",
+      "type": "Free appeals · industry",
+      "blurb": "Free independent appeals service for rejected private Parking Charge Notices issued by British Parking Association members.",
+      "url": "https://www.popla.co.uk/start-an-appeal",
+      "score": 96
+    },
+    {
+      "id": "fs-ias",
+      "title": "Independent Appeals Service (IAS)",
+      "type": "Free appeals · industry",
+      "blurb": "Free independent appeals service (within 21 days of rejection) for private Parking Charge Notices issued by International Parking Community members.",
+      "url": "https://www.theias.org/appeal",
+      "score": 94
+    },
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · statutory",
+      "blurb": "Free consumer rights advice and Trading Standards reporting for England and Wales (Welsh line 0808 223 1144).",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "score": 90,
+      "phone": "0808 223 1133"
+    }
+  ],
+  "publishedAt": "2026-12-22T12:13:38.618Z",
+  "stage": "published"
+}

@@ -1,0 +1,64 @@
+{
+  "query": "I got a private parking ticket in a supermarket or retail car park: do I have to pay it in England and Wales?. England. Who helps?",
+  "title": "I got a private parking ticket in a supermarket or retail car park: do I have to pay it in England and Wales",
+  "matter": "parking",
+  "matterType": "parking",
+  "freeHelp": [
+    {
+      "id": "fs-popla",
+      "title": "POPLA (Parking on Private Land Appeals)",
+      "type": "Free appeals · industry",
+      "blurb": "Free independent appeals service for rejected private Parking Charge Notices issued by British Parking Association members.",
+      "url": "https://www.popla.co.uk/start-an-appeal",
+      "score": 96
+    },
+    {
+      "id": "fs-ias",
+      "title": "Independent Appeals Service (IAS)",
+      "type": "Free appeals · industry",
+      "blurb": "Free independent appeals service (within 21 days of rejection) for private Parking Charge Notices issued by International Parking Community members.",
+      "url": "https://www.theias.org/appeal",
+      "score": 94
+    },
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "type": "Free advice · statutory",
+      "blurb": "Free consumer rights advice and Trading Standards reporting for England and Wales (Welsh line 0808 223 1144).",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "score": 90,
+      "phone": "0808 223 1133"
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-popla",
+      "title": "POPLA (Parking on Private Land Appeals)",
+      "kind": "adr",
+      "blurb": "Free independent appeals service for rejected private Parking Charge Notices issued by British Parking Association members.",
+      "url": "https://www.popla.co.uk/start-an-appeal",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-ias",
+      "title": "Independent Appeals Service (IAS)",
+      "kind": "adr",
+      "blurb": "Free independent appeals service (within 21 days of rejection) for private Parking Charge Notices issued by International Parking Community members.",
+      "url": "https://www.theias.org/appeal",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-consumer-helpline",
+      "title": "Citizens Advice consumer helpline",
+      "kind": "helpline",
+      "blurb": "Free consumer rights advice and Trading Standards reporting for England and Wales (Welsh line 0808 223 1144).",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "tool": "match_free_help",
+      "phone": "0808 223 1133"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 22 December 2026",
+  "generatedAt": "2026-12-22T12:13:12.000Z"
+}

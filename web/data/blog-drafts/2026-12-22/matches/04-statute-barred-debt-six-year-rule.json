@@ -1,0 +1,86 @@
+{
+  "query": "How long can a creditor chase an unpaid debt before it becomes statute barred in England and Wales?. England. Who helps?",
+  "title": "How long can a creditor chase an unpaid debt before it becomes statute barred in England and Wales",
+  "matter": "debt",
+  "matterType": "debt",
+  "freeHelp": [
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "type": "Free advice · charity",
+      "blurb": "Free, independent, confidential debt advice for England and Wales, including statute barred debt checks and template letters.",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "score": 96,
+      "phone": "0808 808 4000"
+    },
+    {
+      "id": "fs-stepchange",
+      "title": "StepChange Debt Charity",
+      "type": "Free advice · charity",
+      "blurb": "Free, impartial debt advice and practical debt solutions across the UK.",
+      "url": "https://www.stepchange.org/contact-us.aspx",
+      "score": 94,
+      "phone": "0800 138 1111"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 88,
+      "phone": "0800 144 8848"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 86,
+      "phone": "0800 702 2020"
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "kind": "charity",
+      "blurb": "Free, independent, confidential debt advice for England and Wales, including statute barred debt checks and template letters.",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "tool": "match_free_help",
+      "phone": "0808 808 4000"
+    },
+    {
+      "id": "fs-stepchange",
+      "title": "StepChange Debt Charity",
+      "kind": "charity",
+      "blurb": "Free, impartial debt advice and practical debt solutions across the UK.",
+      "url": "https://www.stepchange.org/contact-us.aspx",
+      "tool": "match_free_help",
+      "phone": "0800 138 1111"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "charity",
+      "blurb": "Free, confidential legal information and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "tool": "match_free_help",
+      "phone": "0800 144 8848"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "kind": "charity",
+      "blurb": "Free, confidential legal information and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "tool": "match_free_help",
+      "phone": "0800 702 2020"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 22 December 2026",
+  "generatedAt": "2026-12-22T12:13:12.000Z"
+}

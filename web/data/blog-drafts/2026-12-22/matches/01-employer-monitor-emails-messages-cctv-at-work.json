@@ -1,0 +1,86 @@
+{
+  "query": "Can my employer monitor my emails, messages or CCTV at work in England and Wales?. England. Who helps?",
+  "title": "Can my employer monitor my emails, messages or CCTV at work in England and Wales",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "fs-ico",
+      "title": "Information Commissioner's Office (ICO)",
+      "type": "Free regulator · statutory",
+      "blurb": "UK data protection regulator offering free guidance on UK GDPR rights and handling workplace monitoring, credit file and Subject Access Request complaints.",
+      "url": "https://ico.org.uk/global/contact-us/",
+      "score": 96,
+      "phone": "0303 123 1113"
+    },
+    {
+      "id": "fs-acas",
+      "title": "Acas Helpline",
+      "type": "Free advice · statutory",
+      "blurb": "Free, impartial employment rights advice for workers and employers in England and Wales, plus mandatory Early Conciliation before tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 96,
+      "phone": "0300 123 1100"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 88,
+      "phone": "0800 144 8848"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 86,
+      "phone": "0800 702 2020"
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-ico",
+      "title": "Information Commissioner's Office (ICO)",
+      "kind": "regulator",
+      "blurb": "UK data protection regulator offering free guidance on UK GDPR rights and handling workplace monitoring, credit file and Subject Access Request complaints.",
+      "url": "https://ico.org.uk/global/contact-us/",
+      "tool": "match_free_help",
+      "phone": "0303 123 1113"
+    },
+    {
+      "id": "fs-acas",
+      "title": "Acas Helpline",
+      "kind": "helpline",
+      "blurb": "Free, impartial employment rights advice for workers and employers in England and Wales, plus mandatory Early Conciliation before tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "tool": "match_free_help",
+      "phone": "0300 123 1100"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "charity",
+      "blurb": "Free, confidential legal information and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "tool": "match_free_help",
+      "phone": "0800 144 8848"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "kind": "charity",
+      "blurb": "Free, confidential legal information and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "tool": "match_free_help",
+      "phone": "0800 702 2020"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 22 December 2026",
+  "generatedAt": "2026-12-22T12:13:12.000Z"
+}
