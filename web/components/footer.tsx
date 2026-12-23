@@ -12,6 +12,7 @@ const socialLinkClass =
 
 const navLinks = [
   { href: "/ask-the-shaman", label: "Ask the Shaman" },
+  { href: "/direct-access-barristers", label: "Direct Access" },
   { href: "/blog", label: "Blog" },
   { href: "/financing", label: "Financing" },
   { href: "/signposting", label: "Signpost" },

@@ -21,11 +21,13 @@ import { applyFrameRoutingToSession } from './issueRouting'
 import { freezeIssueGraph } from './freezeIssueGraph'
 import { classifyHelpDoorKind, rankPeopleFirst, type HelpDoor } from './peopleFirst'
 import type { OrganicPartnerHit } from '@/lib/organic-partners/match'
+import type { DirectAccessHit } from '@/lib/direct-access/types'
 
 export type { KnowledgeHit, WikiHit }
 export { matchImmigrationWiki, sourcesByFrame, wikiHitsToBriefSources, wikiHitsToSignposts } from './wiki'
 export type { DirectoryHit, LegalAidHit, ProbonoHit, SignpostHit, SraFirmHit, V1WikiHit, AuthorityHelpHit, FreeServiceHit }
 export type { OrganicPartnerHit }
+export type { DirectAccessHit }
 
 export interface HelpPack {
   phase2Wiki: KnowledgeHit[]
@@ -41,6 +43,8 @@ export interface HelpPack {
   sraFirms: SraFirmHit[]
   /** Active organic referral partners matched on practice area + location. */
   organicPartners?: OrganicPartnerHit[]
+  /** Verified Direct Access (Public Access) barristers matched on BSB area + location. */
+  directAccessBarristers?: DirectAccessHit[]
   probono: ProbonoHit[]
   directories: DirectoryHit[]
   /** People / services first; SRA firms last. */
@@ -221,6 +225,9 @@ export async function buildHelpPack(
   // Client-safe fetch (sraLive pattern). Do not import server-match here:
   // services.ts is pulled into "use client" graphs via brief / ServicesView.
   const { matchOrganicPartners } = await import('@/lib/organic-partners/client-match')
+  const { matchDirectAccessBarristersClient } = await import(
+    '@/lib/direct-access/client-match'
+  )
 
   const [
     phase2Wiki,
@@ -229,6 +236,7 @@ export async function buildHelpPack(
     legalAid,
     sraMatch,
     organicPartners,
+    directAccessBarristers,
     probono,
     directories,
     phase2Info,
@@ -243,6 +251,7 @@ export async function buildHelpPack(
       : Promise.resolve([] as LegalAidHit[]),
     matchSraFirms(routed, 5, frames),
     matchOrganicPartners(routed, 5),
+    matchDirectAccessBarristersClient(routed, 5),
     matchProbono(routed, 3),
     matchDirectories(routed),
     useWiki ? wikiInfoForSession(routed, frames) : Promise.resolve(null),
@@ -287,6 +296,15 @@ export async function buildHelpPack(
       phone: h.phone,
       tool: 'match_organic_partner' as const,
     })),
+    ...directAccessBarristers.map((h) => ({
+      id: h.id,
+      title: h.title,
+      kind: 'barrister' as const,
+      blurb: h.blurb,
+      url: h.url,
+      phone: h.phone,
+      tool: 'match_direct_access' as const,
+    })),
     ...sraMatch.firms.map((h) => ({
       id: h.id,
       title: h.title,
@@ -319,6 +337,7 @@ export async function buildHelpPack(
     legalAid,
     sraFirms,
     organicPartners,
+    directAccessBarristers,
     probono,
     directories,
     peopleFirstDoors,

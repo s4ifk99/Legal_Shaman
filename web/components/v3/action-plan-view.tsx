@@ -23,7 +23,9 @@ import {
   sraRequiresPublishedPrices,
 } from "@/lib/cases/solicitor-costs";
 import { detectLegalAidAreas } from "@/lib/solicitors/legal-aid-area";
+import type { DirectAccessHit } from "@/lib/direct-access/types";
 import { resolveApiUrl } from "@/lib/site/api-url";
+import Link from "next/link";
 import { NationNotice } from "@/components/v3/nation-notice";
 import { CaseSummaryCard } from "@/components/v3/case-summary-card";
 import { CaseManagerUpgradeCard } from "@/components/case-manager/upgrade-card";
@@ -977,6 +979,237 @@ function SolicitorSearchPanel({
   );
 }
 
+/** Direct Access (Public Access) barristers: paid advocacy without a solicitor first. */
+function BarristerSearchPanel({
+  kind,
+  story,
+  plan,
+  initialLocation,
+}: {
+  kind?: DisputeKind | null;
+  story?: string;
+  plan?: ActionPlan | null;
+  initialLocation?: string | null;
+}) {
+  const [started, setStarted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [barristers, setBarristers] = useState<DirectAccessHit[]>([]);
+  const [location, setLocation] = useState(initialLocation || "");
+  const [litigationOnly, setLitigationOnly] = useState(false);
+
+  async function runSearch(opts: {
+    locationHint: string;
+    preferConductOfLitigation: boolean;
+  }) {
+    if (!story?.trim()) {
+      setError("We need a short description of your matter before searching barristers.");
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch(resolveApiUrl("/api/cases/recommend-barristers"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: kind || "general",
+          story,
+          locationHint: opts.locationHint || "",
+          preferConductOfLitigation: opts.preferConductOfLitigation,
+          nation: normalizeNation(plan?.nation) ?? undefined,
+        }),
+      });
+      if (!res.ok) {
+        setError("Direct Access search failed. Try again in a moment.");
+        return;
+      }
+      const data = (await res.json()) as {
+        barristers?: DirectAccessHit[];
+        notice?: { heading: string; body: string } | null;
+      };
+      if (data.notice) {
+        setBarristers([]);
+        setError(`${data.notice.heading}. ${data.notice.body}`);
+        return;
+      }
+      const next = data.barristers || [];
+      setBarristers(next);
+      if (!next.length) {
+        setError(
+          opts.locationHint
+            ? `No Direct Access matches near “${opts.locationHint}” yet. Try a nearby town, or browse the full directory.`
+            : "No Direct Access matches yet. Add a town or postcode, or browse the full directory.",
+        );
+      }
+    } catch {
+      setError("Direct Access search failed. Check your connection and try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <section className="mt-6 rounded-2xl border border-border/60 bg-background/70 p-4 md:p-5">
+      <h3 className="font-serif text-xl font-semibold text-foreground">
+        Prefer a Direct Access barrister?
+      </h3>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Some barristers accept instructions without a solicitor (Direct Access / Public Access).
+        This is paid help. Keep using the free services above first. Browse all verified listings on
+        the{" "}
+        <Link
+          href="/direct-access-barristers"
+          className="text-primary underline underline-offset-2"
+        >
+          Direct Access directory
+        </Link>
+        .
+      </p>
+
+      {!started ? (
+        <button
+          type="button"
+          onClick={() => {
+            setStarted(true);
+            void runSearch({
+              locationHint: location.trim(),
+              preferConductOfLitigation: litigationOnly,
+            });
+          }}
+          className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl border-2 border-primary/40 bg-background px-5 text-sm font-semibold text-primary hover:bg-primary/10 sm:w-auto"
+        >
+          Search Direct Access barristers
+        </button>
+      ) : (
+        <>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+            <label className="min-w-0 flex-1 text-sm">
+              <span className="mb-1 block font-medium text-foreground">
+                Refine by town or postcode (optional)
+              </span>
+              <input
+                type="text"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                placeholder="e.g. Manchester or M1"
+                className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none ring-primary focus:ring-2"
+              />
+            </label>
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() =>
+                void runSearch({
+                  locationHint: location.trim(),
+                  preferConductOfLitigation: litigationOnly,
+                })
+              }
+              className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
+            >
+              {loading ? "Searching…" : "Search barristers"}
+            </button>
+          </div>
+
+          <label className="mt-3 flex cursor-pointer items-start gap-2 text-sm text-foreground">
+            <input
+              type="checkbox"
+              checked={litigationOnly}
+              onChange={(e) => {
+                const next = e.target.checked;
+                setLitigationOnly(next);
+                void runSearch({
+                  locationHint: location.trim(),
+                  preferConductOfLitigation: next,
+                });
+              }}
+              className="mt-0.5 h-4 w-4 rounded border-border text-primary focus:ring-primary"
+            />
+            <span>
+              Prefer conduct of litigation{" "}
+              <span className="text-muted-foreground">
+                (barristers authorised to conduct litigation)
+              </span>
+            </span>
+          </label>
+
+          {error ? <p className="mt-3 text-sm text-destructive">{error}</p> : null}
+
+          {barristers.length ? (
+            <>
+              <p className="mt-4 text-sm text-muted-foreground">
+                From our verified Direct Access directory
+                {location.trim() ? ` near ${location.trim()}` : ""}.
+              </p>
+              <ul className="mt-3 space-y-3">
+                {barristers.map((b) => (
+                  <li
+                    key={b.id}
+                    className="rounded-2xl border border-gold/25 bg-background/90 px-4 py-3"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <p className="font-medium text-foreground">{b.title}</p>
+                      {b.conductOfLitigation ? (
+                        <span className="rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+                          Conduct of litigation
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{b.blurb}</p>
+                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-primary">
+                      <span className="text-muted-foreground">{b.chambersName}</span>
+                      {[b.city, b.postcode].filter(Boolean).length ? (
+                        <span className="text-muted-foreground">
+                          {[b.city, b.postcode].filter(Boolean).join(" · ")}
+                        </span>
+                      ) : null}
+                      {b.phone ? <span>{b.phone}</span> : null}
+                      {b.email ? (
+                        <a
+                          href={`mailto:${b.email}`}
+                          className="underline underline-offset-2"
+                        >
+                          {b.email}
+                        </a>
+                      ) : null}
+                      {b.url ? (
+                        <a
+                          href={b.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-2"
+                        >
+                          Chambers contact
+                        </a>
+                      ) : null}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Always verify the barrister on the{" "}
+                <a
+                  href="https://www.barstandardsboard.org.uk/for-the-public/search-a-barristers-record.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline underline-offset-2"
+                >
+                  BSB Barristers&apos; Register
+                </a>{" "}
+                before you instruct anyone.
+              </p>
+            </>
+          ) : loading ? (
+            <p className="mt-4 text-sm text-muted-foreground">
+              Searching Direct Access barristers…
+            </p>
+          ) : null}
+        </>
+      )}
+    </section>
+  );
+}
+
 type MediatorLink = { name: string; url: string; blurb: string };
 
 /** Family mediators are a different service from solicitors, so they get their own search and list. */
@@ -1511,7 +1744,8 @@ export function ActionPlanView({
     <section className="rounded-3xl border-2 border-gold/30 bg-card/95 p-4 shadow-sm md:p-6">
       <h2 className="font-serif text-xl font-semibold text-foreground md:text-2xl">{title}</h2>
       <p className="mt-1 text-xs text-muted-foreground md:text-sm">
-        Free help first, then a mediator or solicitor if you need one. Signposting only, not legal advice.
+        Free help first, then a mediator, solicitor, or Direct Access barrister if you need one.
+        Signposting only, not legal advice.
       </p>
 
       {/* 1) Practical checklist */}
@@ -1552,17 +1786,25 @@ export function ActionPlanView({
       ) : null}
 
       {directoriesApply ? (
-        <SolicitorSearchPanel
-          initialSolicitors={matchedSolicitors}
-          initialMode={plan.solicitorMatchMode}
-          initialLocation={plan.solicitorLocation}
-          kind={kind}
-          story={story}
-          title={title}
-          plan={plan}
-          brief={costBrief}
-          onPlanPatch={onPlanPatch}
-        />
+        <>
+          <SolicitorSearchPanel
+            initialSolicitors={matchedSolicitors}
+            initialMode={plan.solicitorMatchMode}
+            initialLocation={plan.solicitorLocation}
+            kind={kind}
+            story={story}
+            title={title}
+            plan={plan}
+            brief={costBrief}
+            onPlanPatch={onPlanPatch}
+          />
+          <BarristerSearchPanel
+            kind={kind}
+            story={story}
+            plan={plan}
+            initialLocation={plan.solicitorLocation}
+          />
+        </>
       ) : (
         <NationNotice nation={nation} />
       )}
