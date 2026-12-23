@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-23",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 23 Dec 2026 (non refundable deposits for weddings, venues and holidays under Consumer Rights Act 2015, landlord selling rented house under Renters' Rights Act 2025 Ground 1A and Renting Homes (Wales) Act 2016, term time school holiday fines under Education Act 1996 section 444, being sued for a bad online review under Defamation Act 2013, wage deductions for till shortages and breakages under Employment Rights Act 1996 sections 13 and 17 to 22, landlord keeping holding deposit under Tenant Fees Act 2019 and Renting Homes (Fees, Discrimination etc.) (Wales) Act 2019, and bailiffs taking a car on HP or PCP finance under TCEA 2007 Schedule 12). Fact checked against official sources on 23 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand where the matcher returned doors that did not fit. Fact checked, then Approved and published without manual review at the owner's request.",
+  "drafts": [
+    {
+      "file": "01-non-refundable-deposit-refund-rights.md",
+      "title": "Can I get a refund on a non refundable deposit for a wedding, venue or holiday in England and Wales?",
+      "demandRef": "non-refundable-deposit-refund-rights",
+      "matter": "consumer",
+      "why": "High search consumer question covering Consumer Rights Act 2015 section 62 and Schedule 2 unfair terms, CMA guidance, dated booking cooling off exemptions, Package Travel Regulations 2018, Section 75 and free consumer and ombudsman help.",
+      "matchFile": "matches/01-non-refundable-deposit-refund-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-landlord-selling-rented-house-tenant-rights.md",
+      "title": "My landlord wants to sell the house I rent: do I have to leave in England and Wales?",
+      "demandRef": "landlord-selling-rented-house-tenant-rights",
+      "matter": "housing",
+      "why": "High search housing question covering Renters' Rights Act 2025 Section 8 Ground 1A (4 months' notice, 12 month protected period and re letting ban from 1 May 2026), Renting Homes (Wales) Act 2016 Section 173 (6 months' notice), sitting tenant rights and free Shelter and Citizens Advice help.",
+      "matchFile": "matches/02-landlord-selling-rented-house-tenant-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-term-time-school-holiday-fine-rules.md",
+      "title": "Can I take my child out of school for a holiday in term time in England and Wales?",
+      "demandRef": "term-time-school-holiday-fine-rules",
+      "matter": "education",
+      "why": "High search education question covering Education Act 1996 section 444, England national penalty notice framework (£80 rising to £160, 2 fine cap in 3 years, prosecution on 3rd offence), Wales £60 and £120 rates, and free Coram Child Law Advice and Citizens Advice help.",
+      "matchFile": "matches/03-term-time-school-holiday-fine-rules.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-sued-for-leaving-bad-online-review.md",
+      "title": "Can I be sued for leaving a bad online review in England and Wales?",
+      "demandRef": "sued-for-leaving-bad-online-review",
+      "matter": "consumer",
+      "why": "High search consumer and defamation question covering Defamation Act 2013 serious harm and serious financial loss (section 1), truth (section 2), honest opinion (section 3), 1 year limitation period, DMCC Act 2024 and free LawWorks and Citizens Advice help.",
+      "matchFile": "matches/04-sued-for-leaving-bad-online-review.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-employer-deduct-wages-till-shortage-breakage.md",
+      "title": "Can my employer deduct money from my wages for till shortages or breakages in England and Wales?",
+      "demandRef": "employer-deduct-wages-till-shortage-breakage",
+      "matter": "employment",
+      "why": "High search employment pay question covering Employment Rights Act 1996 section 13 and retail worker 10% cap (sections 17 to 22), April 2026 National Minimum Wage rates (£12.71 NLW), 6 months less 1 day tribunal limit since 1 Oct 2026, and free Acas and HMRC help.",
+      "matchFile": "matches/05-employer-deduct-wages-till-shortage-breakage.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-landlord-keep-holding-deposit-rights.md",
+      "title": "Can a landlord or letting agent keep my holding deposit in England and Wales?",
+      "demandRef": "landlord-keep-holding-deposit-rights",
+      "matter": "housing",
+      "why": "High search renting question covering Tenant Fees Act 2019 Schedule 2 (England) and Renting Homes (Fees, Discrimination etc.) (Wales) Act 2019 Schedule 2 (Wales), 1 week cap, 15 day agreement deadline, 7 day refund deadline, and free Shelter and Citizens Advice help.",
+      "matchFile": "matches/06-landlord-keep-holding-deposit-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-bailiff-take-car-on-finance-hp-pcp.md",
+      "title": "Can a bailiff take my car if it is on finance (HP or PCP) in England and Wales?",
+      "demandRef": "bailiff-take-car-on-finance-hp-pcp",
+      "matter": "debt",
+      "why": "High search debt enforcement question covering Tribunals, Courts and Enforcement Act 2007 Schedule 12 ownership rules, HP, PCP and conditional sale protection, exempt vehicles under Taking Control of Goods Regulations 2013, CPR Part 85, and free National Debtline, StepChange and ECB help.",
+      "matchFile": "matches/07-bailiff-take-car-on-finance-hp-pcp.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

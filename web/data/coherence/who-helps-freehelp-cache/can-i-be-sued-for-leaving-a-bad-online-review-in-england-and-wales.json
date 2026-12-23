@@ -1,0 +1,50 @@
+{
+  "queryKeys": [
+    "Can I be sued for leaving a bad online review in England and Wales?",
+    "Can I be sued for leaving a bad online review in England and Wales",
+    "Can I be sued for leaving a bad online review in England and Wales?. England. Who helps?",
+    "Can I be sued for leaving a bad online review in England and Wales. England. Who helps?"
+  ],
+  "title": "Can I be sued for leaving a bad online review in England and Wales",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/Can I be sued for leaving a bad online review in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/Can%20I%20be%20sued%20for%20leaving%20a%20bad%20online%20review%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-cab-consumer",
+      "title": "Citizens Advice consumer service",
+      "type": "Free advice · charity",
+      "blurb": "Free consumer rights advice across England and Wales, helping draft complaints and referring unfair traders to Trading Standards.",
+      "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/",
+      "score": 96,
+      "phone": "0808 223 1133"
+    },
+    {
+      "id": "fs-lawworks",
+      "title": "LawWorks Clinics Network",
+      "type": "Free legal clinic · charity",
+      "blurb": "Connects people in England and Wales with free initial legal advice clinics run by volunteer solicitors.",
+      "url": "https://www.lawworks.org.uk/",
+      "score": 92
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 88,
+      "phone": "0800 144 8848"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 86,
+      "phone": "0800 702 2020"
+    }
+  ],
+  "publishedAt": "2026-12-23T12:08:48.086Z",
+  "stage": "published"
+}

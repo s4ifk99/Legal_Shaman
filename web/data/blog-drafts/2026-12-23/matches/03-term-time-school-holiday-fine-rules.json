@@ -1,0 +1,68 @@
+{
+  "query": "Can I take my child out of school for a holiday in term time in England and Wales?. England. Who helps?",
+  "title": "Can I take my child out of school for a holiday in term time in England and Wales",
+  "matter": "education",
+  "matterType": "education",
+  "freeHelp": [
+    {
+      "id": "fs-child-law-advice",
+      "title": "Child Law Advice Service (Coram)",
+      "type": "Free advice · charity",
+      "blurb": "Free specialist English education law information and telephone advice on school attendance and penalty notices.",
+      "url": "https://childlawadvice.org.uk/clas/contact-child-law-advice/",
+      "score": 95,
+      "phone": "0300 330 5485"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 88,
+      "phone": "0800 144 8848"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 86,
+      "phone": "0800 702 2020"
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-child-law-advice",
+      "title": "Child Law Advice Service (Coram)",
+      "kind": "helpline",
+      "blurb": "Free specialist English education law information and telephone advice on school attendance and penalty notices.",
+      "url": "https://childlawadvice.org.uk/clas/contact-child-law-advice/",
+      "tool": "match_free_help",
+      "phone": "0300 330 5485"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "charity",
+      "blurb": "Free, confidential legal information and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "tool": "match_free_help",
+      "phone": "0800 144 8848"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "kind": "charity",
+      "blurb": "Free, confidential legal information and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "tool": "match_free_help",
+      "phone": "0800 702 2020"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 23 December 2026",
+  "generatedAt": "2026-12-23T12:08:30.252Z"
+}

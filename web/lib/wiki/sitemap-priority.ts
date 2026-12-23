@@ -218,6 +218,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Consumer Rights/Faulty Goods and Services/There is a mistake or wrong default on my credit report: how do I get it removed in England and Wales",
   "Areas/Driving and Parking/Parking and PCNs/I got a private parking ticket in a supermarket or retail car park: do I have to pay it in England and Wales",
   "Areas/Neighbours and Property/Boundaries and Rights/My neighbour's high hedge is blocking my light: can I make them cut it in England and Wales",
+  "Areas/Consumer Rights/Travel and Holidays/Can I get a refund on a non refundable deposit for a wedding, venue or holiday in England and Wales",
+  "Areas/Home and Housing/Renting/My landlord wants to sell the house I rent: do I have to leave in England and Wales",
+  "Areas/Consumer Rights/Travel and Holidays/Can I take my child out of school for a holiday in term time in England and Wales",
+  "Areas/Consumer Rights/Faulty Goods and Services/Can I be sued for leaving a bad online review in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/Can my employer deduct money from my wages for till shortages or breakages in England and Wales",
+  "Areas/Home and Housing/Renting/Can a landlord or letting agent keep my holding deposit in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Can a bailiff take my car if it is on finance (HP or PCP) in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

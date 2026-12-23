@@ -1,0 +1,50 @@
+{
+  "queryKeys": [
+    "Can my employer deduct money from my wages for till shortages or breakages in England and Wales?",
+    "Can my employer deduct money from my wages for till shortages or breakages in England and Wales",
+    "Can my employer deduct money from my wages for till shortages or breakages in England and Wales?. England. Who helps?",
+    "Can my employer deduct money from my wages for till shortages or breakages in England and Wales. England. Who helps?"
+  ],
+  "title": "Can my employer deduct money from my wages for till shortages or breakages in England and Wales",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/Can my employer deduct money from my wages for till shortages or breakages in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/Can%20my%20employer%20deduct%20money%20from%20my%20wages%20for%20till%20shortages%20or%20breakages%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "Acas Helpline",
+      "type": "Free advice · statutory",
+      "blurb": "Free, impartial employment rights advice for workers and employers in England and Wales, plus mandatory Early Conciliation before tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 97,
+      "phone": "0300 123 1100"
+    },
+    {
+      "id": "fs-hmrc-nmw",
+      "title": "HMRC National Minimum Wage complaints",
+      "type": "Free regulator · statutory",
+      "blurb": "Investigates employers free of charge if deductions or underpayments take a worker's pay below the statutory National Minimum Wage.",
+      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs/contact/national-minimum-wage-enquiries-and-complaints",
+      "score": 94
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 88,
+      "phone": "0800 144 8848"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential legal information and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 86,
+      "phone": "0800 702 2020"
+    }
+  ],
+  "publishedAt": "2026-12-23T12:08:52.209Z",
+  "stage": "published"
+}
