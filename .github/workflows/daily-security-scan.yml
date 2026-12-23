@@ -1,0 +1,133 @@
+name: Daily security scan
+
+on:
+  schedule:
+    # GitHub cron is UTC only. 01:00 UTC is 02:00 in British Summer Time.
+    - cron: "0 1 * * *"
+    # 02:00 UTC is 02:00 in Greenwich Mean Time.
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-security-scan
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.gate.outputs.should_run }}
+      reason: ${{ steps.gate.outputs.reason }}
+      london_now: ${{ steps.gate.outputs.london_now }}
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Apply Europe/London DST gate
+        id: gate
+        env:
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: bash scripts/security/london-schedule-gate.sh
+
+  scan:
+    needs: gate
+    if: needs.gate.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout latest default-branch code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Run security scans
+        id: scans
+        continue-on-error: true
+        run: bash scripts/security/run-all.sh
+
+      - name: Distinguish incomplete scans from findings
+        id: conclude
+        if: always()
+        run: |
+          DATE="$(TZ=Europe/London date +%F)"
+          SUMMARY="security-reports/${DATE}/summary.json"
+          if [[ ! -f "${SUMMARY}" ]]; then
+            echo "::error::Security scan did not produce summary.json. Result is incomplete, not clean."
+            echo "result=incomplete" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          RESULT="$(jq -r '.result' "${SUMMARY}")"
+          echo "Scan result: ${RESULT}"
+          echo "result=${RESULT}" >> "$GITHUB_OUTPUT"
+
+      - name: Encrypt dated reports
+        id: encrypt
+        if: always()
+        env:
+          SECURITY_SCAN_REPORT_KEY: ${{ secrets.SECURITY_SCAN_REPORT_KEY }}
+        run: bash scripts/security/encrypt-reports.sh
+
+      - name: Upload encrypted dated reports
+        if: always() && steps.encrypt.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: security-scan-${{ github.run_id }}
+          path: security-reports-encrypted/
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Fail on missing private artifact, incomplete scans, or high findings
+        if: always()
+        run: |
+          if [[ "${{ steps.encrypt.outcome }}" != "success" ]]; then
+            echo "::error::Reports were not encrypted. Set Actions secret SECURITY_SCAN_REPORT_KEY. This is not a clean result."
+            exit 2
+          fi
+          RESULT="${{ steps.conclude.outputs.result }}"
+          case "${RESULT}" in
+            clean|passed_with_lower_findings)
+              echo "Required scanners completed. No high or critical findings."
+              exit 0
+              ;;
+            failed_findings)
+              echo "::error::High or critical findings were reported. See the dated encrypted artifact."
+              exit 1
+              ;;
+            incomplete)
+              echo "::error::One or more required scanners failed to run. This is not a clean result."
+              exit 2
+              ;;
+            *)
+              echo "::error::Unknown scan result '${RESULT}'. Treating as incomplete."
+              exit 2
+              ;;
+          esac
+
+  skipped:
+    needs: gate
+    if: needs.gate.outputs.should_run != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record DST skip
+        run: |
+          echo "Daily security scan skipped."
+          echo "London time: ${{ needs.gate.outputs.london_now }}"
+          echo "Reason: ${{ needs.gate.outputs.reason }}"
+          echo "This skip is expected for the unused UTC cron in the current UK offset."
