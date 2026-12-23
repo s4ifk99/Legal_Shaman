@@ -24,6 +24,7 @@ web/logs/
 
 # Daily security scan output (uploaded as workflow artifacts, not committed)
 security-reports/
+security-reports-encrypted/
 .security-scan-bin/
 
 # Exa batch runner

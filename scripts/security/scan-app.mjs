@@ -241,6 +241,40 @@ if (fs.existsSync(nextConfig)) {
   }
 }
 
+const resetTs = path.join(root, "web/lib/auth/password-reset.ts");
+if (fs.existsSync(resetTs)) {
+  const text = read(resetTs);
+  const idx = text.search(/console\.(log|info|debug|warn|error)\([^)]*reset URL/i);
+  if (idx >= 0) {
+    add({
+      scanner: "app-security",
+      category: "sensitive-user-data",
+      severity: "high",
+      title: "Password reset URL is written to logs",
+      location: `web/lib/auth/password-reset.ts:${lineOf(text, idx)}`,
+      evidence: "A reset URL containing a token is logged when email delivery is not configured.",
+      fix: "Do not log reset tokens or URLs. Fail closed or send mail through the configured provider.",
+    });
+  }
+}
+
+const evalWorkflow = path.join(root, ".github/workflows/legal-knowledge-eval.yml");
+if (fs.existsSync(evalWorkflow)) {
+  const text = read(evalWorkflow);
+  const idx = text.indexOf("${{ github.event.inputs.tier }}");
+  if (idx >= 0) {
+    add({
+      scanner: "app-security",
+      category: "injection",
+      severity: "high",
+      title: "Workflow input is interpolated into a shell script",
+      location: `.github/workflows/legal-knowledge-eval.yml:${lineOf(text, idx)}`,
+      evidence: "github.event.inputs.tier is expanded directly in a run block.",
+      fix: "Pass the input through an environment variable and reference \"$TIER\" in the shell script.",
+    });
+  }
+}
+
 const authTs = path.join(root, "web/lib/admin/auth.ts");
 if (fs.existsSync(authTs)) {
   const text = read(authTs);

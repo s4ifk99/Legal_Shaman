@@ -144,11 +144,64 @@ if (osv.error || (osv.status !== 0 && osv.status !== 1)) {
   }
 }
 
-const pythonLocks = ["requirements.txt", "pyproject.toml", "Pipfile.lock"].filter((name) =>
-  fs.existsSync(path.join(root, name)),
-);
+const pythonLocks = [
+  "requirements.txt",
+  "pyproject.toml",
+  "Pipfile.lock",
+  "scripts/exa/requirements-exa.txt",
+].filter((name) => fs.existsSync(path.join(root, name)));
 if (pythonLocks.length === 0) {
-  notes.push("No Python lockfile at repo root; Python dependency scan not applicable.");
+  notes.push("No Python dependency file found; Python dependency scan not applicable.");
+} else {
+  for (const lock of pythonLocks) {
+    const py = run(osvBin, ["--format", "json", "-L", path.join(root, lock)], { cwd: root });
+    if (py.error || (py.status !== 0 && py.status !== 1)) {
+      errors.push(`osv-scanner failed for ${lock}: ${py.stderr || py.error || `exit ${py.status}`}`);
+      continue;
+    }
+    if (!py.stdout) {
+      notes.push(`osv-scanner returned no JSON for ${lock}.`);
+      if (py.status !== 0) errors.push(`osv-scanner exit ${py.status} for ${lock} with empty output`);
+      continue;
+    }
+    try {
+      const parsed = JSON.parse(py.stdout);
+      let count = 0;
+      for (const result of parsed.results || []) {
+        for (const pkg of result.packages || []) {
+          for (const vuln of pkg.vulnerabilities || []) {
+            count += 1;
+            const severity =
+              vuln.database_specific?.severity ||
+              vuln.severity?.[0]?.score ||
+              "medium";
+            let mapped = severity;
+            const numeric = Number(severity);
+            if (!Number.isNaN(numeric) && String(severity).match(/^[0-9.]+$/)) {
+              if (numeric >= 9) mapped = "critical";
+              else if (numeric >= 7) mapped = "high";
+              else if (numeric >= 4) mapped = "medium";
+              else mapped = "low";
+            }
+            findings.push(
+              finding({
+                scanner: "osv-scanner",
+                category: "dependency",
+                severity: mapped,
+                title: `${pkg.package?.name || "package"} ${vuln.id}`,
+                location: `${lock} (${pkg.package?.name}@${pkg.package?.version || "?"})`,
+                evidence: `${vuln.summary || vuln.id}; aliases=${(vuln.aliases || []).join(",") || "none"}`,
+                fix: `Upgrade or replace ${pkg.package?.name} to a version that is not affected by ${vuln.id}.`,
+              }),
+            );
+          }
+        }
+      }
+      notes.push(`osv-scanner reported ${count} vulnerability matches in ${lock}.`);
+    } catch (err) {
+      errors.push(`osv-scanner JSON parse failed for ${lock}: ${err.message}`);
+    }
+  }
 }
 
 const status = errors.length ? "failed" : "completed";

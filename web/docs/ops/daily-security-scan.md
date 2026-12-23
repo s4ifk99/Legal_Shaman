@@ -41,7 +41,7 @@ Each run writes `security-reports/YYYY-MM-DD/` (London date) and uploads it as a
 
 Each finding includes severity, file/line or URL, evidence, and a suggested fix. Secret values are redacted.
 
-This repository is public. GitHub does not offer private Actions artifacts on public repositories: anyone who can read the repo can download artifacts. Reports are redacted and retention is short for that reason. Do not put live secrets in findings.
+This repository is public. GitHub Actions artifacts on a public repository can be downloaded by anyone who can view the repo, so reports are encrypted with `SECURITY_SCAN_REPORT_KEY` before upload. Secret values are also redacted. Retention is 14 days.
 
 ## Pass / fail
 
@@ -66,7 +66,14 @@ bash scripts/security/run-all.sh
 
 ## Settings and secrets
 
-No extra repository secrets are required for the current unauthenticated baseline.
+This repository is public, so plaintext Actions artifacts would be readable by anyone. Create the Actions secret **`SECURITY_SCAN_REPORT_KEY`** before the first scheduled run. The workflow encrypts reports with that key and refuses to upload plaintext. If the secret is missing, the workflow fails as incomplete.
+
+Decrypt a downloaded artifact with:
+
+```bash
+openssl enc -d -aes-256-cbc -pbkdf2 -in security-scan-YYYY-MM-DD.tar.gz.enc -out security-scan-YYYY-MM-DD.tar.gz -pass env:SECURITY_SCAN_REPORT_KEY
+tar -xzf security-scan-YYYY-MM-DD.tar.gz
+```
 
 Optional later:
 

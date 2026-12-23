@@ -62,33 +62,52 @@ jobs:
         continue-on-error: true
         run: bash scripts/security/run-all.sh
 
-      - name: Upload dated private reports
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: security-scan-${{ github.run_id }}
-          path: security-reports/
-          retention-days: 14
-          if-no-files-found: error
-
       - name: Distinguish incomplete scans from findings
+        id: conclude
         if: always()
         run: |
           DATE="$(TZ=Europe/London date +%F)"
           SUMMARY="security-reports/${DATE}/summary.json"
           if [[ ! -f "${SUMMARY}" ]]; then
             echo "::error::Security scan did not produce summary.json. Result is incomplete, not clean."
-            exit 2
+            echo "result=incomplete" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           RESULT="$(jq -r '.result' "${SUMMARY}")"
           echo "Scan result: ${RESULT}"
+          echo "result=${RESULT}" >> "$GITHUB_OUTPUT"
+
+      - name: Encrypt dated reports
+        id: encrypt
+        if: always()
+        env:
+          SECURITY_SCAN_REPORT_KEY: ${{ secrets.SECURITY_SCAN_REPORT_KEY }}
+        run: bash scripts/security/encrypt-reports.sh
+
+      - name: Upload encrypted dated reports
+        if: always() && steps.encrypt.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: security-scan-${{ github.run_id }}
+          path: security-reports-encrypted/
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Fail on missing private artifact, incomplete scans, or high findings
+        if: always()
+        run: |
+          if [[ "${{ steps.encrypt.outcome }}" != "success" ]]; then
+            echo "::error::Reports were not encrypted. Set Actions secret SECURITY_SCAN_REPORT_KEY. This is not a clean result."
+            exit 2
+          fi
+          RESULT="${{ steps.conclude.outputs.result }}"
           case "${RESULT}" in
             clean|passed_with_lower_findings)
               echo "Required scanners completed. No high or critical findings."
               exit 0
               ;;
             failed_findings)
-              echo "::error::High or critical findings were reported. See the dated artifact."
+              echo "::error::High or critical findings were reported. See the dated encrypted artifact."
               exit 1
               ;;
             incomplete)
