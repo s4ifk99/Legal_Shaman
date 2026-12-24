@@ -7,11 +7,12 @@ import {
   type FirmPlanId,
 } from "@/lib/billing/prices";
 
+/** Stable Stripe metadata product key (not a price). */
 export const ORGANIC_PARTNER_PLAN = "organic_referral_partner_299";
-/** @deprecated Prefer FIRM_PLAN_META[plan].priceLabel; kept for founding CTA copy. */
-export const ORGANIC_PARTNER_PRICE_LABEL = FIRM_PLAN_META.founding.priceLabel;
-/** Net of VAT for founding annual, in pence. */
-export const ORGANIC_PARTNER_UNIT_AMOUNT_PENCE = 29900;
+/** Default Organic Leads annual copy. */
+export const ORGANIC_PARTNER_PRICE_LABEL = FIRM_PLAN_META.standard.priceLabel;
+/** Net of VAT for Organic Leads annual, in pence. */
+export const ORGANIC_PARTNER_UNIT_AMOUNT_PENCE = 49900;
 export const ORGANIC_PARTNER_TERM_MONTHS = 12;
 /** Send renewal reminder this many days before endsAt. */
 export const ORGANIC_PARTNER_RENEWAL_DAYS = 30;

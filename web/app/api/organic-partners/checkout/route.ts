@@ -24,7 +24,7 @@ type Body = {
   blurb?: string;
   practiceAreas?: string[];
   locationsCovered?: string[];
-  /** founding (default) | standard | growth */
+  /** standard (default Organic Leads) | growth */
   plan?: string;
 };
 

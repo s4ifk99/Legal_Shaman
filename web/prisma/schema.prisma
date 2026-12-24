@@ -1325,7 +1325,7 @@ model CaseMessage {
   @@map("case_messages")
 }
 
-// ─── Organic referral partners (£299 + VAT / 12 months) ───────────────────────
+// ─── Organic referral partners (Organic Leads £499/yr or Growth retainer) ───
 // Accounts DB. Separate from Case Manager and B2C billing_subscriptions.
 // Activation via Stripe Checkout (payment mode) or Stripe Invoice (admin-sent).
 
@@ -1350,7 +1350,7 @@ model OrganicReferralPartner {
   stripeCheckoutSessionId String?   @map("stripe_checkout_session_id") @db.VarChar(128)
   stripePaymentIntentId   String?   @map("stripe_payment_intent_id") @db.VarChar(128)
   stripeInvoiceId         String?   @map("stripe_invoice_id") @db.VarChar(128)
-  /// Hosted Checkout subscription mode (founding / standard / growth).
+  /// Hosted Checkout subscription mode (standard Organic Leads / growth retainer).
   stripeSubscriptionId    String?   @unique @map("stripe_subscription_id") @db.VarChar(128)
   referralClickCount      Int       @default(0) @map("referral_click_count")
   renewalReminderSentAt   DateTime? @map("renewal_reminder_sent_at") @db.Timestamptz(3)

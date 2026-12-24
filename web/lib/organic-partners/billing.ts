@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { accountsPrisma } from "@/lib/db/accounts";
 import {
   DEFAULT_FIRM_PLAN,
+  FIRM_PLAN_IDS,
   firmPlanPriceId,
   isFirmPlanId,
   requireFirmPlanPriceId,
@@ -37,16 +38,16 @@ export {
   checkoutSessionReadyToActivate,
 } from "@/lib/organic-partners/checkout-session";
 
-/** @deprecated Prefer firmPlanPriceId("founding"). */
+/** Default Organic Leads (£499/yr) price. */
 export function organicPartnerPriceId(): string {
-  return firmPlanPriceId("founding");
+  return firmPlanPriceId(DEFAULT_FIRM_PLAN);
 }
 
 export function organicPartnerVatTaxRateId(): string {
   return process.env.STRIPE_UK_VAT_TAX_RATE_ID?.trim() || "";
 }
 
-/** True when at least the default Organic Leads (£299/yr) price is configured. */
+/** True when at least the default Organic Leads (£499/yr) price is configured. */
 export function organicPartnerBillingConfigured(): boolean {
   return Boolean(stripeClient() && firmPlanPriceId(DEFAULT_FIRM_PLAN));
 }
@@ -65,7 +66,7 @@ export type PartnerCheckoutInput = {
   practiceAreas: string[];
   locationsCovered: string[];
   origin: string;
-  /** founding (default) | standard | growth */
+  /** standard (default Organic Leads) | growth */
   plan?: FirmPlanId | string | null;
 };
 
@@ -171,7 +172,7 @@ export async function createAndSendOrganicPartnerInvoice(
   if (!stripe) throw new Error("organic_partner_billing_not_configured");
   let price: string;
   try {
-    price = requireFirmPlanPriceId("founding");
+    price = requireFirmPlanPriceId(DEFAULT_FIRM_PLAN);
   } catch {
     throw new Error("organic_partner_billing_not_configured");
   }
@@ -197,7 +198,7 @@ export async function createAndSendOrganicPartnerInvoice(
       metadata: {
         product: ORGANIC_PARTNER_PLAN,
         partnerId: partner.id,
-        firmPlan: "founding",
+        firmPlan: DEFAULT_FIRM_PLAN,
       },
     });
 
@@ -262,7 +263,7 @@ export async function createAndSendOrganicPartnerInvoice(
 export function isOrganicPartnerInvoice(invoice: Stripe.Invoice): boolean {
   if (invoice.metadata?.product === ORGANIC_PARTNER_PLAN) return true;
   const firmPrices = new Set(
-    (["founding", "standard", "growth"] as const)
+    FIRM_PLAN_IDS
       .map((plan) => firmPlanPriceId(plan))
       .filter(Boolean),
   );
@@ -369,7 +370,7 @@ function subscriptionPeriodEnd(sub: Stripe.Subscription): Date | null {
 export function isOrganicPartnerSubscription(sub: Stripe.Subscription): boolean {
   if (sub.metadata?.product === ORGANIC_PARTNER_PLAN) return true;
   const firmPrices = new Set(
-    (["founding", "standard", "growth"] as const)
+    FIRM_PLAN_IDS
       .map((plan) => firmPlanPriceId(plan))
       .filter(Boolean),
   );

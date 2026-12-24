@@ -13,6 +13,7 @@ import { ORGANIC_PARTNER_PLAN } from "@/lib/organic-partners/config";
 import {
   B2C_CASE_MANAGER_LOOKUP_KEY,
   DEFAULT_FIRM_PLAN,
+  FIRM_PLAN_IDS,
   FIRM_PLAN_LOOKUP_KEYS,
   billingPortalConfigurationId,
   caseManagerMonthlyPriceId,
@@ -33,7 +34,6 @@ import { invoiceSubscriptionId } from "@/lib/billing/webhook-utils";
 const PRICE_ENV_KEYS = [
   "STRIPE_PRICE_PAID_WEEKLY",
   "STRIPE_PRICE_PAID_4_WEEK",
-  "STRIPE_PRICE_FIRM_FOUNDING_ANNUAL",
   "STRIPE_ORGANIC_PARTNER_PRICE_ID",
   "STRIPE_PRICE_FIRM_STANDARD_ANNUAL",
   "STRIPE_PRICE_FIRM_GROWTH_MONTHLY",
@@ -46,6 +46,7 @@ const PRICE_ENV_KEYS = [
 
 afterEach(() => {
   for (const key of PRICE_ENV_KEYS) delete process.env[key];
+  delete process.env.STRIPE_PRICE_FIRM_FOUNDING_ANNUAL;
 });
 
 describe("price env resolution (no £3.49/week hardcoded fallback)", () => {
@@ -64,23 +65,28 @@ describe("price env resolution (no £3.49/week hardcoded fallback)", () => {
     assert.equal(id, "");
   });
 
-  it("resolves firm plans from well-named env vars with founding alias", () => {
-    process.env.STRIPE_PRICE_FIRM_FOUNDING_ANNUAL = "price_founding";
+  it("resolves Organic Leads and Growth from well-named env vars", () => {
     process.env.STRIPE_PRICE_FIRM_STANDARD_ANNUAL = "price_standard";
     process.env.STRIPE_PRICE_FIRM_GROWTH_MONTHLY = "price_growth";
-    assert.equal(firmPlanPriceId("founding"), "price_founding");
     assert.equal(firmPlanPriceId("standard"), "price_standard");
     assert.equal(firmPlanPriceId("growth"), "price_growth");
-    assert.equal(requireFirmPlanPriceId("founding"), "price_founding");
+    assert.equal(requireFirmPlanPriceId("standard"), "price_standard");
   });
 
-  it("accepts STRIPE_ORGANIC_PARTNER_PRICE_ID as founding alias", () => {
-    process.env.STRIPE_ORGANIC_PARTNER_PRICE_ID = "price_legacy_founding";
-    assert.equal(firmPlanPriceId("founding"), "price_legacy_founding");
+  it("accepts STRIPE_ORGANIC_PARTNER_PRICE_ID as Organic Leads alias", () => {
+    process.env.STRIPE_ORGANIC_PARTNER_PRICE_ID = "price_legacy_organic";
+    assert.equal(firmPlanPriceId("standard"), "price_legacy_organic");
+  });
+
+  it("does not resolve a founding / £299 plan", () => {
+    process.env.STRIPE_PRICE_FIRM_FOUNDING_ANNUAL = "price_founding";
+    assert.deepEqual([...FIRM_PLAN_IDS], ["standard", "growth"]);
+    assert.equal(isFirmPlanId("founding"), false);
+    assert.equal(isFirmPlanId("standard"), true);
   });
 
   it("fails clearly when a requested firm price is missing", () => {
-    process.env.STRIPE_PRICE_FIRM_FOUNDING_ANNUAL = "price_founding";
+    process.env.STRIPE_PRICE_FIRM_GROWTH_MONTHLY = "price_growth";
     assert.throws(() => requireFirmPlanPriceId("standard"), (err: unknown) => {
       const e = err as ReturnType<typeof missingPriceError>;
       assert.equal(e.code, "price_not_configured");
@@ -111,22 +117,31 @@ describe("price env resolution (no £3.49/week hardcoded fallback)", () => {
   });
 
   it("defaults firm plan id helpers", () => {
-    assert.equal(DEFAULT_FIRM_PLAN, "founding");
-    assert.equal(isFirmPlanId("founding"), true);
+    assert.equal(DEFAULT_FIRM_PLAN, "standard");
+    assert.equal(isFirmPlanId("standard"), true);
     assert.equal(isFirmPlanId("nope"), false);
   });
 
-  it("shows Organic Leads / Standard Listing / Growth Partner labels (not Founding Partner)", async () => {
+  it("shows Organic Leads £499 and Growth Partner labels only", async () => {
     const { FIRM_PLAN_META } = await import("@/lib/billing/prices");
-    assert.equal(FIRM_PLAN_META.founding.label, "Organic Leads (12 months)");
-    assert.match(FIRM_PLAN_META.founding.blurb, /purely organic leads only/i);
-    assert.equal(FIRM_PLAN_META.founding.label.includes("Founding"), false);
-    assert.equal(FIRM_PLAN_META.standard.label, "Standard Listing");
+    assert.equal(FIRM_PLAN_META.standard.label, "Organic Leads (12 months)");
+    assert.equal(FIRM_PLAN_META.standard.priceLabel, "£499 / year ex VAT");
+    assert.match(FIRM_PLAN_META.standard.blurb, /purely organic leads only/i);
     assert.equal(FIRM_PLAN_META.growth.label, "Growth Partner Retainer");
-    // Env keys stay on the founding/standard/growth price vars.
-    assert.ok(FIRM_PLAN_META.founding.envVars.includes("STRIPE_PRICE_FIRM_FOUNDING_ANNUAL"));
+    assert.equal(FIRM_PLAN_META.growth.priceLabel, "£500 / month ex VAT");
+    assert.equal("founding" in FIRM_PLAN_META, false);
+    const { FIRM_CHECKOUT_PLANS } = await import("@/lib/organic-partners/config");
+    assert.deepEqual(
+      FIRM_CHECKOUT_PLANS.map((p) => p.id),
+      ["standard", "growth"],
+    );
     assert.ok(FIRM_PLAN_META.standard.envVars.includes("STRIPE_PRICE_FIRM_STANDARD_ANNUAL"));
+    assert.ok(FIRM_PLAN_META.standard.envVars.includes("STRIPE_ORGANIC_PARTNER_PRICE_ID"));
     assert.ok(FIRM_PLAN_META.growth.envVars.includes("STRIPE_PRICE_FIRM_GROWTH_MONTHLY"));
+    assert.equal(
+      FIRM_PLAN_META.standard.envVars.includes("STRIPE_PRICE_FIRM_FOUNDING_ANNUAL"),
+      false,
+    );
   });
 });
 
@@ -152,14 +167,14 @@ describe("STRIPE_AUTOMATIC_TAX_ENABLED gating", () => {
 });
 
 describe("B2B Hosted Checkout session (subscription mode)", () => {
-  it("builds subscription checkout for founding with tax gated off", () => {
+  it("builds subscription checkout for Organic Leads with tax gated off", () => {
     delete process.env.STRIPE_AUTOMATIC_TAX_ENABLED;
     const params = buildOrganicPartnerCheckoutSessionParams({
       partnerId: "partner_1",
       firmName: "Acme Solicitors LLP",
       customerId: "cus_test_123",
-      priceId: "price_founding",
-      plan: "founding",
+      priceId: "price_standard",
+      plan: "standard",
       taxRateId: "txr_uk_vat_20",
       origin: "https://www.legalshaman.com",
     });
@@ -169,13 +184,13 @@ describe("B2B Hosted Checkout session (subscription mode)", () => {
     assert.equal("automatic_tax" in params && params.automatic_tax != null, false);
     assert.equal("tax_id_collection" in params && params.tax_id_collection != null, false);
     assert.equal(params.metadata?.product, ORGANIC_PARTNER_PLAN);
-    assert.equal(params.metadata?.firmPlan, "founding");
-    assert.equal(params.subscription_data?.metadata?.firmPlan, "founding");
+    assert.equal(params.metadata?.firmPlan, "standard");
+    assert.equal(params.subscription_data?.metadata?.firmPlan, "standard");
     assert.equal("invoice_creation" in params && params.invoice_creation != null, false);
 
     const line = params.line_items?.[0];
     assert.ok(line && "price" in line);
-    assert.equal(line.price, "price_founding");
+    assert.equal(line.price, "price_standard");
     assert.deepEqual(line.tax_rates, ["txr_uk_vat_20"]);
   });
 

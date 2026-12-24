@@ -3,11 +3,10 @@
  * No hardcoded live price IDs: missing env vars fail closed.
  */
 
-export const FIRM_PLAN_IDS = ["founding", "standard", "growth"] as const;
+export const FIRM_PLAN_IDS = ["standard", "growth"] as const;
 export type FirmPlanId = (typeof FIRM_PLAN_IDS)[number];
 
 export const FIRM_PLAN_LOOKUP_KEYS = {
-  founding: "ls_firm_founding_annual_gbp",
   standard: "ls_firm_standard_annual_gbp",
   growth: "ls_firm_growth_monthly_gbp",
 } as const;
@@ -25,24 +24,17 @@ export const FIRM_PLAN_META: Record<
     envVars: readonly string[];
   }
 > = {
-  founding: {
+  standard: {
     label: "Organic Leads (12 months)",
-    priceLabel: "£299 / year ex VAT",
+    priceLabel: "£499 / year ex VAT",
     blurb:
       "Purely organic leads only for 12 months. Matching Help may surface your practice areas and locations. Not a campaign, priority placement, or exclusive listing.",
-    lookupKey: FIRM_PLAN_LOOKUP_KEYS.founding,
+    lookupKey: FIRM_PLAN_LOOKUP_KEYS.standard,
     envVars: [
-      "STRIPE_PRICE_FIRM_FOUNDING_ANNUAL",
-      // Legacy organic partner one-off / founding alias.
+      "STRIPE_PRICE_FIRM_STANDARD_ANNUAL",
+      // Legacy alias: previously used for the organic partner listing price.
       "STRIPE_ORGANIC_PARTNER_PRICE_ID",
     ] as const,
-  },
-  standard: {
-    label: "Standard Listing",
-    priceLabel: "£499 / year ex VAT",
-    blurb: "Annual organic referral listing for matching practice areas and locations.",
-    lookupKey: FIRM_PLAN_LOOKUP_KEYS.standard,
-    envVars: ["STRIPE_PRICE_FIRM_STANDARD_ANNUAL"] as const,
   },
   growth: {
     label: "Growth Partner Retainer",
@@ -53,7 +45,7 @@ export const FIRM_PLAN_META: Record<
   },
 };
 
-export const DEFAULT_FIRM_PLAN: FirmPlanId = "founding";
+export const DEFAULT_FIRM_PLAN: FirmPlanId = "standard";
 
 export function isFirmPlanId(value: unknown): value is FirmPlanId {
   return typeof value === "string" && (FIRM_PLAN_IDS as readonly string[]).includes(value);

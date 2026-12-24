@@ -1,11 +1,12 @@
 /**
- * Create the Organic Referral Partner product, £299 GBP one-off price, and 20% UK VAT tax rate
+ * Create the Organic Referral Partner product, £499 GBP annual subscription price, and 20% UK VAT tax rate
  * in Stripe TEST mode.
  *
  *   STRIPE_SECRET_KEY=sk_test_... npx tsx scripts/stripe-create-organic-partner-price.ts
  *
  * Refuses live keys. Prints ids to put in:
- *   STRIPE_ORGANIC_PARTNER_PRICE_ID
+ *   STRIPE_PRICE_FIRM_STANDARD_ANNUAL
+ *   STRIPE_ORGANIC_PARTNER_PRICE_ID   (legacy alias for the same £499 annual price)
  *   STRIPE_UK_VAT_TAX_RATE_ID
  *
  * Idempotent: reuses existing product/price/tax rate tagged metadata.product=organic_referral_partner_299.
@@ -22,7 +23,8 @@ if (!key.startsWith("sk_test_") && !key.startsWith("rk_test_")) {
 const stripe = new Stripe(key);
 
 const PRODUCT_META = "organic_referral_partner_299";
-const UNIT_AMOUNT = 29900;
+const UNIT_AMOUNT = 49900;
+const LOOKUP_KEY = "ls_firm_standard_annual_gbp";
 
 async function main() {
   const products = await stripe.products
@@ -31,16 +33,19 @@ async function main() {
   let product = products?.data[0];
   if (!product) {
     product = await stripe.products.create({
-      name: "Legal Shaman Organic Referral Partner",
+      name: "Legal Shaman Organic Leads",
       description:
-        "12-month organic referral partner listing. Legal Shaman may send matching traffic for your practice areas and locations. £299 + VAT.",
+        "12-month Organic Leads listing. Legal Shaman may send matching traffic for your practice areas and locations. £499 + VAT per year.",
       metadata: { product: PRODUCT_META },
     });
   }
 
   const prices = await stripe.prices.list({ product: product.id, active: true, limit: 20 });
   let price = prices.data.find(
-    (p) => p.currency === "gbp" && p.unit_amount === UNIT_AMOUNT && !p.recurring,
+    (p) =>
+      p.currency === "gbp" &&
+      p.unit_amount === UNIT_AMOUNT &&
+      p.recurring?.interval === "year",
   );
   if (!price) {
     price = await stripe.prices.create({
@@ -48,6 +53,8 @@ async function main() {
       currency: "gbp",
       unit_amount: UNIT_AMOUNT,
       tax_behavior: "exclusive",
+      recurring: { interval: "year" },
+      lookup_key: LOOKUP_KEY,
       metadata: { product: PRODUCT_META },
     });
   }
@@ -81,6 +88,7 @@ async function main() {
       priceId: price.id,
       taxRateId: taxRate.id,
       env: {
+        STRIPE_PRICE_FIRM_STANDARD_ANNUAL: price.id,
         STRIPE_ORGANIC_PARTNER_PRICE_ID: price.id,
         STRIPE_UK_VAT_TAX_RATE_ID: taxRate.id,
       },

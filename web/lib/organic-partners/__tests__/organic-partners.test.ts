@@ -28,8 +28,8 @@ import {
 import { isOrganicPartnerCheckout } from "@/lib/organic-partners/billing-detect";
 
 describe("product constants", () => {
-  it("prices the listing at £299 ex VAT", () => {
-    assert.equal(ORGANIC_PARTNER_UNIT_AMOUNT_PENCE, 29900);
+  it("prices the default Organic Leads listing at £499 ex VAT", () => {
+    assert.equal(ORGANIC_PARTNER_UNIT_AMOUNT_PENCE, 49900);
     assert.equal(ORGANIC_PARTNER_PLAN, "organic_referral_partner_299");
   });
 });
@@ -95,7 +95,7 @@ describe("checkout session parameters", () => {
       firmName: "Acme Solicitors LLP",
       customerId: "cus_test_123",
       priceId: "price_test_organic",
-      plan: "founding",
+      plan: "standard",
       taxRateId: "txr_uk_vat_20",
       origin: "https://www.legalshaman.com",
     });
@@ -111,7 +111,7 @@ describe("checkout session parameters", () => {
     assert.equal(params.client_reference_id, "partner_1");
     assert.equal(params.metadata?.product, ORGANIC_PARTNER_PLAN);
     assert.equal(params.metadata?.partnerId, "partner_1");
-    assert.equal(params.metadata?.firmPlan, "founding");
+    assert.equal(params.metadata?.firmPlan, "standard");
     assert.equal(params.subscription_data?.metadata?.product, ORGANIC_PARTNER_PLAN);
     assert.match(
       params.success_url || "",
@@ -133,7 +133,7 @@ describe("checkout session parameters", () => {
       firmName: "No VAT Firm",
       customerId: "cus_test_456",
       priceId: "price_test_organic",
-      plan: "founding",
+      plan: "standard",
       origin: "https://www.legalshaman.com",
     });
     const line = params.line_items?.[0];

@@ -112,13 +112,13 @@ export default function AdminOrganicPartnersPage() {
     <main className="mx-auto max-w-3xl space-y-6 p-6">
       <h1 className="font-serif text-2xl font-bold">Organic referral partners</h1>
       <p className="text-sm text-muted-foreground">
-        Create a Stripe invoice (£299 + VAT) for a partner. Payment (Checkout or invoice) activates a
+        Create a Stripe invoice (£499 + VAT) for a partner. Payment (Checkout or invoice) activates a
         12-month listing. Stripe invoice reminders apply when collection is send invoice.
       </p>
       {!billingConfigured ? (
         <p className="text-sm text-amber-800">
-          Billing not configured. Set STRIPE_SECRET_KEY and STRIPE_ORGANIC_PARTNER_PRICE_ID (test
-          mode).
+          Billing not configured. Set STRIPE_SECRET_KEY and STRIPE_PRICE_FIRM_STANDARD_ANNUAL (or
+          STRIPE_ORGANIC_PARTNER_PRICE_ID) for test mode.
         </p>
       ) : null}
       {err ? <p className="text-sm text-red-700">{err}</p> : null}

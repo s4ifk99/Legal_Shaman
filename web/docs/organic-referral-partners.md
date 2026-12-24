@@ -1,13 +1,13 @@
-# Organic referral partners (£299 + VAT / 12 months)
+# Organic referral partners (Organic Leads £499/yr or Growth retainer)
 
 Branch: stacked on `feat/v3-product-route`. Not deployed until Saif turns the flag on.
 
 ## What is built
 
-- **Product**: 12-month organic referral partner listing for law firms / advice partners. Matching Help may surface active partners for matching practice areas and locations, labelled **Organic referral partner**. Free help and legal aid still come first.
-- **Price**: Hosted Checkout subscriptions. Default CTA **Organic Leads (12 months)** at **£299 / year ex VAT** (`ls_firm_founding_annual_gbp`): purely organic leads only. Also **Standard Listing** (£499 / year) and **Growth Partner Retainer** (£500 / month).
+- **Product**: organic referral partner listing for law firms / advice partners. Matching Help may surface active partners for matching practice areas and locations, labelled **Organic referral partner**. Free help and legal aid still come first.
+- **Price**: Hosted Checkout subscriptions. Default CTA **Organic Leads (12 months)** at **£499 / year ex VAT** (`ls_firm_standard_annual_gbp`): purely organic leads only. Also **Growth Partner Retainer** (£500 / month).
 - **Public CTA**: `/for-firms` (gated by `ORGANIC_PARTNER_PUBLIC`). Free Signpost embed remains. Copy no longer says “not claimed listings”.
-- **Stripe Checkout**: `POST /api/organic-partners/checkout` — `mode: "subscription"`, plan selection (`founding` default), billing address. `automatic_tax` / `tax_id_collection` only when `STRIPE_AUTOMATIC_TAX_ENABLED=true`.
+- **Stripe Checkout**: `POST /api/organic-partners/checkout` — `mode: "subscription"`, plan selection (`standard` default), billing address. `automatic_tax` / `tax_id_collection` only when `STRIPE_AUTOMATIC_TAX_ENABLED=true`.
 - **Admin invoices**: `/admin/organic-partners` + `POST /api/admin/organic-partners` — create partner + Stripe invoice (`send_invoice` or `charge_automatically`), due date, Stripe’s own reminders for send_invoice.
 - **Activation**: existing `/api/billing/stripe-webhook` handles `checkout.session.completed` and `invoice.paid` / `invoice.payment_succeeded` for this product without changing Case Manager or B2C `users.plan`.
 - **Matching Help API**: `POST /api/organic-partners/match` returns active partners for practice area + location (empty when the public flag is off). Client Matching Help calls this via `client-match` so Prisma/`server-only` stay off the client bundle.
@@ -20,9 +20,9 @@ Branch: stacked on `feat/v3-product-route`. Not deployed until Saif turns the fl
 |---|---|
 | `STRIPE_SECRET_KEY` | Existing Stripe secret (**test** `sk_test_…` until launch) |
 | `STRIPE_WEBHOOK_SECRET` | Existing webhook secret (extend endpoint events; see below) |
-| `STRIPE_PRICE_FIRM_FOUNDING_ANNUAL` | Organic Leads (12 months) £299/yr (alias: `STRIPE_ORGANIC_PARTNER_PRICE_ID`) |
-| `STRIPE_PRICE_FIRM_STANDARD_ANNUAL` | Standard Listing £499/yr |
+| `STRIPE_PRICE_FIRM_STANDARD_ANNUAL` | Organic Leads (12 months) £499/yr (alias: `STRIPE_ORGANIC_PARTNER_PRICE_ID`) |
 | `STRIPE_PRICE_FIRM_GROWTH_MONTHLY` | Growth Partner Retainer £500/mo |
+| `STRIPE_PRICE_B2C_CASE_MANAGER_MONTHLY` | Case Manager £11.99/mo inc VAT (alias: `STRIPE_CASE_MANAGER_PRICE_ID`) |
 | `STRIPE_AUTOMATIC_TAX_ENABLED` | `"true"` to enable Stripe Tax + tax ID collection (default off) |
 | `STRIPE_BILLING_PORTAL_CONFIGURATION_ID` | Optional Customer Portal configuration id |
 | `STRIPE_UK_VAT_TAX_RATE_ID` | Optional exclusive UK VAT rate while automatic tax is off |
@@ -41,6 +41,7 @@ STRIPE_SECRET_KEY=sk_test_... npx tsx scripts/stripe-create-organic-partner-pric
 Put the printed `priceId` and `taxRateId` into `.env.local` / Vercel preview:
 
 ```env
+STRIPE_PRICE_FIRM_STANDARD_ANNUAL=price_...
 STRIPE_ORGANIC_PARTNER_PRICE_ID=price_...
 STRIPE_UK_VAT_TAX_RATE_ID=txr_...
 ORGANIC_PARTNER_PUBLIC=false
@@ -57,8 +58,8 @@ Checkout settings: customer emails / invoice receipts on. For `send_invoice`, en
 ### Stripe LIVE setup (later)
 
 1. Switch to live keys (`sk_live_…`).
-2. Re-run the create script **only after** changing the script’s live-key refusal, or create the product/price/tax rate once in the live Dashboard (£299 GBP one-off exclusive, 20% UK VAT exclusive).
-3. Set live `STRIPE_ORGANIC_PARTNER_PRICE_ID` and `STRIPE_UK_VAT_TAX_RATE_ID`.
+2. Re-run the create script **only after** changing the script’s live-key refusal, or create the product/price/tax rate once in the live Dashboard (£499 GBP annual exclusive, 20% UK VAT exclusive).
+3. Set live `STRIPE_PRICE_FIRM_STANDARD_ANNUAL` (or alias `STRIPE_ORGANIC_PARTNER_PRICE_ID`) and `STRIPE_UK_VAT_TAX_RATE_ID`.
 4. Point the live webhook at the same path with the live signing secret.
 5. Set `ORGANIC_PARTNER_PUBLIC=true` when ready.
 
