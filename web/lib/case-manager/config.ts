@@ -1,8 +1,14 @@
 /** Case Manager configuration. Safe to import from tests (no server-only). */
 
+import { B2C_CASE_MANAGER_META } from "@/lib/billing/prices";
+
 export const CASE_MANAGER_PLAN = "case_manager_949";
+/** Billing catalogue label (plan name on upgrade / account copy). */
+export const CASE_MANAGER_CATALOGUE_LABEL = B2C_CASE_MANAGER_META.label;
 /** Catalogue: £11.99/month inc VAT (lookup ls_b2c_case_manager_monthly_gbp). */
-export const CASE_MANAGER_PRICE_LABEL = "£11.99/month";
+export const CASE_MANAGER_PRICE_LABEL = B2C_CASE_MANAGER_META.priceLabel;
+/** Approved billing / plan product description (verbatim). */
+export const CASE_MANAGER_BLURB = B2C_CASE_MANAGER_META.blurb;
 /** Short user-facing product name (running text, buttons, emails). */
 export const CASE_MANAGER_DISPLAY_NAME = "SIA";
 /** Fuller intro form for headings: SIA (Shaman Interactive Agent). */

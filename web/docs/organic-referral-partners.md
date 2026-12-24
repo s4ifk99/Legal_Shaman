@@ -22,7 +22,7 @@ Branch: stacked on `feat/v3-product-route`. Not deployed until Saif turns the fl
 | `STRIPE_WEBHOOK_SECRET` | Existing webhook secret (extend endpoint events; see below) |
 | `STRIPE_PRICE_FIRM_STANDARD_ANNUAL` | Organic Leads (12 Months) £499/yr (alias: `STRIPE_ORGANIC_PARTNER_PRICE_ID`) |
 | `STRIPE_PRICE_FIRM_GROWTH_MONTHLY` | Growth Partner Retainer £500/mo |
-| `STRIPE_PRICE_B2C_CASE_MANAGER_MONTHLY` | Case Manager £11.99/mo inc VAT (alias: `STRIPE_CASE_MANAGER_PRICE_ID`) |
+| `STRIPE_PRICE_B2C_CASE_MANAGER_MONTHLY` | Case Manager £11.99/mo inc VAT (alias: `STRIPE_CASE_MANAGER_PRICE_ID`): for people who don't have the time or patience to find and phone around lawyers |
 | `STRIPE_AUTOMATIC_TAX_ENABLED` | `"true"` to enable Stripe Tax + tax ID collection (default off) |
 | `STRIPE_BILLING_PORTAL_CONFIGURATION_ID` | Optional Customer Portal configuration id |
 | `STRIPE_UK_VAT_TAX_RATE_ID` | Optional exclusive UK VAT rate while automatic tax is off |

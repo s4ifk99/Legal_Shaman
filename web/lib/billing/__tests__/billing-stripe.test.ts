@@ -12,6 +12,7 @@ import {
 import { ORGANIC_PARTNER_PLAN } from "@/lib/organic-partners/config";
 import {
   B2C_CASE_MANAGER_LOOKUP_KEY,
+  B2C_CASE_MANAGER_META,
   DEFAULT_FIRM_PLAN,
   FIRM_PLAN_IDS,
   FIRM_PLAN_LOOKUP_KEYS,
@@ -149,6 +150,16 @@ describe("price env resolution (no £3.49/week hardcoded fallback)", () => {
       FIRM_PLAN_META.standard.envVars.includes("STRIPE_PRICE_FIRM_FOUNDING_ANNUAL"),
       false,
     );
+  });
+
+  it("shows Case Manager £11.99 catalogue copy verbatim", () => {
+    assert.equal(B2C_CASE_MANAGER_META.label, "Case Manager");
+    assert.equal(B2C_CASE_MANAGER_META.priceLabel, "£11.99/month inc VAT");
+    assert.equal(
+      B2C_CASE_MANAGER_META.blurb,
+      "For people who don't have the time or patience to find and phone around lawyers: an AI agent that asks lawyers about the merits of your case, gives you clarity on likely costs, and books appointments on your behalf.",
+    );
+    assert.equal(B2C_CASE_MANAGER_META.lookupKey, B2C_CASE_MANAGER_LOOKUP_KEY);
   });
 });
 

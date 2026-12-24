@@ -1,4 +1,6 @@
-# Case Manager (£11.99/month)
+# Case Manager (£11.99/month inc VAT)
+
+For people who don't have the time or patience to find and phone around lawyers: an AI agent that asks lawyers about the merits of your case, gives you clarity on likely costs, and books appointments on your behalf.
 
 Plan: legal-shaman-case-manager-plan.md. Branch feat/case-manager. Not deployed.
 

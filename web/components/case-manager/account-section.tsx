@@ -2,11 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CASE_MANAGER_DISPLAY_NAME, CASE_MANAGER_PRICE_LABEL } from "@/lib/case-manager/config";
+import {
+  CASE_MANAGER_BLURB,
+  CASE_MANAGER_DISPLAY_NAME,
+  CASE_MANAGER_PRICE_LABEL,
+} from "@/lib/case-manager/config";
 
 type Status = { visible?: boolean; signedIn: boolean; active: boolean; status: string | null; cancelAtPeriodEnd: boolean; hasCustomer: boolean; cases: { id: string }[] };
 
-/** Account page entry point for SIA (£9.49/month). */
+/** Account page entry point for SIA / Case Manager billing. */
 export function CaseManagerAccountSection() {
   const [s, setS] = useState<Status | null>(null);
   useEffect(() => {
@@ -34,8 +38,9 @@ function CaseManagerAccountBody({ s }: { s: Status }) {
   if (!s.active) {
     return (
       <div className="text-sm">
-        <p>
-          Want services contacted for you? {CASE_MANAGER_DISPLAY_NAME} enquires on your behalf, {CASE_MANAGER_PRICE_LABEL}, cancel anytime.
+        <p>{CASE_MANAGER_BLURB}</p>
+        <p className="mt-1">
+          {CASE_MANAGER_PRICE_LABEL}, cancel anytime.
         </p>
         <Link href="/case-manager/upgrade" className="mt-2 inline-block underline">
           Learn about {CASE_MANAGER_DISPLAY_NAME}

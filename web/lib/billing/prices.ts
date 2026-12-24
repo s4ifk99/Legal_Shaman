@@ -13,6 +13,19 @@ export const FIRM_PLAN_LOOKUP_KEYS = {
 
 export const B2C_CASE_MANAGER_LOOKUP_KEY = "ls_b2c_case_manager_monthly_gbp";
 
+/** Display copy for the B2C Case Manager plan (alongside B2B firm plans). */
+export const B2C_CASE_MANAGER_META = {
+  label: "Case Manager",
+  priceLabel: "£11.99/month inc VAT",
+  blurb:
+    "For people who don't have the time or patience to find and phone around lawyers: an AI agent that asks lawyers about the merits of your case, gives you clarity on likely costs, and books appointments on your behalf.",
+  lookupKey: B2C_CASE_MANAGER_LOOKUP_KEY,
+  envVars: [
+    "STRIPE_PRICE_B2C_CASE_MANAGER_MONTHLY",
+    "STRIPE_CASE_MANAGER_PRICE_ID",
+  ] as const,
+} as const;
+
 /** Display copy for B2B Hosted Checkout plan picker (env keys stay stable). */
 export const FIRM_PLAN_META: Record<
   FirmPlanId,
@@ -124,8 +137,9 @@ export function requirePaidWeeklyPriceId(): string {
 export function requireCaseManagerMonthlyPriceId(): string {
   const id = caseManagerMonthlyPriceId();
   if (id) return id;
-  throw missingPriceError("case_manager", [
-    "STRIPE_PRICE_B2C_CASE_MANAGER_MONTHLY",
-    "STRIPE_CASE_MANAGER_PRICE_ID",
-  ], B2C_CASE_MANAGER_LOOKUP_KEY);
+  throw missingPriceError(
+    "case_manager",
+    B2C_CASE_MANAGER_META.envVars,
+    B2C_CASE_MANAGER_META.lookupKey,
+  );
 }

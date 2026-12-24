@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CASE_MANAGER_DISPLAY_NAME } from "@/lib/case-manager/config";
+import { CASE_MANAGER_DISPLAY_NAME, CASE_MANAGER_PRICE_LABEL } from "@/lib/case-manager/config";
 
 type CaseRow = { id: string; title: string; status: string; mode: string; updatedAt: string };
 type Status = { signedIn: boolean; active: boolean; cancelAtPeriodEnd: boolean; currentPeriodEnd: string | null; hasCustomer: boolean; cases: CaseRow[] };
@@ -54,7 +54,7 @@ export function CasesClient() {
         <p className="text-sm">
           You need an active {CASE_MANAGER_DISPLAY_NAME} subscription to start a case.{" "}
           <Link className="underline" href="/case-manager/upgrade">
-            Learn about {CASE_MANAGER_DISPLAY_NAME} (£9.49/month)
+            Learn about {CASE_MANAGER_DISPLAY_NAME} ({CASE_MANAGER_PRICE_LABEL})
           </Link>
           .
         </p>
@@ -88,7 +88,10 @@ export function CasesClient() {
           </section>
           <section className="rounded-2xl border border-border p-4 text-sm">
             <h2 className="mb-2 font-semibold">Subscription</h2>
-            <p>£9.49/month{status.cancelAtPeriodEnd ? " · cancels at the end of the current period" : ""}.</p>
+            <p>
+              {CASE_MANAGER_PRICE_LABEL}
+              {status.cancelAtPeriodEnd ? " · cancels at the end of the current period" : ""}.
+            </p>
             {status.hasCustomer ? (
               <button type="button" onClick={() => void portal()} className="mt-2 rounded-lg border border-border px-3 py-1 text-xs font-semibold">
                 Manage or cancel subscription
