@@ -12,32 +12,14 @@ import {
   organicPartnerOfferVisible,
   organicPartnerVisibleFor,
 } from "@/lib/organic-partners/visibility";
-import { ArrowRight, EyeOff, Share2, Shield } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "For firms",
   description:
-    "Legal Shaman Signpost for UK law firms and advice agencies: overflow routing, a paste-ready widget, and optional organic referral partner listing. Not legal advice.",
+    "Organic referrals for the legal industry, plus a free Signpost embed. Legal Shaman directs matching visitors to your team. Not legal advice.",
   alternates: { canonical: "https://www.legalshaman.com/for-firms" },
 };
-
-const offers = [
-  {
-    icon: Share2,
-    title: "Send overflow, keep the relationship",
-    body: "When a matter is not yours, point the person to Signpost. We route free help and legal aid first, then SRA-verified firms — not a rival in your practice area on your widget.",
-  },
-  {
-    icon: EyeOff,
-    title: "Competitors stay hidden on your embed",
-    body: "The iframe on your site does not parade direct competitors in your own area. You help the client access the law without handing them to the firm next door.",
-  },
-  {
-    icon: Shield,
-    title: "Signposting only",
-    body: "We do not give legal advice, recommend a named solicitor as counsel, or assess a case. Matches come from stored register data. That is the compliance line every channel repeats.",
-  },
-];
 
 type PageProps = {
   searchParams: Promise<{ partner?: string; session_id?: string }>;
@@ -55,23 +37,28 @@ export default async function ForFirmsPage({ searchParams }: PageProps) {
       <Header />
       {partnerReturn === "success" ? (
         <div className="border-b border-gold/40 bg-gold/10 px-4 py-3 text-center text-sm text-foreground">
-          Payment received. Your organic referral partner listing activates once Stripe confirms the
-          payment (usually within a minute). You will get a VAT invoice by email.
+          Payment received. Your listing activates once Stripe confirms (usually within a minute).
+          You will get a VAT invoice by email.
         </div>
       ) : null}
       {partnerReturn === "cancelled" ? (
         <div className="border-b border-border bg-muted/40 px-4 py-3 text-center text-sm text-muted-foreground">
-          Checkout cancelled. No charge was made. You can try again below, or email{" "}
+          Checkout cancelled. No charge was made. Try again below, or email{" "}
           <a href="mailto:questions@legalshaman.com" className="text-primary underline">
             questions@legalshaman.com
           </a>{" "}
           for an invoice.
         </div>
       ) : null}
+
       <section className="relative overflow-hidden border-b-2 border-gold/30 bg-gradient-to-b from-background to-muted/30 py-12 md:py-16">
         <SpiralBackground />
         <div className="relative mx-auto max-w-4xl px-4">
-          <p className="text-sm font-medium text-gold">For firms and advice agencies</p>
+          <p className="text-sm font-medium text-gold">
+            {showPartnerOffer
+              ? "Organic referrals for the legal industry"
+              : "For the legal industry"}
+          </p>
           <div className="mt-4 flex items-center gap-4">
             <div className="relative hidden sm:block">
               <div className="absolute -inset-2 rounded-full bg-gold/20 blur-md" />
@@ -81,78 +68,43 @@ export default async function ForFirmsPage({ searchParams }: PageProps) {
               />
             </div>
             <h1 className="font-serif text-3xl font-bold text-foreground md:text-4xl">
-              Overflow routing for UK legal practices
+              {showPartnerOffer
+                ? "Organic referrals to your team"
+                : "Signpost embed for your website"}
             </h1>
           </div>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Paste Signpost on your site. When you cannot take a matter, the client still gets a
-            next step — legal aid, free services, then the register — without you sending work to a
-            direct competitor.
+            {showPartnerOffer
+              ? "For law firms, solicitors, advice organisations and others in the legal sector. Legal Shaman directs matching visitors to your team. Free Signpost embed for your site is below."
+              : "For law firms, solicitors, advice organisations and others in the legal sector. Paste Signpost on your site to help visitors you cannot take. An organic referral listing is in preparation."}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/embed/install"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+            {showPartnerOffer ? (
+              <a
+                href="#organic-partner"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              >
+                Organic referral listing
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            ) : null}
+            <a
+              href="#signpost-embed"
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium ${
+                showPartnerOffer
+                  ? "border border-gold/40 bg-card text-foreground hover:border-gold"
+                  : "bg-primary text-primary-foreground hover:bg-primary/90"
+              }`}
             >
-              Install the widget
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+              Signpost embed
+              {!showPartnerOffer ? <ArrowRight className="h-4 w-4" /> : null}
+            </a>
             <Link
               href="/signpost"
               className="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-card px-4 py-2.5 text-sm font-medium text-foreground hover:border-gold"
             >
-              See how Signpost works
+              How Signpost works
             </Link>
-            {showPartnerOffer ? (
-              <a
-                href="#organic-partner"
-                className="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-card px-4 py-2.5 text-sm font-medium text-foreground hover:border-gold"
-              >
-                Organic partner listing
-              </a>
-            ) : null}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative py-12 md:py-16">
-        <SpiralBackground className="opacity-30" />
-        <div className="relative mx-auto max-w-4xl px-4">
-          <h2 className="font-serif text-2xl font-bold text-foreground">What you get</h2>
-          <p className="mt-2 text-muted-foreground">
-            {showPartnerOffer
-              ? "Two offers: the free Signpost embed for overflow routing, and an optional 12-month organic referral partner listing (£299 + VAT) when you want Legal Shaman to send matching traffic your way. Partner listings are labelled clearly. Free help and legal aid still come first."
-              : "The live Signpost embed for overflow routing is available now. An optional organic referral partner listing (matching traffic, clearly labelled) is in preparation."}
-          </p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-3">
-            {offers.map((offer) => (
-              <div
-                key={offer.title}
-                className="rounded-2xl border-2 border-gold/30 bg-card p-6 shadow-sm"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15">
-                  <offer.icon className="h-5 w-5 text-gold" />
-                </div>
-                <h3 className="mt-4 font-serif text-lg font-bold text-foreground">{offer.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{offer.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative border-t-2 border-gold/30 py-12 md:py-16">
-        <div className="relative mx-auto max-w-4xl px-4">
-          <h2 className="font-serif text-2xl font-bold text-foreground">Paste this iframe</h2>
-          <p className="mt-2 text-muted-foreground">
-            Same snippet as{" "}
-            <Link href="/embed/install" className="text-primary underline">
-              /embed/install
-            </Link>
-            . Height can be changed to fit your page.
-          </p>
-          <div className="mt-6 rounded-2xl border border-gold/30 bg-card p-6">
-            <SignpostInstallPanel />
           </div>
         </div>
       </section>
@@ -163,13 +115,40 @@ export default async function ForFirmsPage({ searchParams }: PageProps) {
         </div>
       ) : null}
 
-      <section className="relative border-t-2 border-gold/30 bg-gradient-to-b from-muted/30 to-background py-12 md:py-16">
+      <section
+        id="signpost-embed"
+        className="relative border-t-2 border-gold/30 bg-gradient-to-b from-muted/20 to-background py-12 md:py-16"
+      >
+        <SpiralBackground className="opacity-30" />
         <div className="relative mx-auto max-w-4xl px-4">
-          <h2 className="font-serif text-2xl font-bold text-foreground">Preview</h2>
+          <p className="text-sm font-medium text-gold">Free for your website</p>
+          <h2 className="mt-2 font-serif text-2xl font-bold text-foreground md:text-3xl">
+            Embeddable Signpost widget
+          </h2>
+          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Paste Signpost on your site. When you cannot take a matter, visitors still get a next
+            step. Free help and legal aid come first. Direct competitors in your area stay off your
+            embed.
+          </p>
+
+          <h3 className="mt-10 font-serif text-xl font-bold text-foreground">Paste this iframe</h3>
+          <p className="mt-2 text-muted-foreground">
+            Same snippet as{" "}
+            <Link href="/embed/install" className="text-primary underline">
+              /embed/install
+            </Link>
+            . Change the height to fit your page.
+          </p>
+          <div className="mt-6 rounded-2xl border border-gold/30 bg-card p-6">
+            <SignpostInstallPanel />
+          </div>
+
+          <h3 className="mt-12 font-serif text-xl font-bold text-foreground">Preview</h3>
           <p className="mt-2 text-muted-foreground">What visitors see inside the widget.</p>
-          <div className="mt-8">
+          <div className="mt-6">
             <SignpostWidget variant="page" />
           </div>
+
           <p className="mt-10 text-sm text-muted-foreground">
             Questions:{" "}
             <a href="mailto:questions@legalshaman.com" className="text-primary underline">

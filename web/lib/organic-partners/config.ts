@@ -31,6 +31,13 @@ export function organicPartnerCronSecretOk(req: Request): boolean {
   return header === "Bearer " + secret;
 }
 
+/** Stored on pending partner rows created via "Request invoice" on /for-firms. */
+export const ORGANIC_PARTNER_INVOICE_REQUEST_BLURB = "Invoice request from /for-firms.";
+
+export function isOrganicPartnerInvoiceRequestBlurb(blurb: string | null | undefined): boolean {
+  return Boolean(blurb?.includes(ORGANIC_PARTNER_INVOICE_REQUEST_BLURB));
+}
+
 /** MatterType-compatible practice area slugs partners may list. */
 export const ORGANIC_PARTNER_PRACTICE_AREAS = [
   "immigration",
