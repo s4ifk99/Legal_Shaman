@@ -2,10 +2,12 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import {
   ADMIN_SESSION_COOKIE,
+  adminSecretHeaderMatches,
   computeAdminSessionToken,
   getAdminSecret,
   isAdminDevUnprotected,
   isAdminMisconfiguredProduction,
+  timingSafeEqualString,
 } from "@/lib/admin/auth";
 import { isMaintenanceMode, MAINTENANCE_MESSAGE } from "@/lib/maintenance";
 import { resolveWikiSlugRedirect } from "@/lib/wiki/slug-redirects";
@@ -195,17 +197,17 @@ export async function middleware(request: NextRequest) {
 
   const secret = getAdminSecret()!;
   const cookie = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
-  const header = request.headers.get("x-admin-secret");
   const expected = await computeAdminSessionToken(secret);
+  const cookieOk = cookie != null && timingSafeEqualString(cookie, expected);
 
   if (pathname.startsWith("/api/admin")) {
-    if (header === secret || cookie === expected) {
+    if (adminSecretHeaderMatches(request) || cookieOk) {
       return NextResponse.next();
     }
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  if (cookie === expected) {
+  if (cookieOk) {
     return NextResponse.next();
   }
 
