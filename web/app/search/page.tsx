@@ -26,6 +26,7 @@ import { Footer } from "@/components/footer";
 import { SearchResultsGate } from "@/components/search/search-results-gate";
 import { requireSearchAuthEnabled } from "@/lib/auth/search-auth-config";
 import { compareParamEnabled } from "@/lib/search/compare-flag";
+import { displayNameForSlug } from "@/lib/legal/taxonomy";
 
 type PageProps = {
   searchParams: Promise<{
@@ -71,7 +72,17 @@ export default async function SearchPage({ searchParams }: PageProps) {
   const currentUser = await getCurrentUser();
   const isAuthenticated = Boolean(currentUser);
   const searchAuthOn = requireSearchAuthEnabled();
-  const canRunSearch = q.length >= 2 && (!searchAuthOn || isAuthenticated);
+  const hasStructuredFilters = Boolean(practiceArea || location || cityFacet);
+  const canRunSearch =
+    (q.length >= 2 || hasStructuredFilters) && (!searchAuthOn || isAuthenticated);
+  /** Free-text query, or a synthetic query when the landing card only sends filters. */
+  const effectiveQuery =
+    q.length >= 2
+      ? q
+      : [practiceArea ? displayNameForSlug(practiceArea) : "", location || cityFacet || ""]
+          .filter(Boolean)
+          .join(" ")
+          .trim() || "solicitor";
 
   const compareRestoreParams = new URLSearchParams();
   if (q) compareRestoreParams.set("q", q);
@@ -85,7 +96,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
 
   const dir = canRunSearch
       ? await runDirectorySearch({
-          query: q,
+          query: effectiveQuery,
           limit: 60,
           semantic: false,
           freeOnly,
@@ -112,10 +123,10 @@ export default async function SearchPage({ searchParams }: PageProps) {
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
       <OslawTrendingMarquee />
-      {q.length >= 2 ? (
+      {canRunSearch ? (
         <DirectorySearchTracking
-          searchKey={`${q}|${freeOnly}|${legalAidOnly}|${cityFacet}|${source ?? ""}|${practiceArea ?? ""}`}
-          q={q}
+          searchKey={`${effectiveQuery}|${freeOnly}|${legalAidOnly}|${cityFacet}|${source ?? ""}|${practiceArea ?? ""}|${location ?? ""}`}
+          q={effectiveQuery}
           resultCount={rows.length}
           rows={impressionRowsFromLegacy(rows)}
           parsedPracticeArea={(dir?.parsedQuery?.practiceAreaSlug ?? practiceArea) ?? undefined}
@@ -155,16 +166,17 @@ export default async function SearchPage({ searchParams }: PageProps) {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[260px_1fr]">
           <SearchDirectorySidebar
-            q={q}
+            q={q.length >= 2 ? q : effectiveQuery}
             freeOnly={freeOnly}
             legalAidOnly={legalAidOnly}
             city={cityFacet}
             source={source}
             practiceArea={practiceArea}
+            location={location}
           />
 
           <div>
-            {q.length >= 2 &&
+            {canRunSearch &&
             dir?.parsedQuery?.queryConfidence === "medium" &&
             dir.parsedQuery.taxonomySummary ? (
               <Card className="mb-4 border-sky-200/70 bg-sky-50/50 dark:border-sky-900/40 dark:bg-sky-950/25">
@@ -175,7 +187,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
                   ) : null}
                   {dir.parsedQuery.refinementChips?.length ? (
                     <RefinementChips
-                      baseQuery={q}
+                      baseQuery={effectiveQuery}
                       chips={dir.parsedQuery.refinementChips}
                       parsedPracticeArea={parsedPracticeArea ?? undefined}
                       parsedLocation={parsedLocation ?? undefined}
@@ -185,7 +197,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
                     />
                   ) : dir.parsedQuery.refinementQuestion ? (
                     <RefinementPromptTracked
-                      q={q}
+                      q={effectiveQuery}
                       question={dir.parsedQuery.refinementQuestion}
                       parsedPracticeArea={parsedPracticeArea ?? undefined}
                       parsedLocation={parsedLocation ?? undefined}
@@ -194,9 +206,14 @@ export default async function SearchPage({ searchParams }: PageProps) {
                 </CardContent>
               </Card>
             ) : null}
-            {q.length > 0 && q.length < 2 && (
+            {q.length > 0 && q.length < 2 && !hasStructuredFilters && (
               <p className="text-sm text-muted-foreground">Enter at least 2 characters to search.</p>
             )}
+            {!canRunSearch && !q && !hasStructuredFilters ? (
+              <p className="text-sm text-muted-foreground">
+                Enter a search, or choose a location and area of law.
+              </p>
+            ) : null}
 
             {dir?.coverageNotice ? (
               <Card className="mb-4 border-amber-200/70 bg-amber-50/50 dark:border-amber-900/40 dark:bg-amber-950/25">
@@ -211,13 +228,13 @@ export default async function SearchPage({ searchParams }: PageProps) {
                 <SearchDebugPanel searchDebug={dir.searchDebug} />
               </div>
             ) : null}
-            {q.length >= 2 && (
-              <SearchResultsGate query={q} isAuthenticated={isAuthenticated}>
+            {canRunSearch && (
+              <SearchResultsGate query={effectiveQuery} isAuthenticated={isAuthenticated}>
                 <DirectorySearchResults
                   rows={rows}
                   explanations={explanations}
                   debugByIndex={debugByIndex}
-                  q={q}
+                  q={effectiveQuery}
                   initialExpandedId={initialExpandedEntity}
                   parsedPracticeArea={parsedPracticeArea ?? undefined}
                   parsedLocation={parsedLocation ?? undefined}

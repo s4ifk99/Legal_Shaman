@@ -5,40 +5,12 @@
 import type { MatterType } from "@/lib/coherence/types";
 import type { DisputeKind } from "@/lib/cases/dispute-context";
 import type { PracticeFlags } from "@/lib/solicitors/practice-areas";
+import {
+  BSB_DIRECT_ACCESS_AREAS,
+  type BsbDirectAccessArea,
+} from "@/lib/direct-access/bsb-areas";
 
-/** Canonical BSB Direct Access practice-area tags (28). */
-export const BSB_DIRECT_ACCESS_AREAS = [
-  "Admiralty",
-  "Arbitrator or umpire or mediator",
-  "Chancery contentious",
-  "Chancery non-contentious",
-  "Commercial and Financial Services",
-  "Competition",
-  "Construction",
-  "Crime",
-  "Defamation",
-  "Employment",
-  "European",
-  "Family - children",
-  "Family - other",
-  "Immigration",
-  "Insolvency",
-  "Intellectual property",
-  "International",
-  "Landlord & tenant (non-residential)",
-  "Landlord & tenant (residential)",
-  "Licensing",
-  "Other",
-  "Other common law",
-  "Personal injury",
-  "Planning",
-  "Professional discipline",
-  "Professional negligence",
-  "Public Law",
-  "Revenue",
-] as const;
-
-export type BsbDirectAccessArea = (typeof BSB_DIRECT_ACCESS_AREAS)[number];
+export { BSB_DIRECT_ACCESS_AREAS, type BsbDirectAccessArea };
 
 const MATTER_TO_BSB: Record<MatterType, readonly string[]> = {
   immigration: ["Immigration"],

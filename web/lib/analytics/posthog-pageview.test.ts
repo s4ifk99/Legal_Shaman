@@ -32,7 +32,12 @@ test("landing directory click is on category cards; blog uses landing_blog_click
   assert.match(professions, /landingDirectoryClick/);
   assert.match(professions, /\/direct-access-barristers/);
   assert.match(professions, /\/category\/family-mediation/);
-  assert.match(professions, /action:\s*["']\/search["']/);
+  assert.match(professions, /action=["']\/search["']/);
+  assert.match(professions, /name=["']location["']/);
+  assert.match(professions, /name=["']practiceArea["']/);
+  assert.match(professions, /name=["']area["']/);
+  assert.match(professions, /BSB_DIRECT_ACCESS_AREAS/);
+  assert.match(professions, /SOLICITOR_DIRECTORY_AREAS/);
 });
 
 test("V3 Ask the Shaman emits b2c_search_started on first submit", () => {
