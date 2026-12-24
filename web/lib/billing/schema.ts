@@ -34,6 +34,22 @@ export function ensureBillingSchema(): Promise<void> {
         CREATE INDEX IF NOT EXISTS "billing_subscriptions_status_period_idx"
           ON "billing_subscriptions" ("status", "current_period_end")
       `);
+      await accountsPrisma.$executeRawUnsafe(`
+        CREATE TABLE IF NOT EXISTS "stripe_webhook_events" (
+          "event_id" TEXT PRIMARY KEY,
+          "event_type" VARCHAR(64) NOT NULL,
+          "processed_at" TIMESTAMPTZ(3) NOT NULL DEFAULT NOW()
+        )
+      `);
+      await accountsPrisma.$executeRawUnsafe(`
+        ALTER TABLE "organic_referral_partners"
+          ADD COLUMN IF NOT EXISTS "stripe_subscription_id" VARCHAR(128)
+      `);
+      await accountsPrisma.$executeRawUnsafe(`
+        CREATE UNIQUE INDEX IF NOT EXISTS "organic_referral_partners_stripe_subscription_id_key"
+          ON "organic_referral_partners" ("stripe_subscription_id")
+          WHERE "stripe_subscription_id" IS NOT NULL
+      `);
     })().catch((error) => {
       schemaReady = null;
       throw error;

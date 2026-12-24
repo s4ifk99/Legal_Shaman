@@ -10,13 +10,15 @@ The B2C plans are:
 
 ## Provider setup
 
-1. Live weekly price: `price_1UD4FAJl7fZiwYvchpPomyJm` (GBP 3.49 / week) on product
-   `prod_VAGys64vAPjN6O`. Env: `STRIPE_PRICE_PAID_WEEKLY` (legacy 4-week
-   `price_1U9wQcJl7fZiwYvcl8LsjbWq` via `STRIPE_PRICE_PAID_4_WEEK`).
+1. Set price ids via env only (no hardcoded catalogue fallback). Weekly unlimited:
+   `STRIPE_PRICE_PAID_WEEKLY` (legacy alias `STRIPE_PRICE_PAID_4_WEEK`). Case Manager:
+   `STRIPE_PRICE_B2C_CASE_MANAGER_MONTHLY` (alias `STRIPE_CASE_MANAGER_PRICE_ID`).
 2. Set `STRIPE_SECRET_KEY` (Dashboard → Developers → API keys, live secret).
 3. Webhook endpoint: `https://www.legalshaman.com/api/billing/stripe-webhook`
-   for `checkout.session.completed` and `customer.subscription.*`.
-   Set `STRIPE_WEBHOOK_SECRET` to the endpoint signing secret.
+   for `checkout.session.completed`, `invoice.paid` / `invoice.payment_failed`, and
+   `customer.subscription.*`. Set `STRIPE_WEBHOOK_SECRET` to the endpoint signing secret.
+   Customer Portal: authenticated `POST /api/billing/portal` (optional
+   `STRIPE_BILLING_PORTAL_CONFIGURATION_ID`).
 4. In RevenueCat, connect the Stripe account, configure the web billing
    entitlement for the paid product, and use the same Legal Shaman user ID as
    the RevenueCat app user ID. Configure RevenueCat webhooks to

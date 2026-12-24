@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { isFirmPlanId } from "@/lib/billing/prices";
 import {
   createOrganicPartnerCheckout,
   organicPartnerBillingConfigured,
+  resolveFirmCheckoutPlan,
 } from "@/lib/organic-partners/billing";
 import { ORGANIC_PARTNER_PRACTICE_AREAS } from "@/lib/organic-partners/config";
 import {
@@ -22,6 +24,8 @@ type Body = {
   blurb?: string;
   practiceAreas?: string[];
   locationsCovered?: string[];
+  /** founding (default) | standard | growth */
+  plan?: string;
 };
 
 function asAreas(v: unknown): string[] {
@@ -69,6 +73,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "practice_areas_required" }, { status: 400 });
   }
 
+  const plan =
+    typeof body.plan === "string" && isFirmPlanId(body.plan)
+      ? body.plan
+      : resolveFirmCheckoutPlan(body.plan);
+
   try {
     const session = await createOrganicPartnerCheckout({
       firmName,
@@ -79,13 +88,28 @@ export async function POST(req: Request) {
       blurb: typeof body.blurb === "string" ? body.blurb : null,
       practiceAreas,
       locationsCovered,
+      plan,
       origin: new URL(req.url).origin,
     });
     if (!session.url) {
       return NextResponse.json({ error: "checkout_url_missing" }, { status: 502 });
     }
-    return NextResponse.json({ url: session.url, partnerId: session.partnerId });
+    return NextResponse.json({
+      url: session.url,
+      partnerId: session.partnerId,
+      plan: session.plan,
+    });
   } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    if (message === "organic_partner_billing_not_configured") {
+      return NextResponse.json(
+        {
+          error: "billing_not_configured",
+          message: "Stripe price for the selected firm plan is not configured.",
+        },
+        { status: 503 },
+      );
+    }
     console.error("[organic-partners] checkout failed:", error);
     return NextResponse.json({ error: "checkout_failed" }, { status: 502 });
   }

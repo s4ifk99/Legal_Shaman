@@ -5,9 +5,9 @@ Branch: stacked on `feat/v3-product-route`. Not deployed until Saif turns the fl
 ## What is built
 
 - **Product**: 12-month organic referral partner listing for law firms / advice partners. Matching Help may surface active partners for matching practice areas and locations, labelled **Organic referral partner**. Free help and legal aid still come first.
-- **Price**: £299 + VAT (20% UK VAT → £358.80 total). Shown as **£299 + VAT**.
+- **Price**: Hosted Checkout subscriptions. Default CTA Founding Partner **£299 / year ex VAT** (`ls_firm_founding_annual_gbp`). Also Standard (£499 / year) and Growth retainer (£500 / month).
 - **Public CTA**: `/for-firms` (gated by `ORGANIC_PARTNER_PUBLIC`). Free Signpost embed remains. Copy no longer says “not claimed listings”.
-- **Stripe Checkout**: `POST /api/organic-partners/checkout` — payment mode (one-off), billing address, tax ID (VAT number), invoice creation enabled, UK VAT tax rate on the line item.
+- **Stripe Checkout**: `POST /api/organic-partners/checkout` — `mode: "subscription"`, plan selection (`founding` default), billing address. `automatic_tax` / `tax_id_collection` only when `STRIPE_AUTOMATIC_TAX_ENABLED=true`.
 - **Admin invoices**: `/admin/organic-partners` + `POST /api/admin/organic-partners` — create partner + Stripe invoice (`send_invoice` or `charge_automatically`), due date, Stripe’s own reminders for send_invoice.
 - **Activation**: existing `/api/billing/stripe-webhook` handles `checkout.session.completed` and `invoice.paid` / `invoice.payment_succeeded` for this product without changing Case Manager or B2C `users.plan`.
 - **Matching Help API**: `POST /api/organic-partners/match` returns active partners for practice area + location (empty when the public flag is off). Client Matching Help calls this via `client-match` so Prisma/`server-only` stay off the client bundle.
@@ -20,8 +20,12 @@ Branch: stacked on `feat/v3-product-route`. Not deployed until Saif turns the fl
 |---|---|
 | `STRIPE_SECRET_KEY` | Existing Stripe secret (**test** `sk_test_…` until launch) |
 | `STRIPE_WEBHOOK_SECRET` | Existing webhook secret (extend endpoint events; see below) |
-| `STRIPE_ORGANIC_PARTNER_PRICE_ID` | One-off £299 GBP price id |
-| `STRIPE_UK_VAT_TAX_RATE_ID` | 20% exclusive UK VAT tax rate id |
+| `STRIPE_PRICE_FIRM_FOUNDING_ANNUAL` | Founding Partner £299/yr (alias: `STRIPE_ORGANIC_PARTNER_PRICE_ID`) |
+| `STRIPE_PRICE_FIRM_STANDARD_ANNUAL` | Standard Organic £499/yr |
+| `STRIPE_PRICE_FIRM_GROWTH_MONTHLY` | Growth Partner £500/mo |
+| `STRIPE_AUTOMATIC_TAX_ENABLED` | `"true"` to enable Stripe Tax + tax ID collection (default off) |
+| `STRIPE_BILLING_PORTAL_CONFIGURATION_ID` | Optional Customer Portal configuration id |
+| `STRIPE_UK_VAT_TAX_RATE_ID` | Optional exclusive UK VAT rate while automatic tax is off |
 | `ORGANIC_PARTNER_PUBLIC` | `"true"` to show the offer on `/for-firms` and serve partners in Matching Help. Default off. |
 | `ORGANIC_PARTNER_PREVIEW_EMAILS` | Comma list; signed-in emails that can hit Checkout when public is false |
 | `ORGANIC_PARTNER_CRON_SECRET` | Bearer secret for the renewal tick |

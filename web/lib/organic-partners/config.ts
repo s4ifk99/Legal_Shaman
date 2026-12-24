@@ -1,12 +1,28 @@
 /** Organic referral partner product. Safe to import from tests (no server-only). */
 
+import {
+  DEFAULT_FIRM_PLAN,
+  FIRM_PLAN_IDS,
+  FIRM_PLAN_META,
+  type FirmPlanId,
+} from "@/lib/billing/prices";
+
 export const ORGANIC_PARTNER_PLAN = "organic_referral_partner_299";
-export const ORGANIC_PARTNER_PRICE_LABEL = "£299 + VAT";
-/** Net of VAT, in pence. Gross with 20% VAT: £358.80. */
+/** @deprecated Prefer FIRM_PLAN_META[plan].priceLabel; kept for founding CTA copy. */
+export const ORGANIC_PARTNER_PRICE_LABEL = FIRM_PLAN_META.founding.priceLabel;
+/** Net of VAT for founding annual, in pence. */
 export const ORGANIC_PARTNER_UNIT_AMOUNT_PENCE = 29900;
 export const ORGANIC_PARTNER_TERM_MONTHS = 12;
 /** Send renewal reminder this many days before endsAt. */
 export const ORGANIC_PARTNER_RENEWAL_DAYS = 30;
+
+export { DEFAULT_FIRM_PLAN, FIRM_PLAN_IDS, FIRM_PLAN_META, type FirmPlanId };
+
+export const FIRM_CHECKOUT_PLANS = FIRM_PLAN_IDS.map((id) => ({
+  id,
+  label: FIRM_PLAN_META[id].label,
+  priceLabel: FIRM_PLAN_META[id].priceLabel,
+}));
 
 export const ORGANIC_PARTNER_STATUSES = [
   "pending",

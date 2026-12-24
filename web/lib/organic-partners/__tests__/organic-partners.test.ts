@@ -88,32 +88,31 @@ describe("preview vs non-preview matching access", () => {
 });
 
 describe("checkout session parameters", () => {
-  it("uses an existing customer with VAT collection, not customer_email alone", () => {
+  it("uses subscription mode with an existing customer (tax gated off by default)", () => {
+    delete process.env.STRIPE_AUTOMATIC_TAX_ENABLED;
     const params = buildOrganicPartnerCheckoutSessionParams({
       partnerId: "partner_1",
       firmName: "Acme Solicitors LLP",
       customerId: "cus_test_123",
       priceId: "price_test_organic",
+      plan: "founding",
       taxRateId: "txr_uk_vat_20",
       origin: "https://www.legalshaman.com",
     });
 
-    assert.equal(params.mode, "payment");
+    assert.equal(params.mode, "subscription");
     assert.equal(params.customer, "cus_test_123");
     assert.equal("customer_email" in params && params.customer_email != null, false);
     assert.equal("customer_creation" in params && params.customer_creation != null, false);
-    assert.deepEqual(params.customer_update, { name: "auto", address: "auto" });
-    assert.deepEqual(params.tax_id_collection, { enabled: true });
-    assert.equal(params.invoice_creation?.enabled, true);
-    assert.equal(
-      params.invoice_creation?.invoice_data?.metadata?.product,
-      ORGANIC_PARTNER_PLAN,
-    );
-    assert.equal(params.invoice_creation?.invoice_data?.metadata?.partnerId, "partner_1");
+    assert.equal("tax_id_collection" in params && params.tax_id_collection != null, false);
+    assert.equal("automatic_tax" in params && params.automatic_tax != null, false);
+    assert.equal("invoice_creation" in params && params.invoice_creation != null, false);
     assert.equal(params.billing_address_collection, "required");
     assert.equal(params.client_reference_id, "partner_1");
     assert.equal(params.metadata?.product, ORGANIC_PARTNER_PLAN);
     assert.equal(params.metadata?.partnerId, "partner_1");
+    assert.equal(params.metadata?.firmPlan, "founding");
+    assert.equal(params.subscription_data?.metadata?.product, ORGANIC_PARTNER_PLAN);
     assert.match(
       params.success_url || "",
       /\/for-firms\?partner=success&session_id=\{CHECKOUT_SESSION_ID\}$/,
@@ -128,11 +127,13 @@ describe("checkout session parameters", () => {
   });
 
   it("omits tax_rates when no VAT tax rate id is configured", () => {
+    delete process.env.STRIPE_AUTOMATIC_TAX_ENABLED;
     const params = buildOrganicPartnerCheckoutSessionParams({
       partnerId: "partner_2",
       firmName: "No VAT Firm",
       customerId: "cus_test_456",
       priceId: "price_test_organic",
+      plan: "founding",
       origin: "https://www.legalshaman.com",
     });
     const line = params.line_items?.[0];
@@ -144,22 +145,35 @@ describe("checkout session parameters", () => {
 describe("checkout activation gate", () => {
   it("activates only paid or no_payment_required sessions", () => {
     assert.equal(
-      checkoutSessionReadyToActivate({ payment_status: "paid", status: "complete" }),
+      checkoutSessionReadyToActivate({
+        mode: "subscription",
+        payment_status: "paid",
+        status: "complete",
+      }),
       true,
     );
     assert.equal(
       checkoutSessionReadyToActivate({
+        mode: "subscription",
         payment_status: "no_payment_required",
         status: "complete",
       }),
       true,
     );
     assert.equal(
-      checkoutSessionReadyToActivate({ payment_status: "unpaid", status: "complete" }),
+      checkoutSessionReadyToActivate({
+        mode: "subscription",
+        payment_status: "unpaid",
+        status: "complete",
+      }),
       false,
     );
     assert.equal(
-      checkoutSessionReadyToActivate({ payment_status: "paid", status: "expired" }),
+      checkoutSessionReadyToActivate({
+        mode: "subscription",
+        payment_status: "paid",
+        status: "expired",
+      }),
       false,
     );
   });

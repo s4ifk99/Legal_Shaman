@@ -1,0 +1,212 @@
+/**
+ * Billing catalogue, tax gating, B2B checkout params, portal helpers, webhook helpers.
+ * Pure unit tests (no Stripe network, no DB).
+ */
+import { afterEach, describe, it } from "node:test";
+import assert from "node:assert/strict";
+
+import {
+  buildOrganicPartnerCheckoutSessionParams,
+  checkoutSessionReadyToActivate,
+} from "@/lib/organic-partners/checkout-session";
+import { ORGANIC_PARTNER_PLAN } from "@/lib/organic-partners/config";
+import {
+  B2C_CASE_MANAGER_LOOKUP_KEY,
+  DEFAULT_FIRM_PLAN,
+  FIRM_PLAN_LOOKUP_KEYS,
+  billingPortalConfigurationId,
+  caseManagerMonthlyPriceId,
+  firmPlanPriceId,
+  isFirmPlanId,
+  missingPriceError,
+  paidWeeklyPriceId,
+  requireCaseManagerMonthlyPriceId,
+  requireFirmPlanPriceId,
+  requirePaidWeeklyPriceId,
+} from "@/lib/billing/prices";
+import {
+  checkoutTaxSessionFields,
+  stripeAutomaticTaxEnabled,
+} from "@/lib/billing/checkout-tax";
+import { invoiceSubscriptionId } from "@/lib/billing/webhook-utils";
+
+const PRICE_ENV_KEYS = [
+  "STRIPE_PRICE_PAID_WEEKLY",
+  "STRIPE_PRICE_PAID_4_WEEK",
+  "STRIPE_PRICE_FIRM_FOUNDING_ANNUAL",
+  "STRIPE_ORGANIC_PARTNER_PRICE_ID",
+  "STRIPE_PRICE_FIRM_STANDARD_ANNUAL",
+  "STRIPE_PRICE_FIRM_GROWTH_MONTHLY",
+  "STRIPE_PRICE_B2C_CASE_MANAGER_MONTHLY",
+  "STRIPE_CASE_MANAGER_PRICE_ID",
+  "STRIPE_BILLING_PORTAL_CONFIGURATION_ID",
+  "STRIPE_AUTOMATIC_TAX_ENABLED",
+  "STRIPE_UK_VAT_TAX_RATE_ID",
+] as const;
+
+afterEach(() => {
+  for (const key of PRICE_ENV_KEYS) delete process.env[key];
+});
+
+describe("price env resolution (no £3.49/week hardcoded fallback)", () => {
+  it("returns empty for paid weekly when unset", () => {
+    assert.equal(paidWeeklyPriceId(), "");
+    assert.throws(() => requirePaidWeeklyPriceId(), (err: unknown) => {
+      assert.ok(err && typeof err === "object" && "code" in err);
+      assert.equal((err as { code: string }).code, "price_not_configured");
+      return true;
+    });
+  });
+
+  it("never invents price_1UD4FA… when env is missing", () => {
+    const id = paidWeeklyPriceId();
+    assert.equal(id.includes("price_1UD4FA"), false);
+    assert.equal(id, "");
+  });
+
+  it("resolves firm plans from well-named env vars with founding alias", () => {
+    process.env.STRIPE_PRICE_FIRM_FOUNDING_ANNUAL = "price_founding";
+    process.env.STRIPE_PRICE_FIRM_STANDARD_ANNUAL = "price_standard";
+    process.env.STRIPE_PRICE_FIRM_GROWTH_MONTHLY = "price_growth";
+    assert.equal(firmPlanPriceId("founding"), "price_founding");
+    assert.equal(firmPlanPriceId("standard"), "price_standard");
+    assert.equal(firmPlanPriceId("growth"), "price_growth");
+    assert.equal(requireFirmPlanPriceId("founding"), "price_founding");
+  });
+
+  it("accepts STRIPE_ORGANIC_PARTNER_PRICE_ID as founding alias", () => {
+    process.env.STRIPE_ORGANIC_PARTNER_PRICE_ID = "price_legacy_founding";
+    assert.equal(firmPlanPriceId("founding"), "price_legacy_founding");
+  });
+
+  it("fails clearly when a requested firm price is missing", () => {
+    process.env.STRIPE_PRICE_FIRM_FOUNDING_ANNUAL = "price_founding";
+    assert.throws(() => requireFirmPlanPriceId("standard"), (err: unknown) => {
+      const e = err as ReturnType<typeof missingPriceError>;
+      assert.equal(e.code, "price_not_configured");
+      assert.equal(e.plan, "standard");
+      assert.equal(e.lookupKey, FIRM_PLAN_LOOKUP_KEYS.standard);
+      assert.match(e.message, /STRIPE_PRICE_FIRM_STANDARD_ANNUAL/);
+      return true;
+    });
+  });
+
+  it("resolves case manager monthly with legacy alias and lookup key in errors", () => {
+    assert.equal(caseManagerMonthlyPriceId(), "");
+    assert.throws(() => requireCaseManagerMonthlyPriceId(), (err: unknown) => {
+      const e = err as ReturnType<typeof missingPriceError>;
+      assert.equal(e.lookupKey, B2C_CASE_MANAGER_LOOKUP_KEY);
+      return true;
+    });
+    process.env.STRIPE_CASE_MANAGER_PRICE_ID = "price_cm_legacy";
+    assert.equal(caseManagerMonthlyPriceId(), "price_cm_legacy");
+    process.env.STRIPE_PRICE_B2C_CASE_MANAGER_MONTHLY = "price_cm_new";
+    assert.equal(caseManagerMonthlyPriceId(), "price_cm_new");
+  });
+
+  it("reads portal configuration id", () => {
+    assert.equal(billingPortalConfigurationId(), "");
+    process.env.STRIPE_BILLING_PORTAL_CONFIGURATION_ID = "bpc_test";
+    assert.equal(billingPortalConfigurationId(), "bpc_test");
+  });
+
+  it("defaults firm plan id helpers", () => {
+    assert.equal(DEFAULT_FIRM_PLAN, "founding");
+    assert.equal(isFirmPlanId("founding"), true);
+    assert.equal(isFirmPlanId("nope"), false);
+  });
+});
+
+describe("STRIPE_AUTOMATIC_TAX_ENABLED gating", () => {
+  it("defaults to false and omits tax fields", () => {
+    delete process.env.STRIPE_AUTOMATIC_TAX_ENABLED;
+    assert.equal(stripeAutomaticTaxEnabled(), false);
+    assert.deepEqual(checkoutTaxSessionFields({ collectTaxId: true, customerId: "cus_1" }), {});
+  });
+
+  it("enables automatic_tax and B2B tax_id_collection when true", () => {
+    process.env.STRIPE_AUTOMATIC_TAX_ENABLED = "true";
+    assert.equal(stripeAutomaticTaxEnabled(), true);
+    const b2b = checkoutTaxSessionFields({ collectTaxId: true, customerId: "cus_1" });
+    assert.deepEqual(b2b.automatic_tax, { enabled: true });
+    assert.deepEqual(b2b.tax_id_collection, { enabled: true });
+    assert.deepEqual(b2b.customer_update, { address: "auto", name: "auto" });
+
+    const b2c = checkoutTaxSessionFields({ collectTaxId: false });
+    assert.deepEqual(b2c.automatic_tax, { enabled: true });
+    assert.equal("tax_id_collection" in b2c, false);
+  });
+});
+
+describe("B2B Hosted Checkout session (subscription mode)", () => {
+  it("builds subscription checkout for founding with tax gated off", () => {
+    delete process.env.STRIPE_AUTOMATIC_TAX_ENABLED;
+    const params = buildOrganicPartnerCheckoutSessionParams({
+      partnerId: "partner_1",
+      firmName: "Acme Solicitors LLP",
+      customerId: "cus_test_123",
+      priceId: "price_founding",
+      plan: "founding",
+      taxRateId: "txr_uk_vat_20",
+      origin: "https://www.legalshaman.com",
+    });
+
+    assert.equal(params.mode, "subscription");
+    assert.equal(params.customer, "cus_test_123");
+    assert.equal("automatic_tax" in params && params.automatic_tax != null, false);
+    assert.equal("tax_id_collection" in params && params.tax_id_collection != null, false);
+    assert.equal(params.metadata?.product, ORGANIC_PARTNER_PLAN);
+    assert.equal(params.metadata?.firmPlan, "founding");
+    assert.equal(params.subscription_data?.metadata?.firmPlan, "founding");
+    assert.equal("invoice_creation" in params && params.invoice_creation != null, false);
+
+    const line = params.line_items?.[0];
+    assert.ok(line && "price" in line);
+    assert.equal(line.price, "price_founding");
+    assert.deepEqual(line.tax_rates, ["txr_uk_vat_20"]);
+  });
+
+  it("enables automatic tax + tax id collection for B2B when flag is on", () => {
+    process.env.STRIPE_AUTOMATIC_TAX_ENABLED = "true";
+    const params = buildOrganicPartnerCheckoutSessionParams({
+      partnerId: "partner_2",
+      firmName: "Tax Firm",
+      customerId: "cus_tax",
+      priceId: "price_standard",
+      plan: "standard",
+      taxRateId: "txr_should_be_ignored",
+      origin: "https://www.legalshaman.com",
+    });
+    assert.deepEqual(params.automatic_tax, { enabled: true });
+    assert.deepEqual(params.tax_id_collection, { enabled: true });
+    assert.deepEqual(params.customer_update, { address: "auto", name: "auto" });
+    const line = params.line_items?.[0];
+    assert.ok(line && "price" in line);
+    assert.equal("tax_rates" in line && line.tax_rates != null, false);
+  });
+
+  it("activates subscription checkout when payment_status is paid", () => {
+    assert.equal(
+      checkoutSessionReadyToActivate({
+        mode: "subscription",
+        payment_status: "paid",
+        status: "complete",
+      }),
+      true,
+    );
+  });
+});
+
+describe("webhook invoice subscription id + idempotency helpers", () => {
+  it("reads subscription id from legacy and parent shapes", () => {
+    assert.equal(invoiceSubscriptionId({ subscription: "sub_direct" }), "sub_direct");
+    assert.equal(invoiceSubscriptionId({ subscription: { id: "sub_obj" } }), "sub_obj");
+    assert.equal(
+      invoiceSubscriptionId({
+        parent: { subscription_details: { subscription: "sub_parent" } },
+      }),
+      "sub_parent",
+    );
+    assert.equal(invoiceSubscriptionId({}), null);
+  });
+});

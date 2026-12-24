@@ -1,7 +1,8 @@
 /** Case Manager configuration. Safe to import from tests (no server-only). */
 
 export const CASE_MANAGER_PLAN = "case_manager_949";
-export const CASE_MANAGER_PRICE_LABEL = "£9.49/month";
+/** Catalogue: £11.99/month inc VAT (lookup ls_b2c_case_manager_monthly_gbp). */
+export const CASE_MANAGER_PRICE_LABEL = "£11.99/month";
 /** Short user-facing product name (running text, buttons, emails). */
 export const CASE_MANAGER_DISPLAY_NAME = "SIA";
 /** Fuller intro form for headings: SIA (Shaman Interactive Agent). */

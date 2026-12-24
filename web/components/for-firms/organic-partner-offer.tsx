@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import {
+  DEFAULT_FIRM_PLAN,
+  FIRM_CHECKOUT_PLANS,
+  FIRM_PLAN_META,
   ORGANIC_PARTNER_PRACTICE_AREAS,
-  ORGANIC_PARTNER_PRICE_LABEL,
+  type FirmPlanId,
 } from "@/lib/organic-partners/config";
 
 export function OrganicPartnerOffer() {
@@ -14,6 +17,7 @@ export function OrganicPartnerOffer() {
   const [phone, setPhone] = useState("");
   const [locations, setLocations] = useState("");
   const [areas, setAreas] = useState<string[]>(["employment"]);
+  const [plan, setPlan] = useState<FirmPlanId>(DEFAULT_FIRM_PLAN);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -35,6 +39,7 @@ export function OrganicPartnerOffer() {
           contactEmail,
           website: website || null,
           phone: phone || null,
+          plan,
           practiceAreas: areas,
           locationsCovered: locations
             .split(",")
@@ -42,11 +47,16 @@ export function OrganicPartnerOffer() {
             .filter(Boolean),
         }),
       });
-      const data = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
+      const data = (await r.json().catch(() => ({}))) as {
+        url?: string;
+        error?: string;
+        message?: string;
+      };
       if (!r.ok || !data.url) {
         setError(
           data.error === "billing_not_configured"
-            ? "Checkout is not configured yet. Email questions@legalshaman.com."
+            ? data.message ||
+                "Checkout is not configured yet. Email questions@legalshaman.com."
             : data.error || "Checkout failed",
         );
         return;
@@ -59,6 +69,8 @@ export function OrganicPartnerOffer() {
     }
   }
 
+  const selected = FIRM_PLAN_META[plan];
+
   return (
     <section className="relative border-t-2 border-gold/30 py-12 md:py-16">
       <div className="relative mx-auto max-w-4xl px-4">
@@ -66,20 +78,45 @@ export function OrganicPartnerOffer() {
           Organic referral partner listing
         </h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          A 12 month listing for law firms and advice partners. When Matching Help finds your
+          Recurring Stripe Billing for law firms and advice partners. When Matching Help finds your
           practice areas and locations, we may send traffic your way. Listings are labelled as
           organic referral partners. Not sponsored ranking above free help.
         </p>
-        <p className="mt-3 text-lg font-medium text-foreground">{ORGANIC_PARTNER_PRICE_LABEL}</p>
+        <p className="mt-3 text-lg font-medium text-foreground">{selected.priceLabel}</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          £299 ex VAT, plus 20% VAT (£358.80 total). Stripe Checkout collects your business name,
-          billing address and VAT number, and emails a VAT invoice.
+          Default CTA is Founding Partner (£299 / year ex VAT). Stripe Hosted Checkout opens a
+          subscription. VAT / tax ID collection turns on when{" "}
+          <code className="text-xs">STRIPE_AUTOMATIC_TAX_ENABLED=true</code>.
         </p>
 
         <form
           onSubmit={(e) => void startCheckout(e)}
           className="mt-8 space-y-4 rounded-2xl border-2 border-gold/30 bg-card p-6"
         >
+          <fieldset className="text-sm">
+            <legend className="mb-2 font-medium">Plan</legend>
+            <div className="grid gap-2 sm:grid-cols-3">
+              {FIRM_CHECKOUT_PLANS.map((p) => (
+                <label
+                  key={p.id}
+                  className={`flex cursor-pointer flex-col rounded-lg border px-3 py-2 ${
+                    plan === p.id ? "border-gold bg-gold/10" : "border-border"
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="firmPlan"
+                      checked={plan === p.id}
+                      onChange={() => setPlan(p.id)}
+                    />
+                    <span className="font-medium">{p.label}</span>
+                  </span>
+                  <span className="mt-1 pl-6 text-muted-foreground">{p.priceLabel}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <label className="block text-sm">
             Firm or organisation name
             <input
@@ -161,7 +198,9 @@ export function OrganicPartnerOffer() {
             disabled={busy}
             className="inline-flex items-center rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
           >
-            {busy ? "Opening Checkout…" : `Pay ${ORGANIC_PARTNER_PRICE_LABEL} with Stripe`}
+            {busy
+              ? "Opening Checkout…"
+              : `Subscribe ${selected.priceLabel} with Stripe`}
           </button>
           <p className="text-xs text-muted-foreground">
             Prefer an invoice (card or bank transfer)? Email{" "}

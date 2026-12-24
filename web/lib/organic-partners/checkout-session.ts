@@ -1,4 +1,6 @@
 import type Stripe from "stripe";
+import { checkoutTaxSessionFields, stripeAutomaticTaxEnabled } from "@/lib/billing/checkout-tax";
+import type { FirmPlanId } from "@/lib/billing/prices";
 import { ORGANIC_PARTNER_PLAN } from "@/lib/organic-partners/config";
 
 export type OrganicPartnerCheckoutSessionParamsInput = {
@@ -6,26 +8,31 @@ export type OrganicPartnerCheckoutSessionParamsInput = {
   firmName: string;
   customerId: string;
   priceId: string;
+  plan: FirmPlanId;
+  /** Manual exclusive UK VAT tax rate when automatic tax is off. */
   taxRateId?: string;
   origin: string;
 };
 
 /**
- * Build Stripe Checkout session params for organic partners.
- * tax_id_collection + customer_update require an existing `customer` id;
- * Stripe rejects customer_update when only customer_email / customer_creation are set.
+ * Build Stripe Hosted Checkout session params for B2B firm plans.
+ * Always subscription mode. automatic_tax / tax_id_collection only when
+ * STRIPE_AUTOMATIC_TAX_ENABLED=true.
  */
 export function buildOrganicPartnerCheckoutSessionParams(
   input: OrganicPartnerCheckoutSessionParamsInput,
 ): Stripe.Checkout.SessionCreateParams {
-  const taxRate = input.taxRateId?.trim() || "";
+  const autoTax = stripeAutomaticTaxEnabled();
+  const taxRate = !autoTax ? input.taxRateId?.trim() || "" : "";
   const partnerMeta = {
     product: ORGANIC_PARTNER_PLAN,
     partnerId: input.partnerId,
     firmName: input.firmName.slice(0, 200),
+    firmPlan: input.plan,
   };
+
   return {
-    mode: "payment",
+    mode: "subscription",
     customer: input.customerId,
     line_items: [
       {
@@ -35,25 +42,15 @@ export function buildOrganicPartnerCheckoutSessionParams(
       },
     ],
     billing_address_collection: "required",
-    tax_id_collection: { enabled: true },
-    customer_update: { name: "auto", address: "auto" },
-    invoice_creation: {
-      enabled: true,
-      invoice_data: {
-        description: `Legal Shaman organic referral partner listing (12 months): ${input.firmName.slice(0, 120)}`,
-        metadata: {
-          product: ORGANIC_PARTNER_PLAN,
-          partnerId: input.partnerId,
-        },
-      },
-    },
+    ...checkoutTaxSessionFields({
+      collectTaxId: true,
+      customerId: input.customerId,
+    }),
     client_reference_id: input.partnerId,
     metadata: partnerMeta,
-    payment_intent_data: {
-      metadata: {
-        product: ORGANIC_PARTNER_PLAN,
-        partnerId: input.partnerId,
-      },
+    subscription_data: {
+      metadata: partnerMeta,
+      description: `Legal Shaman ${input.plan} partner listing: ${input.firmName.slice(0, 100)}`,
     },
     success_url:
       input.origin + "/for-firms?partner=success&session_id={CHECKOUT_SESSION_ID}",
@@ -63,9 +60,9 @@ export function buildOrganicPartnerCheckoutSessionParams(
 
 /** True when a Checkout session should activate a partner listing. */
 export function checkoutSessionReadyToActivate(
-  session: Pick<Stripe.Checkout.Session, "payment_status" | "status">,
+  session: Pick<Stripe.Checkout.Session, "payment_status" | "status" | "mode">,
 ): boolean {
   if (session.status === "expired") return false;
-  // payment mode: paid (card) or no_payment_required (100% off / zero).
+  // subscription or payment: paid / no_payment_required unlocks the listing.
   return session.payment_status === "paid" || session.payment_status === "no_payment_required";
 }
