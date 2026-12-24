@@ -25,10 +25,10 @@ export const FIRM_PLAN_META: Record<
   }
 > = {
   standard: {
-    label: "Organic Leads (12 months)",
+    label: "Organic Leads (12 Months)",
     priceLabel: "£499 / year ex VAT",
     blurb:
-      "Purely organic leads only for 12 months. Matching Help may surface your practice areas and locations. Not a campaign, priority placement, or exclusive listing.",
+      "12 months of purely organic inbound leads from people researching UK legal issues on Legal Shaman, with no bespoke campaign or paid promotion.",
     lookupKey: FIRM_PLAN_LOOKUP_KEYS.standard,
     envVars: [
       "STRIPE_PRICE_FIRM_STANDARD_ANNUAL",
@@ -39,7 +39,8 @@ export const FIRM_PLAN_META: Record<
   growth: {
     label: "Growth Partner Retainer",
     priceLabel: "£500 / month ex VAT",
-    blurb: "Monthly retainer for ongoing organic referral partnership.",
+    blurb:
+      "Bespoke monthly media campaign targeting a single area of law or niche case criteria (such as immigration cases or contested probate) to generate qualified client enquiries for your firm.",
     lookupKey: FIRM_PLAN_LOOKUP_KEYS.growth,
     envVars: ["STRIPE_PRICE_FIRM_GROWTH_MONTHLY"] as const,
   },

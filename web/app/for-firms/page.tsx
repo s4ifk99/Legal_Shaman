@@ -121,7 +121,7 @@ export default async function ForFirmsPage({ searchParams }: PageProps) {
           <h2 className="font-serif text-2xl font-bold text-foreground">What you get</h2>
           <p className="mt-2 text-muted-foreground">
             {showPartnerOffer
-              ? "Two offers: the free Signpost embed for overflow routing, and an optional organic referral partner subscription (Organic Leads for 12 months at £499 / year ex VAT by default: purely organic leads only) when you want Legal Shaman to send matching traffic your way. Partner listings are labelled clearly. Free help and legal aid still come first."
+              ? "Two offers: the free Signpost embed for overflow routing, and an optional organic referral partner subscription (Organic Leads for 12 Months at £499 / year ex VAT by default: purely organic inbound leads, with no bespoke campaign or paid promotion). Partner listings are labelled clearly. Free help and legal aid still come first."
               : "The live Signpost embed for overflow routing is available now. An optional organic referral partner listing (matching traffic, clearly labelled) is in preparation."}
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-3">

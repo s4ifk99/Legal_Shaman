@@ -87,8 +87,8 @@ export function OrganicPartnerOffer() {
         </p>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{selected.blurb}</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          Default plan is Organic Leads (12 months) at £499 / year ex VAT: purely organic leads,
-          not targeted campaigns or featured placement. Stripe Hosted Checkout opens a subscription.
+          Default plan is Organic Leads (12 Months) at £499 / year ex VAT. Stripe Hosted Checkout
+          opens a subscription.
         </p>
 
         <form

@@ -124,11 +124,18 @@ describe("price env resolution (no £3.49/week hardcoded fallback)", () => {
 
   it("shows Organic Leads £499 and Growth Partner labels only", async () => {
     const { FIRM_PLAN_META } = await import("@/lib/billing/prices");
-    assert.equal(FIRM_PLAN_META.standard.label, "Organic Leads (12 months)");
+    assert.equal(FIRM_PLAN_META.standard.label, "Organic Leads (12 Months)");
     assert.equal(FIRM_PLAN_META.standard.priceLabel, "£499 / year ex VAT");
-    assert.match(FIRM_PLAN_META.standard.blurb, /purely organic leads only/i);
+    assert.equal(
+      FIRM_PLAN_META.standard.blurb,
+      "12 months of purely organic inbound leads from people researching UK legal issues on Legal Shaman, with no bespoke campaign or paid promotion.",
+    );
     assert.equal(FIRM_PLAN_META.growth.label, "Growth Partner Retainer");
     assert.equal(FIRM_PLAN_META.growth.priceLabel, "£500 / month ex VAT");
+    assert.equal(
+      FIRM_PLAN_META.growth.blurb,
+      "Bespoke monthly media campaign targeting a single area of law or niche case criteria (such as immigration cases or contested probate) to generate qualified client enquiries for your firm.",
+    );
     assert.equal("founding" in FIRM_PLAN_META, false);
     const { FIRM_CHECKOUT_PLANS } = await import("@/lib/organic-partners/config");
     assert.deepEqual(

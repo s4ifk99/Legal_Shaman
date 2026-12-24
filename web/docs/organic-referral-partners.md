@@ -5,7 +5,7 @@ Branch: stacked on `feat/v3-product-route`. Not deployed until Saif turns the fl
 ## What is built
 
 - **Product**: organic referral partner listing for law firms / advice partners. Matching Help may surface active partners for matching practice areas and locations, labelled **Organic referral partner**. Free help and legal aid still come first.
-- **Price**: Hosted Checkout subscriptions. Default CTA **Organic Leads (12 months)** at **£499 / year ex VAT** (`ls_firm_standard_annual_gbp`): purely organic leads only. Also **Growth Partner Retainer** (£500 / month).
+- **Price**: Hosted Checkout subscriptions. Default CTA **Organic Leads (12 Months)** at **£499 / year ex VAT** (`ls_firm_standard_annual_gbp`): 12 months of purely organic inbound leads from people researching UK legal issues on Legal Shaman, with no bespoke campaign or paid promotion. Also **Growth Partner Retainer** (£500 / month): bespoke monthly media campaign targeting a single area of law or niche case criteria.
 - **Public CTA**: `/for-firms` (gated by `ORGANIC_PARTNER_PUBLIC`). Free Signpost embed remains. Copy no longer says “not claimed listings”.
 - **Stripe Checkout**: `POST /api/organic-partners/checkout` — `mode: "subscription"`, plan selection (`standard` default), billing address. `automatic_tax` / `tax_id_collection` only when `STRIPE_AUTOMATIC_TAX_ENABLED=true`.
 - **Admin invoices**: `/admin/organic-partners` + `POST /api/admin/organic-partners` — create partner + Stripe invoice (`send_invoice` or `charge_automatically`), due date, Stripe’s own reminders for send_invoice.
@@ -20,7 +20,7 @@ Branch: stacked on `feat/v3-product-route`. Not deployed until Saif turns the fl
 |---|---|
 | `STRIPE_SECRET_KEY` | Existing Stripe secret (**test** `sk_test_…` until launch) |
 | `STRIPE_WEBHOOK_SECRET` | Existing webhook secret (extend endpoint events; see below) |
-| `STRIPE_PRICE_FIRM_STANDARD_ANNUAL` | Organic Leads (12 months) £499/yr (alias: `STRIPE_ORGANIC_PARTNER_PRICE_ID`) |
+| `STRIPE_PRICE_FIRM_STANDARD_ANNUAL` | Organic Leads (12 Months) £499/yr (alias: `STRIPE_ORGANIC_PARTNER_PRICE_ID`) |
 | `STRIPE_PRICE_FIRM_GROWTH_MONTHLY` | Growth Partner Retainer £500/mo |
 | `STRIPE_PRICE_B2C_CASE_MANAGER_MONTHLY` | Case Manager £11.99/mo inc VAT (alias: `STRIPE_CASE_MANAGER_PRICE_ID`) |
 | `STRIPE_AUTOMATIC_TAX_ENABLED` | `"true"` to enable Stripe Tax + tax ID collection (default off) |
