@@ -225,6 +225,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Work and Employment/Your Rights at Work/Can my employer deduct money from my wages for till shortages or breakages in England and Wales",
   "Areas/Home and Housing/Renting/Can a landlord or letting agent keep my holding deposit in England and Wales",
   "Areas/Courts and Disputes/Starting a Claim/Can a bailiff take my car if it is on finance (HP or PCP) in England and Wales",
+  "Areas/Home and Housing/Renting/Does my landlord have to give me a gas safety certificate and fit carbon monoxide alarms in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/My child has been permanently excluded from school: how do I challenge it in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/How much whiplash compensation can I claim after a car accident in England and Wales",
+  "Areas/Driving and Parking/Parking and PCNs/I got a bus lane penalty charge notice: how do I challenge it in England and Wales",
+  "Areas/Home and Housing/Renting/Can one joint tenant end the tenancy for everyone in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/My employer has been taken over or my job is transferring: what are my TUPE rights in England and Wales",
+  "Areas/Family and Relationships/Divorce and Separation/Can I get my marriage annulled instead of divorced in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

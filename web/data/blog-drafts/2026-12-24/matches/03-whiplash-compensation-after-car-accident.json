@@ -1,0 +1,90 @@
+{
+  "query": "How much whiplash compensation can I claim after a car accident in England and Wales?. England. Who helps?",
+  "title": "How much whiplash compensation can I claim after a car accident in England and Wales",
+  "matter": "other",
+  "matterType": "personal_injury",
+  "freeHelp": [
+    {
+      "id": "fs-official-injury-claim",
+      "title": "Official Injury Claim",
+      "type": "Free online claims service · government supported",
+      "blurb": "Free online service for low value road traffic accident injury claims under £5,000 in England and Wales.",
+      "url": "https://www.officialinjuryclaim.org.uk/",
+      "score": 96,
+      "phone": "0800 118 1631",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-mib",
+      "title": "Motor Insurers' Bureau (MIB)",
+      "type": "Free service · statutory scheme",
+      "blurb": "Handles claims involving uninsured or hit and run drivers.",
+      "url": "https://www.mib.org.uk/making-a-claim/",
+      "score": 95,
+      "phone": "0345 165 2800",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 94,
+      "phone": "0800 144 8848",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 93,
+      "phone": "0800 702 2020",
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-official-injury-claim",
+      "title": "Official Injury Claim",
+      "kind": "specialist",
+      "blurb": "Free online service for low value road traffic accident injury claims under £5,000 in England and Wales.",
+      "url": "https://www.officialinjuryclaim.org.uk/",
+      "phone": "0800 118 1631",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-mib",
+      "title": "Motor Insurers' Bureau (MIB)",
+      "kind": "specialist",
+      "blurb": "Handles claims involving uninsured or hit and run drivers.",
+      "url": "https://www.mib.org.uk/making-a-claim/",
+      "phone": "0345 165 2800",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "kind": "charity",
+      "blurb": "Free, confidential advice and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 24 December 2026",
+  "generatedAt": "2026-12-24T12:17:16.853Z"
+}

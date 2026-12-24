@@ -1,0 +1,71 @@
+{
+  "query": "My employer has been taken over or my job is transferring: what are my TUPE rights in England and Wales?. England. Who helps?",
+  "title": "My employer has been taken over or my job is transferring: what are my TUPE rights in England and Wales",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "Acas Helpline",
+      "type": "Free advice · statutory body",
+      "blurb": "Free, impartial advice on workplace rights, including TUPE transfers.",
+      "url": "https://www.acas.org.uk/contact/get-advice",
+      "score": 96,
+      "phone": "0300 123 1100",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 95,
+      "phone": "0800 144 8848",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 94,
+      "phone": "0800 702 2020",
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-acas",
+      "title": "Acas Helpline",
+      "kind": "specialist",
+      "blurb": "Free, impartial advice on workplace rights, including TUPE transfers.",
+      "url": "https://www.acas.org.uk/contact/get-advice",
+      "phone": "0300 123 1100",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "kind": "charity",
+      "blurb": "Free, confidential advice and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 24 December 2026",
+  "generatedAt": "2026-12-24T12:17:16.885Z"
+}

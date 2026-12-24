@@ -1,0 +1,90 @@
+{
+  "query": "Can one joint tenant end the tenancy for everyone in England and Wales?. England. Who helps?",
+  "title": "Can one joint tenant end the tenancy for everyone in England and Wales",
+  "matter": "housing",
+  "matterType": "housing",
+  "freeHelp": [
+    {
+      "id": "fs-shelter-england",
+      "title": "Shelter England emergency helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free national helpline for housing, eviction, homelessness and disrepair.",
+      "url": "https://england.shelter.org.uk/get_help/helpline",
+      "score": 96,
+      "phone": "0808 800 4444",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-shelter-cymru",
+      "title": "Shelter Cymru",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice for people in Wales.",
+      "url": "https://sheltercymru.org.uk/housing-advice/telephone-advice/",
+      "score": 95,
+      "phone": "08000 495 495",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 94,
+      "phone": "0800 144 8848",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 93,
+      "phone": "0800 702 2020",
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-shelter-england",
+      "title": "Shelter England emergency helpline",
+      "kind": "charity",
+      "blurb": "Free national helpline for housing, eviction, homelessness and disrepair.",
+      "url": "https://england.shelter.org.uk/get_help/helpline",
+      "phone": "0808 800 4444",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-shelter-cymru",
+      "title": "Shelter Cymru",
+      "kind": "charity",
+      "blurb": "Free housing advice for people in Wales.",
+      "url": "https://sheltercymru.org.uk/housing-advice/telephone-advice/",
+      "phone": "08000 495 495",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "kind": "charity",
+      "blurb": "Free, confidential advice and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 24 December 2026",
+  "generatedAt": "2026-12-24T12:17:16.876Z"
+}

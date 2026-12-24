@@ -1,0 +1,86 @@
+{
+  "query": "I got a bus lane penalty charge notice: how do I challenge it in England and Wales?. England. Who helps?",
+  "title": "I got a bus lane penalty charge notice: how do I challenge it in England and Wales",
+  "matter": "parking",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "fs-traffic-penalty-tribunal",
+      "title": "Traffic Penalty Tribunal",
+      "type": "Free tribunal · independent adjudicator",
+      "blurb": "Independent appeals against penalty charge notices issued outside London in England and Wales.",
+      "url": "https://www.trafficpenaltytribunal.gov.uk/",
+      "score": 96,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-london-tribunals",
+      "title": "London Tribunals (Environment and Traffic Adjudicators)",
+      "type": "Free tribunal · independent adjudicator",
+      "blurb": "Independent appeals against penalty charge notices issued in London.",
+      "url": "https://www.londontribunals.gov.uk/eat",
+      "score": 95,
+      "phone": "020 7520 7200",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-find-local-council",
+      "title": "Find your local council (GOV.UK)",
+      "type": "Official · local authority",
+      "blurb": "Find the council responsible for housing standards, environmental health and traffic enforcement in your area.",
+      "url": "https://www.gov.uk/find-local-council",
+      "score": 94,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 93,
+      "phone": "0800 144 8848",
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-traffic-penalty-tribunal",
+      "title": "Traffic Penalty Tribunal",
+      "kind": "ombudsman",
+      "blurb": "Independent appeals against penalty charge notices issued outside London in England and Wales.",
+      "url": "https://www.trafficpenaltytribunal.gov.uk/",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-london-tribunals",
+      "title": "London Tribunals (Environment and Traffic Adjudicators)",
+      "kind": "ombudsman",
+      "blurb": "Independent appeals against penalty charge notices issued in London.",
+      "url": "https://www.londontribunals.gov.uk/eat",
+      "phone": "020 7520 7200",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-find-local-council",
+      "title": "Find your local council (GOV.UK)",
+      "kind": "council",
+      "blurb": "Find the council responsible for housing standards, environmental health and traffic enforcement in your area.",
+      "url": "https://www.gov.uk/find-local-council",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 24 December 2026",
+  "generatedAt": "2026-12-24T12:17:16.867Z"
+}

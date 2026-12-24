@@ -1,0 +1,52 @@
+{
+  "queryKeys": [
+    "I got a bus lane penalty charge notice: how do I challenge it in England and Wales?",
+    "I got a bus lane penalty charge notice: how do I challenge it in England and Wales?. England. Who helps?",
+    "I got a bus lane penalty charge notice: how do I challenge it in England and Wales"
+  ],
+  "title": "I got a bus lane penalty charge notice: how do I challenge it in England and Wales",
+  "wikiId": "Areas/Driving and Parking/Parking and PCNs/I got a bus lane penalty charge notice: how do I challenge it in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/I%20got%20a%20bus%20lane%20penalty%20charge%20notice%3A%20how%20do%20I%20challenge%20it%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-traffic-penalty-tribunal",
+      "title": "Traffic Penalty Tribunal",
+      "type": "Free tribunal · independent adjudicator",
+      "blurb": "Independent appeals against penalty charge notices issued outside London in England and Wales.",
+      "url": "https://www.trafficpenaltytribunal.gov.uk/",
+      "score": 96,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-london-tribunals",
+      "title": "London Tribunals (Environment and Traffic Adjudicators)",
+      "type": "Free tribunal · independent adjudicator",
+      "blurb": "Independent appeals against penalty charge notices issued in London.",
+      "url": "https://www.londontribunals.gov.uk/eat",
+      "score": 95,
+      "phone": "020 7520 7200",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-find-local-council",
+      "title": "Find your local council (GOV.UK)",
+      "type": "Official · local authority",
+      "blurb": "Find the council responsible for housing standards, environmental health and traffic enforcement in your area.",
+      "url": "https://www.gov.uk/find-local-council",
+      "score": 94,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 93,
+      "phone": "0800 144 8848",
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-24T12:18:21.181Z",
+  "stage": "published"
+}

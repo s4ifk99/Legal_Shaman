@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-24",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 24 Dec 2026 (landlord gas safety certificates and carbon monoxide alarms, challenging a permanent school exclusion, whiplash compensation tariff, challenging a bus lane penalty charge notice, one joint tenant ending a tenancy, TUPE rights on a takeover, and annulling a marriage). Fact checked against official sources on 24 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, replaced by hand with curated free and relevant doors. Auto generated What ... would actually do here sections and duplicate Next step sections removed.",
+  "drafts": [
+    {
+      "file": "01-landlord-gas-safety-certificate-carbon-monoxide-alarm.md",
+      "title": "Does my landlord have to give me a gas safety certificate and fit carbon monoxide alarms in England and Wales?",
+      "demandRef": "landlord-gas-safety-certificate-carbon-monoxide-alarm",
+      "matter": "housing",
+      "why": "High search housing safety question covering Gas Safety (Installation and Use) Regulations 1998 regulation 36, annual checks, the 28 day record rule, smoke and carbon monoxide alarm rules in England and Wales fitness rules.",
+      "matchFile": "matches/01-landlord-gas-safety-certificate-carbon-monoxide-alarm.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-child-permanently-excluded-from-school-appeal.md",
+      "title": "My child has been permanently excluded from school: how do I challenge it in England and Wales?",
+      "demandRef": "child-permanently-excluded-from-school-appeal",
+      "matter": "education",
+      "why": "High search education question covering permanent exclusion reviews by the governing board, the 15 school day deadline for an independent review panel in England, and discipline committee and independent appeal panel rules in Wales.",
+      "matchFile": "matches/02-child-permanently-excluded-from-school-appeal.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-whiplash-compensation-after-car-accident.md",
+      "title": "How much whiplash compensation can I claim after a car accident in England and Wales?",
+      "demandRef": "whiplash-compensation-after-car-accident",
+      "matter": "other",
+      "why": "High search personal injury question covering the whiplash tariff under the Civil Liability Act 2018, the revised tariff for accidents on or after 31 May 2025, Official Injury Claim and the 3 year limitation period.",
+      "matchFile": "matches/03-whiplash-compensation-after-car-accident.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-bus-lane-penalty-charge-notice-challenge.md",
+      "title": "I got a bus lane penalty charge notice: how do I challenge it in England and Wales?",
+      "demandRef": "bus-lane-penalty-charge-notice-challenge",
+      "matter": "parking",
+      "why": "High search motoring question covering bus lane penalty charge notices, formal representations to the council, and appeals to London Tribunals or the Traffic Penalty Tribunal within 28 days of a notice of rejection.",
+      "matchFile": "matches/04-bus-lane-penalty-charge-notice-challenge.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-one-joint-tenant-notice-ends-tenancy-for-all.md",
+      "title": "Can one joint tenant end the tenancy for everyone in England and Wales?",
+      "demandRef": "one-joint-tenant-notice-ends-tenancy-for-all",
+      "matter": "housing",
+      "why": "High search housing question covering joint tenant notices to quit in England after the Renters' Rights Act 2025, the 2 month notice period, and the different withdrawal rules for joint contract holders in Wales.",
+      "matchFile": "matches/05-one-joint-tenant-notice-ends-tenancy-for-all.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-employer-taken-over-tupe-rights.md",
+      "title": "My employer has been taken over or my job is transferring: what are my TUPE rights in England and Wales?",
+      "demandRef": "employer-taken-over-tupe-rights",
+      "matter": "employment",
+      "why": "High search employment question covering TUPE business transfers and service provision changes, continuity of employment, contract changes, information and consultation, and the 6 month tribunal time limit from 1 October 2026.",
+      "matchFile": "matches/06-employer-taken-over-tupe-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-annul-marriage-instead-of-divorce.md",
+      "title": "Can I get my marriage annulled instead of divorced in England and Wales?",
+      "demandRef": "annul-marriage-instead-of-divorce",
+      "matter": "other",
+      "why": "High search family question covering annulment, void and voidable marriages, applying in the first year unlike divorce, the £612 nullity application fee and final orders.",
+      "matchFile": "matches/07-annul-marriage-instead-of-divorce.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

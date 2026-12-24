@@ -1,0 +1,54 @@
+{
+  "queryKeys": [
+    "My child has been permanently excluded from school: how do I challenge it in England and Wales?",
+    "My child has been permanently excluded from school: how do I challenge it in England and Wales?. England. Who helps?",
+    "My child has been permanently excluded from school: how do I challenge it in England and Wales"
+  ],
+  "title": "My child has been permanently excluded from school: how do I challenge it in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/My child has been permanently excluded from school: how do I challenge it in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/My%20child%20has%20been%20permanently%20excluded%20from%20school%3A%20how%20do%20I%20challenge%20it%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-coram-cla-education",
+      "title": "Child Law Advice Service (Coram)",
+      "type": "Free advice · charity",
+      "blurb": "Legal information and initial advice on education law, including school exclusions, for parents and carers in England.",
+      "url": "https://childlawadvice.org.uk/clas/contact-child-law-advice/",
+      "score": 96,
+      "phone": "0300 330 5485",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 95,
+      "phone": "0800 144 8848",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 94,
+      "phone": "0800 702 2020",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-snap-cymru",
+      "title": "SNAP Cymru",
+      "type": "Free advice · charity",
+      "blurb": "Information, advice and support for children and young people in Wales with additional learning needs, and their families.",
+      "url": "https://www.snapcymru.org/contact/",
+      "score": 93,
+      "phone": "029 2002 8466",
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-24T12:18:11.618Z",
+  "stage": "published"
+}

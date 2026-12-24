@@ -1,0 +1,90 @@
+{
+  "query": "My child has been permanently excluded from school: how do I challenge it in England and Wales?. England. Who helps?",
+  "title": "My child has been permanently excluded from school: how do I challenge it in England and Wales",
+  "matter": "education",
+  "matterType": "unknown",
+  "freeHelp": [
+    {
+      "id": "fs-coram-cla-education",
+      "title": "Child Law Advice Service (Coram)",
+      "type": "Free advice · charity",
+      "blurb": "Legal information and initial advice on education law, including school exclusions, for parents and carers in England.",
+      "url": "https://childlawadvice.org.uk/clas/contact-child-law-advice/",
+      "score": 96,
+      "phone": "0300 330 5485",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 95,
+      "phone": "0800 144 8848",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 94,
+      "phone": "0800 702 2020",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-snap-cymru",
+      "title": "SNAP Cymru",
+      "type": "Free advice · charity",
+      "blurb": "Information, advice and support for children and young people in Wales with additional learning needs, and their families.",
+      "url": "https://www.snapcymru.org/contact/",
+      "score": 93,
+      "phone": "029 2002 8466",
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-coram-cla-education",
+      "title": "Child Law Advice Service (Coram)",
+      "kind": "charity",
+      "blurb": "Legal information and initial advice on education law, including school exclusions, for parents and carers in England.",
+      "url": "https://childlawadvice.org.uk/clas/contact-child-law-advice/",
+      "phone": "0300 330 5485",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "kind": "charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 144 8848",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "kind": "charity",
+      "blurb": "Free, confidential advice and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "phone": "0800 702 2020",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-snap-cymru",
+      "title": "SNAP Cymru",
+      "kind": "charity",
+      "blurb": "Information, advice and support for children and young people in Wales with additional learning needs, and their families.",
+      "url": "https://www.snapcymru.org/contact/",
+      "phone": "029 2002 8466",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 24 December 2026",
+  "generatedAt": "2026-12-24T12:17:16.842Z"
+}

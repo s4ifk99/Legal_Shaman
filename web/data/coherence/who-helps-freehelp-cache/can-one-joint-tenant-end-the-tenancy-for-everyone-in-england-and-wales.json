@@ -1,0 +1,54 @@
+{
+  "queryKeys": [
+    "Can one joint tenant end the tenancy for everyone in England and Wales?",
+    "Can one joint tenant end the tenancy for everyone in England and Wales?. England. Who helps?",
+    "Can one joint tenant end the tenancy for everyone in England and Wales"
+  ],
+  "title": "Can one joint tenant end the tenancy for everyone in England and Wales",
+  "wikiId": "Areas/Home and Housing/Renting/Can one joint tenant end the tenancy for everyone in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Home%20and%20Housing/Renting/Can%20one%20joint%20tenant%20end%20the%20tenancy%20for%20everyone%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-shelter-england",
+      "title": "Shelter England emergency helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free national helpline for housing, eviction, homelessness and disrepair.",
+      "url": "https://england.shelter.org.uk/get_help/helpline",
+      "score": 96,
+      "phone": "0808 800 4444",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-shelter-cymru",
+      "title": "Shelter Cymru",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice for people in Wales.",
+      "url": "https://sheltercymru.org.uk/housing-advice/telephone-advice/",
+      "score": 95,
+      "phone": "08000 495 495",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across England.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 94,
+      "phone": "0800 144 8848",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-advicelink-cymru",
+      "title": "Advicelink Cymru (Citizens Advice Wales)",
+      "type": "Free advice · charity",
+      "blurb": "Free, confidential advice and signposting across Wales.",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 93,
+      "phone": "0800 702 2020",
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-24T12:18:25.810Z",
+  "stage": "published"
+}
