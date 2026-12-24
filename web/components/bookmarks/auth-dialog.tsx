@@ -285,7 +285,7 @@ export function AuthDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
-        <DialogHeader>
+        <DialogHeader className="pr-8">
           <DialogTitle>
             {tab === "forgot" ? "Reset your password" : title}
           </DialogTitle>
