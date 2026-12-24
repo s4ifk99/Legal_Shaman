@@ -61,67 +61,66 @@ export default async function ForFirmsPage({ searchParams }: PageProps) {
       ) : null}
       {partnerReturn === "cancelled" ? (
         <div className="border-b border-border bg-muted/40 px-4 py-3 text-center text-sm text-muted-foreground">
-          Checkout cancelled. No charge was made. You can try again below, or email{" "}
+          Checkout cancelled. No charge was made. You can try again above, or email{" "}
           <a href="mailto:questions@legalshaman.com" className="text-primary underline">
             questions@legalshaman.com
           </a>{" "}
           for an invoice.
         </div>
       ) : null}
-      <section className="relative overflow-hidden border-b-2 border-gold/30 bg-gradient-to-b from-background to-muted/30 py-12 md:py-16">
+
+      <section className="relative overflow-hidden border-b-2 border-gold/30 bg-gradient-to-b from-background to-muted/30 py-6 md:py-8">
         <SpiralBackground />
-        <div className="relative mx-auto max-w-4xl px-4">
+        <div className="relative mx-auto max-w-5xl px-4">
           <p className="text-sm font-medium text-gold">For firms and advice agencies</p>
-          <div className="mt-4 flex items-center gap-4">
+          <div className="mt-2 flex items-center gap-3">
             <div className="relative hidden sm:block">
               <div className="absolute -inset-2 rounded-full bg-gold/20 blur-md" />
               <LegalShamanLogo
                 variant="mark"
-                className="relative h-14 w-14 rounded-full border-2 border-gold/50 bg-background p-1"
+                className="relative h-10 w-10 rounded-full border-2 border-gold/50 bg-background p-1"
               />
             </div>
-            <h1 className="font-serif text-3xl font-bold text-foreground md:text-4xl">
-              Overflow routing for UK legal practices
+            <h1 className="font-serif text-2xl font-bold text-foreground md:text-3xl">
+              {showPartnerOffer
+                ? "Organic referral partner plans"
+                : "Overflow routing for UK legal practices"}
             </h1>
           </div>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Paste Signpost on your site. When you cannot take a matter, the client still gets a
-            next step — legal aid, free services, then the register — without you sending work to a
-            direct competitor.
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
+            {showPartnerOffer
+              ? "Subscribe for Matching Help traffic labelled as an organic referral partner, or install free Signpost for overflow routing. Free help and legal aid still come first."
+              : "Paste Signpost on your site. When you cannot take a matter, the client still gets a next step — legal aid, free services, then the register — without you sending work to a direct competitor."}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/embed/install"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-            >
-              Install the widget
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/signpost"
-              className="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-card px-4 py-2.5 text-sm font-medium text-foreground hover:border-gold"
-            >
-              See how Signpost works
-            </Link>
-            {showPartnerOffer ? (
-              <a
-                href="#organic-partner"
+          {!showPartnerOffer ? (
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/embed/install"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              >
+                Install the widget
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/signpost"
                 className="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-card px-4 py-2.5 text-sm font-medium text-foreground hover:border-gold"
               >
-                Organic partner listing
-              </a>
-            ) : null}
-          </div>
+                See how Signpost works
+              </Link>
+            </div>
+          ) : null}
         </div>
       </section>
 
-      <section className="relative py-12 md:py-16">
+      {showPartnerOffer ? <OrganicPartnerOffer /> : null}
+
+      <section className="relative border-t-2 border-gold/30 py-12 md:py-16">
         <SpiralBackground className="opacity-30" />
         <div className="relative mx-auto max-w-4xl px-4">
           <h2 className="font-serif text-2xl font-bold text-foreground">What you get</h2>
           <p className="mt-2 text-muted-foreground">
             {showPartnerOffer
-              ? "Two offers: the free Signpost embed for overflow routing, and an optional organic referral partner subscription (Organic Leads for 12 Months at £499 / year ex VAT by default: purely organic inbound leads, with no bespoke campaign or paid promotion). Partner listings are labelled clearly. Free help and legal aid still come first."
+              ? "Two offers: the free Signpost embed for overflow routing, and an optional organic referral partner subscription. Partner listings are labelled clearly. Free help and legal aid still come first."
               : "The live Signpost embed for overflow routing is available now. An optional organic referral partner listing (matching traffic, clearly labelled) is in preparation."}
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
@@ -138,6 +137,23 @@ export default async function ForFirmsPage({ searchParams }: PageProps) {
               </div>
             ))}
           </div>
+          {showPartnerOffer ? (
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/embed/install"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              >
+                Install the widget
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/signpost"
+                className="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-card px-4 py-2.5 text-sm font-medium text-foreground hover:border-gold"
+              >
+                See how Signpost works
+              </Link>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -156,12 +172,6 @@ export default async function ForFirmsPage({ searchParams }: PageProps) {
           </div>
         </div>
       </section>
-
-      {showPartnerOffer ? (
-        <div id="organic-partner">
-          <OrganicPartnerOffer />
-        </div>
-      ) : null}
 
       <section className="relative border-t-2 border-gold/30 bg-gradient-to-b from-muted/30 to-background py-12 md:py-16">
         <div className="relative mx-auto max-w-4xl px-4">
