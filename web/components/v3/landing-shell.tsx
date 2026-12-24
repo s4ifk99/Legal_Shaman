@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Footer } from "@/components/footer";
 import { CategoryCards, type CategorySection } from "@/components/category-cards";
 import { LegalShamanLogo } from "@/components/legal-shaman-logo";
+import { LandingProfessionSearches } from "@/components/v3/landing-profession-searches";
 import { RothkoField } from "@/components/v3/rothko-field";
 import { TypewriterHeadline } from "@/components/v3/typewriter-headline";
 import { captureProductEvent } from "@/components/analytics/posthog-provider";
@@ -145,6 +146,8 @@ export function LandingShell({ sections, latest }: Props) {
             <div className="rounded-[1.5rem] border border-white/30 bg-background/20 p-4 backdrop-blur-[2px] md:p-6">
               <CategoryCards sections={sections} />
             </div>
+
+            <LandingProfessionSearches />
 
             <div className="mt-10 text-center">
               <Link

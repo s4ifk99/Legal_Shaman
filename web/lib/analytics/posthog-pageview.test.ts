@@ -20,10 +20,19 @@ test("PostHog init disables automatic pageviews so PostHogPageView is the only s
 test("landing directory click is on category cards; blog uses landing_blog_click", () => {
   const cards = readFileSync(join(root, "components/category-cards.tsx"), "utf8");
   const landing = readFileSync(join(root, "components/v3/landing-shell.tsx"), "utf8");
+  const professions = readFileSync(
+    join(root, "components/v3/landing-profession-searches.tsx"),
+    "utf8",
+  );
   assert.match(cards, /landingDirectoryClick/);
   assert.match(cards, /category:\s*section\.title/);
   assert.doesNotMatch(landing, /landingDirectoryClick/);
   assert.match(landing, /landingBlogClick/);
+  assert.match(landing, /LandingProfessionSearches/);
+  assert.match(professions, /landingDirectoryClick/);
+  assert.match(professions, /\/direct-access-barristers/);
+  assert.match(professions, /\/category\/family-mediation/);
+  assert.match(professions, /action:\s*["']\/search["']/);
 });
 
 test("V3 Ask the Shaman emits b2c_search_started on first submit", () => {
