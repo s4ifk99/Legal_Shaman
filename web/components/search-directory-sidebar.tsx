@@ -7,6 +7,7 @@ type Props = {
   city: string;
   source?: string;
   practiceArea?: string;
+  location?: string;
 };
 
 function href(base: Props, patch: Partial<Props>): string {
@@ -16,6 +17,7 @@ function href(base: Props, patch: Partial<Props>): string {
   const city = patch.city ?? base.city;
   const source = patch.source !== undefined ? patch.source : base.source;
   const practiceArea = patch.practiceArea !== undefined ? patch.practiceArea : base.practiceArea;
+  const location = patch.location !== undefined ? patch.location : base.location;
   const p = new URLSearchParams();
   if (q) p.set("q", q);
   if (free) p.set("free", "1");
@@ -23,13 +25,14 @@ function href(base: Props, patch: Partial<Props>): string {
   if (city) p.set("city", city);
   if (source) p.set("source", source);
   if (practiceArea) p.set("practiceArea", practiceArea);
+  if (location) p.set("location", location);
   const qs = p.toString();
   return qs ? `/search?${qs}` : "/search";
 }
 
 export function SearchDirectorySidebar(props: Props) {
   const { q, freeOnly, legalAidOnly, city, source, practiceArea } = props;
-  if (!q || q.length < 2) return null;
+  if ((!q || q.length < 2) && !practiceArea && !location && !city) return null;
 
   return (
     <aside className="rounded-lg border bg-card p-4 text-sm">

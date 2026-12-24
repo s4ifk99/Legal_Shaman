@@ -106,7 +106,12 @@ export function matchesDispute(
   if (isCitizensAdviceLead(row.title, row.url)) return true;
   const lens = disputeLens(input);
   const hay = hayOf(row.title, extra);
-  if (row.sraId || /sra-regulated|solicitor/i.test(row.type || "")) {
+  if (
+    row.sraId ||
+    /sra-regulated|solicitor|direct_access|direct access|organic_partner|organic referral/i.test(
+      row.type || "",
+    )
+  ) {
     return !(/\b(asylum|refugee)\b/.test(hay) && lens !== "immigration");
   }
   if (/directory/i.test(row.type || "") && !/\b(asylum|refugee)\b/.test(hay)) return true;

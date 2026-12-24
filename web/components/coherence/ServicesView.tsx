@@ -214,6 +214,7 @@ function shortTypeLabel(type: string): string {
   const t = type.toLowerCase()
   if (t.includes('raw search')) return 'Raw search'
   if (t.includes('organic referral partner')) return 'Partner'
+  if (t.includes('direct access')) return 'Direct Access'
   if (t.includes('sra')) return 'SRA firm'
   if (t.includes('third eye') && t.includes('free')) return 'Free help'
   if (t.includes('third eye')) return 'Directory'
@@ -991,6 +992,20 @@ export function ServicesView({
       coverage: s.locationsCovered.slice(0, 3).join(', ') || undefined,
     })) ?? []
 
+  const directAccessRows: Row[] =
+    pack?.directAccessBarristers?.map((s) => ({
+      id: s.id,
+      type: 'Direct Access barrister',
+      title: s.title,
+      blurb: s.blurb,
+      url: s.url,
+      phone: s.phone,
+      score: s.score,
+      city: s.city,
+      relevance: `Direct Access · ${s.chambersName}`,
+      coverage: [s.city, s.postcode].filter(Boolean).join(' ') || undefined,
+    })) ?? []
+
   const freeRowsUnsorted = partitionByLocation(
     mergeFreeHelp(
       freeServiceRows,
@@ -1191,6 +1206,7 @@ export function ServicesView({
     ...asSource(freeRows, 'Indexed free help', userLocation),
     ...asSource(thirdEyeFreeRows, 'Third Eye', userLocation),
     ...asSource(organicPartnerRows, 'Organic referral partner', userLocation),
+    ...asSource(directAccessRows, 'Direct Access barristers', userLocation),
     ...asSource(solicitorRows, 'SRA register', userLocation),
     ...asSource(thirdEyePaidRows, 'Third Eye', userLocation),
     ...asSource(directoryRows, 'Official directory', userLocation),
@@ -1222,13 +1238,18 @@ export function ServicesView({
       provider.sraId ||
       provider.positioning === 'sra_firm' ||
       provider.positioning === 'directory' ||
-      provider.positioning === 'organic_partner',
+      provider.positioning === 'organic_partner' ||
+      provider.positioning === 'direct_access_barrister',
   )
   const solicitorKeys = new Set(solicitorProviders.map((provider) => provider.key))
   const freeProviders = workspaceProviders.filter((provider) => !solicitorKeys.has(provider.key))
   const resourceSections: WorkspaceSection[] = [
     { id: 'free-services', title: 'Free services', providers: freeProviders },
-    { id: 'solicitors', title: 'Solicitors', providers: solicitorProviders },
+    {
+      id: 'solicitors',
+      title: 'Solicitors and barristers',
+      providers: solicitorProviders,
+    },
     { id: 'wiki-guides', title: 'Wiki guides', providers: wikiProviders },
   ]
 
@@ -1267,7 +1288,7 @@ export function ServicesView({
             <span>{freeProviders.length}</span>
           </a>
           <a href="#solicitors">
-            Solicitors
+            Solicitors and barristers
             <span>{solicitorProviders.length}</span>
           </a>
           <a href="#wiki-guides">

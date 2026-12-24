@@ -6,6 +6,7 @@ export type ProviderPositioning =
   | "law_centre"
   | "legal_aid"
   | "organic_partner"
+  | "direct_access_barrister"
   | "sra_firm"
   | "directory"
   | "official"
@@ -70,6 +71,7 @@ const POSITION_LABEL: Record<ProviderPositioning, string> = {
   law_centre: "Law centre",
   legal_aid: "Legal aid",
   organic_partner: "Organic referral partner",
+  direct_access_barrister: "Direct Access barrister",
   sra_firm: "SRA firm",
   directory: "Directory",
   official: "Official guidance",
@@ -130,6 +132,7 @@ function costOf(type: string): ProviderCost {
   const t = type.toLowerCase();
   if (/legal aid|publicly funded|law centre|law center/.test(t)) return "publicly_funded";
   if (/organic referral partner/.test(t)) return "paid";
+  if (/direct access|public access barrister/.test(t)) return "paid";
   if (/third eye · directory|\bpaid\b|sra-regulated|solicitor/.test(t)) return "paid";
   if (/free|charity|helpline|official|pro bono|signpost|third eye/.test(t)) return "free";
   if (/\bdirectory\b/.test(t)) return "paid";
@@ -139,6 +142,7 @@ function costOf(type: string): ProviderCost {
 function positioningOf(source: WorkspaceSource): ProviderPositioning {
   const t = `${source.type} ${source.title}`.toLowerCase();
   if (/organic referral partner/.test(t)) return "organic_partner";
+  if (/direct access|public access barrister/.test(t)) return "direct_access_barrister";
   if (source.sraId || /sra-regulated|solicitor/.test(t)) return "sra_firm";
   if (/law centre|law center/.test(t)) return "law_centre";
   if (/legal aid/.test(t)) return "legal_aid";

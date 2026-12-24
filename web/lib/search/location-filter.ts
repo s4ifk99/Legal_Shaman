@@ -88,3 +88,49 @@ export function filterResultsByLocation(
   if (!loc) return results;
   return results.filter((r) => matchesLocationFilter(r, loc));
 }
+
+/** Location match for curated / category Listing rows (city, address, postcode). */
+export function matchesListingLocation(
+  listing: {
+    city?: string | null;
+    address?: string | null;
+    postcode?: string | null;
+    businessName?: string | null;
+  },
+  location: string,
+): boolean {
+  const needle = normalizeLocationText(location);
+  if (!needle) return true;
+
+  const city = normalizeLocationText(listing.city);
+  const address = normalizeLocationText(listing.address);
+  const postcode = normalizeLocationText(listing.postcode);
+  const name = normalizeLocationText(listing.businessName);
+  const haystack = `${city} ${address} ${postcode} ${name}`;
+
+  if (city.includes(needle) || address.includes(needle) || postcode.includes(needle)) {
+    return true;
+  }
+  if (haystack.includes(needle)) return true;
+
+  if (isGreaterLondonSearch(needle)) {
+    if (city.includes("london") || address.includes("london")) return true;
+    if (GREATER_LONDON_LOCALITIES.has(city)) return true;
+    if (/^e\d|^n\d|^nw\d|^se\d|^sw\d|^w\d|^wc\d|^ec\d/.test(postcode.replace(/\s+/g, ""))) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+export function filterListingsByLocation<T extends {
+  city?: string | null;
+  address?: string | null;
+  postcode?: string | null;
+  businessName?: string | null;
+}>(listings: T[], location: string | undefined): T[] {
+  const loc = location?.trim();
+  if (!loc) return listings;
+  return listings.filter((l) => matchesListingLocation(l, loc));
+}

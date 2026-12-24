@@ -80,6 +80,7 @@ function staticEntries(): SitemapEntry[] {
     ["/search", STATIC_LASTMOD],
     ["/ask-the-shaman", latest],
     ["/ask-the-shaman/who-helps", latest],
+    ["/direct-access-barristers", "2026-12-23T12:00:00Z"],
     ["/blog", latest],
     ["/financing", STATIC_LASTMOD],
     ["/signposting", STATIC_LASTMOD],

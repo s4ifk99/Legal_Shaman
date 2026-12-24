@@ -107,6 +107,7 @@ export type HelpToolsResult = {
   signpost: SignpostHit[]
   sraFirms: SraFirmHit[]
   organicPartners: import('@/lib/organic-partners/match').OrganicPartnerHit[]
+  directAccessBarristers: import('@/lib/direct-access/types').DirectAccessHit[]
   authority: { official: AuthorityHelpHit[]; firms: AuthorityHelpHit[] }
 }
 
@@ -116,6 +117,7 @@ function toDoors(
   signpost: SignpostHit[],
   sra: SraFirmHit[],
   partners: import('@/lib/organic-partners/match').OrganicPartnerHit[] = [],
+  barristers: import('@/lib/direct-access/types').DirectAccessHit[] = [],
 ): HelpDoor[] {
   const doors: HelpDoor[] = []
   for (const h of free) {
@@ -160,6 +162,17 @@ function toDoors(
       url: h.url,
       phone: h.phone,
       tool: 'match_organic_partner',
+    })
+  }
+  for (const h of barristers) {
+    doors.push({
+      id: h.id,
+      title: h.title,
+      kind: 'barrister',
+      blurb: h.blurb,
+      url: h.url,
+      phone: h.phone,
+      tool: 'match_direct_access',
     })
   }
   for (const h of sra) {
@@ -209,23 +222,36 @@ export async function runHelpTools(
   const includeSra = opts?.includeSra !== false
   // Client-safe fetch; helpTools is reachable from "use client" via answerPackage.
   const { matchOrganicPartners } = await import('@/lib/organic-partners/client-match')
-  const [legalAid, signpost, sraFirms, organicPartners] = await Promise.all([
-    match_legal_aid(frozen, 5),
-    signpost_category(frozen, 6),
-    includeSra ? search_sra(frozen, 5) : Promise.resolve([] as SraFirmHit[]),
-    matchOrganicPartners(routed, 5),
-  ])
+  const { matchDirectAccessBarristersClient } = await import(
+    '@/lib/direct-access/client-match'
+  )
+  const [legalAid, signpost, sraFirms, organicPartners, directAccessBarristers] =
+    await Promise.all([
+      match_legal_aid(frozen, 5),
+      signpost_category(frozen, 6),
+      includeSra ? search_sra(frozen, 5) : Promise.resolve([] as SraFirmHit[]),
+      matchOrganicPartners(routed, 5),
+      matchDirectAccessBarristersClient(routed, 5),
+    ])
   const resolved = resolveFreeHelp(frozen, 10)
   const freeHelp = resolved.freeHelp
   const authority = matchAuthorityHelp(routed, 8)
   return {
     session: frozen,
-    doors: toDoors(freeHelp, legalAid, signpost, sraFirms, organicPartners),
+    doors: toDoors(
+      freeHelp,
+      legalAid,
+      signpost,
+      sraFirms,
+      organicPartners,
+      directAccessBarristers,
+    ),
     freeHelp,
     legalAid,
     signpost,
     sraFirms,
     organicPartners,
+    directAccessBarristers,
     authority,
   }
 }

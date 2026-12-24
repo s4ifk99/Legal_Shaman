@@ -15,10 +15,12 @@ import {
 import { getListingsBySubcategory } from "@/lib/data";
 import { inferPracticeAreaSlugFromText } from "@/lib/legal/taxonomy";
 import { searchListingsInCategory } from "@/lib/legal-search/category-listing-search";
+import { filterListingsByLocation } from "@/lib/search/location-filter";
+import { MediationFreeSchemes } from "@/components/search/mediation-free-schemes";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
-  searchParams?: Promise<{ q?: string; page?: string }>;
+  searchParams?: Promise<{ q?: string; page?: string; location?: string }>;
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -46,6 +48,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   const { slug } = await params;
   const sp = (await searchParams) ?? {};
   const filterQ = (sp.q || "").trim();
+  const filterLocation = (sp.location || "").trim();
   const pageParam = Number.parseInt(sp.page || "1", 10);
   const categoryInfo = getCategoryInfo(slug);
 
@@ -67,6 +70,10 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
       listings = [...listings].sort((a, b) => Number(match(b)) - Number(match(a)));
     }
   }
+  if (filterLocation) {
+    // Guides are often national; keep them. Filter local / paid listings by place.
+    listings = filterListingsByLocation(listings, filterLocation);
+  }
   // Free first (guide resources lead, Tier A national first), then paid / legal-aid listings.
   const all = [...guideShown, ...listings.filter((l) => l.isFree), ...listings.filter((l) => !l.isFree)];
   const totalFree = guideShown.length + listings.filter((l) => l.isFree).length;
@@ -76,6 +83,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   const pageHref = (n: number) => {
     const qs = new URLSearchParams();
     if (filterQ) qs.set("q", filterQ);
+    if (filterLocation) qs.set("location", filterLocation);
     if (n > 1) qs.set("page", String(n));
     const str = qs.toString();
     return `/category/${slug}${str ? `?${str}` : ""}`;
@@ -113,8 +121,8 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
             {totalFree > 0 && ` ${totalFree} free services available.`}
             {paged.total > paged.pageSize && ` Showing ${(paged.page - 1) * paged.pageSize + 1}–${Math.min(paged.page * paged.pageSize, paged.total)} of ${paged.total}.`}
           </p>
-          <form className="mt-6 flex max-w-lg flex-col gap-2 sm:flex-row sm:items-center" method="get" action="">
-            <div className="relative flex-1">
+          <form className="mt-6 flex max-w-2xl flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center" method="get" action="">
+            <div className="relative min-w-[12rem] flex-1">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 name="q"
@@ -124,13 +132,34 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
                 aria-label="Filter listings in this category"
               />
             </div>
+            <div className="relative min-w-[12rem] flex-1">
+              <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                name="location"
+                defaultValue={filterLocation}
+                placeholder="Town or postcode"
+                className="h-10 border-primary/20 pl-9"
+                aria-label="Filter by location"
+              />
+            </div>
             <Button type="submit" variant="secondary" className="h-10 shrink-0">
               Filter
             </Button>
           </form>
           {filterQ.length > 0 && filterQ.length < 2 && (
-            <p className="mt-2 text-xs text-muted-foreground">Use at least 2 characters to filter.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Use at least 2 characters to filter by keyword.</p>
           )}
+          {filterLocation ? (
+            <p className="mt-2 text-xs text-muted-foreground">
+              Showing listings near <span className="font-medium text-foreground">{filterLocation}</span>
+              {listings.length === 0 ? " (no local matches; try a broader place name)." : "."}
+            </p>
+          ) : null}
+          {slug === "family-mediation" ? (
+            <div className="mt-4">
+              <MediationFreeSchemes area="family" />
+            </div>
+          ) : null}
         </div>
 
         {/* Free Services Section */}

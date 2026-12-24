@@ -1,0 +1,33 @@
+/** Canonical BSB Direct Access practice-area tags (28). Client-safe data only. */
+export const BSB_DIRECT_ACCESS_AREAS = [
+  "Admiralty",
+  "Arbitrator or umpire or mediator",
+  "Chancery contentious",
+  "Chancery non-contentious",
+  "Commercial and Financial Services",
+  "Competition",
+  "Construction",
+  "Crime",
+  "Defamation",
+  "Employment",
+  "European",
+  "Family - children",
+  "Family - other",
+  "Immigration",
+  "Insolvency",
+  "Intellectual property",
+  "International",
+  "Landlord & tenant (non-residential)",
+  "Landlord & tenant (residential)",
+  "Licensing",
+  "Other",
+  "Other common law",
+  "Personal injury",
+  "Planning",
+  "Professional discipline",
+  "Professional negligence",
+  "Public Law",
+  "Revenue",
+] as const;
+
+export type BsbDirectAccessArea = (typeof BSB_DIRECT_ACCESS_AREAS)[number];
