@@ -158,6 +158,7 @@
     "case-manager:tick": "bash scripts/case-manager-tick.sh",
     "test:organic-partners": "tsx --test lib/organic-partners/__tests__/organic-partners.test.ts",
     "test:direct-access": "tsx --test lib/direct-access/__tests__/practice-areas.test.ts lib/direct-access/__tests__/search-match.test.ts",
+    "test:notaries-public": "tsx --test lib/notaries-public/__tests__/search.test.ts",
     "organic-partners:tick": "bash scripts/organic-partners-tick.sh",
     "stripe:organic-partner-price": "tsx scripts/stripe-create-organic-partner-price.ts"
   },
