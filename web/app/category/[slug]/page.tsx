@@ -16,6 +16,7 @@ import { getListingsBySubcategory } from "@/lib/data";
 import { inferPracticeAreaSlugFromText } from "@/lib/legal/taxonomy";
 import { searchListingsInCategory } from "@/lib/legal-search/category-listing-search";
 import { filterListingsByLocation } from "@/lib/search/location-filter";
+import { MediationFreeSchemes } from "@/components/search/mediation-free-schemes";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -153,6 +154,11 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
               Showing listings near <span className="font-medium text-foreground">{filterLocation}</span>
               {listings.length === 0 ? " (no local matches; try a broader place name)." : "."}
             </p>
+          ) : null}
+          {slug === "family-mediation" ? (
+            <div className="mt-4">
+              <MediationFreeSchemes area="family" />
+            </div>
           ) : null}
         </div>
 

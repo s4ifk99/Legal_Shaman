@@ -29,15 +29,27 @@ type Props = {
   initialLegalAidOnly: boolean;
   initialCity: string;
   cities: string[];
+  preservedLocation?: string;
+  preservedPracticeArea?: string;
+  preservedMediation?: string;
 };
 
-function buildSearchParams(q: string, freeOnly: boolean, legalAidOnly: boolean, city: string): string {
+function buildSearchParams(
+  q: string,
+  freeOnly: boolean,
+  legalAidOnly: boolean,
+  city: string,
+  extra?: { location?: string; practiceArea?: string; mediation?: string },
+): string {
   const p = new URLSearchParams();
   const t = q.trim();
   if (t) p.set("q", t);
   if (freeOnly) p.set("free", "1");
   if (legalAidOnly) p.set("legalAid", "1");
   if (city.trim()) p.set("city", city.trim());
+  if (extra?.location?.trim()) p.set("location", extra.location.trim());
+  if (extra?.practiceArea?.trim()) p.set("practiceArea", extra.practiceArea.trim());
+  if (extra?.mediation?.trim()) p.set("mediation", extra.mediation.trim());
   return p.toString();
 }
 
@@ -47,6 +59,9 @@ export function SearchFormWithSuggestions({
   initialLegalAidOnly,
   initialCity,
   cities,
+  preservedLocation,
+  preservedPracticeArea,
+  preservedMediation,
 }: Props) {
   const router = useRouter();
   const { requireAuth } = useRequireAuth();
@@ -96,13 +111,27 @@ export function SearchFormWithSuggestions({
   const goSearch = useCallback(
     (qOverride?: string) => {
       const run = () => {
-        const qs = buildSearchParams(qOverride ?? query, freeOnly, legalAidOnly, city);
+        const qs = buildSearchParams(qOverride ?? query, freeOnly, legalAidOnly, city, {
+          location: preservedLocation,
+          practiceArea: preservedPracticeArea,
+          mediation: preservedMediation,
+        });
         router.push(`/search${qs ? `?${qs}` : ""}`);
         setOpen(false);
       };
       requireAuth(run, "search");
     },
-    [query, freeOnly, legalAidOnly, city, router, requireAuth],
+    [
+      query,
+      freeOnly,
+      legalAidOnly,
+      city,
+      preservedLocation,
+      preservedPracticeArea,
+      preservedMediation,
+      router,
+      requireAuth,
+    ],
   );
 
   useEffect(() => {

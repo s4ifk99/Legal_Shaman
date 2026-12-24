@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { MapPin, Scale, Search, Users } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { captureProductEvent } from "@/components/analytics/posthog-provider";
 import { JOURNEY_EVENTS } from "@/lib/analytics/journey-events";
 import { BSB_DIRECT_ACCESS_AREAS } from "@/lib/direct-access/bsb-areas";
 import { SOLICITOR_DIRECTORY_AREAS } from "@/lib/legal/solicitor-directory-areas";
+import { MEDIATION_DIRECTORY_AREAS } from "@/lib/search/mediation-directory-routes";
 
 type ProfessionChannel = "solicitors" | "barristers" | "mediation";
 
@@ -24,10 +26,66 @@ const fieldClass =
 const fieldWithIconClass = `${fieldClass} pl-9`;
 const selectClass = `${fieldClass} appearance-none pr-8`;
 const labelClass = "mb-1 block text-xs font-medium text-foreground/85";
+const ctaClass =
+  "mt-auto inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-md";
+const cardClass =
+  "flex h-full flex-col rounded-2xl border border-white/40 bg-background/40 p-5 shadow-[0_8px_24px_rgba(20,30,20,0.08)] backdrop-blur-sm transition-all duration-200 hover:bg-background/55 md:p-6";
+
+function ProfessionCard({
+  id,
+  title,
+  body,
+  icon,
+  children,
+}: {
+  id: ProfessionChannel;
+  title: string;
+  body: string;
+  icon: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section id={`directory-${id}`} aria-labelledby={`directory-${id}-title`} className={cardClass}>
+      <div className="flex min-h-[7.5rem] items-start gap-3">
+        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          {icon}
+        </span>
+        <div>
+          <h4 id={`directory-${id}-title`} className="font-serif text-xl font-semibold text-foreground">
+            {title}
+          </h4>
+          <p className="mt-1.5 text-sm leading-relaxed text-foreground/80">{body}</p>
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function LocationField({ placeholder }: { placeholder: string }) {
+  return (
+    <label className="block text-sm">
+      <span className={labelClass}>Location</span>
+      <div className="relative">
+        <MapPin
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+          aria-hidden
+        />
+        <input
+          type="search"
+          name="location"
+          placeholder={placeholder}
+          className={fieldWithIconClass}
+          autoComplete="address-level2"
+        />
+      </div>
+    </label>
+  );
+}
 
 /**
- * Landing directory: three separate search entry points under the free signpost accordion.
- * Solicitors and barristers: Location + Area of law. Mediation: Location only.
+ * Landing directory: three matching search cards under the free signpost accordion.
+ * Each card uses Location + Area, with the submit button aligned at the bottom.
  */
 export function LandingProfessionSearches() {
   return (
@@ -41,52 +99,20 @@ export function LandingProfessionSearches() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3 md:gap-5 md:items-stretch">
-        {/* Solicitors: Location + Area of law → /search */}
-        <section
-          id="directory-solicitors"
-          aria-labelledby="directory-solicitors-title"
-          className="flex flex-col rounded-2xl border border-white/40 bg-background/40 p-5 shadow-[0_8px_24px_rgba(20,30,20,0.08)] backdrop-blur-sm transition-all duration-200 hover:bg-background/55 md:p-6"
+      <div className="grid items-stretch gap-4 md:grid-cols-3 md:gap-5">
+        <ProfessionCard
+          id="solicitors"
+          title="Solicitors"
+          body="Search regulated firms and listings by town or postcode and area of law."
+          icon={<Search className="h-5 w-5" aria-hidden />}
         >
-          <div className="flex items-start gap-3">
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Search className="h-5 w-5" aria-hidden />
-            </span>
-            <div>
-              <h4
-                id="directory-solicitors-title"
-                className="font-serif text-xl font-semibold text-foreground"
-              >
-                Solicitors
-              </h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-foreground/80">
-                Search regulated firms and listings by town or postcode and area of law.
-              </p>
-            </div>
-          </div>
-
           <form
             className="mt-4 flex flex-1 flex-col gap-3"
             method="get"
             action="/search"
             onSubmit={() => trackSearch("solicitors")}
           >
-            <label className="block text-sm">
-              <span className={labelClass}>Location</span>
-              <div className="relative">
-                <MapPin
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-                  aria-hidden
-                />
-                <input
-                  type="search"
-                  name="location"
-                  placeholder="e.g. Leeds or LS1"
-                  className={fieldWithIconClass}
-                  autoComplete="address-level2"
-                />
-              </div>
-            </label>
+            <LocationField placeholder="e.g. Leeds or LS1" />
             <label className="block text-sm">
               <span className={labelClass}>Area of law</span>
               <select name="practiceArea" className={selectClass} defaultValue="">
@@ -98,86 +124,51 @@ export function LandingProfessionSearches() {
                 ))}
               </select>
             </label>
-            <button
-              type="submit"
-              className="mt-auto inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-md"
-            >
+            <button type="submit" className={ctaClass}>
               Search solicitors
             </button>
           </form>
-
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Start with free advice above, or Ask the Shaman, before you instruct a firm.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
-            <Link
-              href="/search"
-              onClick={() => trackSearch("solicitors")}
-              className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
-            >
-              Open solicitor directory
-            </Link>
-            <Link
-              href="/ask-the-shaman?guided=1"
-              onClick={() =>
-                captureProductEvent(JOURNEY_EVENTS.landingCtaAsk, {
-                  path: "/",
-                  cta: "directory_solicitors",
-                })
-              }
-              className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
-            >
-              Ask the Shaman instead
-            </Link>
-          </div>
-        </section>
-
-        {/* Barristers: Location + Area of law (BSB 28) → /direct-access-barristers */}
-        <section
-          id="directory-barristers"
-          aria-labelledby="directory-barristers-title"
-          className="flex flex-col rounded-2xl border border-white/40 bg-background/40 p-5 shadow-[0_8px_24px_rgba(20,30,20,0.08)] backdrop-blur-sm transition-all duration-200 hover:bg-background/55 md:p-6"
-        >
-          <div className="flex items-start gap-3">
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Scale className="h-5 w-5" aria-hidden />
-            </span>
-            <div>
-              <h4
-                id="directory-barristers-title"
-                className="font-serif text-xl font-semibold text-foreground"
+          <div className="mt-3 flex min-h-[6.75rem] flex-col">
+            <p className="min-h-[2.5rem] text-xs leading-relaxed text-muted-foreground">
+              Start with free advice above, or Ask the Shaman, before you instruct a firm.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+              <Link
+                href="/search"
+                onClick={() => trackSearch("solicitors")}
+                className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
               >
-                Barristers
-              </h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-foreground/80">
-                Browse verified Direct Access (Public Access) barristers by location and BSB
-                area of practice.
-              </p>
+                Open solicitor directory
+              </Link>
+              <Link
+                href="/ask-the-shaman?guided=1"
+                onClick={() =>
+                  captureProductEvent(JOURNEY_EVENTS.landingCtaAsk, {
+                    path: "/",
+                    cta: "directory_solicitors",
+                  })
+                }
+                className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
+              >
+                Ask the Shaman instead
+              </Link>
             </div>
           </div>
+        </ProfessionCard>
 
+        <ProfessionCard
+          id="barristers"
+          title="Barristers"
+          body="Browse verified Direct Access barristers by location and BSB area of practice."
+          icon={<Scale className="h-5 w-5" aria-hidden />}
+        >
           <form
             className="mt-4 flex flex-1 flex-col gap-3"
             method="get"
             action="/direct-access-barristers"
             onSubmit={() => trackSearch("barristers")}
           >
-            <label className="block text-sm">
-              <span className={labelClass}>Location</span>
-              <div className="relative">
-                <MapPin
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-                  aria-hidden
-                />
-                <input
-                  type="search"
-                  name="location"
-                  placeholder="e.g. London or EC4"
-                  className={fieldWithIconClass}
-                  autoComplete="address-level2"
-                />
-              </div>
-            </label>
+            <LocationField placeholder="e.g. London or EC4" />
             <label className="block text-sm">
               <span className={labelClass}>Area of law</span>
               <select name="area" className={selectClass} defaultValue="">
@@ -189,107 +180,77 @@ export function LandingProfessionSearches() {
                 ))}
               </select>
             </label>
-            <button
-              type="submit"
-              className="mt-auto inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-md"
-            >
+            <button type="submit" className={ctaClass}>
               Search barristers
             </button>
           </form>
-
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Direct Access is paid help. Pair it with free advice first.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
-            <Link
-              href="/direct-access-barristers"
-              onClick={() => trackSearch("barristers")}
-              className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
-            >
-              Open Direct Access directory
-            </Link>
-          </div>
-        </section>
-
-        {/* Mediation: Location → /category/family-mediation */}
-        <section
-          id="directory-mediation"
-          aria-labelledby="directory-mediation-title"
-          className="flex flex-col rounded-2xl border border-white/40 bg-background/40 p-5 shadow-[0_8px_24px_rgba(20,30,20,0.08)] backdrop-blur-sm transition-all duration-200 hover:bg-background/55 md:p-6"
-        >
-          <div className="flex items-start gap-3">
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Users className="h-5 w-5" aria-hidden />
-            </span>
-            <div>
-              <h4
-                id="directory-mediation-title"
-                className="font-serif text-xl font-semibold text-foreground"
+          <div className="mt-3 flex min-h-[6.75rem] flex-col">
+            <p className="min-h-[2.5rem] text-xs leading-relaxed text-muted-foreground">
+              Direct Access is paid help. Pair it with free advice first.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+              <Link
+                href="/direct-access-barristers"
+                onClick={() => trackSearch("barristers")}
+                className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
               >
-                Mediation
-              </h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-foreground/80">
-                Find family mediation near you. Mediators help you agree arrangements without
-                going straight to court.
-              </p>
+                Open Direct Access directory
+              </Link>
             </div>
           </div>
+        </ProfessionCard>
 
+        <ProfessionCard
+          id="mediation"
+          title="Mediation"
+          body="Find mediation by location and type. Start with free schemes, then local listings."
+          icon={<Users className="h-5 w-5" aria-hidden />}
+        >
           <form
             className="mt-4 flex flex-1 flex-col gap-3"
             method="get"
-            action="/category/family-mediation"
+            action="/mediation"
             onSubmit={() => trackSearch("mediation")}
           >
+            <LocationField placeholder="e.g. Birmingham or B15" />
             <label className="block text-sm">
-              <span className={labelClass}>Location</span>
-              <div className="relative">
-                <MapPin
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-                  aria-hidden
-                />
-                <input
-                  type="search"
-                  name="location"
-                  placeholder="e.g. Birmingham or B15"
-                  className={fieldWithIconClass}
-                  autoComplete="address-level2"
-                />
-              </div>
+              <span className={labelClass}>Area of law</span>
+              <select name="area" className={selectClass} defaultValue="family">
+                {MEDIATION_DIRECTORY_AREAS.map((area) => (
+                  <option key={area.id} value={area.id}>
+                    {area.label}
+                  </option>
+                ))}
+              </select>
             </label>
-            {/* Spacer so the submit button aligns with the other cards on desktop */}
-            <div className="hidden min-h-[4.25rem] md:block" aria-hidden />
-            <button
-              type="submit"
-              className="mt-auto inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-md"
-            >
+            <button type="submit" className={ctaClass}>
               Search mediation
             </button>
           </form>
-
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Check free and legal aid options first. You can also use the Family Mediation Council
-            finder.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
-            <Link
-              href="/category/family-mediation"
-              onClick={() => trackSearch("mediation")}
-              className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
-            >
-              Browse family mediation
-            </Link>
-            <a
-              href="https://www.familymediationcouncil.org.uk/find-local-mediator/"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackSearch("mediation")}
-              className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
-            >
-              FMC find a mediator
-            </a>
+          <div className="mt-3 flex min-h-[6.75rem] flex-col">
+            <p className="min-h-[2.5rem] text-xs leading-relaxed text-muted-foreground">
+              Check free options first: family mediation, Acas, and HMCTS small claims mediation.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+              <Link
+                href="/category/family-mediation"
+                onClick={() => trackSearch("mediation")}
+                className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
+              >
+                Browse family mediation
+              </Link>
+              <a
+                href="https://www.familymediationcouncil.org.uk/find-local-mediator/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackSearch("mediation")}
+                className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
+              >
+                FMC find a mediator
+              </a>
+            </div>
           </div>
-        </section>
+        </ProfessionCard>
       </div>
     </div>
   );

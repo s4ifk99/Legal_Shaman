@@ -33,9 +33,11 @@ test("landing directory click is on category cards; blog uses landing_blog_click
   assert.match(professions, /\/direct-access-barristers/);
   assert.match(professions, /\/category\/family-mediation/);
   assert.match(professions, /action=["']\/search["']/);
+  assert.match(professions, /action=["']\/mediation["']/);
   assert.match(professions, /name=["']location["']/);
   assert.match(professions, /name=["']practiceArea["']/);
   assert.match(professions, /name=["']area["']/);
+  assert.match(professions, /MEDIATION_DIRECTORY_AREAS/);
   assert.match(professions, /BSB_DIRECT_ACCESS_AREAS/);
   assert.match(professions, /SOLICITOR_DIRECTORY_AREAS/);
 });
