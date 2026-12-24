@@ -5,7 +5,7 @@ Branch: stacked on `feat/v3-product-route`. Not deployed until Saif turns the fl
 ## What is built
 
 - **Product**: 12-month organic referral partner listing for law firms / advice partners. Matching Help may surface active partners for matching practice areas and locations, labelled **Organic referral partner**. Free help and legal aid still come first.
-- **Price**: Hosted Checkout subscriptions. Default CTA Founding Partner **£299 / year ex VAT** (`ls_firm_founding_annual_gbp`). Also Standard (£499 / year) and Growth retainer (£500 / month).
+- **Price**: Hosted Checkout subscriptions. Default CTA **Organic Leads (12 months)** at **£299 / year ex VAT** (`ls_firm_founding_annual_gbp`): purely organic leads only. Also **Standard Listing** (£499 / year) and **Growth Partner Retainer** (£500 / month).
 - **Public CTA**: `/for-firms` (gated by `ORGANIC_PARTNER_PUBLIC`). Free Signpost embed remains. Copy no longer says “not claimed listings”.
 - **Stripe Checkout**: `POST /api/organic-partners/checkout` — `mode: "subscription"`, plan selection (`founding` default), billing address. `automatic_tax` / `tax_id_collection` only when `STRIPE_AUTOMATIC_TAX_ENABLED=true`.
 - **Admin invoices**: `/admin/organic-partners` + `POST /api/admin/organic-partners` — create partner + Stripe invoice (`send_invoice` or `charge_automatically`), due date, Stripe’s own reminders for send_invoice.
@@ -20,9 +20,9 @@ Branch: stacked on `feat/v3-product-route`. Not deployed until Saif turns the fl
 |---|---|
 | `STRIPE_SECRET_KEY` | Existing Stripe secret (**test** `sk_test_…` until launch) |
 | `STRIPE_WEBHOOK_SECRET` | Existing webhook secret (extend endpoint events; see below) |
-| `STRIPE_PRICE_FIRM_FOUNDING_ANNUAL` | Founding Partner £299/yr (alias: `STRIPE_ORGANIC_PARTNER_PRICE_ID`) |
-| `STRIPE_PRICE_FIRM_STANDARD_ANNUAL` | Standard Organic £499/yr |
-| `STRIPE_PRICE_FIRM_GROWTH_MONTHLY` | Growth Partner £500/mo |
+| `STRIPE_PRICE_FIRM_FOUNDING_ANNUAL` | Organic Leads (12 months) £299/yr (alias: `STRIPE_ORGANIC_PARTNER_PRICE_ID`) |
+| `STRIPE_PRICE_FIRM_STANDARD_ANNUAL` | Standard Listing £499/yr |
+| `STRIPE_PRICE_FIRM_GROWTH_MONTHLY` | Growth Partner Retainer £500/mo |
 | `STRIPE_AUTOMATIC_TAX_ENABLED` | `"true"` to enable Stripe Tax + tax ID collection (default off) |
 | `STRIPE_BILLING_PORTAL_CONFIGURATION_ID` | Optional Customer Portal configuration id |
 | `STRIPE_UK_VAT_TAX_RATE_ID` | Optional exclusive UK VAT rate while automatic tax is off |

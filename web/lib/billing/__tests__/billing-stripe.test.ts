@@ -115,6 +115,19 @@ describe("price env resolution (no £3.49/week hardcoded fallback)", () => {
     assert.equal(isFirmPlanId("founding"), true);
     assert.equal(isFirmPlanId("nope"), false);
   });
+
+  it("shows Organic Leads / Standard Listing / Growth Partner labels (not Founding Partner)", async () => {
+    const { FIRM_PLAN_META } = await import("@/lib/billing/prices");
+    assert.equal(FIRM_PLAN_META.founding.label, "Organic Leads (12 months)");
+    assert.match(FIRM_PLAN_META.founding.blurb, /purely organic leads only/i);
+    assert.equal(FIRM_PLAN_META.founding.label.includes("Founding"), false);
+    assert.equal(FIRM_PLAN_META.standard.label, "Standard Listing");
+    assert.equal(FIRM_PLAN_META.growth.label, "Growth Partner Retainer");
+    // Env keys stay on the founding/standard/growth price vars.
+    assert.ok(FIRM_PLAN_META.founding.envVars.includes("STRIPE_PRICE_FIRM_FOUNDING_ANNUAL"));
+    assert.ok(FIRM_PLAN_META.standard.envVars.includes("STRIPE_PRICE_FIRM_STANDARD_ANNUAL"));
+    assert.ok(FIRM_PLAN_META.growth.envVars.includes("STRIPE_PRICE_FIRM_GROWTH_MONTHLY"));
+  });
 });
 
 describe("STRIPE_AUTOMATIC_TAX_ENABLED gating", () => {

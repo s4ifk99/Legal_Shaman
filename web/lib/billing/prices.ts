@@ -14,14 +14,22 @@ export const FIRM_PLAN_LOOKUP_KEYS = {
 
 export const B2C_CASE_MANAGER_LOOKUP_KEY = "ls_b2c_case_manager_monthly_gbp";
 
-/** Display copy for B2B Hosted Checkout plan picker. */
+/** Display copy for B2B Hosted Checkout plan picker (env keys stay stable). */
 export const FIRM_PLAN_META: Record<
   FirmPlanId,
-  { label: string; priceLabel: string; lookupKey: string; envVars: readonly string[] }
+  {
+    label: string;
+    priceLabel: string;
+    blurb: string;
+    lookupKey: string;
+    envVars: readonly string[];
+  }
 > = {
   founding: {
-    label: "Founding Partner Listing",
+    label: "Organic Leads (12 months)",
     priceLabel: "£299 / year ex VAT",
+    blurb:
+      "Purely organic leads only for 12 months. Matching Help may surface your practice areas and locations. Not a campaign, priority placement, or exclusive listing.",
     lookupKey: FIRM_PLAN_LOOKUP_KEYS.founding,
     envVars: [
       "STRIPE_PRICE_FIRM_FOUNDING_ANNUAL",
@@ -30,14 +38,16 @@ export const FIRM_PLAN_META: Record<
     ] as const,
   },
   standard: {
-    label: "Standard Organic Listing",
+    label: "Standard Listing",
     priceLabel: "£499 / year ex VAT",
+    blurb: "Annual organic referral listing for matching practice areas and locations.",
     lookupKey: FIRM_PLAN_LOOKUP_KEYS.standard,
     envVars: ["STRIPE_PRICE_FIRM_STANDARD_ANNUAL"] as const,
   },
   growth: {
     label: "Growth Partner Retainer",
     priceLabel: "£500 / month ex VAT",
+    blurb: "Monthly retainer for ongoing organic referral partnership.",
     lookupKey: FIRM_PLAN_LOOKUP_KEYS.growth,
     envVars: ["STRIPE_PRICE_FIRM_GROWTH_MONTHLY"] as const,
   },

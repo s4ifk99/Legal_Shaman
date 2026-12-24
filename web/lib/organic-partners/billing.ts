@@ -46,7 +46,7 @@ export function organicPartnerVatTaxRateId(): string {
   return process.env.STRIPE_UK_VAT_TAX_RATE_ID?.trim() || "";
 }
 
-/** True when at least the default Founding Partner price is configured. */
+/** True when at least the default Organic Leads (£299/yr) price is configured. */
 export function organicPartnerBillingConfigured(): boolean {
   return Boolean(stripeClient() && firmPlanPriceId(DEFAULT_FIRM_PLAN));
 }

@@ -1,6 +1,6 @@
 import type Stripe from "stripe";
 import { checkoutTaxSessionFields, stripeAutomaticTaxEnabled } from "@/lib/billing/checkout-tax";
-import type { FirmPlanId } from "@/lib/billing/prices";
+import { FIRM_PLAN_META, type FirmPlanId } from "@/lib/billing/prices";
 import { ORGANIC_PARTNER_PLAN } from "@/lib/organic-partners/config";
 
 export type OrganicPartnerCheckoutSessionParamsInput = {
@@ -50,7 +50,7 @@ export function buildOrganicPartnerCheckoutSessionParams(
     metadata: partnerMeta,
     subscription_data: {
       metadata: partnerMeta,
-      description: `Legal Shaman ${input.plan} partner listing: ${input.firmName.slice(0, 100)}`,
+      description: `Legal Shaman ${FIRM_PLAN_META[input.plan].label}: ${input.firmName.slice(0, 100)}`,
     },
     success_url:
       input.origin + "/for-firms?partner=success&session_id={CHECKOUT_SESSION_ID}",

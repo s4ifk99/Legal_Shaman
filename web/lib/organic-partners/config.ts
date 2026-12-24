@@ -22,6 +22,7 @@ export const FIRM_CHECKOUT_PLANS = FIRM_PLAN_IDS.map((id) => ({
   id,
   label: FIRM_PLAN_META[id].label,
   priceLabel: FIRM_PLAN_META[id].priceLabel,
+  blurb: FIRM_PLAN_META[id].blurb,
 }));
 
 export const ORGANIC_PARTNER_STATUSES = [

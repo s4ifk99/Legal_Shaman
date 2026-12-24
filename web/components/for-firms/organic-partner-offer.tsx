@@ -82,11 +82,13 @@ export function OrganicPartnerOffer() {
           practice areas and locations, we may send traffic your way. Listings are labelled as
           organic referral partners. Not sponsored ranking above free help.
         </p>
-        <p className="mt-3 text-lg font-medium text-foreground">{selected.priceLabel}</p>
+        <p className="mt-3 text-lg font-medium text-foreground">
+          {selected.label}: {selected.priceLabel}
+        </p>
+        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{selected.blurb}</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          Default CTA is Founding Partner (£299 / year ex VAT). Stripe Hosted Checkout opens a
-          subscription. VAT / tax ID collection turns on when{" "}
-          <code className="text-xs">STRIPE_AUTOMATIC_TAX_ENABLED=true</code>.
+          Default plan is Organic Leads (12 months) at £299 / year ex VAT: purely organic leads,
+          not targeted campaigns or featured placement. Stripe Hosted Checkout opens a subscription.
         </p>
 
         <form
@@ -113,6 +115,7 @@ export function OrganicPartnerOffer() {
                     <span className="font-medium">{p.label}</span>
                   </span>
                   <span className="mt-1 pl-6 text-muted-foreground">{p.priceLabel}</span>
+                  <span className="mt-1 pl-6 text-xs text-muted-foreground">{p.blurb}</span>
                 </label>
               ))}
             </div>
