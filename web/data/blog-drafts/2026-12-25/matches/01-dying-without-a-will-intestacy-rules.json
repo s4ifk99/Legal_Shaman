@@ -1,0 +1,84 @@
+{
+  "query": "Who inherits if someone dies without a will (intestacy rules) in England and Wales. England. Who helps?",
+  "title": "Who inherits if someone dies without a will (intestacy rules) in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "fs-govuk-intestacy",
+      "title": "GOV.UK Intestacy Checker",
+      "type": "Official · government",
+      "blurb": "Free official tool to work out who is entitled to inherit and apply for probate when someone dies without a will in England and Wales.",
+      "url": "https://www.gov.uk/inherits-someone-dies-without-will",
+      "score": 96,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-govuk-probate",
+      "title": "GOV.UK Applying for Probate",
+      "type": "Official · government",
+      "blurb": "Official guidance on applying for letters of administration, current fees, Inheritance Tax forms and help with fees via form EX160.",
+      "url": "https://www.gov.uk/applying-for-probate",
+      "score": 95,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper",
+      "type": "Official · free guidance",
+      "blurb": "Free government backed guidance on bereavement, sorting out an estate, probate costs and managing money after a death.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "score": 94,
+      "phone": "0800 011 3797",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-lawworks",
+      "title": "LawWorks Clinics Network",
+      "type": "Free advice · charity",
+      "blurb": "Directory of free legal advice clinics across England and Wales run by volunteer lawyers.",
+      "url": "https://www.lawworks.org.uk/legal-advice-individuals/find-legal-advice-clinic-near-you",
+      "score": 93,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-govuk-intestacy",
+      "title": "GOV.UK Intestacy Checker",
+      "kind": "government",
+      "blurb": "Free official tool to work out who is entitled to inherit and apply for probate when someone dies without a will in England and Wales.",
+      "url": "https://www.gov.uk/inherits-someone-dies-without-will",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-govuk-probate",
+      "title": "GOV.UK Applying for Probate",
+      "kind": "government",
+      "blurb": "Official guidance on applying for letters of administration, current fees, Inheritance Tax forms and help with fees via form EX160.",
+      "url": "https://www.gov.uk/applying-for-probate",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper",
+      "kind": "government",
+      "blurb": "Free government backed guidance on bereavement, sorting out an estate, probate costs and managing money after a death.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "phone": "0800 011 3797",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-lawworks",
+      "title": "LawWorks Clinics Network",
+      "kind": "charity",
+      "blurb": "Directory of free legal advice clinics across England and Wales run by volunteer lawyers.",
+      "url": "https://www.lawworks.org.uk/legal-advice-individuals/find-legal-advice-clinic-near-you",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 25 December 2026",
+  "generatedAt": "2026-12-25T12:15:22.198Z"
+}

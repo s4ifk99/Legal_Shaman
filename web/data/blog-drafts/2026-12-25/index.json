@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-25",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 25 Dec 2026 (intestacy rules when someone dies without a will, statutory notice periods when leaving a job, police stop and search rights, claiming compensation when a landlord did not protect a tenancy deposit, voluntary termination of PCP or HP car finance, cohabitation rights for unmarried couples, and 12 penalty points totting up driving bans and exceptional hardship). Fact checked against official sources on 25 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand with verified free and relevant doors. No Citizens Advice mentions, no auto generated What ... would actually do here sections, and full service descriptions included directly in Practical Guidance.",
+  "drafts": [
+    {
+      "file": "01-dying-without-a-will-intestacy-rules.md",
+      "title": "Who inherits if someone dies without a will (intestacy rules) in England and Wales?",
+      "demandRef": "dying-without-a-will-intestacy-rules",
+      "matter": "other",
+      "why": "High search probate and wills question covering section 46 of the Administration of Estates Act 1925, the £322,000 statutory legacy, unmarried partners, the 6 month Inheritance Act 1975 deadline and the £526 probate fee.",
+      "matchFile": "matches/01-dying-without-a-will-intestacy-rules.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-statutory-notice-period-leaving-a-job.md",
+      "title": "How much notice do I have to give or get when leaving a job in England and Wales?",
+      "demandRef": "statutory-notice-period-leaving-a-job",
+      "matter": "employment",
+      "why": "High search employment question covering section 86 of the Employment Rights Act 1996, statutory versus contractual notice, payment in lieu of notice, notice pay and the 6 month less 1 day employment tribunal time limit from 1 October 2026.",
+      "matchFile": "matches/02-statutory-notice-period-leaving-a-job.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-police-stop-and-search-rights.md",
+      "title": "What are my rights if the police stop and search me in England and Wales?",
+      "demandRef": "police-stop-and-search-rights",
+      "matter": "other",
+      "why": "High search crime and police question covering PACE 1984 section 1, section 60 no suspicion searches, what officers must tell you before a search, clothing removal rules, appropriate adults and complaining via the force or IOPC.",
+      "matchFile": "matches/03-police-stop-and-search-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-landlord-did-not-protect-tenancy-deposit.md",
+      "title": "My landlord did not protect my tenancy deposit: can I claim compensation in England and Wales?",
+      "demandRef": "landlord-did-not-protect-tenancy-deposit",
+      "matter": "housing",
+      "why": "High search housing question covering tenancy deposit protection for assured periodic tenancies in England from 1 May 2026, occupation contracts in Wales under the Renting Homes (Wales) Act 2016, the 30 day deadline, 1 to 3 times compensation and Form N208 (£387 fee).",
+      "matchFile": "matches/04-landlord-did-not-protect-tenancy-deposit.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-voluntary-termination-car-finance-pcp-hp.md",
+      "title": "Can I end my PCP or HP car finance early with voluntary termination in England and Wales?",
+      "demandRef": "voluntary-termination-car-finance-pcp-hp",
+      "matter": "consumer",
+      "why": "High search consumer finance question covering sections 99 and 100 of the Consumer Credit Act 1974, the 50 percent rule for regulated hire purchase and PCP agreements, reasonable care of the vehicle and complaining to the Financial Ombudsman Service.",
+      "matchFile": "matches/05-voluntary-termination-car-finance-pcp-hp.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-unmarried-couple-cohabitation-rights.md",
+      "title": "What are my legal rights if I live with my partner without marrying in England and Wales?",
+      "demandRef": "unmarried-couple-cohabitation-rights",
+      "matter": "other",
+      "why": "High search family question covering the common law marriage myth, property rights under TOLATA 1996, financial provision for children under Schedule 1 to the Children Act 1989, cohabitation agreements and the 2026 Ministry of Justice consultation.",
+      "matchFile": "matches/06-unmarried-couple-cohabitation-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-twelve-penalty-points-driving-ban-exceptional-hardship.md",
+      "title": "How many penalty points lead to a driving ban and can I plead exceptional hardship in England and Wales?",
+      "demandRef": "twelve-penalty-points-driving-ban-exceptional-hardship",
+      "matter": "parking",
+      "why": "High search motoring question covering section 35 of the Road Traffic Offenders Act 1988, 12 points within 3 years, minimum totting up bans, exceptional hardship rules, and 6 point revocation for new drivers within 2 years of passing.",
+      "matchFile": "matches/07-twelve-penalty-points-driving-ban-exceptional-hardship.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "query": "How much notice do I have to give or get when leaving a job in England and Wales. England. Who helps?",
+  "title": "How much notice do I have to give or get when leaving a job in England and Wales",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "fs-acas",
+      "title": "Acas helpline",
+      "type": "Official · free advice",
+      "blurb": "Free impartial advice on employment contracts, notice periods, notice pay and mandatory early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 96,
+      "phone": "0300 123 1100",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-govuk-notice",
+      "title": "GOV.UK Handing in Your Notice",
+      "type": "Official · government",
+      "blurb": "Official guidance on giving notice correctly, notice pay, payment in lieu of notice and changing your mind.",
+      "url": "https://www.gov.uk/handing-in-your-notice/giving-notice-correctly",
+      "score": 95,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-lawworks",
+      "title": "LawWorks Clinics Network",
+      "type": "Free advice · charity",
+      "blurb": "Directory of free legal advice clinics across England and Wales where eligible employees can get initial guidance from volunteer employment lawyers.",
+      "url": "https://www.lawworks.org.uk/legal-advice-individuals/find-legal-advice-clinic-near-you",
+      "score": 94,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-acas",
+      "title": "Acas helpline",
+      "kind": "government",
+      "blurb": "Free impartial advice on employment contracts, notice periods, notice pay and mandatory early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-govuk-notice",
+      "title": "GOV.UK Handing in Your Notice",
+      "kind": "government",
+      "blurb": "Official guidance on giving notice correctly, notice pay, payment in lieu of notice and changing your mind.",
+      "url": "https://www.gov.uk/handing-in-your-notice/giving-notice-correctly",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-lawworks",
+      "title": "LawWorks Clinics Network",
+      "kind": "charity",
+      "blurb": "Directory of free legal advice clinics across England and Wales where eligible employees can get initial guidance from volunteer employment lawyers.",
+      "url": "https://www.lawworks.org.uk/legal-advice-individuals/find-legal-advice-clinic-near-you",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 25 December 2026",
+  "generatedAt": "2026-12-25T12:15:22.198Z"
+}

@@ -1,0 +1,51 @@
+{
+  "queryKeys": [
+    "How many penalty points lead to a driving ban and can I plead exceptional hardship in England and Wales?",
+    "How many penalty points lead to a driving ban and can I plead exceptional hardship in England and Wales?. England. Who helps?",
+    "How many penalty points lead to a driving ban and can I plead exceptional hardship in England and Wales",
+    "How many penalty points lead to a driving ban and can I plead exceptional hardship in England and Wales. England. Who helps?"
+  ],
+  "title": "How many penalty points lead to a driving ban and can I plead exceptional hardship in England and Wales",
+  "wikiId": "Areas/Driving and Parking/Parking and PCNs/How many penalty points lead to a driving ban and can I plead exceptional hardship in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/How%20many%20penalty%20points%20lead%20to%20a%20driving%20ban%20and%20can%20I%20plead%20exceptional%20hardship%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-govuk-driving-licence",
+      "title": "GOV.UK View Your Driving Licence",
+      "type": "Official · government",
+      "blurb": "Free official DVLA service to check your current penalty points, offence dates and any disqualifications.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "score": 96,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-govuk-disqualifications",
+      "title": "GOV.UK Driving Disqualifications",
+      "type": "Official · government",
+      "blurb": "Official guidance on totting up ban lengths, applying for a new licence after 56 days and checking when you can drive again.",
+      "url": "https://www.gov.uk/driving-disqualifications",
+      "score": 95,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-govuk-new-drivers",
+      "title": "GOV.UK Penalty Points for New Drivers",
+      "type": "Official · government",
+      "blurb": "Official guidance on the 6 point revocation rule within 2 years of passing your test and retaking the theory and practical tests.",
+      "url": "https://www.gov.uk/penalty-points-endorsements/new-drivers",
+      "score": 94,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-support-through-court",
+      "title": "Support Through Court",
+      "type": "Free support · charity",
+      "blurb": "Free practical and emotional support from trained volunteers for people attending court without a lawyer in England and Wales.",
+      "url": "https://www.supportthroughcourt.org/get-help/",
+      "score": 93,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-25T12:15:59.888Z",
+  "stage": "published"
+}

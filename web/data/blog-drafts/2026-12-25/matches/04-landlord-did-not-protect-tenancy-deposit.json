@@ -1,0 +1,88 @@
+{
+  "query": "My landlord did not protect my tenancy deposit: can I claim compensation in England and Wales. England. Who helps?",
+  "title": "My landlord did not protect my tenancy deposit: can I claim compensation in England and Wales",
+  "matter": "housing",
+  "matterType": "housing",
+  "freeHelp": [
+    {
+      "id": "fs-shelter-england",
+      "title": "Shelter England emergency helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice for tenants in England on unprotected deposits, letters before action and county court claims.",
+      "url": "https://england.shelter.org.uk/get_help/helpline",
+      "score": 96,
+      "phone": "0808 800 4444",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-shelter-cymru",
+      "title": "Shelter Cymru",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice for contract holders in Wales on security deposit protection under the Renting Homes (Wales) Act 2016.",
+      "url": "https://sheltercymru.org.uk/housing-advice/telephone-advice/",
+      "score": 95,
+      "phone": "08000 495 495",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-govuk-tdp",
+      "title": "GOV.UK Tenancy Deposit Protection",
+      "type": "Official · government",
+      "blurb": "Official guidance on checking the three approved schemes, Form N208, the £387 court fee and what the county court can order.",
+      "url": "https://www.gov.uk/tenancy-deposit-protection/if-your-landlord-doesnt-protect-your-deposit",
+      "score": 94,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-dps",
+      "title": "Deposit Protection Service (DPS)",
+      "type": "Official · approved scheme",
+      "blurb": "Government approved tenancy deposit scheme where tenants can check whether their deposit is protected.",
+      "url": "https://www.depositprotection.com/",
+      "score": 93,
+      "phone": "0330 303 0030",
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-shelter-england",
+      "title": "Shelter England emergency helpline",
+      "kind": "charity",
+      "blurb": "Free housing advice for tenants in England on unprotected deposits, letters before action and county court claims.",
+      "url": "https://england.shelter.org.uk/get_help/helpline",
+      "phone": "0808 800 4444",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-shelter-cymru",
+      "title": "Shelter Cymru",
+      "kind": "charity",
+      "blurb": "Free housing advice for contract holders in Wales on security deposit protection under the Renting Homes (Wales) Act 2016.",
+      "url": "https://sheltercymru.org.uk/housing-advice/telephone-advice/",
+      "phone": "08000 495 495",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-govuk-tdp",
+      "title": "GOV.UK Tenancy Deposit Protection",
+      "kind": "government",
+      "blurb": "Official guidance on checking the three approved schemes, Form N208, the £387 court fee and what the county court can order.",
+      "url": "https://www.gov.uk/tenancy-deposit-protection/if-your-landlord-doesnt-protect-your-deposit",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-dps",
+      "title": "Deposit Protection Service (DPS)",
+      "kind": "ombudsman",
+      "blurb": "Government approved tenancy deposit scheme where tenants can check whether their deposit is protected.",
+      "url": "https://www.depositprotection.com/",
+      "phone": "0330 303 0030",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 25 December 2026",
+  "generatedAt": "2026-12-25T12:15:22.198Z"
+}

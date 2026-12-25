@@ -1,0 +1,82 @@
+{
+  "query": "How many penalty points lead to a driving ban and can I plead exceptional hardship in England and Wales. England. Who helps?",
+  "title": "How many penalty points lead to a driving ban and can I plead exceptional hardship in England and Wales",
+  "matter": "parking",
+  "matterType": "parking",
+  "freeHelp": [
+    {
+      "id": "fs-govuk-driving-licence",
+      "title": "GOV.UK View Your Driving Licence",
+      "type": "Official · government",
+      "blurb": "Free official DVLA service to check your current penalty points, offence dates and any disqualifications.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "score": 96,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-govuk-disqualifications",
+      "title": "GOV.UK Driving Disqualifications",
+      "type": "Official · government",
+      "blurb": "Official guidance on totting up ban lengths, applying for a new licence after 56 days and checking when you can drive again.",
+      "url": "https://www.gov.uk/driving-disqualifications",
+      "score": 95,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-govuk-new-drivers",
+      "title": "GOV.UK Penalty Points for New Drivers",
+      "type": "Official · government",
+      "blurb": "Official guidance on the 6 point revocation rule within 2 years of passing your test and retaking the theory and practical tests.",
+      "url": "https://www.gov.uk/penalty-points-endorsements/new-drivers",
+      "score": 94,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-support-through-court",
+      "title": "Support Through Court",
+      "type": "Free support · charity",
+      "blurb": "Free practical and emotional support from trained volunteers for people attending court without a lawyer in England and Wales.",
+      "url": "https://www.supportthroughcourt.org/get-help/",
+      "score": 93,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-govuk-driving-licence",
+      "title": "GOV.UK View Your Driving Licence",
+      "kind": "government",
+      "blurb": "Free official DVLA service to check your current penalty points, offence dates and any disqualifications.",
+      "url": "https://www.gov.uk/view-driving-licence",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-govuk-disqualifications",
+      "title": "GOV.UK Driving Disqualifications",
+      "kind": "government",
+      "blurb": "Official guidance on totting up ban lengths, applying for a new licence after 56 days and checking when you can drive again.",
+      "url": "https://www.gov.uk/driving-disqualifications",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-govuk-new-drivers",
+      "title": "GOV.UK Penalty Points for New Drivers",
+      "kind": "government",
+      "blurb": "Official guidance on the 6 point revocation rule within 2 years of passing your test and retaking the theory and practical tests.",
+      "url": "https://www.gov.uk/penalty-points-endorsements/new-drivers",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-support-through-court",
+      "title": "Support Through Court",
+      "kind": "charity",
+      "blurb": "Free practical and emotional support from trained volunteers for people attending court without a lawyer in England and Wales.",
+      "url": "https://www.supportthroughcourt.org/get-help/",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 25 December 2026",
+  "generatedAt": "2026-12-25T12:15:22.198Z"
+}

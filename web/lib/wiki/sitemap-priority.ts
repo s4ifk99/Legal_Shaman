@@ -232,6 +232,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Home and Housing/Renting/Can one joint tenant end the tenancy for everyone in England and Wales",
   "Areas/Work and Employment/Your Rights at Work/My employer has been taken over or my job is transferring: what are my TUPE rights in England and Wales",
   "Areas/Family and Relationships/Divorce and Separation/Can I get my marriage annulled instead of divorced in England and Wales",
+  "Areas/Wills and Planning Ahead/Probate and Inheritance/Who inherits if someone dies without a will (intestacy rules) in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/How much notice do I have to give or get when leaving a job in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/What are my rights if the police stop and search me in England and Wales",
+  "Areas/Home and Housing/Renting/My landlord did not protect my tenancy deposit: can I claim compensation in England and Wales",
+  "Areas/Consumer Rights/Faulty Goods and Services/Can I end my PCP or HP car finance early with voluntary termination in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/What are my legal rights if I live with my partner without marrying in England and Wales",
+  "Areas/Driving and Parking/Parking and PCNs/How many penalty points lead to a driving ban and can I plead exceptional hardship in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

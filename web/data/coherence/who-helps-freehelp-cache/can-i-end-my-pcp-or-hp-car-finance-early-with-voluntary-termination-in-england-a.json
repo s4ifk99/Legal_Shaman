@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "Can I end my PCP or HP car finance early with voluntary termination in England and Wales",
+    "Can I end my PCP or HP car finance early with voluntary termination in England and Wales?",
+    "Can I end my PCP or HP car finance early with voluntary termination in England and Wales. England. Who helps?"
+  ],
+  "title": "Can I end my PCP or HP car finance early with voluntary termination in England and Wales",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/Can I end my PCP or HP car finance early with voluntary termination in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/Can%20I%20end%20my%20PCP%20or%20HP%20car%20finance%20early%20with%20voluntary%20termination%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-fos",
+      "title": "Financial Ombudsman Service",
+      "type": "Official · ombudsman",
+      "blurb": "Free independent service that investigates and resolves complaints against regulated car finance lenders, including disputes over voluntary termination, damage charges and excess mileage.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "score": 96,
+      "phone": "0800 023 4567",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "type": "Free advice · charity",
+      "blurb": "Free confidential debt advice charity for people in England and Wales struggling with car finance payments, arrears or voluntary termination shortfalls.",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "score": 95,
+      "phone": "0808 808 4000",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper",
+      "type": "Official · free guidance",
+      "blurb": "Free government backed guidance on car finance options, ending HP or PCP agreements early and managing credit commitments.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "score": 94,
+      "phone": "0800 011 3797",
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-25T12:15:50.250Z",
+  "stage": "published"
+}

@@ -1,0 +1,53 @@
+{
+  "queryKeys": [
+    "What are my legal rights if I live with my partner without marrying in England and Wales?",
+    "What are my legal rights if I live with my partner without marrying in England and Wales?. England. Who helps?",
+    "What are my legal rights if I live with my partner without marrying in England and Wales",
+    "What are my legal rights if I live with my partner without marrying in England and Wales. England. Who helps?"
+  ],
+  "title": "What are my legal rights if I live with my partner without marrying in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/What are my legal rights if I live with my partner without marrying in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/What%20are%20my%20legal%20rights%20if%20I%20live%20with%20my%20partner%20without%20marrying%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-advicenow",
+      "title": "Advicenow",
+      "type": "Free advice · charity",
+      "blurb": "Free plain English self help guides from the charity Law for Life on living together, cohabitation agreements, sorting out property on separation and child arrangements in England and Wales.",
+      "url": "https://www.advicenow.org.uk/",
+      "score": 96,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-fmc",
+      "title": "Family Mediation Council",
+      "type": "Official · register",
+      "blurb": "Official register of accredited family mediators across England and Wales, including information on the Government's £500 Family Mediation Voucher Scheme for cases involving children.",
+      "url": "https://www.familymediationcouncil.org.uk/",
+      "score": 95,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-shelter-england",
+      "title": "Shelter England emergency helpline",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice for unmarried partners in England facing relationship breakdown, tenancy rights questions or risk of homelessness.",
+      "url": "https://england.shelter.org.uk/get_help/helpline",
+      "score": 94,
+      "phone": "0808 800 4444",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-shelter-cymru",
+      "title": "Shelter Cymru",
+      "type": "Free advice · charity",
+      "blurb": "Free housing advice for unmarried partners in Wales on occupation contracts and housing rights after separation.",
+      "url": "https://sheltercymru.org.uk/housing-advice/telephone-advice/",
+      "score": 93,
+      "phone": "08000 495 495",
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-25T12:15:55.063Z",
+  "stage": "published"
+}

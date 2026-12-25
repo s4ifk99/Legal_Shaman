@@ -1,0 +1,71 @@
+{
+  "query": "Can I end my PCP or HP car finance early with voluntary termination in England and Wales. England. Who helps?",
+  "title": "Can I end my PCP or HP car finance early with voluntary termination in England and Wales",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "fs-fos",
+      "title": "Financial Ombudsman Service",
+      "type": "Official · ombudsman",
+      "blurb": "Free independent service that investigates and resolves complaints against regulated car finance lenders, including disputes over voluntary termination, damage charges and excess mileage.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "score": 96,
+      "phone": "0800 023 4567",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "type": "Free advice · charity",
+      "blurb": "Free confidential debt advice charity for people in England and Wales struggling with car finance payments, arrears or voluntary termination shortfalls.",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "score": 95,
+      "phone": "0808 808 4000",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper",
+      "type": "Official · free guidance",
+      "blurb": "Free government backed guidance on car finance options, ending HP or PCP agreements early and managing credit commitments.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "score": 94,
+      "phone": "0800 011 3797",
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-fos",
+      "title": "Financial Ombudsman Service",
+      "kind": "ombudsman",
+      "blurb": "Free independent service that investigates and resolves complaints against regulated car finance lenders, including disputes over voluntary termination, damage charges and excess mileage.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "kind": "charity",
+      "blurb": "Free confidential debt advice charity for people in England and Wales struggling with car finance payments, arrears or voluntary termination shortfalls.",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "phone": "0808 808 4000",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-moneyhelper",
+      "title": "MoneyHelper",
+      "kind": "government",
+      "blurb": "Free government backed guidance on car finance options, ending HP or PCP agreements early and managing credit commitments.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "phone": "0800 011 3797",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 25 December 2026",
+  "generatedAt": "2026-12-25T12:15:22.198Z"
+}

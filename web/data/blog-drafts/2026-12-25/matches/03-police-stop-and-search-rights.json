@@ -1,0 +1,84 @@
+{
+  "query": "What are my rights if the police stop and search me in England and Wales. England. Who helps?",
+  "title": "What are my rights if the police stop and search me in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "fs-govuk-stop-search",
+      "title": "GOV.UK Police Powers to Stop and Search",
+      "type": "Official · government",
+      "blurb": "Official summary of your rights during stop and question, stop and search, clothing removal and how to complain in England and Wales.",
+      "url": "https://www.gov.uk/police-powers-to-stop-and-search-your-rights",
+      "score": 96,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-iopc",
+      "title": "Independent Office for Police Conduct (IOPC)",
+      "type": "Official · regulator",
+      "blurb": "Official body overseeing the police complaints system in England and Wales, with an online form to submit a complaint to the relevant force.",
+      "url": "https://www.policeconduct.gov.uk/complaints/submit-a-complaint",
+      "score": 95,
+      "phone": "0300 020 0096",
+      "topicKeys": []
+    },
+    {
+      "id": "fs-govuk-legal-aid",
+      "title": "GOV.UK Check if You Can Get Legal Aid",
+      "type": "Official · government",
+      "blurb": "Official eligibility checker to see if you qualify for free legal aid for a civil claim or complaint against the police.",
+      "url": "https://www.gov.uk/check-legal-aid",
+      "score": 94,
+      "topicKeys": []
+    },
+    {
+      "id": "fs-lawworks",
+      "title": "LawWorks Clinics Network",
+      "type": "Free advice · charity",
+      "blurb": "Directory of free legal advice clinics across England and Wales where eligible people can get initial guidance from volunteer lawyers.",
+      "url": "https://www.lawworks.org.uk/legal-advice-individuals/find-legal-advice-clinic-near-you",
+      "score": 93,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "fs-govuk-stop-search",
+      "title": "GOV.UK Police Powers to Stop and Search",
+      "kind": "government",
+      "blurb": "Official summary of your rights during stop and question, stop and search, clothing removal and how to complain in England and Wales.",
+      "url": "https://www.gov.uk/police-powers-to-stop-and-search-your-rights",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-iopc",
+      "title": "Independent Office for Police Conduct (IOPC)",
+      "kind": "regulator",
+      "blurb": "Official body overseeing the police complaints system in England and Wales, with an online form to submit a complaint to the relevant force.",
+      "url": "https://www.policeconduct.gov.uk/complaints/submit-a-complaint",
+      "phone": "0300 020 0096",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-govuk-legal-aid",
+      "title": "GOV.UK Check if You Can Get Legal Aid",
+      "kind": "government",
+      "blurb": "Official eligibility checker to see if you qualify for free legal aid for a civil claim or complaint against the police.",
+      "url": "https://www.gov.uk/check-legal-aid",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-lawworks",
+      "title": "LawWorks Clinics Network",
+      "kind": "charity",
+      "blurb": "Directory of free legal advice clinics across England and Wales where eligible people can get initial guidance from volunteer lawyers.",
+      "url": "https://www.lawworks.org.uk/legal-advice-individuals/find-legal-advice-clinic-near-you",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "Curated by hand against official UK sources on 25 December 2026",
+  "generatedAt": "2026-12-25T12:15:22.198Z"
+}
