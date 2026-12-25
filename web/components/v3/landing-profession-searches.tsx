@@ -1,16 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { MapPin, Scale, Search, Users } from "lucide-react";
+import { MapPin, Scale, Search, Stamp, Users } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { captureProductEvent } from "@/components/analytics/posthog-provider";
 import { JOURNEY_EVENTS } from "@/lib/analytics/journey-events";
 import { BSB_DIRECT_ACCESS_AREAS } from "@/lib/direct-access/bsb-areas";
 import { SOLICITOR_DIRECTORY_AREAS } from "@/lib/legal/solicitor-directory-areas";
+import { NOTARY_PUBLIC_SERVICES } from "@/lib/notaries-public/services";
 import { MEDIATION_DIRECTORY_AREAS } from "@/lib/search/mediation-directory-routes";
 
-type ProfessionChannel = "solicitors" | "barristers" | "mediation";
+type ProfessionChannel = "solicitors" | "barristers" | "mediation" | "notaries";
 
 function trackSearch(channel: ProfessionChannel) {
   captureProductEvent(JOURNEY_EVENTS.landingDirectoryClick, {
@@ -84,22 +85,23 @@ function LocationField({ placeholder }: { placeholder: string }) {
 }
 
 /**
- * Landing directory: three matching search cards under the free signpost accordion.
- * Each card uses Location + Area, with the submit button aligned at the bottom.
+ * Landing directory: four matching search cards under the free signpost accordion.
+ * 2×2 on desktop so Location + Area controls stay readable; stacks on mobile.
+ * Each card uses Location + Area/service, with the submit button aligned at the bottom.
  */
 export function LandingProfessionSearches() {
   return (
     <div className="mt-10 space-y-6">
       <div className="text-center">
         <h3 className="font-serif text-2xl font-bold text-foreground drop-shadow-sm md:text-3xl">
-          Search solicitors, barristers, or mediation
+          Search solicitors, barristers, mediation, or notaries
         </h3>
         <p className="mt-2 text-sm text-foreground/80 md:text-base">
           Free services stay first above. Use these when you want a paid professional next.
         </p>
       </div>
 
-      <div className="grid items-stretch gap-4 md:grid-cols-3 md:gap-5">
+      <div className="grid items-stretch gap-4 sm:grid-cols-2 md:gap-5">
         <ProfessionCard
           id="solicitors"
           title="Solicitors"
@@ -247,6 +249,59 @@ export function LandingProfessionSearches() {
                 className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
               >
                 FMC find a mediator
+              </a>
+            </div>
+          </div>
+        </ProfessionCard>
+
+        <ProfessionCard
+          id="notaries"
+          title="Notaries Public"
+          body="Find a notary by location and document type. Use official registers until local listings load."
+          icon={<Stamp className="h-5 w-5" aria-hidden />}
+        >
+          <form
+            className="mt-4 flex flex-1 flex-col gap-3"
+            method="get"
+            action="/notaries-public"
+            onSubmit={() => trackSearch("notaries")}
+          >
+            <LocationField placeholder="e.g. Bristol or BS1" />
+            <label className="block text-sm">
+              <span className={labelClass}>Notarial service</span>
+              <select name="service" className={selectClass} defaultValue="">
+                <option value="">Any service</option>
+                {NOTARY_PUBLIC_SERVICES.map((service) => (
+                  <option key={service.id} value={service.id}>
+                    {service.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button type="submit" className={ctaClass}>
+              Search notaries
+            </button>
+          </form>
+          <div className="mt-3 flex min-h-[6.75rem] flex-col">
+            <p className="min-h-[2.5rem] text-xs leading-relaxed text-muted-foreground">
+              Faculty Office for England and Wales; Law Societies for Scotland and Northern Ireland.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+              <Link
+                href="/notaries-public"
+                onClick={() => trackSearch("notaries")}
+                className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
+              >
+                Open Notaries Public directory
+              </Link>
+              <a
+                href="https://www.facultyoffice.org.uk/notaries/find-a-notary/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackSearch("notaries")}
+                className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
+              >
+                Faculty Office Find a Notary
               </a>
             </div>
           </div>
