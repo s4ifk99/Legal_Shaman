@@ -3,12 +3,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { MoreHorizontal } from "lucide-react";
+import { History, MoreHorizontal } from "lucide-react";
 import { useBookmarks } from "@/components/bookmarks/bookmarks-provider";
 import { ThirdEyeInput } from "@/components/v3/third-eye-input";
 import { ActionPlanView } from "@/components/v3/action-plan-view";
 import { RothkoField } from "@/components/v3/rothko-field";
 import { CaseFactsPanel } from "@/components/v3/case-facts-panel";
+import {
+  ChatHistoryPanel,
+  type ChatListItem,
+} from "@/components/v3/chat-history-panel";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,11 +20,16 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import {
   advanceFlow,
   applyExplanation,
   createInitialFlow,
   localOptionsExplanation,
-  quickRepliesForPhase,
   shamanPromptForPhase,
   typingDelayMs,
   type FlowMessage,
@@ -462,10 +471,13 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
   const [researching, setResearching] = useState(false);
   const [rothkoPulse, setRothkoPulse] = useState(0);
   const [hydrated, setHydrated] = useState(false);
-  const [focusSignal, setFocusSignal] = useState(0);
-  const [customPlaceholder, setCustomPlaceholder] = useState<string | null>(null);
+  const [focusSignal] = useState(0);
   const [prefillQuery, setPrefillQuery] = useState(() => initialQuery.trim());
   const [hasNewBelow, setHasNewBelow] = useState(false);
+  const [chatList, setChatList] = useState<ChatListItem[]>([]);
+  const [chatListLoading, setChatListLoading] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [openingChatId, setOpeningChatId] = useState<string | null>(null);
   const flowRef = useRef(flow);
   const caseIdRef = useRef(caseId);
   const submittingRef = useRef(false);
@@ -594,6 +606,32 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
     })();
   }, [loading, hydrated, user, needsConsent]);
 
+  const refreshChatList = useCallback(async () => {
+    if (!user) {
+      setChatList([]);
+      return;
+    }
+    setChatListLoading(true);
+    try {
+      const res = await fetch(resolveApiUrl("/api/chats"));
+      if (!res.ok) {
+        if (res.status === 401) setChatList([]);
+        return;
+      }
+      const data = (await res.json()) as { chats?: ChatListItem[] };
+      setChatList(Array.isArray(data.chats) ? data.chats : []);
+    } catch {
+      /* offline: keep last list */
+    } finally {
+      setChatListLoading(false);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (loading) return;
+    void refreshChatList();
+  }, [loading, user, refreshChatList]);
+
   // Keep the server resume snapshot current (debounced).
   useEffect(() => {
     if (!hydrated || !signedIn || !flow.chatId) return;
@@ -607,6 +645,15 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
     }, 1500);
     return () => window.clearTimeout(t);
   }, [flow, caseId, hydrated, signedIn]);
+
+  // Refresh the sidebar when a new chat id appears (first saved turn).
+  useEffect(() => {
+    if (!hydrated || !signedIn || !flow.chatId) return;
+    const t = window.setTimeout(() => {
+      void refreshChatList();
+    }, 800);
+    return () => window.clearTimeout(t);
+  }, [flow.chatId, flow.title, hydrated, signedIn, refreshChatList]);
 
   // Turn API said 401/403: session expired or consent missing.
   useEffect(() => {
@@ -814,23 +861,91 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
     setStatus(null);
     setTyping(false);
     setResearching(false);
+    setOpeningChatId(null);
+    setHistoryOpen(false);
     setRothkoPulse((n) => n + 1);
   }, [advocateMode]);
+
+  const openPreviousChat = useCallback(
+    async (chatId: string) => {
+      if (!signedIn || openingChatId) return;
+      if (flowRef.current.chatId === chatId) {
+        setHistoryOpen(false);
+        return;
+      }
+      setOpeningChatId(chatId);
+      setStatus("Opening chat…");
+      try {
+        const res = await fetch(resolveApiUrl("/api/chats/" + encodeURIComponent(chatId)));
+        if (!res.ok) {
+          setStatus(res.status === 404 ? "That chat was not found." : "Couldn't open that chat.");
+          void refreshChatList();
+          return;
+        }
+        const data = (await res.json()) as {
+          chat: {
+            id: string;
+            caseId: string | null;
+            state: FlowState | null;
+          };
+        };
+        const server = data.chat;
+        const serverState =
+          server?.state && Array.isArray(server.state.messages) ? server.state : null;
+        if (!serverState) {
+          setStatus("That chat has no saved conversation to reopen.");
+          return;
+        }
+        submittingRef.current = false;
+        pendingPromptRef.current = null;
+        const resumed: FlowState = { ...serverState, chatId: server.id };
+        flowRef.current = resumed;
+        lastTrackedPhase.current = null;
+        lastEnrichmentKeyRef.current = "";
+        caseIdRef.current = server.caseId || null;
+        setFlow(resumed);
+        setCaseId(server.caseId || null);
+        setTyping(false);
+        setResearching(false);
+        setStatus(null);
+        setHistoryOpen(false);
+        setRothkoPulse((n) => n + 1);
+        saveFlowResume(resumed, server.caseId || null);
+        if (resumed.actionPlan) saveCaseSnapshot(resumed);
+      } catch {
+        setStatus("Couldn't open that chat. Please try again.");
+      } finally {
+        setOpeningChatId(null);
+      }
+    },
+    [signedIn, openingChatId, refreshChatList],
+  );
+
+  const deleteChatById = useCallback(
+    async (chatId: string) => {
+      if (!chatId) return;
+      if (!window.confirm("Delete this chat permanently? This can't be undone.")) return;
+      const res = await fetch(resolveApiUrl("/api/chats/" + encodeURIComponent(chatId)), {
+        method: "DELETE",
+      }).catch(() => null);
+      if (res && (res.ok || res.status === 404)) {
+        if (flowRef.current.chatId === chatId) {
+          restartChat();
+        }
+        setStatus("Chat deleted.");
+        void refreshChatList();
+      } else {
+        setStatus("Couldn't delete the chat. Please try again.");
+      }
+    },
+    [restartChat, refreshChatList],
+  );
 
   const deleteThisChat = useCallback(async () => {
     const chatId = flowRef.current.chatId;
     if (!chatId) return;
-    if (!window.confirm("Delete this chat permanently? This can't be undone.")) return;
-    const res = await fetch(resolveApiUrl("/api/chats/" + encodeURIComponent(chatId)), { method: "DELETE" }).catch(
-      () => null,
-    );
-    if (res && (res.ok || res.status === 404)) {
-      restartChat();
-      setStatus("Chat deleted.");
-    } else {
-      setStatus("Couldn't delete the chat. Please try again.");
-    }
-  }, [restartChat]);
+    await deleteChatById(chatId);
+  }, [deleteChatById]);
 
   const canRestart =
     flow.messages.some((m) => m.role === "you") ||
@@ -854,7 +969,6 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
 
       submittingRef.current = true;
       isNearBottomRef.current = true;
-      setCustomPlaceholder(null);
       setStatus(null);
       const fromPhase = flowRef.current.phase;
       const isFirstSearch =
@@ -976,13 +1090,10 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
     })();
   }, [hydrated, loading, runExplain, onSubmit]);
 
-  const quickReplies = quickRepliesForPhase(flow);
   const latestChecklist = [...flow.messages]
     .reverse()
     .find((m) => m.role === "shaman" && m.checklist && m.checklist.length > 0)?.checklist;
   const hasResults = Boolean(flow.actionPlan);
-  /** User has sent at least one message: hide suggested topics on mobile so the composer stays clear. */
-  const conversationStarted = flow.messages.some((m) => m.role === "you");
   /** Mobile mid-chat stays messages + input only; panels wait until a plan exists. */
   const showThreadExtras = hasResults;
   const collectedSources = useMemo(() => {
@@ -1000,6 +1111,19 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
     return out;
   }, [flow.messages]);
 
+  const renderHistoryPanel = () => (
+    <ChatHistoryPanel
+      chats={chatList}
+      activeChatId={flow.chatId || null}
+      loading={chatListLoading || Boolean(openingChatId)}
+      signedIn={signedIn}
+      onSelect={(id) => void openPreviousChat(id)}
+      onNewChat={restartChat}
+      onDelete={(id) => void deleteChatById(id)}
+      onSignIn={() => openAuth("login")}
+    />
+  );
+
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
       {/* Fixed colour fields sit at document level styles (globals.css). Keep outside
@@ -1011,13 +1135,13 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
         highlightInput
       />
 
-      <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col px-0 md:px-4 md:py-3">
-        {/* Desktop title band (unchanged). Mobile: slim bar + overflow menu. */}
+      {/* Width matches Rothko colour blocks via .ls-ask-chat-width (same insets as .ls-rothko__zone). */}
+      <div className="ls-ask-chat-width relative z-10 mx-auto flex min-h-0 flex-1 flex-col px-0 md:py-3">
         <header className="relative hidden shrink-0 px-1 pb-2 text-center md:block">
           <p className="font-serif text-xs font-medium tracking-wide text-primary drop-shadow-sm">
             Legal Shaman
           </p>
-          <h1 className="font-serif text-3xl font-bold text-foreground drop-shadow-sm px-32">
+          <h1 className="font-serif text-3xl font-bold text-foreground drop-shadow-sm">
             Ask the Shaman
           </h1>
           {canRestart ? (
@@ -1026,16 +1150,7 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
               onClick={restartChat}
               className="absolute right-0 top-2 rounded-lg border border-white/40 bg-background/40 px-3 py-1 text-xs font-medium text-foreground/80 backdrop-blur-sm hover:bg-background/70 hover:text-foreground"
             >
-              Restart chat
-            </button>
-          ) : null}
-          {signedIn && flow.chatId ? (
-            <button
-              type="button"
-              onClick={() => void deleteThisChat()}
-              className="absolute left-0 top-2 rounded-lg border border-white/40 bg-background/40 px-3 py-1 text-xs font-medium text-foreground/80 backdrop-blur-sm hover:bg-background/70 hover:text-destructive"
-            >
-              Delete this chat
+              New chat
             </button>
           ) : null}
         </header>
@@ -1057,7 +1172,7 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-[11rem]">
                 {canRestart ? (
-                  <DropdownMenuItem onSelect={() => restartChat()}>Restart chat</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => restartChat()}>New chat</DropdownMenuItem>
                 ) : null}
                 {signedIn && flow.chatId ? (
                   <DropdownMenuItem
@@ -1072,8 +1187,22 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
           ) : null}
         </div>
 
-        {/* Full-height chat surface on phones; card chrome from md up */}
-        <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-background/70 backdrop-blur-[2px] md:max-h-[54rem] md:min-h-[20rem] md:rounded-[1.75rem] md:border md:border-white/35 md:bg-background/25 md:shadow-[0_12px_40px_rgba(20,30,20,0.12)] pb-[env(safe-area-inset-bottom,0px)]">
+        <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
+          <SheetContent
+            side="left"
+            className="w-[min(20rem,92vw)] max-w-[92vw] gap-0 p-0 sm:max-w-sm"
+          >
+            <SheetHeader className="sr-only">
+              <SheetTitle>Previous chats</SheetTitle>
+            </SheetHeader>
+            <div className="flex h-full min-h-0 w-full flex-col overflow-y-auto">
+              {renderHistoryPanel()}
+            </div>
+          </SheetContent>
+        </Sheet>
+
+        {/* Full-height chat surface: fills the viewport below the site header */}
+        <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-background/70 backdrop-blur-[2px] md:rounded-[1.75rem] md:border md:border-white/35 md:bg-background/25 md:shadow-[0_12px_40px_rgba(20,30,20,0.12)] pb-[env(safe-area-inset-bottom,0px)]">
           <div
             ref={scrollContainerRef}
             onScroll={handleThreadScroll}
@@ -1315,39 +1444,30 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
               </div>
             ) : (
             <>
-            {!researching ? (
-              <div
-                className={`mb-2 flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] md:flex-wrap [&::-webkit-scrollbar]:hidden ${conversationStarted ? "hidden md:flex" : ""}`}
-                role="group"
-                aria-label="Quick reply options"
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setHistoryOpen(true)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/40 bg-background/80 px-3 text-xs font-medium text-foreground shadow-sm hover:bg-background"
               >
-                {quickReplies.options.map((opt) => (
-                  <button
-                    key={opt.label}
-                    type="button"
-                    onClick={() => onSubmit(opt.value)}
-                    className="shrink-0 rounded-full border border-primary/35 bg-background/90 px-3 py-1.5 text-xs font-medium text-foreground shadow-xs transition hover:border-primary hover:bg-primary hover:text-primary-foreground"
-                  >
-                    {opt.label}
-                  </button>
-                ))}
+                <History className="h-4 w-4" aria-hidden />
+                Previous chats
+              </button>
+              {canRestart ? (
                 <button
                   type="button"
-                  onClick={() => {
-                    setCustomPlaceholder(quickReplies.otherPlaceholder);
-                    setFocusSignal((n) => n + 1);
-                  }}
-                  className="shrink-0 rounded-full border border-border/80 bg-background/65 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+                  onClick={restartChat}
+                  className="inline-flex h-9 items-center rounded-xl border border-white/40 bg-background/60 px-3 text-xs font-medium text-foreground/85 hover:bg-background/90 md:hidden"
                 >
-                  {quickReplies.otherLabel}
+                  New chat
                 </button>
-              </div>
-            ) : null}
+              ) : null}
+            </div>
 
             <ThirdEyeInput
               onSubmit={onSubmit}
               useAdvocateMode={advocateMode}
-              placeholder={customPlaceholder || shamanPromptForPhase(flow)}
+              placeholder={shamanPromptForPhase(flow)}
               initialValue={prefillQuery}
               focusSignal={focusSignal}
             />

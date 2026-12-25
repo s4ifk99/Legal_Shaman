@@ -149,7 +149,11 @@ export function AccountSettingsClient() {
           </ul>
         )}
         <p className="mt-3 text-xs text-foreground/60">
-          To continue your latest chat, go to <Link href="/ask-the-shaman" className="underline">Ask the Shaman</Link>.
+          Open any previous chat from the list on{" "}
+          <Link href="/ask-the-shaman" className="underline">
+            Ask the Shaman
+          </Link>
+          .
         </p>
       </section>
 

@@ -31,8 +31,32 @@ describe("ask polish", () => {
   test("free Ask the Shaman shell does not enable chat file upload", () => {
     const shell = readFileSync(join(root, "components/v3/third-eye-shell.tsx"), "utf8");
     assert.doesNotMatch(shell, /allowUpload/);
-    assert.match(shell, /conversationStarted/);
-    assert.match(shell, /conversationStarted \? "hidden md:flex"/);
+  });
+
+  test("Ask the Shaman V3 is full viewport chat with previous chats near input, no chips or Latest guides", () => {
+    const page = readFileSync(join(root, "app/ask-the-shaman/page.tsx"), "utf8");
+    const shell = readFileSync(join(root, "components/v3/ask-the-shaman-v3.tsx"), "utf8");
+    const eye = readFileSync(join(root, "components/v3/third-eye-shell.tsx"), "utf8");
+    const history = readFileSync(join(root, "components/v3/chat-history-panel.tsx"), "utf8");
+    assert.match(page, /<AskTheShamanV3 initialQuery=\{initialQuery\} \/>/);
+    assert.doesNotMatch(page, /AskTheShamanV3 belowFold=\{<LatestGuides/);
+    assert.doesNotMatch(shell, /belowFold/);
+    assert.doesNotMatch(shell, /SimpleFooter/);
+    assert.match(shell, /h-dvh max-h-dvh/);
+    assert.match(eye, /ChatHistoryPanel/);
+    assert.match(eye, /\/api\/chats/);
+    assert.match(eye, /openPreviousChat/);
+    assert.match(eye, /Previous chats/);
+    assert.match(eye, /setHistoryOpen\(true\)/);
+    assert.doesNotMatch(eye, /<aside/);
+    assert.doesNotMatch(eye, /Quick reply options/);
+    assert.doesNotMatch(eye, /quickRepliesForPhase/);
+    assert.match(eye, /ls-ask-chat-width/);
+    const globals = readFileSync(join(root, "app/globals.css"), "utf8");
+    assert.match(globals, /\.ls-ask-chat-width/);
+    assert.match(globals, /width: 72%/);
+    assert.match(history, /Previous chats/);
+    assert.match(history, /New chat/);
   });
 
   test("Ask the Shaman mic control is an icon button with aria-label", () => {
@@ -41,6 +65,7 @@ describe("ask polish", () => {
     assert.match(input, /<Mic /);
     assert.match(input, /aria-label=\{listening \? "Stop dictation" : "Dictate with microphone"\}/);
     assert.doesNotMatch(input, /\{listening \? "Stop" : "Mic"\}/);
+    assert.match(input, /justify-end gap-1\.5/);
   });
 
   test("admin review queue heading uses SIA, not Case Manager", () => {
