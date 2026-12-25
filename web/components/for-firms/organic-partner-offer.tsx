@@ -2,27 +2,46 @@
 
 import { useState } from "react";
 import {
-  ORGANIC_PARTNER_PRACTICE_AREAS,
-  ORGANIC_PARTNER_PRICE_LABEL,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  FIRM_CHECKOUT_PLANS,
+  FIRM_PLAN_META,
+  type FirmPlanId,
 } from "@/lib/organic-partners/config";
 
+type CheckoutPlan = FirmPlanId | null;
+
 export function OrganicPartnerOffer() {
+  const [checkoutPlan, setCheckoutPlan] = useState<CheckoutPlan>(null);
   const [firmName, setFirmName] = useState("");
-  const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
-  const [website, setWebsite] = useState("");
-  const [phone, setPhone] = useState("");
-  const [locations, setLocations] = useState("");
-  const [areas, setAreas] = useState<string[]>(["employment"]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  function toggleArea(area: string) {
-    setAreas((prev) => (prev.includes(area) ? prev.filter((a) => a !== area) : [...prev, area]));
+  const selectedMeta = checkoutPlan ? FIRM_PLAN_META[checkoutPlan] : null;
+
+  function openCheckout(plan: FirmPlanId) {
+    setCheckoutPlan(plan);
+    setError(null);
+  }
+
+  function closeCheckout(open: boolean) {
+    if (busy) return;
+    if (!open) {
+      setCheckoutPlan(null);
+      setError(null);
+    }
   }
 
   async function startCheckout(e: React.FormEvent) {
     e.preventDefault();
+    if (!checkoutPlan) return;
     setBusy(true);
     setError(null);
     try {
@@ -31,23 +50,28 @@ export function OrganicPartnerOffer() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           firmName,
-          contactName: contactName || null,
           contactEmail,
-          website: website || null,
-          phone: phone || null,
-          practiceAreas: areas,
-          locationsCovered: locations
-            .split(",")
-            .map((s) => s.trim())
-            .filter(Boolean),
+          plan: checkoutPlan,
+          // Practice areas / locations can be filled in after payment with the firm.
+          practiceAreas: ["other"],
+          locationsCovered: [],
         }),
       });
-      const data = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
+      const data = (await r.json().catch(() => ({}))) as {
+        url?: string;
+        error?: string;
+        message?: string;
+      };
       if (!r.ok || !data.url) {
         setError(
           data.error === "billing_not_configured"
-            ? "Checkout is not configured yet. Email questions@legalshaman.com."
-            : data.error || "Checkout failed",
+            ? data.message ||
+                "Checkout is not configured yet. Email questions@legalshaman.com."
+            : data.error === "firm_name_required"
+              ? "Enter your firm or organisation name."
+              : data.error === "contact_email_required"
+                ? "Enter a valid contact email."
+                : data.error || "Checkout failed",
         );
         return;
       }
@@ -60,42 +84,64 @@ export function OrganicPartnerOffer() {
   }
 
   return (
-    <section className="relative border-t-2 border-gold/30 py-12 md:py-16">
-      <div className="relative mx-auto max-w-4xl px-4">
-        <h2 className="font-serif text-2xl font-bold text-foreground">
-          Organic referral partner listing
+    <section className="relative py-6 md:py-8" id="organic-partner">
+      <div className="relative mx-auto max-w-5xl px-4">
+        <h2 className="font-serif text-xl font-bold text-foreground md:text-2xl">
+          Partner plans
         </h2>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          A 12 month listing for law firms and advice partners. When Matching Help finds your
-          practice areas and locations, we may send traffic your way. Listings are labelled as
-          organic referral partners. Not sponsored ranking above free help.
-        </p>
-        <p className="mt-3 text-lg font-medium text-foreground">{ORGANIC_PARTNER_PRICE_LABEL}</p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          £299 ex VAT, plus 20% VAT (£358.80 total). Stripe Checkout collects your business name,
-          billing address and VAT number, and emails a VAT invoice.
+        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+          Choose a plan and check out with Stripe. Listings are labelled as organic referral
+          partners. Free help and legal aid still come first.
         </p>
 
-        <form
-          onSubmit={(e) => void startCheckout(e)}
-          className="mt-8 space-y-4 rounded-2xl border-2 border-gold/30 bg-card p-6"
-        >
-          <label className="block text-sm">
-            Firm or organisation name
-            <input
-              className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2"
-              value={firmName}
-              onChange={(e) => setFirmName(e.target.value)}
-              required
-            />
-          </label>
-          <div className="grid gap-4 sm:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 md:items-stretch">
+          {FIRM_CHECKOUT_PLANS.map((p) => (
+            <article
+              key={p.id}
+              className="flex h-full flex-col rounded-2xl border-2 border-gold/40 bg-card p-6 shadow-sm"
+            >
+              <h3 className="font-serif text-xl font-bold text-foreground">{p.label}</h3>
+              <p className="mt-2 text-2xl font-semibold text-foreground">{p.priceLabel}</p>
+              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{p.blurb}</p>
+              <button
+                type="button"
+                onClick={() => openCheckout(p.id)}
+                className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+              >
+                Check out with Stripe
+              </button>
+            </article>
+          ))}
+        </div>
+
+        <p className="mt-4 text-xs text-muted-foreground">
+          Prefer an invoice (card or bank transfer)? Email{" "}
+          <a href="mailto:questions@legalshaman.com" className="text-primary underline">
+            questions@legalshaman.com
+          </a>
+          .
+        </p>
+      </div>
+
+      <Dialog open={checkoutPlan != null} onOpenChange={closeCheckout}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Continue to Checkout</DialogTitle>
+            <DialogDescription>
+              {selectedMeta
+                ? `${selectedMeta.label}: ${selectedMeta.priceLabel}. Enter firm details, then Stripe Hosted Checkout opens.`
+                : "Enter firm details to continue."}
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={(e) => void startCheckout(e)} className="space-y-4">
             <label className="block text-sm">
-              Contact name
+              Firm or organisation name
               <input
                 className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2"
-                value={contactName}
-                onChange={(e) => setContactName(e.target.value)}
+                value={firmName}
+                onChange={(e) => setFirmName(e.target.value)}
+                required
+                autoComplete="organization"
               />
             </label>
             <label className="block text-sm">
@@ -106,72 +152,34 @@ export function OrganicPartnerOffer() {
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
                 required
+                autoComplete="email"
               />
             </label>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block text-sm">
-              Website
-              <input
-                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2"
-                value={website}
-                onChange={(e) => setWebsite(e.target.value)}
-                placeholder="https://"
-              />
-            </label>
-            <label className="block text-sm">
-              Phone
-              <input
-                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
-            </label>
-          </div>
-          <fieldset className="text-sm">
-            <legend className="mb-2">Practice areas</legend>
-            <div className="flex flex-wrap gap-2">
-              {ORGANIC_PARTNER_PRACTICE_AREAS.map((a) => (
-                <label
-                  key={a}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1"
-                >
-                  <input
-                    type="checkbox"
-                    checked={areas.includes(a)}
-                    onChange={() => toggleArea(a)}
-                  />
-                  {a.replace(/_/g, " ")}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <label className="block text-sm">
-            Locations covered (comma separated towns, regions or nations)
-            <input
-              className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2"
-              value={locations}
-              onChange={(e) => setLocations(e.target.value)}
-              placeholder="Leeds, West Yorkshire, england"
-            />
-          </label>
-          {error ? <p className="text-sm text-red-700">{error}</p> : null}
-          <button
-            type="submit"
-            disabled={busy}
-            className="inline-flex items-center rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
-          >
-            {busy ? "Opening Checkout…" : `Pay ${ORGANIC_PARTNER_PRICE_LABEL} with Stripe`}
-          </button>
-          <p className="text-xs text-muted-foreground">
-            Prefer an invoice (card or bank transfer)? Email{" "}
-            <a href="mailto:questions@legalshaman.com" className="text-primary underline">
-              questions@legalshaman.com
-            </a>
-            .
-          </p>
-        </form>
-      </div>
+            {error ? <p className="text-sm text-red-700">{error}</p> : null}
+            <DialogFooter className="gap-2 sm:gap-0">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => closeCheckout(false)}
+                className="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={busy}
+                className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+              >
+                {busy
+                  ? "Opening Checkout…"
+                  : selectedMeta
+                    ? `Pay ${selectedMeta.priceLabel}`
+                    : "Continue to Stripe"}
+              </button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

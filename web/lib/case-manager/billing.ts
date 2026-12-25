@@ -1,16 +1,22 @@
 import "server-only";
 import type Stripe from "stripe";
 import { accountsPrisma } from "@/lib/db/accounts";
-import { stripeClient } from "@/lib/billing/stripe";
+import { checkoutTaxSessionFields } from "@/lib/billing/checkout-tax";
+import {
+  billingPortalConfigurationId,
+  caseManagerMonthlyPriceId,
+  requireCaseManagerMonthlyPriceId,
+} from "@/lib/billing/prices";
+import { isMissingPriceError, stripeClient } from "@/lib/billing/stripe";
 import { CASE_MANAGER_PLAN, siteUrl } from "@/lib/case-manager/config";
 import { subscriptionIsActive } from "@/lib/case-manager/rules";
 
 export function caseManagerPriceId(): string {
-  return process.env.STRIPE_CASE_MANAGER_PRICE_ID?.trim() || "";
+  return caseManagerMonthlyPriceId();
 }
 
 export function caseManagerBillingConfigured(): boolean {
-  return Boolean(stripeClient() && caseManagerPriceId());
+  return Boolean(stripeClient() && caseManagerMonthlyPriceId());
 }
 
 export const CCR_TEXT =
@@ -23,14 +29,21 @@ export async function createCaseManagerCheckout(input: {
   chatId?: string | null;
 }): Promise<Stripe.Checkout.Session> {
   const stripe = stripeClient();
-  const price = caseManagerPriceId();
-  if (!stripe || !price) throw new Error("case_manager_billing_not_configured");
+  if (!stripe) throw new Error("case_manager_billing_not_configured");
+  let price: string;
+  try {
+    price = requireCaseManagerMonthlyPriceId();
+  } catch (error) {
+    if (isMissingPriceError(error)) throw new Error("case_manager_billing_not_configured");
+    throw error;
+  }
   const existing = await accountsPrisma.caseManagerSubscription.findUnique({ where: { userId: input.userId } });
   const next = "/case-manager" + (input.chatId ? "?chatId=" + encodeURIComponent(input.chatId) : "");
+  const customerId = existing?.stripeCustomerId || null;
   return stripe.checkout.sessions.create({
     mode: "subscription",
     line_items: [{ price, quantity: 1 }],
-    ...(existing?.stripeCustomerId ? { customer: existing.stripeCustomerId } : { customer_email: input.email }),
+    ...(customerId ? { customer: customerId } : { customer_email: input.email }),
     client_reference_id: input.userId,
     metadata: { legalShamanUserId: input.userId, product: CASE_MANAGER_PLAN },
     subscription_data: { metadata: { legalShamanUserId: input.userId, product: CASE_MANAGER_PLAN } },
@@ -39,6 +52,7 @@ export async function createCaseManagerCheckout(input: {
       terms_of_service_acceptance: { message: "I agree to the [terms](" + siteUrl() + "/terms). " + CCR_TEXT },
       submit: { message: CCR_TEXT },
     },
+    ...checkoutTaxSessionFields({ collectTaxId: false, customerId }),
     success_url: input.origin + next + (next.includes("?") ? "&" : "?") + "checkout=success",
     cancel_url: input.origin + "/case-manager/upgrade?checkout=cancelled",
   });
@@ -48,9 +62,11 @@ export async function createPortalSession(userId: string, origin: string): Promi
   const stripe = stripeClient();
   const sub = await accountsPrisma.caseManagerSubscription.findUnique({ where: { userId } });
   if (!stripe || !sub?.stripeCustomerId) return null;
+  const configuration = billingPortalConfigurationId();
   const portal = await stripe.billingPortal.sessions.create({
     customer: sub.stripeCustomerId,
     return_url: origin + "/account",
+    ...(configuration ? { configuration } : {}),
   });
   return portal.url;
 }

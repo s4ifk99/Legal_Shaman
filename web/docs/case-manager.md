@@ -1,4 +1,6 @@
-# Case Manager (£9.49/month)
+# Case Manager (£11.99/month inc VAT)
+
+For people who don't have the time or patience to find and phone around lawyers: an AI agent that asks lawyers about the merits of your case, gives you clarity on likely costs, and books appointments on your behalf.
 
 Plan: legal-shaman-case-manager-plan.md. Branch feat/case-manager. Not deployed.
 
@@ -16,7 +18,10 @@ Plan: legal-shaman-case-manager-plan.md. Branch feat/case-manager. Not deployed.
 | STRIPE_SECRET_KEY | existing Stripe secret (use sk_test_ until launch) |
 | STRIPE_WEBHOOK_SECRET | existing webhook secret; used if the dedicated one is unset |
 | STRIPE_CASE_MANAGER_WEBHOOK_SECRET | optional, if the Case Manager endpoint has its own secret |
-| STRIPE_CASE_MANAGER_PRICE_ID | the £9.49/month price id |
+| STRIPE_PRICE_B2C_CASE_MANAGER_MONTHLY | £11.99/month inc VAT (lookup `ls_b2c_case_manager_monthly_gbp`) |
+| STRIPE_CASE_MANAGER_PRICE_ID | legacy alias for the same price id |
+| STRIPE_BILLING_PORTAL_CONFIGURATION_ID | optional Customer Portal configuration id |
+| STRIPE_AUTOMATIC_TAX_ENABLED | `"true"` enables Stripe Tax on Checkout (default off) |
 | CASE_MANAGER_SEND_ENABLED | "true" to actually send Case Manager email. Default off (dry run, logged). |
 | CASE_MANAGER_ALLOW_REAL_RECIPIENTS | "true" to allow non-test recipients. Default off: only example.com/.org/.net, resend.dev and *.test (plus CASE_MANAGER_TEST_RECIPIENTS). |
 | CASE_MANAGER_TEST_RECIPIENTS | comma-separated extra allowed test addresses |

@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CASE_MANAGER_DISPLAY_NAME, CASE_MANAGER_DISPLAY_NAME_FULL } from "@/lib/case-manager/config";
+import {
+  CASE_MANAGER_BLURB,
+  CASE_MANAGER_DISPLAY_NAME,
+  CASE_MANAGER_DISPLAY_NAME_FULL,
+  CASE_MANAGER_PRICE_LABEL,
+} from "@/lib/case-manager/config";
 
 export function UpgradeClient() {
   const params = useSearchParams();
@@ -42,10 +47,8 @@ export function UpgradeClient() {
   return (
     <main className="mx-auto max-w-2xl space-y-5 p-6">
       <h1 className="font-serif text-2xl font-bold">{CASE_MANAGER_DISPLAY_NAME_FULL}</h1>
-      <p className="text-base text-foreground/80">
-        Do I have a case? {CASE_MANAGER_DISPLAY_NAME} enquires with services on your behalf and brings their answers back to you.
-      </p>
-      <p className="text-lg">£9.49 a month. Cancel anytime.</p>
+      <p className="text-base text-foreground/80">{CASE_MANAGER_BLURB}</p>
+      <p className="text-lg">{CASE_MANAGER_PRICE_LABEL}. Cancel anytime.</p>
       <ul className="list-disc space-y-1 pl-5 text-sm">
         <li>We suggest services for your case: free advice first, then legal aid or mediators, then solicitors.</li>
         <li>You approve the list and sign a short letter of authority.</li>

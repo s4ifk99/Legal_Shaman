@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { use, useCallback, useEffect, useState } from "react";
-import { CASE_MANAGER_DISPLAY_NAME } from "@/lib/case-manager/config";
+import { CASE_MANAGER_DISPLAY_NAME, CASE_MANAGER_PRICE_LABEL } from "@/lib/case-manager/config";
 
 type Service = {
   id: string; providerRef: string; tier: string; name: string; email: string | null; phone: string | null; website: string | null;
@@ -155,7 +155,9 @@ function Setup({ c, onDone, setMsg }: { c: CaseData; onDone: () => Promise<void>
             <label className="mt-2 flex items-start gap-2"><input type="checkbox" className="mt-1" checked={sdAck} onChange={(e) => setSdAck(e.target.checked)} /><span>I understand what my Personal Agent will and won&apos;t do.</span></label>
           </div>
         ) : null}
-        <p className="mt-2 text-xs text-foreground/60">You can switch mode any time from this page. Both modes are included in £9.49/month.</p>
+        <p className="mt-2 text-xs text-foreground/60">
+          You can switch mode any time from this page. Both modes are included in {CASE_MANAGER_PRICE_LABEL}.
+        </p>
       </section>
 
       <button type="button" className={primary} disabled={busy || !agreeAuthority || !agreeShare || signedName.trim().length < 2 || (mode === "self_driving" && !sdAck) || approvedNames.length === 0} onClick={() => void submit()}>

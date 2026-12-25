@@ -1,7 +1,16 @@
 import "server-only";
 import type Stripe from "stripe";
 import { accountsPrisma } from "@/lib/db/accounts";
-import { stripeClient } from "@/lib/billing/stripe";
+import {
+  DEFAULT_FIRM_PLAN,
+  FIRM_PLAN_IDS,
+  firmPlanPriceId,
+  isFirmPlanId,
+  requireFirmPlanPriceId,
+  type FirmPlanId,
+} from "@/lib/billing/prices";
+import { stripeAutomaticTaxEnabled } from "@/lib/billing/checkout-tax";
+import { isMissingPriceError, stripeClient } from "@/lib/billing/stripe";
 import {
   ORGANIC_PARTNER_PLAN,
   ORGANIC_PARTNER_UNIT_AMOUNT_PENCE,
@@ -16,6 +25,7 @@ import {
   buildOrganicPartnerCheckoutSessionParams,
   checkoutSessionReadyToActivate,
 } from "@/lib/organic-partners/checkout-session";
+import { invoiceSubscriptionId } from "@/lib/billing/webhook-utils";
 import { asStringArray, partnerTermDates } from "@/lib/organic-partners/rules";
 
 export {
@@ -28,16 +38,22 @@ export {
   checkoutSessionReadyToActivate,
 } from "@/lib/organic-partners/checkout-session";
 
+/** Default Organic Leads (£499/yr) price. */
 export function organicPartnerPriceId(): string {
-  return process.env.STRIPE_ORGANIC_PARTNER_PRICE_ID?.trim() || "";
+  return firmPlanPriceId(DEFAULT_FIRM_PLAN);
 }
 
 export function organicPartnerVatTaxRateId(): string {
   return process.env.STRIPE_UK_VAT_TAX_RATE_ID?.trim() || "";
 }
 
+/** True when at least the default Organic Leads (£499/yr) price is configured. */
 export function organicPartnerBillingConfigured(): boolean {
-  return Boolean(stripeClient() && organicPartnerPriceId());
+  return Boolean(stripeClient() && firmPlanPriceId(DEFAULT_FIRM_PLAN));
+}
+
+export function resolveFirmCheckoutPlan(value: unknown): FirmPlanId {
+  return isFirmPlanId(value) ? value : DEFAULT_FIRM_PLAN;
 }
 
 export type PartnerCheckoutInput = {
@@ -50,15 +66,28 @@ export type PartnerCheckoutInput = {
   practiceAreas: string[];
   locationsCovered: string[];
   origin: string;
+  /** standard (default Organic Leads) | growth */
+  plan?: FirmPlanId | string | null;
 };
 
-/** Create a pending partner row and a Stripe Checkout session (one-off payment + VAT invoice). */
+/** Create a pending partner row and a Stripe Hosted Checkout session (subscription mode). */
 export async function createOrganicPartnerCheckout(
   input: PartnerCheckoutInput,
-): Promise<{ partnerId: string; url: string | null }> {
+): Promise<{ partnerId: string; url: string | null; plan: FirmPlanId }> {
   const stripe = stripeClient();
-  const price = organicPartnerPriceId();
-  if (!stripe || !price) throw new Error("organic_partner_billing_not_configured");
+  if (!stripe) throw new Error("organic_partner_billing_not_configured");
+  const plan = resolveFirmCheckoutPlan(input.plan);
+  let price: string;
+  try {
+    price = requireFirmPlanPriceId(plan);
+  } catch (error) {
+    if (isMissingPriceError(error)) {
+      const err = new Error("organic_partner_billing_not_configured");
+      (err as Error & { detail?: unknown }).detail = error;
+      throw err;
+    }
+    throw error;
+  }
 
   const partner = await accountsPrisma.organicReferralPartner.create({
     data: {
@@ -76,13 +105,14 @@ export async function createOrganicPartnerCheckout(
 
   try {
     // Create the customer first: Stripe requires `customer` whenever customer_update is set
-    // (needed for tax_id_collection / VAT number capture).
+    // (needed for tax_id_collection / VAT number capture when auto tax is on).
     const customer = await stripe.customers.create({
       email: partner.contactEmail,
       name: partner.firmName,
       metadata: {
         product: ORGANIC_PARTNER_PLAN,
         partnerId: partner.id,
+        firmPlan: plan,
       },
     });
 
@@ -92,7 +122,9 @@ export async function createOrganicPartnerCheckout(
         firmName: partner.firmName,
         customerId: customer.id,
         priceId: price,
-        taxRateId: organicPartnerVatTaxRateId() || undefined,
+        plan,
+        // Manual VAT line only while Stripe Tax is off (pre–HMRC VAT number).
+        taxRateId: stripeAutomaticTaxEnabled() ? undefined : organicPartnerVatTaxRateId() || undefined,
         origin: input.origin,
       }),
     );
@@ -105,7 +137,7 @@ export async function createOrganicPartnerCheckout(
       },
     });
 
-    return { partnerId: partner.id, url: session.url };
+    return { partnerId: partner.id, url: session.url, plan };
   } catch (error) {
     // Avoid leaving orphan pending rows when Stripe customer/session creation fails.
     await accountsPrisma.organicReferralPartner
@@ -137,8 +169,13 @@ export async function createAndSendOrganicPartnerInvoice(
   input: AdminInvoiceInput,
 ): Promise<{ partnerId: string; invoiceId: string; invoiceUrl: string | null }> {
   const stripe = stripeClient();
-  const price = organicPartnerPriceId();
-  if (!stripe || !price) throw new Error("organic_partner_billing_not_configured");
+  if (!stripe) throw new Error("organic_partner_billing_not_configured");
+  let price: string;
+  try {
+    price = requireFirmPlanPriceId(DEFAULT_FIRM_PLAN);
+  } catch {
+    throw new Error("organic_partner_billing_not_configured");
+  }
 
   const partner = await accountsPrisma.organicReferralPartner.create({
     data: {
@@ -161,10 +198,11 @@ export async function createAndSendOrganicPartnerInvoice(
       metadata: {
         product: ORGANIC_PARTNER_PLAN,
         partnerId: partner.id,
+        firmPlan: DEFAULT_FIRM_PLAN,
       },
     });
 
-    const taxRate = organicPartnerVatTaxRateId();
+    const taxRate = stripeAutomaticTaxEnabled() ? "" : organicPartnerVatTaxRateId();
     const daysUntilDue =
       typeof input.daysUntilDue === "number" && input.daysUntilDue > 0
         ? Math.min(90, Math.floor(input.daysUntilDue))
@@ -224,8 +262,12 @@ export async function createAndSendOrganicPartnerInvoice(
 
 export function isOrganicPartnerInvoice(invoice: Stripe.Invoice): boolean {
   if (invoice.metadata?.product === ORGANIC_PARTNER_PLAN) return true;
-  const price = organicPartnerPriceId();
-  if (!price) return false;
+  const firmPrices = new Set(
+    FIRM_PLAN_IDS
+      .map((plan) => firmPlanPriceId(plan))
+      .filter(Boolean),
+  );
+  if (firmPrices.size === 0) return false;
   const lines = invoice.lines?.data || [];
   return lines.some((line) => {
     const linePrice =
@@ -233,7 +275,7 @@ export function isOrganicPartnerInvoice(invoice: Stripe.Invoice): boolean {
         ? (line.pricing as { price_details?: { price?: string } }).price_details?.price
         : undefined;
     const legacy = (line as { price?: { id?: string } }).price?.id;
-    return linePrice === price || legacy === price;
+    return (linePrice && firmPrices.has(linePrice)) || (legacy && firmPrices.has(legacy));
   });
 }
 
@@ -244,14 +286,24 @@ export async function activateOrganicPartner(input: {
   stripeCheckoutSessionId?: string | null;
   stripePaymentIntentId?: string | null;
   stripeInvoiceId?: string | null;
+  stripeSubscriptionId?: string | null;
+  /** When set (from Stripe subscription period), overrides the default 12-month term. */
+  endsAt?: Date | null;
   activatedAt?: Date;
 }): Promise<boolean> {
   const activatedAt = input.activatedAt ?? new Date();
-  const { startsAt, endsAt } = partnerTermDates(activatedAt);
+  const term = partnerTermDates(activatedAt);
+  const startsAt = term.startsAt;
+  const endsAt = input.endsAt ?? term.endsAt;
 
   let partner =
     (input.partnerId
       ? await accountsPrisma.organicReferralPartner.findUnique({ where: { id: input.partnerId } })
+      : null) ||
+    (input.stripeSubscriptionId
+      ? await accountsPrisma.organicReferralPartner.findFirst({
+          where: { stripeSubscriptionId: input.stripeSubscriptionId },
+        })
       : null) ||
     (input.stripeInvoiceId
       ? await accountsPrisma.organicReferralPartner.findFirst({
@@ -285,6 +337,8 @@ export async function activateOrganicPartner(input: {
         stripeCheckoutSessionId: input.stripeCheckoutSessionId || partner.stripeCheckoutSessionId,
         stripePaymentIntentId: input.stripePaymentIntentId || partner.stripePaymentIntentId,
         stripeInvoiceId: input.stripeInvoiceId || partner.stripeInvoiceId,
+        stripeSubscriptionId: input.stripeSubscriptionId || partner.stripeSubscriptionId,
+        ...(input.endsAt ? { endsAt: input.endsAt } : {}),
       },
     });
     return true;
@@ -300,9 +354,64 @@ export async function activateOrganicPartner(input: {
       stripeCheckoutSessionId: input.stripeCheckoutSessionId || partner.stripeCheckoutSessionId,
       stripePaymentIntentId: input.stripePaymentIntentId || partner.stripePaymentIntentId,
       stripeInvoiceId: input.stripeInvoiceId || partner.stripeInvoiceId,
+      stripeSubscriptionId: input.stripeSubscriptionId || partner.stripeSubscriptionId,
     },
   });
   return true;
+}
+
+function subscriptionPeriodEnd(sub: Stripe.Subscription): Date | null {
+  const item = sub.items?.data?.[0] as { current_period_end?: number } | undefined;
+  const legacy = (sub as unknown as { current_period_end?: number }).current_period_end;
+  const ts = item?.current_period_end ?? legacy;
+  return ts ? new Date(ts * 1000) : null;
+}
+
+export function isOrganicPartnerSubscription(sub: Stripe.Subscription): boolean {
+  if (sub.metadata?.product === ORGANIC_PARTNER_PLAN) return true;
+  const firmPrices = new Set(
+    FIRM_PLAN_IDS
+      .map((plan) => firmPlanPriceId(plan))
+      .filter(Boolean),
+  );
+  return Boolean(firmPrices.size && sub.items?.data?.some((i) => i.price?.id && firmPrices.has(i.price.id)));
+}
+
+/** Mirror a firm subscription into the partner row (activate / refresh term). */
+export async function syncOrganicPartnerSubscription(
+  sub: Stripe.Subscription,
+  fallbackPartnerId?: string,
+): Promise<boolean> {
+  const partnerId =
+    String(sub.metadata?.partnerId || fallbackPartnerId || "").trim() || null;
+  const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer?.id || null;
+  const active = sub.status === "active" || sub.status === "trialing";
+  if (!active) {
+    if (!partnerId && !sub.id) return false;
+    const partner =
+      (partnerId
+        ? await accountsPrisma.organicReferralPartner.findUnique({ where: { id: partnerId } })
+        : null) ||
+      (await accountsPrisma.organicReferralPartner.findFirst({
+        where: { stripeSubscriptionId: sub.id },
+      }));
+    if (!partner || partner.status !== "active") return false;
+    await accountsPrisma.organicReferralPartner.update({
+      where: { id: partner.id },
+      data: {
+        status: sub.status === "canceled" || sub.status === "unpaid" ? "unpaid" : partner.status,
+        stripeSubscriptionId: sub.id,
+        stripeCustomerId: customerId || partner.stripeCustomerId,
+      },
+    });
+    return true;
+  }
+  return activateOrganicPartner({
+    partnerId,
+    stripeCustomerId: customerId,
+    stripeSubscriptionId: sub.id,
+    endsAt: subscriptionPeriodEnd(sub),
+  });
 }
 
 export async function handleOrganicPartnerCheckoutCompleted(
@@ -318,6 +427,15 @@ export async function handleOrganicPartnerCheckoutCompleted(
       : session.payment_intent?.id;
   const invoiceId =
     typeof session.invoice === "string" ? session.invoice : session.invoice?.id || null;
+  const subscriptionId =
+    typeof session.subscription === "string" ? session.subscription : session.subscription?.id || null;
+
+  const stripe = stripeClient();
+  if (stripe && subscriptionId) {
+    const sub = await stripe.subscriptions.retrieve(subscriptionId);
+    await syncOrganicPartnerSubscription(sub, partnerId || undefined);
+    return;
+  }
 
   await activateOrganicPartner({
     partnerId: partnerId || null,
@@ -325,6 +443,7 @@ export async function handleOrganicPartnerCheckoutCompleted(
     stripeCheckoutSessionId: session.id,
     stripePaymentIntentId: paymentIntentId || null,
     stripeInvoiceId: invoiceId,
+    stripeSubscriptionId: subscriptionId,
   });
 }
 
@@ -354,6 +473,13 @@ export async function handleOrganicPartnerInvoicePaid(invoice: Stripe.Invoice): 
   if (!isOrganicPartnerInvoice(invoice)) return;
   const partnerId = String(invoice.metadata?.partnerId || "");
   const customerId = typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id;
+  const stripe = stripeClient();
+  const subRef = invoiceSubscriptionId(invoice);
+  if (stripe && subRef) {
+    const sub = await stripe.subscriptions.retrieve(subRef);
+    await syncOrganicPartnerSubscription(sub, partnerId || undefined);
+    return;
+  }
   await activateOrganicPartner({
     partnerId: partnerId || null,
     stripeCustomerId: customerId || null,

@@ -157,6 +157,7 @@
     "test:case-manager": "tsx --conditions=react-server --test lib/case-manager/__tests__/case-manager.test.ts",
     "case-manager:tick": "bash scripts/case-manager-tick.sh",
     "test:organic-partners": "tsx --test lib/organic-partners/__tests__/organic-partners.test.ts",
+    "test:billing": "tsx --test lib/billing/__tests__/billing-stripe.test.ts && tsx --conditions=react-server --experimental-test-module-mocks --test lib/billing/__tests__/billing-routes.test.ts",
     "test:direct-access": "tsx --test lib/direct-access/__tests__/practice-areas.test.ts lib/direct-access/__tests__/search-match.test.ts",
     "organic-partners:tick": "bash scripts/organic-partners-tick.sh",
     "stripe:organic-partner-price": "tsx scripts/stripe-create-organic-partner-price.ts"

@@ -1,6 +1,28 @@
 import "server-only";
 
 import Stripe from "stripe";
+import { checkoutTaxSessionFields } from "@/lib/billing/checkout-tax";
+import {
+  paidWeeklyPriceId,
+  privacyUpgradePriceId,
+  requirePaidWeeklyPriceId,
+  type MissingPriceError,
+} from "@/lib/billing/prices";
+
+export {
+  billingPortalConfigurationId,
+  caseManagerMonthlyPriceId,
+  firmPlanPriceId,
+  paidWeeklyPriceId as paidPriceId,
+  privacyUpgradePriceId as privacyPriceId,
+  requireCaseManagerMonthlyPriceId,
+  requireFirmPlanPriceId,
+  requirePaidWeeklyPriceId,
+  type FirmPlanId,
+  type MissingPriceError,
+} from "@/lib/billing/prices";
+
+export { checkoutTaxSessionFields, stripeAutomaticTaxEnabled } from "@/lib/billing/checkout-tax";
 
 let cachedStripe: Stripe | null = null;
 let cachedKey = "";
@@ -15,27 +37,21 @@ export function stripeClient(): Stripe | null {
   return cachedStripe;
 }
 
-export function paidPriceId(): string {
-  // Prefer weekly unlimited; fall back to legacy 4-week price during migration.
-  return (
-    process.env.STRIPE_PRICE_PAID_WEEKLY?.trim() ||
-    process.env.STRIPE_PRICE_PAID_4_WEEK?.trim() ||
-    // Live catalogue defaults (Legal Shaman Stripe account).
-    "price_1UD4FAJl7fZiwYvchpPomyJm" // £3.49 / week
-  );
-}
-
-/** One-time 99p privacy upgrade price (Exp 6). Empty = interest-only UI (no charge). */
-export function privacyPriceId(): string {
-  return process.env.STRIPE_PRICE_PRIVACY_99P?.trim() || "";
-}
-
 export function billingConfigured(): boolean {
-  return Boolean(stripeClient() && paidPriceId());
+  return Boolean(stripeClient() && paidWeeklyPriceId());
 }
 
 export function privacyCheckoutConfigured(): boolean {
-  return Boolean(stripeClient() && privacyPriceId());
+  return Boolean(stripeClient() && privacyUpgradePriceId());
+}
+
+export function isMissingPriceError(error: unknown): error is MissingPriceError {
+  return Boolean(
+    error &&
+      typeof error === "object" &&
+      "code" in error &&
+      (error as MissingPriceError).code === "price_not_configured",
+  );
 }
 
 export async function createPaidCheckout(input: {
@@ -44,8 +60,8 @@ export async function createPaidCheckout(input: {
   origin: string;
 }): Promise<Stripe.Checkout.Session> {
   const stripe = stripeClient();
-  const price = paidPriceId();
-  if (!stripe || !price) throw new Error("billing_not_configured");
+  if (!stripe) throw new Error("billing_not_configured");
+  const price = requirePaidWeeklyPriceId();
 
   return stripe.checkout.sessions.create({
     mode: "subscription",
@@ -62,8 +78,7 @@ export async function createPaidCheckout(input: {
         revenueCatAppUserId: input.userId,
       },
     },
-    // Stripe emails paid invoices when Customer emails / Billing notifications are on.
-    // Checkout still needs a customer email for receipts to have a destination.
+    ...checkoutTaxSessionFields({ collectTaxId: false }),
     success_url: `${input.origin}/ask-the-shaman?billing=success`,
     cancel_url: `${input.origin}/ask-the-shaman?billing=cancelled`,
     allow_promotion_codes: true,
@@ -76,7 +91,7 @@ export async function createPrivacyCheckout(input: {
   origin: string;
 }): Promise<Stripe.Checkout.Session> {
   const stripe = stripeClient();
-  const price = privacyPriceId();
+  const price = privacyUpgradePriceId();
   if (!stripe || !price) throw new Error("privacy_billing_not_configured");
 
   return stripe.checkout.sessions.create({
@@ -88,6 +103,7 @@ export async function createPrivacyCheckout(input: {
       legalShamanUserId: input.userId,
       product: "privacy_upgrade_99p",
     },
+    ...checkoutTaxSessionFields({ collectTaxId: false }),
     success_url: `${input.origin}/ask-the-shaman?privacy=success`,
     cancel_url: `${input.origin}/ask-the-shaman?privacy=cancelled`,
   });
