@@ -239,6 +239,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Consumer Rights/Faulty Goods and Services/Can I end my PCP or HP car finance early with voluntary termination in England and Wales",
   "Areas/Courts and Disputes/Starting a Claim/What are my legal rights if I live with my partner without marrying in England and Wales",
   "Areas/Driving and Parking/Parking and PCNs/How many penalty points lead to a driving ban and can I plead exceptional hardship in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/Who qualifies for Statutory Sick Pay (SSP) and how much do you get in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Do I need the other parent's permission to take my child abroad from England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Can I secretly record a conversation or meeting without permission in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/What are my legal rights if a dog bites or attacks me in England and Wales",
+  "Areas/Consumer Rights/Faulty Goods and Services/My car was written off and the insurer's payout is too low: what are my rights in England and Wales",
+  "Areas/Consumer Rights/Faulty Goods and Services/Can I claim compensation if a company leaks my personal data in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/How do I claim compensation for a violent crime through CICA in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

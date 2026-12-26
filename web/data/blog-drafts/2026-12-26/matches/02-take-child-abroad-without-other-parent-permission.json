@@ -1,0 +1,159 @@
+{
+  "query": "Do I need the other parent's permission to take my child abroad from England and Wales?. England. Who helps?",
+  "title": "Do I need the other parent's permission to take my child abroad from England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "exa-advicefinder-turn2us-org-uk-turn2us-advice-finder-university",
+      "title": "Turn2Us - Advice Finder - University of Law Legal Advice Centre (London) ULLAC - London",
+      "type": "Free advice · charity",
+      "blurb": "Summary for user query: LawWorks pro bono legal advice contact phone UK\n\n- University of Law Legal Advice Centre (London) ULLAC offers free initial legal advice for people in need who cannot afford legal help or are not eligible for legal aid.\n- Areas covered:\n  - Family law (initial advice only; includes child contact, divorce, parental responsibility, etc.; no casework or court records)\n  - Smal",
+      "phone": "01483 216 528",
+      "url": "https://advicefinder.turn2us.org.uk/Home/Details/7573",
+      "score": 37,
+      "topicKeys": [
+        "area-common-unclassified"
+      ]
+    },
+    {
+      "id": "signpost-sendandyou-org-uk-supportive-parents-send-and-you",
+      "title": "Supportive Parents (SEND and You)",
+      "type": "Free advice · charity",
+      "blurb": "a charity providing information, advice & support to parents, children & young people about any type of special educational need or disability from 0-25 years who live in Bristol, N. Somerset or S. Gloucestershire",
+      "phone": "0117 9897725",
+      "url": "https://www.sendandyou.org.uk/",
+      "score": 34,
+      "topicKeys": [
+        "area-common-unclassified",
+        "area-employment-workplace",
+        "area-immigration-visas"
+      ]
+    },
+    {
+      "id": "exa-advicefinder-turn2us-org-uk-turn2us-advice-finder-ipsea-inde",
+      "title": "Turn2Us - Advice Finder - IPSEA - Independent Parental Special Education Advice -",
+      "type": "Free advice · charity",
+      "blurb": "IPSEA offers free, independent, legally based information and advice for parents and carers of children with SEN and disabilities in England and Wales. Key contact: IPSEA Advice Line (phone and online guidance) for issues like LA duties to assess/provide, exclusions, and discrimination.  \n- Phone: 0300 222 5899  \n- Website: ipsea.org.uk/contact (book an appointment; up to 30 minutes per session)  ",
+      "phone": "0300 222 5899",
+      "url": "https://advicefinder.turn2us.org.uk/Home/Details/3665",
+      "score": 34,
+      "topicKeys": [
+        "area-education-students"
+      ]
+    },
+    {
+      "id": "exa-gov-uk-contact-defra-gov-uk",
+      "title": "Contact Defra - GOV.UK",
+      "type": "Free advice · charity",
+      "blurb": "Answer:\n- For reporting animal cruelty in England: contact the RSPCA directly at 0300 1234 999 (the RSPCA helpline is listed separately from Defra and is the appropriate number for cruelty reports).\n- If you need Defra’s guidance on general animal welfare inquiries in England: use the Defra contact form or call 03000 200 301.\n\nNotes:\n- This Defra page provides related animal welfare resources and ",
+      "phone": "0300 303 8268",
+      "url": "https://www.gov.uk/guidance/contact-defra",
+      "score": 30,
+      "topicKeys": [
+        "area-pets-animals"
+      ]
+    },
+    {
+      "id": "signpost-grandparentslegalcentre-com-grandparents-legal-centre",
+      "title": "Grandparents Legal Centre",
+      "type": "Law centre",
+      "blurb": "specialists in advising about the steps grandparents need to take to try and resolve certain difficult issues",
+      "phone": "0843 289 7130",
+      "url": "https://www.grandparentslegalcentre.com/",
+      "score": 26,
+      "topicKeys": [
+        "area-family-children-divorce"
+      ]
+    },
+    {
+      "id": "signpost-fnf-org-uk-families-need-fathers",
+      "title": "Families Need Fathers",
+      "type": "Free advice · charity",
+      "blurb": "Info advice and support to both parents to help them maintain their relationship with their children",
+      "phone": "0300 0300 363",
+      "url": "https://fnf.org.uk/",
+      "score": 26,
+      "topicKeys": [
+        "area-family-children-divorce"
+      ]
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 25,
+      "topicKeys": [
+        "area-consumer-goods-traders",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant",
+        "area-employment-workplace",
+        "area-motoring-parking-rta",
+        "area-insurance-financial-ombudsman"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "signpost-grandparentslegalcentre-com-grandparents-legal-centre",
+      "title": "Grandparents Legal Centre",
+      "kind": "law_centre",
+      "blurb": "specialists in advising about the steps grandparents need to take to try and resolve certain difficult issues",
+      "url": "https://www.grandparentslegalcentre.com/",
+      "phone": "0843 289 7130",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "exa-advicefinder-turn2us-org-uk-turn2us-advice-finder-university",
+      "title": "Turn2Us - Advice Finder - University of Law Legal Advice Centre (London) ULLAC - London",
+      "kind": "specialist",
+      "blurb": "Summary for user query: LawWorks pro bono legal advice contact phone UK\n\n- University of Law Legal Advice Centre (London) ULLAC offers free initial legal advice for people in need who cannot afford legal help or are not eligible for legal aid.\n- Areas covered:\n  - Family law (initial advice only; includes child contact, divorce, parental responsibility, etc.; no casework or court records)\n  - Smal",
+      "url": "https://advicefinder.turn2us.org.uk/Home/Details/7573",
+      "phone": "01483 216 528",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "signpost-sendandyou-org-uk-supportive-parents-send-and-you",
+      "title": "Supportive Parents (SEND and You)",
+      "kind": "specialist",
+      "blurb": "a charity providing information, advice & support to parents, children & young people about any type of special educational need or disability from 0-25 years who live in Bristol, N. Somerset or S. Gloucestershire",
+      "url": "https://www.sendandyou.org.uk/",
+      "phone": "0117 9897725",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "exa-advicefinder-turn2us-org-uk-turn2us-advice-finder-ipsea-inde",
+      "title": "Turn2Us - Advice Finder - IPSEA - Independent Parental Special Education Advice -",
+      "kind": "specialist",
+      "blurb": "IPSEA offers free, independent, legally based information and advice for parents and carers of children with SEN and disabilities in England and Wales. Key contact: IPSEA Advice Line (phone and online guidance) for issues like LA duties to assess/provide, exclusions, and discrimination.  \n- Phone: 0300 222 5899  \n- Website: ipsea.org.uk/contact (book an appointment; up to 30 minutes per session)  ",
+      "url": "https://advicefinder.turn2us.org.uk/Home/Details/3665",
+      "phone": "0300 222 5899",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "exa-gov-uk-contact-defra-gov-uk",
+      "title": "Contact Defra - GOV.UK",
+      "kind": "specialist",
+      "blurb": "Answer:\n- For reporting animal cruelty in England: contact the RSPCA directly at 0300 1234 999 (the RSPCA helpline is listed separately from Defra and is the appropriate number for cruelty reports).\n- If you need Defra’s guidance on general animal welfare inquiries in England: use the Defra contact form or call 03000 200 301.\n\nNotes:\n- This Defra page provides related animal welfare resources and ",
+      "url": "https://www.gov.uk/guidance/contact-defra",
+      "phone": "0300 303 8268",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "signpost-fnf-org-uk-families-need-fathers",
+      "title": "Families Need Fathers",
+      "kind": "specialist",
+      "blurb": "Info advice and support to both parents to help them maintain their relationship with their children",
+      "url": "https://fnf.org.uk/",
+      "phone": "0300 0300 363",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "7 free doors (6 non-CAB)",
+  "generatedAt": "2026-12-26T12:11:58.553Z"
+}

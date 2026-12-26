@@ -1,0 +1,79 @@
+{
+  "queryKeys": [
+    "Who qualifies for Statutory Sick Pay (SSP) and how much do you get in England and Wales?",
+    "Who qualifies for Statutory Sick Pay (SSP) and how much do you get in England and Wales?. England. Who helps?",
+    "Who qualifies for Statutory Sick Pay (SSP) and how much do you get in England and Wales"
+  ],
+  "title": "Who qualifies for Statutory Sick Pay (SSP) and how much do you get in England and Wales",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/Who qualifies for Statutory Sick Pay (SSP) and how much do you get in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/Who%20qualifies%20for%20Statutory%20Sick%20Pay%20%28SSP%29%20and%20how%20much%20do%20you%20get%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "signpost-bpp-com-bpp-law-school-employment-law-telephone-advice-",
+      "title": "BPP Law School Employment Law Telephone Advice Line (ELTAL)",
+      "type": "Free service",
+      "blurb": "an advice line offering initial advice to callers. Leave a message and a student volunteer will call back.",
+      "phone": "0207 633 4534",
+      "url": "https://www.bpp.com/",
+      "score": 19,
+      "topicKeys": [
+        "area-employment-workplace"
+      ]
+    },
+    {
+      "id": "signpost-thefru-org-uk-free-representation-unit",
+      "title": "Free Representation Unit",
+      "type": "Free advice · charity",
+      "blurb": "provides legal advice, case preparation and advocacy in employment, social security, and some criminal injury compensation tribunal cases",
+      "phone": "020 7611 9555",
+      "url": "https://www.thefru.org.uk/",
+      "score": 19,
+      "topicKeys": [
+        "area-employment-workplace"
+      ]
+    },
+    {
+      "id": "signpost-protect-advice-org-uk-protect",
+      "title": "Protect",
+      "type": "Free advice · charity",
+      "blurb": "Free legal advice service on whistleblowing at work.",
+      "phone": "020 3117 2520",
+      "url": "https://protect-advice.org.uk/",
+      "score": 19,
+      "topicKeys": [
+        "area-employment-workplace"
+      ]
+    },
+    {
+      "id": "signpost-yesslaw-org-uk-yess-law",
+      "title": "YESS Law",
+      "type": "Free advice · charity",
+      "blurb": "offers affordable advice to employees and employers who want to resolve problems at work",
+      "phone": "020 3701 7530",
+      "url": "https://yesslaw.org.uk/",
+      "score": 14,
+      "topicKeys": [
+        "area-employment-workplace"
+      ]
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 41,
+      "topicKeys": [
+        "area-consumer-goods-traders",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant",
+        "area-employment-workplace",
+        "area-motoring-parking-rta",
+        "area-insurance-financial-ombudsman"
+      ]
+    }
+  ],
+  "publishedAt": "2026-12-26T12:12:50.030Z",
+  "stage": "published"
+}

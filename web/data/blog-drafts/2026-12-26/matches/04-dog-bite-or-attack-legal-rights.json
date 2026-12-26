@@ -1,0 +1,159 @@
+{
+  "query": "What are my legal rights if a dog bites or attacks me in England and Wales?. England. Who helps?",
+  "title": "What are my legal rights if a dog bites or attacks me in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "exa-advicefinder-turn2us-org-uk-turn2us-advice-finder-ipsea-inde",
+      "title": "Turn2Us - Advice Finder - IPSEA - Independent Parental Special Education Advice -",
+      "type": "Free advice · charity",
+      "blurb": "IPSEA offers free, independent, legally based information and advice for parents and carers of children with SEN and disabilities in England and Wales. Key contact: IPSEA Advice Line (phone and online guidance) for issues like LA duties to assess/provide, exclusions, and discrimination.  \n- Phone: 0300 222 5899  \n- Website: ipsea.org.uk/contact (book an appointment; up to 30 minutes per session)  ",
+      "phone": "0300 222 5899",
+      "url": "https://advicefinder.turn2us.org.uk/Home/Details/3665",
+      "score": 34,
+      "topicKeys": [
+        "area-education-students"
+      ]
+    },
+    {
+      "id": "exa-gov-uk-get-help-and-support-for-your-busine",
+      "title": "Get help and support for your business - GOV.UK",
+      "type": "Free advice · charity",
+      "blurb": "Summary: The page offers UK-wide and devolved-tree business support contacts and helplines. Key phone numbers you can use:\n- England: Business Support Service 0800 998 1098; WhatsApp 03330 047951; webchat\n- Scotland: Business Support Scotland 0300 303 0660\n- Wales: Business Wales Helpline 0300 060 3000\n- Northern Ireland: Invest Northern Ireland 0800 181 4422\nAlso mentions local growth hubs, onlin",
+      "phone": "0800 998 1098",
+      "url": "https://www.gov.uk/get-business-support",
+      "score": 34,
+      "topicKeys": [
+        "area-business-companies"
+      ]
+    },
+    {
+      "id": "fs-legal-aid-agency",
+      "title": "Legal Aid Agency",
+      "type": "Official helpline",
+      "blurb": "Information on legal aid and finding a legal aid provider.",
+      "phone": "0300 200 2020",
+      "url": "https://www.gov.uk/legal-aid",
+      "score": 33,
+      "topicKeys": [
+        "area-common-unclassified"
+      ]
+    },
+    {
+      "id": "exa-advicefinder-turn2us-org-uk-turn2us-advice-finder-university",
+      "title": "Turn2Us - Advice Finder - University of Law Legal Advice Centre (London) ULLAC - London",
+      "type": "Free advice · charity",
+      "blurb": "Summary for user query: LawWorks pro bono legal advice contact phone UK\n\n- University of Law Legal Advice Centre (London) ULLAC offers free initial legal advice for people in need who cannot afford legal help or are not eligible for legal aid.\n- Areas covered:\n  - Family law (initial advice only; includes child contact, divorce, parental responsibility, etc.; no casework or court records)\n  - Smal",
+      "phone": "01483 216 528",
+      "url": "https://advicefinder.turn2us.org.uk/Home/Details/7573",
+      "score": 27,
+      "topicKeys": [
+        "area-common-unclassified"
+      ]
+    },
+    {
+      "id": "signpost-rightsofwomen-org-uk-rights-of-women",
+      "title": "Rights of Women",
+      "type": "Free advice · charity",
+      "blurb": "offer women free, confidential legal advice from specialist women solicitors and barristers",
+      "phone": "020 7251 6575",
+      "url": "https://rightsofwomen.org.uk/",
+      "score": 26,
+      "topicKeys": [
+        "area-employment-workplace",
+        "area-family-children-divorce"
+      ]
+    },
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "type": "Free advice · charity",
+      "blurb": "Free debt advice helpline for England and Wales.",
+      "phone": "0808 808 4000",
+      "url": "https://www.nationaldebtline.org/",
+      "score": 25,
+      "topicKeys": [
+        "area-benefits-council-tax",
+        "area-debt-bailiffs-finance"
+      ]
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 27,
+      "topicKeys": [
+        "area-consumer-goods-traders",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant",
+        "area-employment-workplace",
+        "area-motoring-parking-rta",
+        "area-insurance-financial-ombudsman"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "exa-advicefinder-turn2us-org-uk-turn2us-advice-finder-ipsea-inde",
+      "title": "Turn2Us - Advice Finder - IPSEA - Independent Parental Special Education Advice -",
+      "kind": "specialist",
+      "blurb": "IPSEA offers free, independent, legally based information and advice for parents and carers of children with SEN and disabilities in England and Wales. Key contact: IPSEA Advice Line (phone and online guidance) for issues like LA duties to assess/provide, exclusions, and discrimination.  \n- Phone: 0300 222 5899  \n- Website: ipsea.org.uk/contact (book an appointment; up to 30 minutes per session)  ",
+      "url": "https://advicefinder.turn2us.org.uk/Home/Details/3665",
+      "phone": "0300 222 5899",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "exa-gov-uk-get-help-and-support-for-your-busine",
+      "title": "Get help and support for your business - GOV.UK",
+      "kind": "specialist",
+      "blurb": "Summary: The page offers UK-wide and devolved-tree business support contacts and helplines. Key phone numbers you can use:\n- England: Business Support Service 0800 998 1098; WhatsApp 03330 047951; webchat\n- Scotland: Business Support Scotland 0300 303 0660\n- Wales: Business Wales Helpline 0300 060 3000\n- Northern Ireland: Invest Northern Ireland 0800 181 4422\nAlso mentions local growth hubs, onlin",
+      "url": "https://www.gov.uk/get-business-support",
+      "phone": "0800 998 1098",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-legal-aid-agency",
+      "title": "Legal Aid Agency",
+      "kind": "specialist",
+      "blurb": "Information on legal aid and finding a legal aid provider.",
+      "url": "https://www.gov.uk/legal-aid",
+      "phone": "0300 200 2020",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "exa-advicefinder-turn2us-org-uk-turn2us-advice-finder-university",
+      "title": "Turn2Us - Advice Finder - University of Law Legal Advice Centre (London) ULLAC - London",
+      "kind": "specialist",
+      "blurb": "Summary for user query: LawWorks pro bono legal advice contact phone UK\n\n- University of Law Legal Advice Centre (London) ULLAC offers free initial legal advice for people in need who cannot afford legal help or are not eligible for legal aid.\n- Areas covered:\n  - Family law (initial advice only; includes child contact, divorce, parental responsibility, etc.; no casework or court records)\n  - Smal",
+      "url": "https://advicefinder.turn2us.org.uk/Home/Details/7573",
+      "phone": "01483 216 528",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "signpost-rightsofwomen-org-uk-rights-of-women",
+      "title": "Rights of Women",
+      "kind": "specialist",
+      "blurb": "offer women free, confidential legal advice from specialist women solicitors and barristers",
+      "url": "https://rightsofwomen.org.uk/",
+      "phone": "020 7251 6575",
+      "tool": "match_free_help"
+    },
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "kind": "specialist",
+      "blurb": "Free debt advice helpline for England and Wales.",
+      "url": "https://www.nationaldebtline.org/",
+      "phone": "0808 808 4000",
+      "tool": "match_free_help"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "7 free doors (6 non-CAB)",
+  "generatedAt": "2026-12-26T12:11:58.570Z"
+}

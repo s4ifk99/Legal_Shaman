@@ -1,0 +1,108 @@
+{
+  "queryKeys": [
+    "How do I claim compensation for a violent crime through CICA in England and Wales?",
+    "How do I claim compensation for a violent crime through CICA in England and Wales?. England. Who helps?",
+    "How do I claim compensation for a violent crime through CICA in England and Wales"
+  ],
+  "title": "How do I claim compensation for a violent crime through CICA in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/How do I claim compensation for a violent crime through CICA in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/How%20do%20I%20claim%20compensation%20for%20a%20violent%20crime%20through%20CICA%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "fs-national-debtline",
+      "title": "National Debtline",
+      "type": "Free advice · charity",
+      "blurb": "Free debt advice helpline for England and Wales.",
+      "phone": "0808 808 4000",
+      "url": "https://www.nationaldebtline.org/",
+      "score": 25,
+      "topicKeys": [
+        "area-benefits-council-tax",
+        "area-debt-bailiffs-finance"
+      ]
+    },
+    {
+      "id": "exa-advicefinder-turn2us-org-uk-turn2us-advice-finder-ipsea-inde",
+      "title": "Turn2Us - Advice Finder - IPSEA - Independent Parental Special Education Advice -",
+      "type": "Free advice · charity",
+      "blurb": "IPSEA offers free, independent, legally based information and advice for parents and carers of children with SEN and disabilities in England and Wales. Key contact: IPSEA Advice Line (phone and online guidance) for issues like LA duties to assess/provide, exclusions, and discrimination.  \n- Phone: 0300 222 5899  \n- Website: ipsea.org.uk/contact (book an appointment; up to 30 minutes per session)  ",
+      "phone": "0300 222 5899",
+      "url": "https://advicefinder.turn2us.org.uk/Home/Details/3665",
+      "score": 24,
+      "topicKeys": [
+        "area-education-students"
+      ]
+    },
+    {
+      "id": "exa-gov-uk-get-help-and-support-for-your-busine",
+      "title": "Get help and support for your business - GOV.UK",
+      "type": "Free advice · charity",
+      "blurb": "Summary: The page offers UK-wide and devolved-tree business support contacts and helplines. Key phone numbers you can use:\n- England: Business Support Service 0800 998 1098; WhatsApp 03330 047951; webchat\n- Scotland: Business Support Scotland 0300 303 0660\n- Wales: Business Wales Helpline 0300 060 3000\n- Northern Ireland: Invest Northern Ireland 0800 181 4422\nAlso mentions local growth hubs, onlin",
+      "phone": "0800 998 1098",
+      "url": "https://www.gov.uk/get-business-support",
+      "score": 24,
+      "topicKeys": [
+        "area-business-companies"
+      ]
+    },
+    {
+      "id": "fs-legal-aid-agency",
+      "title": "Legal Aid Agency",
+      "type": "Official helpline",
+      "blurb": "Information on legal aid and finding a legal aid provider.",
+      "phone": "0300 200 2020",
+      "url": "https://www.gov.uk/legal-aid",
+      "score": 23,
+      "topicKeys": [
+        "area-common-unclassified"
+      ]
+    },
+    {
+      "id": "fs-victim-support",
+      "title": "Victim Support",
+      "type": "Free advice · charity",
+      "blurb": "Free 24/7 support for victims and witnesses of crime — emotional and practical help.",
+      "phone": "0808 168 9111",
+      "url": "https://www.victimsupport.org.uk/help-and-support/get-help/",
+      "score": 18,
+      "topicKeys": [
+        "area-crime-police-harassment",
+        "area-criminal-procedure"
+      ]
+    },
+    {
+      "id": "fs-cla",
+      "title": "Civil Legal Advice (legal aid gateway)",
+      "type": "Free advice · charity",
+      "blurb": "Check legal aid eligibility and speak to an adviser for housing, debt, family and other civil matters.",
+      "phone": "0345 345 4345",
+      "url": "https://www.gov.uk/civil-legal-advice",
+      "score": 18,
+      "topicKeys": [
+        "area-debt-bailiffs-finance",
+        "area-family-children-divorce",
+        "area-housing-landlord-tenant",
+        "area-immigration-visas"
+      ]
+    },
+    {
+      "id": "fs-cab-adviceline-england",
+      "title": "Citizens Advice Adviceline (England)",
+      "type": "Free advice · charity",
+      "blurb": "Free phone advice on consumer, debt, housing, employment and more — routes to local help.",
+      "phone": "0800 144 8848",
+      "url": "https://www.citizensadvice.org.uk/about-us/contact-us/",
+      "score": 27,
+      "topicKeys": [
+        "area-consumer-goods-traders",
+        "area-debt-bailiffs-finance",
+        "area-housing-landlord-tenant",
+        "area-employment-workplace",
+        "area-motoring-parking-rta",
+        "area-insurance-financial-ombudsman"
+      ]
+    }
+  ],
+  "publishedAt": "2026-12-26T12:13:15.189Z",
+  "stage": "published"
+}
