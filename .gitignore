@@ -25,3 +25,8 @@ web/logs/
 # Exa batch runner
 scripts/exa/.venv/
 scripts/exa/runs/
+
+# Daily security scan output and local tool cache
+security-reports/
+security-reports-encrypted/
+.security-scan-bin/
