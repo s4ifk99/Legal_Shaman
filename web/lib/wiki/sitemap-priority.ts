@@ -246,6 +246,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Consumer Rights/Faulty Goods and Services/My car was written off and the insurer's payout is too low: what are my rights in England and Wales",
   "Areas/Consumer Rights/Faulty Goods and Services/Can I claim compensation if a company leaks my personal data in England and Wales",
   "Areas/Courts and Disputes/Starting a Claim/How do I claim compensation for a violent crime through CICA in England and Wales",
+  "Areas/Consumer Rights/Faulty Goods and Services/The price dropped after I bought it: can I get the difference back in England and Wales",
+  "Areas/Consumer Rights/Faulty Goods and Services/The car hire company charged me for damage after I returned the car: what are my rights in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/I fell ill during my annual leave: can I take those days again later in England and Wales",
+  "Areas/Consumer Rights/Faulty Goods and Services/I bought a used car from a private seller and it is faulty: what are my rights in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Caught driving without insurance: what happens in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Do I have to tell the DVLA about a medical condition in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/Can I take time off work for a family emergency in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

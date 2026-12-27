@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-27",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 27 Dec 2026 (getting the difference back when a price drops after purchase, hire car damage charges after return, being sick on annual leave, faulty used cars bought from a private seller, being caught driving without insurance, telling DVLA about a medical condition, and time off work for a family emergency). Fact checked against official sources on 27 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand with verified free and relevant doors. No Citizens Advice mentions, no auto generated What ... would actually do here sections, and full service descriptions included directly in Practical Guidance.",
+  "drafts": [
+    {
+      "file": "01-price-dropped-after-i-bought-it-refund-difference.md",
+      "title": "The price dropped after I bought it: can I get the difference back in England and Wales?",
+      "demandRef": "price-dropped-after-i-bought-it-refund-difference",
+      "matter": "consumer",
+      "why": "High search post Christmas consumer question covering price drops, price promises, the 14 day cancellation right under the Consumer Contracts Regulations 2013, refund timing, and misleading reference prices under the Digital Markets, Competition and Consumers Act 2024.",
+      "matchFile": "matches/01-price-dropped-after-i-bought-it-refund-difference.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-hire-car-damage-charge-after-return.md",
+      "title": "The car hire company charged me for damage after I returned the car: what are my rights in England and Wales?",
+      "demandRef": "hire-car-damage-charge-after-return",
+      "matter": "consumer",
+      "why": "High search consumer question covering hire car damage charges, the Consumer Rights Act 2015 unfair terms rules, evidence, card chargebacks and Section 75, and the free BVRLA alternative dispute resolution service for members.",
+      "matchFile": "matches/02-hire-car-damage-charge-after-return.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-sick-on-annual-leave-get-holiday-back.md",
+      "title": "I fell ill during my annual leave: can I take those days again later in England and Wales?",
+      "demandRef": "sick-on-annual-leave-get-holiday-back",
+      "matter": "employment",
+      "why": "High search employment question covering sickness during annual leave, reporting sickness to reclaim holiday, statutory sick pay, carry over of 4 weeks for long term sickness within 18 months, and the 6 month employment tribunal time limit from 1 October 2026.",
+      "matchFile": "matches/03-sick-on-annual-leave-get-holiday-back.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-faulty-used-car-bought-from-private-seller-rights.md",
+      "title": "I bought a used car from a private seller and it is faulty: what are my rights in England and Wales?",
+      "demandRef": "faulty-used-car-bought-from-private-seller-rights",
+      "matter": "consumer",
+      "why": "High search motoring and consumer question covering private car sales, section 13 and section 14 of the Sale of Goods Act 1979, misrepresentation, unroadworthy vehicles under section 75 of the Road Traffic Act 1988, traders posing as private sellers and county court claims.",
+      "matchFile": "matches/04-faulty-used-car-bought-from-private-seller-rights.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-caught-driving-without-insurance-penalty.md",
+      "title": "Caught driving without insurance: what happens in England and Wales?",
+      "demandRef": "caught-driving-without-insurance-penalty",
+      "matter": "other",
+      "why": "High search motoring offence question covering section 143 of the Road Traffic Act 1988, the £300 fixed penalty and 6 points, IN10 endorsements of 6 to 8 points kept for 4 years, licence revocation for new drivers, vehicle seizure, continuous insurance enforcement and free police station legal advice.",
+      "matchFile": "matches/05-caught-driving-without-insurance-penalty.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-do-i-need-to-tell-dvla-about-medical-condition.md",
+      "title": "Do I have to tell the DVLA about a medical condition in England and Wales?",
+      "demandRef": "do-i-need-to-tell-dvla-about-medical-condition",
+      "matter": "other",
+      "why": "High search motoring question covering notifiable medical conditions such as diabetes on insulin, epilepsy, sleep apnoea and strokes, the fine of up to £1,000 for not telling DVLA, surrendering a licence when a doctor advises stopping for 3 months or more, and driving while DVLA decides.",
+      "matchFile": "matches/06-do-i-need-to-tell-dvla-about-medical-condition.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-time-off-for-dependants-family-emergency-work.md",
+      "title": "Can I take time off work for a family emergency in England and Wales?",
+      "demandRef": "time-off-for-dependants-family-emergency-work",
+      "matter": "employment",
+      "why": "High search employment question covering the day one right to time off for dependants under section 57A of the Employment Rights Act 1996, who counts as a dependant, pay, notifying the employer, carer's leave of one week a year, and the 6 month employment tribunal time limit from 1 October 2026.",
+      "matchFile": "matches/07-time-off-for-dependants-family-emergency-work.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

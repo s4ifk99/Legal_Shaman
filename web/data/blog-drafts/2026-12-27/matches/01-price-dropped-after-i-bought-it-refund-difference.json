@@ -1,0 +1,52 @@
+{
+  "query": "The price dropped after I bought it: can I get the difference back in England and Wales?. England. Who helps?",
+  "title": "The price dropped after I bought it: can I get the difference back in England and Wales",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "curated-trading-standards-via-gov-uk",
+      "title": "Trading Standards (via GOV.UK)",
+      "type": "Free official help",
+      "blurb": "Your local council's Trading Standards service enforces consumer protection law, including misleading prices and traders who pretend to be private sellers. Reports help them act against the business.",
+      "phone": "",
+      "url": "https://www.gov.uk/find-local-trading-standards-office",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-advertising-standards-authority",
+      "title": "Advertising Standards Authority",
+      "type": "Free official help",
+      "blurb": "Free complaints service for misleading adverts, including misleading sale and \"was\" prices in shop, online and email advertising.",
+      "phone": "",
+      "url": "https://www.asa.org.uk/make-a-complaint.html",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-trading-standards-via-gov-uk",
+      "title": "Trading Standards (via GOV.UK)",
+      "kind": "free",
+      "blurb": "Your local council's Trading Standards service enforces consumer protection law, including misleading prices and traders who pretend to be private sellers. Reports help them act against the business.",
+      "url": "https://www.gov.uk/find-local-trading-standards-office",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-advertising-standards-authority",
+      "title": "Advertising Standards Authority",
+      "kind": "free",
+      "blurb": "Free complaints service for misleading adverts, including misleading sale and \"was\" prices in shop, online and email advertising.",
+      "url": "https://www.asa.org.uk/make-a-complaint.html",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 27 Dec 2026",
+  "generatedAt": "2026-12-27T12:15:10.394Z"
+}

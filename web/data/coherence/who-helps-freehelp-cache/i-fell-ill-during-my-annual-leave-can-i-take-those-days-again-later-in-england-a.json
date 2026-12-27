@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "I fell ill during my annual leave: can I take those days again later in England and Wales",
+    "I fell ill during my annual leave: can I take those days again later in England and Wales?",
+    "I was sick on holiday: can I get my annual leave back in England and Wales?. England. Who helps?"
+  ],
+  "title": "I fell ill during my annual leave: can I take those days again later in England and Wales",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/I fell ill during my annual leave: can I take those days again later in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/I%20fell%20ill%20during%20my%20annual%20leave%3A%20can%20I%20take%20those%20days%20again%20later%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "type": "Free official help",
+      "blurb": "Free impartial advice on employment rights, holiday, pay and time off, and early conciliation, which you must normally contact before making most employment tribunal claims.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-holiday-entitlement",
+      "title": "GOV.UK Holiday entitlement",
+      "type": "Free official help",
+      "blurb": "Official guide to statutory holiday entitlement, holiday pay, carrying over leave and how bank holidays count.",
+      "phone": "",
+      "url": "https://www.gov.uk/holiday-entitlement-rights",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-statutory-sick-pay",
+      "title": "GOV.UK Statutory Sick Pay",
+      "type": "Free official help",
+      "blurb": "Official guide to who qualifies for statutory sick pay, how much it is and what to do if your employer will not pay it.",
+      "phone": "",
+      "url": "https://www.gov.uk/statutory-sick-pay",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-27T12:17:44.010Z",
+  "stage": "published"
+}

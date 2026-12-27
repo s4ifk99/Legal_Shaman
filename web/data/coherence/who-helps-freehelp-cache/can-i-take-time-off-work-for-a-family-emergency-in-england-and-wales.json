@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "Can I take time off work for a family emergency in England and Wales",
+    "Can I take time off work for a family emergency in England and Wales?",
+    "Can I take time off work for a family emergency in England and Wales?. England. Who helps?"
+  ],
+  "title": "Can I take time off work for a family emergency in England and Wales",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/Can I take time off work for a family emergency in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/Can%20I%20take%20time%20off%20work%20for%20a%20family%20emergency%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "type": "Free official help",
+      "blurb": "Free impartial advice on employment rights, holiday, pay and time off, and early conciliation, which you must normally contact before making most employment tribunal claims.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-time-off-for-family-and-dependants",
+      "title": "GOV.UK Time off for family and dependants",
+      "type": "Free official help",
+      "blurb": "Official guide to who counts as a dependant, how much time you can take, pay and the exceptions for situations you knew about in advance.",
+      "phone": "",
+      "url": "https://www.gov.uk/time-off-for-dependants",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-carer-s-leave",
+      "title": "GOV.UK Carer's leave",
+      "type": "Free official help",
+      "blurb": "Official guide to the day one right to up to one week of unpaid carer's leave every 12 months for employees caring for a dependant with a long term care need.",
+      "phone": "",
+      "url": "https://www.gov.uk/carers-leave",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-27T12:18:06.623Z",
+  "stage": "published"
+}

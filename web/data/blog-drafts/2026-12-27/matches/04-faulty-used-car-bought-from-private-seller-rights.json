@@ -1,0 +1,90 @@
+{
+  "query": "I bought a used car from a private seller and it is faulty: what are my rights in England and Wales?. England. Who helps?",
+  "title": "I bought a used car from a private seller and it is faulty: what are my rights in England and Wales",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-check-mot-history",
+      "title": "GOV.UK Check MOT history",
+      "type": "Free official help",
+      "blurb": "Free official check of a vehicle's MOT results, recorded mileage, failures and advisories, useful evidence if the car was misdescribed.",
+      "phone": "",
+      "url": "https://www.gov.uk/check-mot-history",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-get-vehicle-information-from-dvla",
+      "title": "GOV.UK Get vehicle information from DVLA",
+      "type": "Free official help",
+      "blurb": "Free official check of a vehicle's make, colour, tax status, MOT status and date of first registration against what the seller told you.",
+      "phone": "",
+      "url": "https://www.gov.uk/get-vehicle-information-from-dvla",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-trading-standards-via-gov-uk",
+      "title": "Trading Standards (via GOV.UK)",
+      "type": "Free official help",
+      "blurb": "Your local council's Trading Standards service enforces consumer protection law, including misleading prices and traders who pretend to be private sellers. Reports help them act against the business.",
+      "phone": "",
+      "url": "https://www.gov.uk/find-local-trading-standards-office",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-make-a-court-claim-for-money",
+      "title": "GOV.UK Make a court claim for money",
+      "type": "Free official help",
+      "blurb": "Official guide to starting a county court claim online or by post to recover money you are owed, including when the court may offer free mediation. Court fees apply, but you may get help with fees on a low income.",
+      "phone": "",
+      "url": "https://www.gov.uk/make-court-claim-for-money",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-uk-check-mot-history",
+      "title": "GOV.UK Check MOT history",
+      "kind": "free",
+      "blurb": "Free official check of a vehicle's MOT results, recorded mileage, failures and advisories, useful evidence if the car was misdescribed.",
+      "url": "https://www.gov.uk/check-mot-history",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-get-vehicle-information-from-dvla",
+      "title": "GOV.UK Get vehicle information from DVLA",
+      "kind": "free",
+      "blurb": "Free official check of a vehicle's make, colour, tax status, MOT status and date of first registration against what the seller told you.",
+      "url": "https://www.gov.uk/get-vehicle-information-from-dvla",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-trading-standards-via-gov-uk",
+      "title": "Trading Standards (via GOV.UK)",
+      "kind": "free",
+      "blurb": "Your local council's Trading Standards service enforces consumer protection law, including misleading prices and traders who pretend to be private sellers. Reports help them act against the business.",
+      "url": "https://www.gov.uk/find-local-trading-standards-office",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-make-a-court-claim-for-money",
+      "title": "GOV.UK Make a court claim for money",
+      "kind": "free",
+      "blurb": "Official guide to starting a county court claim online or by post to recover money you are owed, including when the court may offer free mediation. Court fees apply, but you may get help with fees on a low income.",
+      "url": "https://www.gov.uk/make-court-claim-for-money",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 27 Dec 2026",
+  "generatedAt": "2026-12-27T12:15:10.443Z"
+}

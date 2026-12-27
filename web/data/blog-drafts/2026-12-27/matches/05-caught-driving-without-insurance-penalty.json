@@ -1,0 +1,71 @@
+{
+  "query": "Caught driving without insurance: what happens in England and Wales?. England. Who helps?",
+  "title": "Caught driving without insurance: what happens in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-free-legal-advice-at-the-police-station",
+      "title": "Free legal advice at the police station",
+      "type": "Free official help",
+      "blurb": "If you are questioned at a police station, you can have free independent legal advice from the duty solicitor, available 24 hours a day, or your own solicitor.",
+      "phone": "",
+      "url": "https://www.gov.uk/arrested-your-rights/legal-advice-at-the-police-station",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-askmid-navigate",
+      "title": "askMID (Navigate)",
+      "type": "Free official help",
+      "blurb": "Checks the Motor Insurance Database to see whether a vehicle shows as insured. Checking a vehicle owned, registered or insured by you or your employer is free.",
+      "phone": "",
+      "url": "https://www.askmid.com/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-driving-without-insurance",
+      "title": "GOV.UK Driving without insurance",
+      "type": "Free official help",
+      "blurb": "Official summary of the penalties for driving uninsured, court outcomes and vehicle seizure.",
+      "phone": "",
+      "url": "https://www.gov.uk/vehicle-insurance/driving-without-insurance",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-free-legal-advice-at-the-police-station",
+      "title": "Free legal advice at the police station",
+      "kind": "free",
+      "blurb": "If you are questioned at a police station, you can have free independent legal advice from the duty solicitor, available 24 hours a day, or your own solicitor.",
+      "url": "https://www.gov.uk/arrested-your-rights/legal-advice-at-the-police-station",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-askmid-navigate",
+      "title": "askMID (Navigate)",
+      "kind": "free",
+      "blurb": "Checks the Motor Insurance Database to see whether a vehicle shows as insured. Checking a vehicle owned, registered or insured by you or your employer is free.",
+      "url": "https://www.askmid.com/",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-driving-without-insurance",
+      "title": "GOV.UK Driving without insurance",
+      "kind": "free",
+      "blurb": "Official summary of the penalties for driving uninsured, court outcomes and vehicle seizure.",
+      "url": "https://www.gov.uk/vehicle-insurance/driving-without-insurance",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 27 Dec 2026",
+  "generatedAt": "2026-12-27T12:15:10.450Z"
+}

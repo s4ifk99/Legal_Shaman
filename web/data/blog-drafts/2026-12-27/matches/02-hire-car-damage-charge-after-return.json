@@ -1,0 +1,52 @@
+{
+  "query": "The car hire company charged me for damage after I returned the car: what are my rights in England and Wales?. England. Who helps?",
+  "title": "The car hire company charged me for damage after I returned the car: what are my rights in England and Wales",
+  "matter": "consumer",
+  "matterType": "crime",
+  "freeHelp": [
+    {
+      "id": "curated-bvrla-dispute-resolution-service",
+      "title": "BVRLA dispute resolution service",
+      "type": "Free official help",
+      "blurb": "Free, government approved alternative dispute resolution for complaints about BVRLA member rental and leasing companies on UK transactions, including damage charges. You must complete the company's complaints process first and contact the BVRLA within 12 months of its final response.",
+      "phone": "",
+      "url": "https://www.bvrla.co.uk/consumer-advice/making-a-complaint-adr.html",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Free official help",
+      "blurb": "Free, independent service that settles complaints about banks and card providers, including a refused chargeback or Section 75 claim, once you have complained to the bank first and had a final response or waited 8 weeks.",
+      "phone": "0800 023 4567",
+      "url": "https://www.financial-ombudsman.org.uk/",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-bvrla-dispute-resolution-service",
+      "title": "BVRLA dispute resolution service",
+      "kind": "free",
+      "blurb": "Free, government approved alternative dispute resolution for complaints about BVRLA member rental and leasing companies on UK transactions, including damage charges. You must complete the company's complaints process first and contact the BVRLA within 12 months of its final response.",
+      "url": "https://www.bvrla.co.uk/consumer-advice/making-a-complaint-adr.html",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "kind": "free",
+      "blurb": "Free, independent service that settles complaints about banks and card providers, including a refused chargeback or Section 75 claim, once you have complained to the bank first and had a final response or waited 8 weeks.",
+      "url": "https://www.financial-ombudsman.org.uk/",
+      "phone": "0800 023 4567",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 27 Dec 2026",
+  "generatedAt": "2026-12-27T12:15:10.418Z"
+}

@@ -1,0 +1,52 @@
+{
+  "query": "Do I have to tell the DVLA about a medical condition in England and Wales?. England. Who helps?",
+  "title": "Do I have to tell the DVLA about a medical condition in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-check-if-a-health-condition-affects-your-driving",
+      "title": "GOV.UK Check if a health condition affects your driving",
+      "type": "Free official help",
+      "blurb": "Official DVLA checker for the A to Z of medical conditions. Car and motorcycle licence holders can check and report a condition online for free, and it explains when to surrender your licence.",
+      "phone": "",
+      "url": "https://www.gov.uk/health-conditions-and-driving",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-telling-dvla-about-a-medical-condition",
+      "title": "GOV.UK Telling DVLA about a medical condition",
+      "type": "Free official help",
+      "blurb": "Official guide to notifiable conditions, how to tell DVLA, surrendering your licence, and the rules for first licences and renewals at 70 or over.",
+      "phone": "",
+      "url": "https://www.gov.uk/driving-medical-conditions",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-uk-check-if-a-health-condition-affects-your-driving",
+      "title": "GOV.UK Check if a health condition affects your driving",
+      "kind": "free",
+      "blurb": "Official DVLA checker for the A to Z of medical conditions. Car and motorcycle licence holders can check and report a condition online for free, and it explains when to surrender your licence.",
+      "url": "https://www.gov.uk/health-conditions-and-driving",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-telling-dvla-about-a-medical-condition",
+      "title": "GOV.UK Telling DVLA about a medical condition",
+      "kind": "free",
+      "blurb": "Official guide to notifiable conditions, how to tell DVLA, surrendering your licence, and the rules for first licences and renewals at 70 or over.",
+      "url": "https://www.gov.uk/driving-medical-conditions",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 27 Dec 2026",
+  "generatedAt": "2026-12-27T12:15:10.458Z"
+}

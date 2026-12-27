@@ -1,0 +1,54 @@
+{
+  "queryKeys": [
+    "I bought a used car from a private seller and it is faulty: what are my rights in England and Wales",
+    "I bought a used car from a private seller and it is faulty: what are my rights in England and Wales?",
+    "I bought a used car from a private seller and it is faulty: what are my rights in England and Wales?. England. Who helps?"
+  ],
+  "title": "I bought a used car from a private seller and it is faulty: what are my rights in England and Wales",
+  "wikiId": "Areas/Consumer Rights/Faulty Goods and Services/I bought a used car from a private seller and it is faulty: what are my rights in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Consumer%20Rights/Faulty%20Goods%20and%20Services/I%20bought%20a%20used%20car%20from%20a%20private%20seller%20and%20it%20is%20faulty%3A%20what%20are%20my%20rights%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-check-mot-history",
+      "title": "GOV.UK Check MOT history",
+      "type": "Free official help",
+      "blurb": "Free official check of a vehicle's MOT results, recorded mileage, failures and advisories, useful evidence if the car was misdescribed.",
+      "phone": "",
+      "url": "https://www.gov.uk/check-mot-history",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-get-vehicle-information-from-dvla",
+      "title": "GOV.UK Get vehicle information from DVLA",
+      "type": "Free official help",
+      "blurb": "Free official check of a vehicle's make, colour, tax status, MOT status and date of first registration against what the seller told you.",
+      "phone": "",
+      "url": "https://www.gov.uk/get-vehicle-information-from-dvla",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-trading-standards-via-gov-uk",
+      "title": "Trading Standards (via GOV.UK)",
+      "type": "Free official help",
+      "blurb": "Your local council's Trading Standards service enforces consumer protection law, including misleading prices and traders who pretend to be private sellers. Reports help them act against the business.",
+      "phone": "",
+      "url": "https://www.gov.uk/find-local-trading-standards-office",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-make-a-court-claim-for-money",
+      "title": "GOV.UK Make a court claim for money",
+      "type": "Free official help",
+      "blurb": "Official guide to starting a county court claim online or by post to recover money you are owed, including when the court may offer free mediation. Court fees apply, but you may get help with fees on a low income.",
+      "phone": "",
+      "url": "https://www.gov.uk/make-court-claim-for-money",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-27T12:17:49.658Z",
+  "stage": "published"
+}

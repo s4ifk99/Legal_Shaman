@@ -1,0 +1,71 @@
+{
+  "query": "I was sick on holiday: can I get my annual leave back in England and Wales?. England. Who helps?",
+  "title": "I was sick on holiday: can I get my annual leave back in England and Wales",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "type": "Free official help",
+      "blurb": "Free impartial advice on employment rights, holiday, pay and time off, and early conciliation, which you must normally contact before making most employment tribunal claims.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-holiday-entitlement",
+      "title": "GOV.UK Holiday entitlement",
+      "type": "Free official help",
+      "blurb": "Official guide to statutory holiday entitlement, holiday pay, carrying over leave and how bank holidays count.",
+      "phone": "",
+      "url": "https://www.gov.uk/holiday-entitlement-rights",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-statutory-sick-pay",
+      "title": "GOV.UK Statutory Sick Pay",
+      "type": "Free official help",
+      "blurb": "Official guide to who qualifies for statutory sick pay, how much it is and what to do if your employer will not pay it.",
+      "phone": "",
+      "url": "https://www.gov.uk/statutory-sick-pay",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "kind": "free",
+      "blurb": "Free impartial advice on employment rights, holiday, pay and time off, and early conciliation, which you must normally contact before making most employment tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-holiday-entitlement",
+      "title": "GOV.UK Holiday entitlement",
+      "kind": "free",
+      "blurb": "Official guide to statutory holiday entitlement, holiday pay, carrying over leave and how bank holidays count.",
+      "url": "https://www.gov.uk/holiday-entitlement-rights",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-statutory-sick-pay",
+      "title": "GOV.UK Statutory Sick Pay",
+      "kind": "free",
+      "blurb": "Official guide to who qualifies for statutory sick pay, how much it is and what to do if your employer will not pay it.",
+      "url": "https://www.gov.uk/statutory-sick-pay",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 27 Dec 2026",
+  "generatedAt": "2026-12-27T12:15:10.435Z"
+}

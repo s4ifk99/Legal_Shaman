@@ -1,0 +1,71 @@
+{
+  "query": "Can I take time off work for a family emergency in England and Wales?. England. Who helps?",
+  "title": "Can I take time off work for a family emergency in England and Wales",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "type": "Free official help",
+      "blurb": "Free impartial advice on employment rights, holiday, pay and time off, and early conciliation, which you must normally contact before making most employment tribunal claims.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-time-off-for-family-and-dependants",
+      "title": "GOV.UK Time off for family and dependants",
+      "type": "Free official help",
+      "blurb": "Official guide to who counts as a dependant, how much time you can take, pay and the exceptions for situations you knew about in advance.",
+      "phone": "",
+      "url": "https://www.gov.uk/time-off-for-dependants",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-carer-s-leave",
+      "title": "GOV.UK Carer's leave",
+      "type": "Free official help",
+      "blurb": "Official guide to the day one right to up to one week of unpaid carer's leave every 12 months for employees caring for a dependant with a long term care need.",
+      "phone": "",
+      "url": "https://www.gov.uk/carers-leave",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "kind": "free",
+      "blurb": "Free impartial advice on employment rights, holiday, pay and time off, and early conciliation, which you must normally contact before making most employment tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-time-off-for-family-and-dependants",
+      "title": "GOV.UK Time off for family and dependants",
+      "kind": "free",
+      "blurb": "Official guide to who counts as a dependant, how much time you can take, pay and the exceptions for situations you knew about in advance.",
+      "url": "https://www.gov.uk/time-off-for-dependants",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-carer-s-leave",
+      "title": "GOV.UK Carer's leave",
+      "kind": "free",
+      "blurb": "Official guide to the day one right to up to one week of unpaid carer's leave every 12 months for employees caring for a dependant with a long term care need.",
+      "url": "https://www.gov.uk/carers-leave",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 27 Dec 2026",
+  "generatedAt": "2026-12-27T12:15:10.464Z"
+}
