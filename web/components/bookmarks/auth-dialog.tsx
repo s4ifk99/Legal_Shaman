@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TurnstileField, type TurnstileHandle } from "@/components/auth/turnstile-field";
+import { OAuthButtons } from "@/components/auth/oauth-buttons";
 import { resolveApiUrl } from "@/lib/site/api-url";
 import { ChatDisclosure } from "@/components/account/chat-disclosure";
 
@@ -25,6 +26,8 @@ type AuthDialogProps = {
   onSuccess: (user: PublicUser) => void;
   reason?: AuthDialogReason;
   pendingFirmName?: string;
+  /** Relative path returned to after OAuth (defaults to current path). */
+  oauthNext?: string;
 };
 
 const AUTH_FETCH_TIMEOUT_MS = 20_000;
@@ -130,6 +133,7 @@ export function AuthDialog({
   onSuccess,
   reason = "bookmark",
   pendingFirmName,
+  oauthNext,
 }: AuthDialogProps) {
   const [tab, setTab] = useState<"register" | "login" | "forgot">(() => defaultTabForReason(reason));
   const [name, setName] = useState("");
@@ -144,6 +148,11 @@ export function AuthDialog({
   const turnstileRef = useRef<TurnstileHandle>(null);
 
   const { title, description } = copyForReason(reason, pendingFirmName);
+  const oauthReturnTo =
+    oauthNext ||
+    (typeof window !== "undefined"
+      ? `${window.location.pathname}${window.location.search}` || "/"
+      : "/");
   // Always require CAPTCHA when a public site key exists; localhost uses CF test keys.
   const turnstileRequired = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim());
 
@@ -410,6 +419,7 @@ export function AuthDialog({
               <Button type="submit" className="w-full" disabled={submitting}>
                 {submitting ? "Creating account…" : "Create free account"}
               </Button>
+              <OAuthButtons next={oauthReturnTo} />
             </form>
           </TabsContent>
 
@@ -462,6 +472,7 @@ export function AuthDialog({
               >
                 Forgot password?
               </button>
+              <OAuthButtons next={oauthReturnTo} />
             </form>
           </TabsContent>
         </Tabs>
