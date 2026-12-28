@@ -1,0 +1,31 @@
+title = "Legal Shaman gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Documented placeholders and public local test keys"
+paths = [
+  '''web/\.env\.example$''',
+  '''(.*?)docs?/.*\.md$''',
+  '''README\.md$''',
+  '''(^|/)node_modules/''',
+  '''(^|/)\.next/''',
+  '''(^|/)security-reports/''',
+  '''(^|/)\.security-scan-bin/''',
+  '''(^|/)\.env\.local$''',
+  '''(^|/)web/\.env$''',
+  '''(^|/)\.security-scan-bin/''',
+  '''(^|/)security-reports/''',
+  '''web/data/wiki-index\.json$''',
+]
+regexes = [
+  '''1x00000000000000000000AA''',
+  '''1x0000000000000000000000000000000AA''',
+  '''dev_master_key''',
+  '''sk-or-\.\.\.''',
+  '''re_\.\.\.''',
+  '''postgresql://postgres:postgres@localhost:5432/legal_shaman''',
+  # Public Ahrefs Web Analytics site key shipped to browsers.
+  '''5ar5K5mpXwwkcFGOTKH51Q''',
+]
