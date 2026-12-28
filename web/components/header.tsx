@@ -158,6 +158,11 @@ export function Header() {
                 <Bookmark className="h-4 w-4" />
                 Your case
               </NavBoxLink>
+              {user ? (
+                <NavBoxLink href="/messages" active={pathname === "/messages" || pathname.startsWith("/messages/")}>
+                  Messages
+                </NavBoxLink>
+              ) : null}
               {!user ? (
                 <NavBoxButton variant="primary" onClick={() => openAuth("login")}>
                   Login
@@ -229,6 +234,16 @@ export function Header() {
               <Bookmark className="h-4 w-4" />
               Your case
             </NavBoxLink>
+            {user ? (
+              <NavBoxLink
+                href="/messages"
+                active={pathname === "/messages" || pathname.startsWith("/messages/")}
+                className="w-full"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Messages
+              </NavBoxLink>
+            ) : null}
             {!user ? (
               <NavBoxButton
                 variant="primary"

@@ -21,6 +21,7 @@ export function SimpleHeader() {
   const onAsk =
     pathname.startsWith("/ask-the-shaman") && !pathname.includes("/wiki");
   const onCase = pathname === "/my-case" || pathname.startsWith("/my-case/");
+  const onMessages = pathname === "/messages" || pathname.startsWith("/messages/");
   const onAccount = pathname === "/account" || pathname.startsWith("/account/");
   const onBlog = pathname.startsWith("/blog");
 
@@ -71,6 +72,9 @@ export function SimpleHeader() {
             </button>
           ) : (
             <>
+              <Link href="/messages" className={navLinkClass(onMessages)}>
+                Messages
+              </Link>
               <Link href="/account" className={navLinkClass(onAccount)}>
                 Settings
               </Link>
@@ -149,6 +153,13 @@ export function SimpleHeader() {
               </button>
             ) : (
               <>
+                <Link
+                  href="/messages"
+                  className={navLinkClass(onMessages, "w-full justify-center")}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  Messages
+                </Link>
                 <Link
                   href="/account"
                   className={navLinkClass(onAccount, "w-full justify-center")}

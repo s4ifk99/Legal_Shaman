@@ -155,6 +155,7 @@
     "test:accounts": "tsx --conditions=react-server --test lib/chats/__tests__/accounts-chat.test.ts",
     "chats:weekly-purge": "tsx scripts/chats-weekly-purge.ts",
     "test:case-manager": "tsx --conditions=react-server --test lib/case-manager/__tests__/case-manager.test.ts",
+    "test:messages": "tsx --test lib/messages/__tests__/inbox.test.ts && tsx --conditions=react-server --experimental-test-module-mocks --test lib/messages/__tests__/messages-routes.test.ts",
     "case-manager:tick": "bash scripts/case-manager-tick.sh",
     "test:organic-partners": "tsx --test lib/organic-partners/__tests__/organic-partners.test.ts",
     "test:billing": "tsx --test lib/billing/__tests__/billing-stripe.test.ts && tsx --conditions=react-server --experimental-test-module-mocks --test lib/billing/__tests__/billing-routes.test.ts",

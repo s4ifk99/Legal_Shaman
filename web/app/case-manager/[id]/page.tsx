@@ -45,7 +45,11 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
 
   return (
     <main className="mx-auto max-w-3xl space-y-5 p-6">
-      <p className="text-xs"><Link href="/case-manager" className="underline">← Your cases</Link></p>
+      <p className="text-xs">
+        <Link href="/case-manager" className="underline">← Your cases</Link>
+        {" · "}
+        <Link href="/messages" className="underline">Messages inbox</Link>
+      </p>
       <h1 className="font-serif text-2xl font-bold">{c.title}</h1>
       {msg ? <p className="rounded-lg bg-muted px-3 py-2 text-sm" role="status">{msg}</p> : null}
       {!data.subscriptionActive ? (

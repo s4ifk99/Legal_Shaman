@@ -1,0 +1,92 @@
+import type { InboxThreadDetail, InboxThreadSummary } from "@/lib/messages/inbox";
+
+/** Fixture threads for /dev/messages-preview screenshots only. */
+export const PREVIEW_THREADS: InboxThreadSummary[] = [
+  {
+    id: "svc:preview-replied",
+    managedCaseId: "case-preview",
+    caseShortId: "px91",
+    caseTitle: "Housing deposit dispute",
+    caseServiceId: "preview-replied",
+    counterpartName: "Citizens Advice",
+    counterpartEmail: "advice@example.org",
+    subject: "Advice request: housing deposit",
+    preview: "CAB offered an appointment next Tuesday morning.",
+    status: "replied",
+    statusLabel: "Replied",
+    lastAt: "2026-12-22T11:00:00.000Z",
+    messageCount: 2,
+  },
+  {
+    id: "svc:preview-sent",
+    managedCaseId: "case-preview",
+    caseShortId: "px91",
+    caseTitle: "Housing deposit dispute",
+    caseServiceId: "preview-sent",
+    counterpartName: "Smith & Co Solicitors",
+    counterpartEmail: "lawyer@example.com",
+    subject: "Enquiry on behalf of a client",
+    preview: "Hello, we are writing on behalf of our client about a tenancy deposit.",
+    status: "sent",
+    statusLabel: "Sent",
+    lastAt: "2026-12-20T10:00:00.000Z",
+    messageCount: 1,
+  },
+];
+
+export const PREVIEW_DETAILS: Record<string, InboxThreadDetail> = {
+  "svc:preview-replied": {
+    ...PREVIEW_THREADS[0]!,
+    caseHref: "/case-manager/case-preview",
+    messages: [
+      {
+        id: "m-out-cab",
+        direction: "out",
+        kind: "enquiry",
+        status: "sent",
+        fromAddress: "case-px91@cases.legalshaman.com",
+        toAddress: "advice@example.org",
+        subject: "Advice request: housing deposit",
+        body: "Hello,\n\nWe are writing on behalf of our client about a tenancy deposit that has not been returned.\n\nCould you advise on next steps?\n\nKind regards,\nLegal Shaman (on behalf of the client)",
+        aiSummary: null,
+        sentAt: "2026-12-21T09:00:00.000Z",
+        createdAt: "2026-12-21T09:00:00.000Z",
+        role: "outbound",
+      },
+      {
+        id: "m-in-cab",
+        direction: "in",
+        kind: "enquiry",
+        status: "received",
+        fromAddress: "advice@example.org",
+        toAddress: "case-px91@cases.legalshaman.com",
+        subject: "Re: Advice request: housing deposit",
+        body: "Thanks for getting in touch. We can offer a telephone appointment next Tuesday morning. Please reply to confirm.",
+        aiSummary: "CAB offered an appointment next Tuesday morning.",
+        sentAt: null,
+        createdAt: "2026-12-22T11:00:00.000Z",
+        role: "inbound",
+      },
+    ],
+  },
+  "svc:preview-sent": {
+    ...PREVIEW_THREADS[1]!,
+    caseHref: "/case-manager/case-preview",
+    messages: [
+      {
+        id: "m-out-smith",
+        direction: "out",
+        kind: "enquiry",
+        status: "sent",
+        fromAddress: "case-px91@cases.legalshaman.com",
+        toAddress: "lawyer@example.com",
+        subject: "Enquiry on behalf of a client",
+        body: "Hello,\n\nWe are writing on behalf of our client about a tenancy deposit.\n\nPlease let us know whether you can help and your typical fees for an initial consultation.\n\nKind regards,\nLegal Shaman (on behalf of the client)",
+        aiSummary: null,
+        sentAt: "2026-12-20T10:00:00.000Z",
+        createdAt: "2026-12-20T10:00:00.000Z",
+        role: "outbound",
+      },
+    ],
+  },
+};
