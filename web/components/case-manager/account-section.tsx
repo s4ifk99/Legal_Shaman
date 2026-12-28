@@ -56,6 +56,7 @@ function CaseManagerAccountBody({ s }: { s: Status }) {
       </p>
       <div className="flex flex-wrap gap-3">
         <Link href="/case-manager" className="underline">Your cases ({s.cases.length})</Link>
+        <Link href="/messages" className="underline">Messages inbox</Link>
         {s.hasCustomer ? <button type="button" className="underline" onClick={() => void portal()}>Manage or cancel subscription</button> : null}
       </div>
       {msg ? <p role="status">{msg}</p> : null}
