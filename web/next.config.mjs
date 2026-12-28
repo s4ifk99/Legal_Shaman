@@ -8,6 +8,8 @@ const nextConfig = {
   // Aramb Third Eye uses WebSocket (`ws` + optional native `bufferutil`). Webpack
   // bundling breaks bufferutil.mask → "b.mask is not a function" on Vercel.
   serverExternalPackages: ["@aramb-ai/sdk", "ws", "bufferutil"],
+  // Hide the Next.js N badge so it cannot cover the mobile mic or sheet footer.
+  devIndicators: false,
   typescript: {
     ignoreBuildErrors: true,
   },

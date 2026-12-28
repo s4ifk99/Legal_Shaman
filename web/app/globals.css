@@ -350,6 +350,23 @@
   }
 }
 
+/* Ask the Shaman chat column: same horizontal span as .ls-rothko__zone colour blocks. */
+.ls-ask-chat-width {
+  width: 100%;
+}
+
+@media (min-width: 48em) {
+  .ls-ask-chat-width {
+    width: 88%; /* matches zone left/right 6% */
+  }
+}
+
+@media (min-width: 62.5em) {
+  .ls-ask-chat-width {
+    width: 72%; /* matches zone left/right 14% */
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ls-rothko,
   .ls-rothko__zone {

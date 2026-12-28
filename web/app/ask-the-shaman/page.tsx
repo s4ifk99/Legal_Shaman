@@ -124,7 +124,7 @@ export default async function AskTheShamanPage({ searchParams }: PageProps) {
   // Escape hatches: ?classic=1, ?guided=1.
   // `q` prefills the composer (used by the wiki guide search A/B).
   if (isV3SimpleShellEnabled() && !forceClassic && !showGuided) {
-    return <AskTheShamanV3 belowFold={<LatestGuides />} initialQuery={initialQuery} />;
+    return <AskTheShamanV3 initialQuery={initialQuery} />;
   }
 
   const hdrs = await headers();
