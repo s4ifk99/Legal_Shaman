@@ -1,0 +1,71 @@
+{
+  "query": "Caught going through a red light: what is the penalty in England and Wales?. England. Who helps?",
+  "title": "Caught going through a red light: what is the penalty in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-penalty-points-endorsements",
+      "title": "GOV.UK Penalty points (endorsements)",
+      "type": "Free official help",
+      "blurb": "Official list of endorsement codes and penalty points, including TS10 for failing to comply with traffic light signals, how long endorsements stay on your record, and the rules for new drivers.",
+      "phone": "",
+      "url": "https://www.gov.uk/penalty-points-endorsements",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-highway-code-light-signals-controlling-traffic",
+      "title": "Highway Code: light signals controlling traffic",
+      "type": "Free official help",
+      "blurb": "Official Highway Code explanation of red, red and amber, amber and green traffic lights and the stop line.",
+      "phone": "",
+      "url": "https://www.gov.uk/guidance/the-highway-code/light-signals-controlling-traffic",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-free-legal-advice-at-the-police-station",
+      "title": "Free legal advice at the police station",
+      "type": "Free official help",
+      "blurb": "If you are questioned at a police station, you can have free independent legal advice from the duty solicitor, available 24 hours a day, or your own solicitor.",
+      "phone": "",
+      "url": "https://www.gov.uk/arrested-your-rights/legal-advice-at-the-police-station",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-uk-penalty-points-endorsements",
+      "title": "GOV.UK Penalty points (endorsements)",
+      "kind": "free",
+      "blurb": "Official list of endorsement codes and penalty points, including TS10 for failing to comply with traffic light signals, how long endorsements stay on your record, and the rules for new drivers.",
+      "url": "https://www.gov.uk/penalty-points-endorsements",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-highway-code-light-signals-controlling-traffic",
+      "title": "Highway Code: light signals controlling traffic",
+      "kind": "free",
+      "blurb": "Official Highway Code explanation of red, red and amber, amber and green traffic lights and the stop line.",
+      "url": "https://www.gov.uk/guidance/the-highway-code/light-signals-controlling-traffic",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-free-legal-advice-at-the-police-station",
+      "title": "Free legal advice at the police station",
+      "kind": "free",
+      "blurb": "If you are questioned at a police station, you can have free independent legal advice from the duty solicitor, available 24 hours a day, or your own solicitor.",
+      "url": "https://www.gov.uk/arrested-your-rights/legal-advice-at-the-police-station",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 28 Dec 2026",
+  "generatedAt": "2026-12-28T12:14:29.670Z"
+}

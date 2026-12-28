@@ -1,0 +1,71 @@
+{
+  "query": "Can my partner and I share time off work after our baby is born in England and Wales?. England. Who helps?",
+  "title": "Can my partner and I share time off work after our baby is born in England and Wales",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "type": "Free official help",
+      "blurb": "Free impartial advice on employment rights, family leave and pay, and early conciliation, which you must normally contact before making most employment tribunal claims.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-shared-parental-leave-and-pay",
+      "title": "GOV.UK Shared Parental Leave and Pay",
+      "type": "Free official help",
+      "blurb": "Official guide to how Shared Parental Leave and Pay works, eligibility for birth and adoptive parents, how much you get, when leave can start, blocks of leave, and how to apply.",
+      "phone": "",
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-plan-your-shared-parental-leave-and-pay",
+      "title": "GOV.UK Plan your Shared Parental Leave and Pay",
+      "type": "Free official help",
+      "blurb": "Free planning tool to check when you and your partner can take leave and how much statutory pay you will get.",
+      "phone": "",
+      "url": "https://www.gov.uk/plan-shared-parental-leave-pay",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "kind": "free",
+      "blurb": "Free impartial advice on employment rights, family leave and pay, and early conciliation, which you must normally contact before making most employment tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-shared-parental-leave-and-pay",
+      "title": "GOV.UK Shared Parental Leave and Pay",
+      "kind": "free",
+      "blurb": "Official guide to how Shared Parental Leave and Pay works, eligibility for birth and adoptive parents, how much you get, when leave can start, blocks of leave, and how to apply.",
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-plan-your-shared-parental-leave-and-pay",
+      "title": "GOV.UK Plan your Shared Parental Leave and Pay",
+      "kind": "free",
+      "blurb": "Free planning tool to check when you and your partner can take leave and how much statutory pay you will get.",
+      "url": "https://www.gov.uk/plan-shared-parental-leave-pay",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 28 Dec 2026",
+  "generatedAt": "2026-12-28T12:14:29.696Z"
+}

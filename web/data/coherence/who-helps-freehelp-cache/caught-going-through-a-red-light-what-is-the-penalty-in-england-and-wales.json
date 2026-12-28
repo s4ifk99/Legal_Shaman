@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "Caught going through a red light: what is the penalty in England and Wales?",
+    "Caught going through a red light: what is the penalty in England and Wales?. England. Who helps?",
+    "Caught going through a red light: what is the penalty in England and Wales"
+  ],
+  "title": "Caught going through a red light: what is the penalty in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/Caught going through a red light: what is the penalty in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/Caught%20going%20through%20a%20red%20light%3A%20what%20is%20the%20penalty%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-penalty-points-endorsements",
+      "title": "GOV.UK Penalty points (endorsements)",
+      "type": "Free official help",
+      "blurb": "Official list of endorsement codes and penalty points, including TS10 for failing to comply with traffic light signals, how long endorsements stay on your record, and the rules for new drivers.",
+      "phone": "",
+      "url": "https://www.gov.uk/penalty-points-endorsements",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-highway-code-light-signals-controlling-traffic",
+      "title": "Highway Code: light signals controlling traffic",
+      "type": "Free official help",
+      "blurb": "Official Highway Code explanation of red, red and amber, amber and green traffic lights and the stop line.",
+      "phone": "",
+      "url": "https://www.gov.uk/guidance/the-highway-code/light-signals-controlling-traffic",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-free-legal-advice-at-the-police-station",
+      "title": "Free legal advice at the police station",
+      "type": "Free official help",
+      "blurb": "If you are questioned at a police station, you can have free independent legal advice from the duty solicitor, available 24 hours a day, or your own solicitor.",
+      "phone": "",
+      "url": "https://www.gov.uk/arrested-your-rights/legal-advice-at-the-police-station",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-28T12:16:03.096Z",
+  "stage": "published"
+}

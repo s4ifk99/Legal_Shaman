@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "Not wearing a seat belt: what is the fine in England and Wales?",
+    "Not wearing a seat belt: what is the fine in England and Wales?. England. Who helps?",
+    "Not wearing a seat belt: what is the fine in England and Wales"
+  ],
+  "title": "Not wearing a seat belt: what is the fine in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/Not wearing a seat belt: what is the fine in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/Not%20wearing%20a%20seat%20belt%3A%20what%20is%20the%20fine%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-seat-belts-the-law",
+      "title": "GOV.UK Seat belts: the law",
+      "type": "Free official help",
+      "blurb": "Official guide to when seat belts must be worn, the rules for children, the exceptions, medical exemptions and the maximum £500 fine.",
+      "phone": "",
+      "url": "https://www.gov.uk/seat-belts-law",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-child-car-seats-the-law",
+      "title": "GOV.UK Child car seats: the law",
+      "type": "Free official help",
+      "blurb": "Official guide to which child car seat a child needs, height and age rules, and when a child can use an adult seat belt.",
+      "phone": "",
+      "url": "https://www.gov.uk/child-car-seats-the-rules",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-free-legal-advice-at-the-police-station",
+      "title": "Free legal advice at the police station",
+      "type": "Free official help",
+      "blurb": "If you are questioned at a police station, you can have free independent legal advice from the duty solicitor, available 24 hours a day, or your own solicitor.",
+      "phone": "",
+      "url": "https://www.gov.uk/arrested-your-rights/legal-advice-at-the-police-station",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-28T12:15:51.375Z",
+  "stage": "published"
+}

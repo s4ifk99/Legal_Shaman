@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-28",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 28 Dec 2026 (being caught driving an untaxed car, not wearing a seat belt, illegal or bald tyres, going through a red light, yellow box junction penalty charge notices, being caught drug driving, and sharing time off work after a baby is born). Fact checked against official sources on 28 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand with verified free and relevant doors. No Citizens Advice mentions, no auto generated What ... would actually do here sections, and full service descriptions included directly in Practical Guidance.",
+  "drafts": [
+    {
+      "file": "01-caught-driving-untaxed-car-penalty.md",
+      "title": "Caught driving an untaxed car: what happens in England and Wales?",
+      "demandRef": "caught-driving-untaxed-car-penalty",
+      "matter": "other",
+      "why": "High search motoring question covering the £80 late licensing penalty reduced to £40 within 33 days, out of court settlements, court penalties of £1,000 or five times the tax, SORN, clamping fees and DVLA appeals.",
+      "matchFile": "matches/01-caught-driving-untaxed-car-penalty.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-not-wearing-seat-belt-fine.md",
+      "title": "Not wearing a seat belt: what is the fine in England and Wales?",
+      "demandRef": "not-wearing-seat-belt-fine",
+      "matter": "other",
+      "why": "High search motoring question covering the duty to wear a seat belt, the £100 fixed penalty, the £500 maximum court fine, no penalty points, child car seat rules and exceptions.",
+      "matchFile": "matches/02-not-wearing-seat-belt-fine.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-illegal-bald-tyres-penalty.md",
+      "title": "Caught driving with illegal or bald tyres: what is the penalty in England and Wales?",
+      "demandRef": "illegal-bald-tyres-penalty",
+      "matter": "other",
+      "why": "High search motoring question covering the 1.6mm tread limit, the £100 fixed penalty and 3 penalty points, court fines up to £2,500, the CU30 endorsement and new driver rules.",
+      "matchFile": "matches/03-illegal-bald-tyres-penalty.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-caught-going-through-red-light-penalty.md",
+      "title": "Caught going through a red light: what is the penalty in England and Wales?",
+      "demandRef": "caught-going-through-red-light-penalty",
+      "matter": "other",
+      "why": "High search motoring question covering red and amber light rules, the £100 fixed penalty and 3 penalty points, the £1,000 court fine, the TS10 endorsement and new driver rules.",
+      "matchFile": "matches/04-caught-going-through-red-light-penalty.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-yellow-box-junction-penalty-charge-notice.md",
+      "title": "I got a yellow box junction penalty charge notice: how do I challenge it in England and Wales?",
+      "demandRef": "yellow-box-junction-penalty-charge-notice",
+      "matter": "parking",
+      "why": "High search motoring question covering Highway Code Rule 174, the right turn exception, penalty charges of up to £70 outside London and £160 in London, the 50% discount, representations and appeals to the Traffic Penalty Tribunal or London Tribunals.",
+      "matchFile": "matches/05-yellow-box-junction-penalty-charge-notice.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-caught-drug-driving-penalty.md",
+      "title": "Caught drug driving: what happens in England and Wales?",
+      "demandRef": "caught-drug-driving-penalty",
+      "matter": "other",
+      "why": "High search motoring offence question covering driving while unfit through drugs, specified drug limits, prescription medicine rules, roadside tests, the minimum 1 year ban, unlimited fine, prison, and free police station legal advice.",
+      "matchFile": "matches/06-caught-drug-driving-penalty.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-share-leave-after-baby-born.md",
+      "title": "Can my partner and I share time off work after our baby is born in England and Wales?",
+      "demandRef": "share-leave-after-baby-born",
+      "matter": "employment",
+      "why": "High search employment question covering Shared Parental Leave of up to 50 weeks and 37 weeks of pay, eligibility, the £194.32 weekly rate, 8 weeks' notice, blocks of leave, SPLIT days and the 6 month employment tribunal time limit from 1 October 2026.",
+      "matchFile": "matches/07-share-leave-after-baby-born.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

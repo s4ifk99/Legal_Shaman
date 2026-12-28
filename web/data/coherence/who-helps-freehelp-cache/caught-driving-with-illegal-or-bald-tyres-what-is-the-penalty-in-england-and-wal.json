@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "Caught driving with illegal or bald tyres: what is the penalty in England and Wales?",
+    "Caught driving with illegal or bald tyres: what is the penalty in England and Wales?. England. Who helps?",
+    "Caught driving with illegal or bald tyres: what is the penalty in England and Wales"
+  ],
+  "title": "Caught driving with illegal or bald tyres: what is the penalty in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/Caught driving with illegal or bald tyres: what is the penalty in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/Caught%20driving%20with%20illegal%20or%20bald%20tyres%3A%20what%20is%20the%20penalty%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-penalty-points-endorsements",
+      "title": "GOV.UK Penalty points (endorsements)",
+      "type": "Free official help",
+      "blurb": "Official list of endorsement codes and penalty points, including CU30 for defective tyres, how long endorsements stay on your record, and the rules for new drivers.",
+      "phone": "",
+      "url": "https://www.gov.uk/penalty-points-endorsements",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-highway-code-annex-6-vehicle-maintenance-safety-and-security",
+      "title": "Highway Code Annex 6: vehicle maintenance, safety and security",
+      "type": "Free official help",
+      "blurb": "Official Highway Code guidance on tyre tread depth, tyre condition and tyre pressures.",
+      "phone": "",
+      "url": "https://www.gov.uk/guidance/the-highway-code/annex-6-vehicle-maintenance-safety-and-security",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-check-the-mot-history-of-a-vehicle",
+      "title": "GOV.UK Check the MOT history of a vehicle",
+      "type": "Free official help",
+      "blurb": "Free checker showing past MOT results, including whether the vehicle passed or failed and why it failed, which can include tyre defects.",
+      "phone": "",
+      "url": "https://www.gov.uk/check-mot-history",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-28T12:15:57.116Z",
+  "stage": "published"
+}

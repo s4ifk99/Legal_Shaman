@@ -1,0 +1,71 @@
+{
+  "query": "Caught driving with illegal or bald tyres: what is the penalty in England and Wales?. England. Who helps?",
+  "title": "Caught driving with illegal or bald tyres: what is the penalty in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-penalty-points-endorsements",
+      "title": "GOV.UK Penalty points (endorsements)",
+      "type": "Free official help",
+      "blurb": "Official list of endorsement codes and penalty points, including CU30 for defective tyres, how long endorsements stay on your record, and the rules for new drivers.",
+      "phone": "",
+      "url": "https://www.gov.uk/penalty-points-endorsements",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-highway-code-annex-6-vehicle-maintenance-safety-and-security",
+      "title": "Highway Code Annex 6: vehicle maintenance, safety and security",
+      "type": "Free official help",
+      "blurb": "Official Highway Code guidance on tyre tread depth, tyre condition and tyre pressures.",
+      "phone": "",
+      "url": "https://www.gov.uk/guidance/the-highway-code/annex-6-vehicle-maintenance-safety-and-security",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-check-the-mot-history-of-a-vehicle",
+      "title": "GOV.UK Check the MOT history of a vehicle",
+      "type": "Free official help",
+      "blurb": "Free checker showing past MOT results, including whether the vehicle passed or failed and why it failed, which can include tyre defects.",
+      "phone": "",
+      "url": "https://www.gov.uk/check-mot-history",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-uk-penalty-points-endorsements",
+      "title": "GOV.UK Penalty points (endorsements)",
+      "kind": "free",
+      "blurb": "Official list of endorsement codes and penalty points, including CU30 for defective tyres, how long endorsements stay on your record, and the rules for new drivers.",
+      "url": "https://www.gov.uk/penalty-points-endorsements",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-highway-code-annex-6-vehicle-maintenance-safety-and-security",
+      "title": "Highway Code Annex 6: vehicle maintenance, safety and security",
+      "kind": "free",
+      "blurb": "Official Highway Code guidance on tyre tread depth, tyre condition and tyre pressures.",
+      "url": "https://www.gov.uk/guidance/the-highway-code/annex-6-vehicle-maintenance-safety-and-security",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-check-the-mot-history-of-a-vehicle",
+      "title": "GOV.UK Check the MOT history of a vehicle",
+      "kind": "free",
+      "blurb": "Free checker showing past MOT results, including whether the vehicle passed or failed and why it failed, which can include tyre defects.",
+      "url": "https://www.gov.uk/check-mot-history",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 28 Dec 2026",
+  "generatedAt": "2026-12-28T12:14:29.662Z"
+}

@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "I got a yellow box junction penalty charge notice: how do I challenge it in England and Wales?",
+    "I got a yellow box junction penalty charge notice: how do I challenge it in England and Wales?. England. Who helps?",
+    "I got a yellow box junction penalty charge notice: how do I challenge it in England and Wales"
+  ],
+  "title": "I got a yellow box junction penalty charge notice: how do I challenge it in England and Wales",
+  "wikiId": "Areas/Driving and Parking/Parking and PCNs/I got a yellow box junction penalty charge notice: how do I challenge it in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/I%20got%20a%20yellow%20box%20junction%20penalty%20charge%20notice%3A%20how%20do%20I%20challenge%20it%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-traffic-penalty-tribunal",
+      "title": "Traffic Penalty Tribunal",
+      "type": "Free official help",
+      "blurb": "Free, independent tribunal that decides appeals against moving traffic penalty charge notices issued by councils in England outside London and Wales, after the council has rejected your representations. Appeals can be made online.",
+      "phone": "",
+      "url": "https://www.trafficpenaltytribunal.gov.uk/moving-traffic-pcn-and-appeal-process/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-london-tribunals",
+      "title": "London Tribunals",
+      "type": "Free official help",
+      "blurb": "Free, independent tribunal that decides appeals against penalty charge notices issued by London boroughs and other London enforcement authorities, including moving traffic contraventions, after the authority has rejected your representations.",
+      "phone": "",
+      "url": "https://www.londontribunals.gov.uk/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-highway-code-rule-174-box-junctions",
+      "title": "Highway Code Rule 174: box junctions",
+      "type": "Free official help",
+      "blurb": "Official Highway Code rule on when you can and cannot enter a box junction, including the right turn exception.",
+      "phone": "",
+      "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-28T12:16:08.676Z",
+  "stage": "published"
+}

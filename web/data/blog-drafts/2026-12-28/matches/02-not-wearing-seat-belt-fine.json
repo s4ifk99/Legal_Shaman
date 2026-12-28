@@ -1,0 +1,71 @@
+{
+  "query": "Not wearing a seat belt: what is the fine in England and Wales?. England. Who helps?",
+  "title": "Not wearing a seat belt: what is the fine in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-seat-belts-the-law",
+      "title": "GOV.UK Seat belts: the law",
+      "type": "Free official help",
+      "blurb": "Official guide to when seat belts must be worn, the rules for children, the exceptions, medical exemptions and the maximum £500 fine.",
+      "phone": "",
+      "url": "https://www.gov.uk/seat-belts-law",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-child-car-seats-the-law",
+      "title": "GOV.UK Child car seats: the law",
+      "type": "Free official help",
+      "blurb": "Official guide to which child car seat a child needs, height and age rules, and when a child can use an adult seat belt.",
+      "phone": "",
+      "url": "https://www.gov.uk/child-car-seats-the-rules",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-free-legal-advice-at-the-police-station",
+      "title": "Free legal advice at the police station",
+      "type": "Free official help",
+      "blurb": "If you are questioned at a police station, you can have free independent legal advice from the duty solicitor, available 24 hours a day, or your own solicitor.",
+      "phone": "",
+      "url": "https://www.gov.uk/arrested-your-rights/legal-advice-at-the-police-station",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-uk-seat-belts-the-law",
+      "title": "GOV.UK Seat belts: the law",
+      "kind": "free",
+      "blurb": "Official guide to when seat belts must be worn, the rules for children, the exceptions, medical exemptions and the maximum £500 fine.",
+      "url": "https://www.gov.uk/seat-belts-law",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-child-car-seats-the-law",
+      "title": "GOV.UK Child car seats: the law",
+      "kind": "free",
+      "blurb": "Official guide to which child car seat a child needs, height and age rules, and when a child can use an adult seat belt.",
+      "url": "https://www.gov.uk/child-car-seats-the-rules",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-free-legal-advice-at-the-police-station",
+      "title": "Free legal advice at the police station",
+      "kind": "free",
+      "blurb": "If you are questioned at a police station, you can have free independent legal advice from the duty solicitor, available 24 hours a day, or your own solicitor.",
+      "url": "https://www.gov.uk/arrested-your-rights/legal-advice-at-the-police-station",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 28 Dec 2026",
+  "generatedAt": "2026-12-28T12:14:29.646Z"
+}

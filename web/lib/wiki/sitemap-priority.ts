@@ -253,6 +253,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Courts and Disputes/Starting a Claim/Caught driving without insurance: what happens in England and Wales",
   "Areas/Courts and Disputes/Starting a Claim/Do I have to tell the DVLA about a medical condition in England and Wales",
   "Areas/Work and Employment/Your Rights at Work/Can I take time off work for a family emergency in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Caught driving an untaxed car: what happens in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Not wearing a seat belt: what is the fine in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Caught driving with illegal or bald tyres: what is the penalty in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Caught going through a red light: what is the penalty in England and Wales",
+  "Areas/Driving and Parking/Parking and PCNs/I got a yellow box junction penalty charge notice: how do I challenge it in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Caught drug driving: what happens in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/Can my partner and I share time off work after our baby is born in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

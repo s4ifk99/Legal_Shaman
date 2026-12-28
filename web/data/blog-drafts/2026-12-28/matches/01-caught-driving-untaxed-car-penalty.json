@@ -1,0 +1,109 @@
+{
+  "query": "Caught driving an untaxed car: what happens in England and Wales?. England. Who helps?",
+  "title": "Caught driving an untaxed car: what happens in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-pay-a-dvla-fine",
+      "title": "GOV.UK Pay a DVLA fine",
+      "type": "Free official help",
+      "blurb": "Online service to pay a fine for not taxing a vehicle or declaring it off the road, or the tax owed. Payment by phone is on 0300 790 6808. If the fine is not paid, the vehicle could be clamped or crushed, or details passed to a debt collection agency.",
+      "phone": "0300 790 6808",
+      "url": "https://www.gov.uk/pay-dvla-fine",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-appeal-a-dvla-fine",
+      "title": "GOV.UK Appeal a DVLA fine",
+      "type": "Free official help",
+      "blurb": "Official guide to the limited reasons you can appeal a DVLA fine for not taxing a vehicle, and how to appeal. Forgetting, being away or not getting a reminder are not valid reasons.",
+      "phone": "",
+      "url": "https://www.gov.uk/appeal-dvla-fine",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-check-if-a-vehicle-is-taxed",
+      "title": "GOV.UK Check if a vehicle is taxed",
+      "type": "Free official help",
+      "blurb": "Free checker showing whether a vehicle has up to date tax or a SORN. Records can take up to 2 working days to update after an application.",
+      "phone": "",
+      "url": "https://www.gov.uk/check-vehicle-tax",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-dvla-vehicle-tax-service",
+      "title": "DVLA vehicle tax service",
+      "type": "Free official help",
+      "blurb": "Tax a vehicle online or by phone using a reminder, the log book in your name, or the green new keeper slip. The phone service is open 24 hours.",
+      "phone": "0300 123 4321",
+      "url": "https://www.gov.uk/vehicle-tax",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-register-your-vehicle-as-off-the-road-sorn",
+      "title": "GOV.UK Register your vehicle as off the road (SORN)",
+      "type": "Free official help",
+      "blurb": "Official service to declare a vehicle off the road, for example kept in a garage, so it does not need to be taxed. A SORNed vehicle must not be used on a public road.",
+      "phone": "",
+      "url": "https://www.gov.uk/sorn-statutory-off-road-notification",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-uk-pay-a-dvla-fine",
+      "title": "GOV.UK Pay a DVLA fine",
+      "kind": "free",
+      "blurb": "Online service to pay a fine for not taxing a vehicle or declaring it off the road, or the tax owed. Payment by phone is on 0300 790 6808. If the fine is not paid, the vehicle could be clamped or crushed, or details passed to a debt collection agency.",
+      "url": "https://www.gov.uk/pay-dvla-fine",
+      "phone": "0300 790 6808",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-appeal-a-dvla-fine",
+      "title": "GOV.UK Appeal a DVLA fine",
+      "kind": "free",
+      "blurb": "Official guide to the limited reasons you can appeal a DVLA fine for not taxing a vehicle, and how to appeal. Forgetting, being away or not getting a reminder are not valid reasons.",
+      "url": "https://www.gov.uk/appeal-dvla-fine",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-check-if-a-vehicle-is-taxed",
+      "title": "GOV.UK Check if a vehicle is taxed",
+      "kind": "free",
+      "blurb": "Free checker showing whether a vehicle has up to date tax or a SORN. Records can take up to 2 working days to update after an application.",
+      "url": "https://www.gov.uk/check-vehicle-tax",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-dvla-vehicle-tax-service",
+      "title": "DVLA vehicle tax service",
+      "kind": "free",
+      "blurb": "Tax a vehicle online or by phone using a reminder, the log book in your name, or the green new keeper slip. The phone service is open 24 hours.",
+      "url": "https://www.gov.uk/vehicle-tax",
+      "phone": "0300 123 4321",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-register-your-vehicle-as-off-the-road-sorn",
+      "title": "GOV.UK Register your vehicle as off the road (SORN)",
+      "kind": "free",
+      "blurb": "Official service to declare a vehicle off the road, for example kept in a garage, so it does not need to be taxed. A SORNed vehicle must not be used on a public road.",
+      "url": "https://www.gov.uk/sorn-statutory-off-road-notification",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 28 Dec 2026",
+  "generatedAt": "2026-12-28T12:14:29.620Z"
+}
