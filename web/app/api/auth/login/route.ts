@@ -58,7 +58,10 @@ export async function POST(req: Request) {
 
     if (!user.passwordHash) {
       return NextResponse.json(
-        { error: "Account requires password setup. Please create a new account." },
+        {
+          error:
+            "This account uses Google or Apple sign-in. Continue with that provider instead.",
+        },
         { status: 401 },
       );
     }

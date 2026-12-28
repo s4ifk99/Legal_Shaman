@@ -644,6 +644,7 @@ model User {
   id                    String                   @id @default(cuid())
   name                  String                   @db.VarChar(255)
   email                 String                   @unique @db.VarChar(255)
+  /// Nullable so OAuth-only accounts need no password.
   passwordHash          String?                  @map("password_hash") @db.VarChar(255)
   emailVerifiedAt       DateTime?                @map("email_verified_at") @db.Timestamptz(3)
   plan                  String                   @default("free") @db.VarChar(32)
@@ -656,6 +657,7 @@ model User {
   usageEvents           UsageEvent[]
   verificationTokens    EmailVerificationToken[]
   passwordResetTokens   PasswordResetToken[]
+  oauthAccounts         OAuthAccount[]
   billingSubscription   BillingSubscription?
   /// Opt-in weekly purge of chat history. Unticked (false) by default.
   autoDeleteWeekly      Boolean                  @default(false) @map("auto_delete_weekly")
@@ -669,6 +671,23 @@ model User {
   managedCases          ManagedCase[]
 
   @@map("users")
+}
+
+/// Linked Google / Apple identity for a Legal Shaman user.
+model OAuthAccount {
+  id                String   @id @default(cuid())
+  userId            String   @map("user_id")
+  provider          String   @db.VarChar(32)
+  providerAccountId String   @map("provider_account_id") @db.VarChar(255)
+  email             String?  @db.VarChar(255)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@index([email])
+  @@map("oauth_accounts")
 }
 
 /// Consumer case CRM spine — one person's dispute, financing profile, and plan of action.
