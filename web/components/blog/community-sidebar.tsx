@@ -1,27 +1,12 @@
 import Link from "next/link";
-import { formatCategoryLabel } from "@/lib/blog/forum";
 import { NewsletterSignup } from "@/components/blog/newsletter-signup";
 
-type CategoryRow = { category: string; count: number };
-
 type CommunitySidebarProps = {
-  categories: CategoryRow[];
   pageCount: number;
   indexedAt: string | null;
-  activeCategory?: string;
-  sort?: string;
 };
 
-export function CommunitySidebar({
-  categories,
-  pageCount,
-  indexedAt,
-  activeCategory,
-  sort,
-}: CommunitySidebarProps) {
-  const sortParam = sort && sort !== "new" ? `&sort=${encodeURIComponent(sort)}` : "";
-  const sections = categories.slice(0, 24);
-
+export function CommunitySidebar({ pageCount, indexedAt }: CommunitySidebarProps) {
   return (
     <div>
       <section className="bp-sidebar-block">
@@ -61,26 +46,6 @@ export function CommunitySidebar({
 
       <section className="bp-sidebar-block">
         <NewsletterSignup variant="sidebar" />
-      </section>
-
-      <section className="bp-sidebar-block">
-        <h2 className="bp-section-label">Sections</h2>
-        <ul className="mt-3 max-h-80 space-y-2 overflow-y-auto pr-1">
-          {sections.map(({ category, count }) => {
-            const active = activeCategory?.toLowerCase() === category.toLowerCase();
-            return (
-              <li key={category}>
-                <Link
-                  href={`/blog?category=${encodeURIComponent(category)}${sortParam}`}
-                  className={`bp-section-link flex items-baseline justify-between gap-2 text-sm no-underline${active ? " is-active" : ""}`}
-                >
-                  <span className="bp-kicker">{formatCategoryLabel(category)}</span>
-                  <span className="bp-section-count tabular-nums text-xs">{count}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
       </section>
 
       <section className="bp-sidebar-block">

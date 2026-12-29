@@ -1,16 +1,23 @@
 import Link from "next/link";
 import { LegalShamanLogo } from "@/components/legal-shaman-logo";
+import { SectionsBar, type BlogSectionRow } from "@/components/blog/sections-bar";
 
 type MastheadProps = {
   editionLabel?: string;
   subtitle?: string;
   active?: "feed" | "index";
+  sections?: BlogSectionRow[];
+  activeCategory?: string;
+  sort?: string;
 };
 
 export function BlogMasthead({
   editionLabel = "England & Wales edition",
   subtitle = "Blog",
   active = "feed",
+  sections = [],
+  activeCategory,
+  sort,
 }: MastheadProps) {
   const dateline = new Date().toLocaleDateString("en-GB", {
     weekday: "long",
@@ -40,6 +47,13 @@ export function BlogMasthead({
         <span>{editionLabel}</span>
         <span>{dateline}</span>
       </div>
+      {sections.length ? (
+        <SectionsBar
+          sections={sections}
+          activeCategory={activeCategory}
+          sort={sort}
+        />
+      ) : null}
       <nav className="bp-edition-nav" aria-label="Blog edition">
         <Link href="/blog" aria-current={active === "feed" ? "page" : undefined}>
           Feed

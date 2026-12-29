@@ -70,7 +70,7 @@ export default async function BlogKeywordIndexPage({ searchParams }: PageProps) 
       <Header />
       <PaperShell>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-8">
-          <BlogMasthead subtitle="Index" active="index" />
+          <BlogMasthead subtitle="Index" active="index" sections={categories} />
 
           <p className="bp-deck mx-auto mt-4 max-w-3xl text-center">
             Newspaper style A–Z of keywords drawn from situation guide titles, sections, and related
@@ -93,7 +93,6 @@ export default async function BlogKeywordIndexPage({ searchParams }: PageProps) 
 
             <div className="border-t border-[var(--rule-soft)] pt-4 lg:sticky lg:top-20 lg:self-start lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
               <CommunitySidebar
-                categories={categories}
                 pageCount={index.meta.pageCount}
                 indexedAt={index.meta.indexedAt}
               />

@@ -102,7 +102,12 @@ export default async function BlogHubPage({ searchParams }: PageProps) {
       <Header />
       <PaperShell>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-4 md:px-6 md:py-6">
-          <BlogMasthead active="feed" />
+          <BlogMasthead
+            active="feed"
+            sections={categories}
+            activeCategory={categoryFilter || undefined}
+            sort={sort}
+          />
 
           <div className="bp-hub mt-3">
             <BlogSearch
@@ -148,11 +153,8 @@ export default async function BlogHubPage({ searchParams }: PageProps) {
               aria-label="Community"
             >
               <CommunitySidebar
-                categories={categories}
                 pageCount={index.meta.pageCount}
                 indexedAt={index.meta.indexedAt}
-                activeCategory={categoryFilter || undefined}
-                sort={sort}
               />
             </aside>
           </div>
