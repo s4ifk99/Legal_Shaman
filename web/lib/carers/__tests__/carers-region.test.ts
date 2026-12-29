@@ -28,10 +28,10 @@ describe("detectCarersRegion", () => {
 });
 
 describe("buildCarersCategories", () => {
-  it("puts Help and Care first for Dorset", () => {
+  it("puts Help & Care first for Dorset", () => {
     const categories = buildCarersCategories("dorset");
     assert.equal(categories[0]?.slug, "dorset-council-area");
-    assert.match(categories[0]?.links[0]?.label ?? "", /Help and Care|Dorset Carer Service/i);
+    assert.match(categories[0]?.links[0]?.label ?? "", /Help & Care|Dorset Carer Service/i);
     assert.match(categories[0]?.links[0]?.note ?? "", /0303 303 0153/);
   });
 
