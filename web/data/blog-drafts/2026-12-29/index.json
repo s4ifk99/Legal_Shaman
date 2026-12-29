@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-29",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 29 Dec 2026 (enforcing a child arrangements order, engagement rings after a broken engagement, debts after separation, missing the Self Assessment deadline, time off to find work during redundancy notice, rent in advance, and hidden fees at online checkout). Fact checked against official sources on 29 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand with verified free and relevant doors. No Citizens Advice mentions, no auto generated What ... would actually do here sections, and full service descriptions included directly in Practical Guidance.",
+  "drafts": [
+    {
+      "file": "01-enforce-child-arrangements-order.md",
+      "title": "My ex is not following our child arrangements order: how do I enforce it in England and Wales?",
+      "demandRef": "enforce-child-arrangements-order",
+      "matter": "family",
+      "why": "High search family law question covering missed contact, form C79, the £270 court fee, warning notices, unpaid work and compensation.",
+      "matchFile": "matches/01-enforce-child-arrangements-order.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-engagement-ring-after-broken-engagement.md",
+      "title": "Who keeps the engagement ring after separation in England and Wales?",
+      "demandRef": "engagement-ring-after-broken-engagement",
+      "matter": "family",
+      "why": "High search family law question about keeping or returning an engagement ring and other gifts when an engagement ends.",
+      "matchFile": "matches/02-engagement-ring-after-broken-engagement.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-partner-debts-after-separation.md",
+      "title": "Am I responsible for my partner's debts after separation in England and Wales?",
+      "demandRef": "partner-debts-after-separation",
+      "matter": "debt",
+      "why": "High search family and debt question on joint and sole debts after separation, the effect of court orders, and credit files.",
+      "matchFile": "matches/03-partner-debts-after-separation.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-missed-self-assessment-deadline-penalties.md",
+      "title": "What are the penalties for missing the Self Assessment deadline in England and Wales?",
+      "demandRef": "missed-self-assessment-deadline-penalties",
+      "matter": "other",
+      "why": "Seasonal high search question before the 31 January 2027 Self Assessment deadline, covering late filing and late payment penalties, time to pay and appeals.",
+      "matchFile": "matches/04-missed-self-assessment-deadline-penalties.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-time-off-to-find-new-job-redundancy.md",
+      "title": "Can I get time off to look for a new job during my redundancy notice in England and Wales?",
+      "demandRef": "time-off-to-find-new-job-redundancy",
+      "matter": "employment",
+      "why": "High search employment question on paid time off to look for work or arrange training during redundancy notice, including the current tribunal time limit.",
+      "matchFile": "matches/05-time-off-to-find-new-job-redundancy.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-how-much-rent-in-advance-landlord.md",
+      "title": "How much rent in advance can a landlord ask for in England and Wales?",
+      "demandRef": "how-much-rent-in-advance-landlord",
+      "matter": "housing",
+      "why": "High search renting question explaining the Renters' Rights Act 2025 limits on rent in advance in England and the different position in Wales.",
+      "matchFile": "matches/06-how-much-rent-in-advance-landlord.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-hidden-fees-online-checkout.md",
+      "title": "Can an online shop add hidden fees at checkout in England and Wales?",
+      "demandRef": "hidden-fees-online-checkout",
+      "matter": "consumer",
+      "why": "High search consumer question on drip pricing, mandatory delivery and booking fees under the Digital Markets, Competition and Consumers Act 2024.",
+      "matchFile": "matches/07-hidden-fees-online-checkout.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

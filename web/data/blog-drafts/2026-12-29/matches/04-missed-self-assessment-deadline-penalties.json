@@ -1,0 +1,90 @@
+{
+  "query": "What are the penalties for missing the Self Assessment deadline in England and Wales?. England. Who helps?",
+  "title": "What are the penalties for missing the Self Assessment deadline in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-hmrc-self-assessment",
+      "title": "HMRC Self Assessment",
+      "type": "Free official help",
+      "blurb": "HMRC answers questions about Self Assessment returns, payments, penalties and payment plans. HMRC also decides appeals against its own penalties.",
+      "phone": "0300 200 3310",
+      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs/contact/self-assessment",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-appeal-a-self-assessment-penalty",
+      "title": "GOV.UK Appeal a Self Assessment penalty",
+      "type": "Free official help",
+      "blurb": "Official service for appealing a late filing or late payment penalty if you have a reasonable excuse. Individuals can appeal online; partnership appeals must be sent by post.",
+      "phone": "",
+      "url": "https://www.gov.uk/guidance/check-when-to-appeal-a-self-assessment-penalty-for-late-filing-or-late-payment",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-national-debtline",
+      "title": "National Debtline",
+      "type": "Free official help",
+      "blurb": "Free, confidential debt advice for anyone facing financial difficulties, including help understanding joint and individual debts and your options.",
+      "phone": "0808 808 4000",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-moneyhelper",
+      "title": "MoneyHelper",
+      "type": "Free official help",
+      "blurb": "Free money guidance to help you budget and understand your options for paying bills and debts.",
+      "phone": "0800 011 3797",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-hmrc-self-assessment",
+      "title": "HMRC Self Assessment",
+      "kind": "free",
+      "blurb": "HMRC answers questions about Self Assessment returns, payments, penalties and payment plans. HMRC also decides appeals against its own penalties.",
+      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs/contact/self-assessment",
+      "phone": "0300 200 3310",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-appeal-a-self-assessment-penalty",
+      "title": "GOV.UK Appeal a Self Assessment penalty",
+      "kind": "free",
+      "blurb": "Official service for appealing a late filing or late payment penalty if you have a reasonable excuse. Individuals can appeal online; partnership appeals must be sent by post.",
+      "url": "https://www.gov.uk/guidance/check-when-to-appeal-a-self-assessment-penalty-for-late-filing-or-late-payment",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-national-debtline",
+      "title": "National Debtline",
+      "kind": "free",
+      "blurb": "Free, confidential debt advice for anyone facing financial difficulties, including help understanding joint and individual debts and your options.",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "phone": "0808 808 4000",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-moneyhelper",
+      "title": "MoneyHelper",
+      "kind": "free",
+      "blurb": "Free money guidance to help you budget and understand your options for paying bills and debts.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "phone": "0800 011 3797",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 29 Dec 2026",
+  "generatedAt": "2026-12-29T12:13:51.003Z"
+}

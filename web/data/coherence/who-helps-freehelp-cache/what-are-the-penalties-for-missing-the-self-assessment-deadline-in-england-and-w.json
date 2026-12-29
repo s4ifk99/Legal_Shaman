@@ -1,0 +1,54 @@
+{
+  "queryKeys": [
+    "What are the penalties for missing the Self Assessment deadline in England and Wales?",
+    "What are the penalties for missing the Self Assessment deadline in England and Wales?. England. Who helps?",
+    "What are the penalties for missing the Self Assessment deadline in England and Wales"
+  ],
+  "title": "What are the penalties for missing the Self Assessment deadline in England and Wales",
+  "wikiId": "Areas/Money, Benefits and Debt/Tax and Bills/What are the penalties for missing the Self Assessment deadline in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Money%2C%20Benefits%20and%20Debt/Tax%20and%20Bills/What%20are%20the%20penalties%20for%20missing%20the%20Self%20Assessment%20deadline%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-hmrc-self-assessment",
+      "title": "HMRC Self Assessment",
+      "type": "Free official help",
+      "blurb": "HMRC answers questions about Self Assessment returns, payments, penalties and payment plans. HMRC also decides appeals against its own penalties.",
+      "phone": "0300 200 3310",
+      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs/contact/self-assessment",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-appeal-a-self-assessment-penalty",
+      "title": "GOV.UK Appeal a Self Assessment penalty",
+      "type": "Free official help",
+      "blurb": "Official service for appealing a late filing or late payment penalty if you have a reasonable excuse. Individuals can appeal online; partnership appeals must be sent by post.",
+      "phone": "",
+      "url": "https://www.gov.uk/guidance/check-when-to-appeal-a-self-assessment-penalty-for-late-filing-or-late-payment",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-national-debtline",
+      "title": "National Debtline",
+      "type": "Free official help",
+      "blurb": "Free, confidential debt advice for anyone facing financial difficulties, including help understanding joint and individual debts and your options.",
+      "phone": "0808 808 4000",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-moneyhelper",
+      "title": "MoneyHelper",
+      "type": "Free official help",
+      "blurb": "Free money guidance to help you budget and understand your options for paying bills and debts.",
+      "phone": "0800 011 3797",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-29T12:15:03.814Z",
+  "stage": "published"
+}

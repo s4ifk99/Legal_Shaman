@@ -1,0 +1,54 @@
+{
+  "queryKeys": [
+    "Am I responsible for my partner's debts after separation in England and Wales?",
+    "Am I responsible for my partner's debts after separation in England and Wales?. England. Who helps?",
+    "Am I responsible for my partner's debts after separation in England and Wales"
+  ],
+  "title": "Am I responsible for my partner's debts after separation in England and Wales",
+  "wikiId": "Areas/Family and Relationships/Divorce and Separation/Am I responsible for my partner's debts after separation in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Family%20and%20Relationships/Divorce%20and%20Separation/Am%20I%20responsible%20for%20my%20partner%27s%20debts%20after%20separation%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-national-debtline",
+      "title": "National Debtline",
+      "type": "Free official help",
+      "blurb": "Free, confidential debt advice for anyone facing financial difficulties, including help understanding joint and individual debts and your options.",
+      "phone": "0808 808 4000",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-stepchange-debt-charity",
+      "title": "StepChange Debt Charity",
+      "type": "Free official help",
+      "blurb": "Free, impartial debt advice online or by phone if you are struggling to keep up with repayments after a separation.",
+      "phone": "0800 138 1111",
+      "url": "https://www.stepchange.org/contact-us.aspx",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Free official help",
+      "blurb": "Free service that looks at complaints about banks and other financial businesses. You must complain to the business first, and usually bring the complaint within 6 months of its final response.",
+      "phone": "0800 023 4567",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-financial-orders-after-divorce-or-separation",
+      "title": "GOV.UK Financial orders after divorce or separation",
+      "type": "Free official help",
+      "blurb": "Official guide explaining how to make a financial agreement legally binding through a consent order, or ask the court for a financial order if you cannot agree.",
+      "phone": "",
+      "url": "https://www.gov.uk/money-property-when-relationship-ends/apply-to-the-court-for-a-financial-order",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-29T12:14:58.077Z",
+  "stage": "published"
+}

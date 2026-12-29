@@ -1,0 +1,54 @@
+{
+  "queryKeys": [
+    "How much rent in advance can a landlord ask for in England and Wales?",
+    "How much rent in advance can a landlord ask for in England and Wales?. England. Who helps?",
+    "How much rent in advance can a landlord ask for in England and Wales"
+  ],
+  "title": "How much rent in advance can a landlord ask for in England and Wales",
+  "wikiId": "Areas/Home and Housing/Renting/How much rent in advance can a landlord ask for in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Home%20and%20Housing/Renting/How%20much%20rent%20in%20advance%20can%20a%20landlord%20ask%20for%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-asking-for-rent-in-advance",
+      "title": "GOV.UK Asking for rent in advance",
+      "type": "Free official help",
+      "blurb": "Free official guidance explaining when a landlord or letting agent in England can ask for or accept rent in advance, and the penalties councils can impose. It does not cover Wales.",
+      "phone": "",
+      "url": "https://www.gov.uk/government/publications/asking-for-rent-in-advance-guidance-for-local-authorities/asking-for-rent-in-advance-guidance-for-local-authorities",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-shelter-england",
+      "title": "Shelter England",
+      "type": "Free official help",
+      "blurb": "Free online housing advice for private renters in England on finding a home, paying rent and deposits, and the changes under the Renters' Rights Act. Its emergency helpline is for people who are homeless or at risk of losing their home.",
+      "phone": "",
+      "url": "https://england.shelter.org.uk/housing_advice/private_renting",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-rent-smart-wales",
+      "title": "Rent Smart Wales",
+      "type": "Free official help",
+      "blurb": "Official Welsh Government service with free information on renting under occupation contracts in Wales and which parts of the Renters' Rights Act 2025 apply there.",
+      "phone": "",
+      "url": "https://rentsmart.gov.wales/en/rentersrights/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-find-your-local-council",
+      "title": "GOV.UK Find your local council",
+      "type": "Free official help",
+      "blurb": "Free finder for your local council's website, which you can use to contact the council about a landlord or letting agent asking for unlawful rent.",
+      "phone": "",
+      "url": "https://www.gov.uk/find-local-council",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-29T12:15:15.241Z",
+  "stage": "published"
+}

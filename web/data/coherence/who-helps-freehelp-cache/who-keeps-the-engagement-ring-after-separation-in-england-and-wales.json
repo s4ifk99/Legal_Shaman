@@ -1,0 +1,54 @@
+{
+  "queryKeys": [
+    "Who keeps the engagement ring after separation in England and Wales?",
+    "Who keeps the engagement ring after separation in England and Wales?. England. Who helps?",
+    "Who keeps the engagement ring after separation in England and Wales"
+  ],
+  "title": "Who keeps the engagement ring after separation in England and Wales",
+  "wikiId": "Areas/Family and Relationships/Divorce and Separation/Who keeps the engagement ring after separation in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Family%20and%20Relationships/Divorce%20and%20Separation/Who%20keeps%20the%20engagement%20ring%20after%20separation%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-money-and-property-when-you-divorce-or-separate",
+      "title": "GOV.UK Money and property when you divorce or separate",
+      "type": "Free official help",
+      "blurb": "Official guide to dividing money and property when a relationship ends, including getting help from a mediator to agree. It notes that the rules differ if you were not married or in a civil partnership.",
+      "phone": "",
+      "url": "https://www.gov.uk/money-property-when-relationship-ends/overview",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-family-mediation-council",
+      "title": "Family Mediation Council",
+      "type": "Free official help",
+      "blurb": "Free directory to find a registered family mediator, who can help former partners agree about money and property. Mediators themselves usually charge for their services.",
+      "phone": "",
+      "url": "https://www.familymediationcouncil.org.uk/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-advicenow",
+      "title": "Advicenow",
+      "type": "Free official help",
+      "blurb": "Online self help legal information and tools for dealing with legal problems, with guidance on finding free or affordable advice. GOV.UK lists Advicenow as a source of help for court claims for money.",
+      "phone": "",
+      "url": "https://www.advicenow.org.uk/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-check-if-you-can-get-legal-aid",
+      "title": "GOV.UK Check if you can get legal aid",
+      "type": "Free official help",
+      "blurb": "Free online check to see whether you qualify for legal aid, based on your legal problem, income and savings. Legal aid is only available for some problems and some people.",
+      "phone": "",
+      "url": "https://www.gov.uk/check-legal-aid",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-29T12:14:52.314Z",
+  "stage": "published"
+}

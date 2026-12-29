@@ -1,0 +1,71 @@
+{
+  "query": "Can I get time off to look for a new job during my redundancy notice in England and Wales?. England. Who helps?",
+  "title": "Can I get time off to look for a new job during my redundancy notice in England and Wales",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "type": "Free official help",
+      "blurb": "Free impartial advice on employment rights, pay, and early conciliation before most tribunal claims. Notifying Acas within your time limit pauses the limit until early conciliation ends.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-redundancy-rights",
+      "title": "GOV.UK Redundancy rights",
+      "type": "Free official help",
+      "blurb": "Official overview of your rights if you are made redundant, including redundancy pay, notice, consultation, alternative jobs and time off to find a new job.",
+      "phone": "",
+      "url": "https://www.gov.uk/redundancy-your-rights",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-acas-employment-tribunal-time-limits",
+      "title": "Acas employment tribunal time limits",
+      "type": "Free official help",
+      "blurb": "Free official guidance explaining how to calculate employment tribunal time limits, including the change from 1 October 2026.",
+      "phone": "",
+      "url": "https://www.acas.org.uk/employment-tribunal-time-limits",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "kind": "free",
+      "blurb": "Free impartial advice on employment rights, pay, and early conciliation before most tribunal claims. Notifying Acas within your time limit pauses the limit until early conciliation ends.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-redundancy-rights",
+      "title": "GOV.UK Redundancy rights",
+      "kind": "free",
+      "blurb": "Official overview of your rights if you are made redundant, including redundancy pay, notice, consultation, alternative jobs and time off to find a new job.",
+      "url": "https://www.gov.uk/redundancy-your-rights",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-acas-employment-tribunal-time-limits",
+      "title": "Acas employment tribunal time limits",
+      "kind": "free",
+      "blurb": "Free official guidance explaining how to calculate employment tribunal time limits, including the change from 1 October 2026.",
+      "url": "https://www.acas.org.uk/employment-tribunal-time-limits",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 29 Dec 2026",
+  "generatedAt": "2026-12-29T12:13:51.014Z"
+}

@@ -1,0 +1,54 @@
+{
+  "queryKeys": [
+    "My ex is not following our child arrangements order: how do I enforce it in England and Wales?",
+    "My ex is not following our child arrangements order: how do I enforce it in England and Wales?. England. Who helps?",
+    "My ex is not following our child arrangements order: how do I enforce it in England and Wales"
+  ],
+  "title": "My ex is not following our child arrangements order: how do I enforce it in England and Wales",
+  "wikiId": "Areas/Family and Relationships/Children/My ex is not following our child arrangements order: how do I enforce it in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Family%20and%20Relationships/Children/My%20ex%20is%20not%20following%20our%20child%20arrangements%20order%3A%20how%20do%20I%20enforce%20it%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-form-c79",
+      "title": "GOV.UK form C79",
+      "type": "Free official help",
+      "blurb": "Official application to enforce a child arrangements order, or to set aside or change an existing enforcement order. The enforcement application costs £270 unless you get help with fees.",
+      "phone": "",
+      "url": "https://www.gov.uk/government/publications/form-c79-apply-to-the-court-to-enforce-a-child-arrangements-order",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-family-mediation-council",
+      "title": "Family Mediation Council",
+      "type": "Free official help",
+      "blurb": "Free directory to find a registered family mediator who can help you and your ex agree. Mediators usually charge, but a government voucher of up to £500 can help with mediation about children.",
+      "phone": "",
+      "url": "https://www.familymediationcouncil.org.uk/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-help-with-court-and-tribunal-fees",
+      "title": "GOV.UK Help with court and tribunal fees",
+      "type": "Free official help",
+      "blurb": "Official service to apply for a reduction of court fees if you have a low income, savings or certain benefits. You can apply online or with form EX160.",
+      "phone": "",
+      "url": "https://www.gov.uk/help-with-court-fees",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-check-if-you-can-get-legal-aid",
+      "title": "GOV.UK Check if you can get legal aid",
+      "type": "Free official help",
+      "blurb": "Free online check to see whether you qualify for legal aid, based on your legal problem, income and savings. Legal aid is only available for some problems and some people.",
+      "phone": "",
+      "url": "https://www.gov.uk/check-legal-aid",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-29T12:14:46.502Z",
+  "stage": "published"
+}

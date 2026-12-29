@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "Can I get time off to look for a new job during my redundancy notice in England and Wales?",
+    "Can I get time off to look for a new job during my redundancy notice in England and Wales?. England. Who helps?",
+    "Can I get time off to look for a new job during my redundancy notice in England and Wales"
+  ],
+  "title": "Can I get time off to look for a new job during my redundancy notice in England and Wales",
+  "wikiId": "Areas/Work and Employment/Redundancy and Dismissal/Can I get time off to look for a new job during my redundancy notice in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Redundancy%20and%20Dismissal/Can%20I%20get%20time%20off%20to%20look%20for%20a%20new%20job%20during%20my%20redundancy%20notice%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "type": "Free official help",
+      "blurb": "Free impartial advice on employment rights, pay, and early conciliation before most tribunal claims. Notifying Acas within your time limit pauses the limit until early conciliation ends.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-redundancy-rights",
+      "title": "GOV.UK Redundancy rights",
+      "type": "Free official help",
+      "blurb": "Official overview of your rights if you are made redundant, including redundancy pay, notice, consultation, alternative jobs and time off to find a new job.",
+      "phone": "",
+      "url": "https://www.gov.uk/redundancy-your-rights",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-acas-employment-tribunal-time-limits",
+      "title": "Acas employment tribunal time limits",
+      "type": "Free official help",
+      "blurb": "Free official guidance explaining how to calculate employment tribunal time limits, including the change from 1 October 2026.",
+      "phone": "",
+      "url": "https://www.acas.org.uk/employment-tribunal-time-limits",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-29T12:15:09.498Z",
+  "stage": "published"
+}

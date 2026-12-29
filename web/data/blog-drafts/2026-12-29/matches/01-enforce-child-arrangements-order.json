@@ -1,0 +1,90 @@
+{
+  "query": "My ex is not following our child arrangements order: how do I enforce it in England and Wales?. England. Who helps?",
+  "title": "My ex is not following our child arrangements order: how do I enforce it in England and Wales",
+  "matter": "family",
+  "matterType": "unknown",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-form-c79",
+      "title": "GOV.UK form C79",
+      "type": "Free official help",
+      "blurb": "Official application to enforce a child arrangements order, or to set aside or change an existing enforcement order. The enforcement application costs £270 unless you get help with fees.",
+      "phone": "",
+      "url": "https://www.gov.uk/government/publications/form-c79-apply-to-the-court-to-enforce-a-child-arrangements-order",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-family-mediation-council",
+      "title": "Family Mediation Council",
+      "type": "Free official help",
+      "blurb": "Free directory to find a registered family mediator who can help you and your ex agree. Mediators usually charge, but a government voucher of up to £500 can help with mediation about children.",
+      "phone": "",
+      "url": "https://www.familymediationcouncil.org.uk/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-help-with-court-and-tribunal-fees",
+      "title": "GOV.UK Help with court and tribunal fees",
+      "type": "Free official help",
+      "blurb": "Official service to apply for a reduction of court fees if you have a low income, savings or certain benefits. You can apply online or with form EX160.",
+      "phone": "",
+      "url": "https://www.gov.uk/help-with-court-fees",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-check-if-you-can-get-legal-aid",
+      "title": "GOV.UK Check if you can get legal aid",
+      "type": "Free official help",
+      "blurb": "Free online check to see whether you qualify for legal aid, based on your legal problem, income and savings. Legal aid is only available for some problems and some people.",
+      "phone": "",
+      "url": "https://www.gov.uk/check-legal-aid",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-uk-form-c79",
+      "title": "GOV.UK form C79",
+      "kind": "free",
+      "blurb": "Official application to enforce a child arrangements order, or to set aside or change an existing enforcement order. The enforcement application costs £270 unless you get help with fees.",
+      "url": "https://www.gov.uk/government/publications/form-c79-apply-to-the-court-to-enforce-a-child-arrangements-order",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-family-mediation-council",
+      "title": "Family Mediation Council",
+      "kind": "free",
+      "blurb": "Free directory to find a registered family mediator who can help you and your ex agree. Mediators usually charge, but a government voucher of up to £500 can help with mediation about children.",
+      "url": "https://www.familymediationcouncil.org.uk/",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-help-with-court-and-tribunal-fees",
+      "title": "GOV.UK Help with court and tribunal fees",
+      "kind": "free",
+      "blurb": "Official service to apply for a reduction of court fees if you have a low income, savings or certain benefits. You can apply online or with form EX160.",
+      "url": "https://www.gov.uk/help-with-court-fees",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-check-if-you-can-get-legal-aid",
+      "title": "GOV.UK Check if you can get legal aid",
+      "kind": "free",
+      "blurb": "Free online check to see whether you qualify for legal aid, based on your legal problem, income and savings. Legal aid is only available for some problems and some people.",
+      "url": "https://www.gov.uk/check-legal-aid",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 29 Dec 2026",
+  "generatedAt": "2026-12-29T12:13:50.947Z"
+}

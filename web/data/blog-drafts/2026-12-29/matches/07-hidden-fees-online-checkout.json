@@ -1,0 +1,90 @@
+{
+  "query": "Can an online shop add hidden fees at checkout in England and Wales?. England. Who helps?",
+  "title": "Can an online shop add hidden fees at checkout in England and Wales",
+  "matter": "consumer",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "curated-cma-price-transparency-guidance",
+      "title": "CMA price transparency guidance",
+      "type": "Free official help",
+      "blurb": "Free official summary explaining which charges traders must include in the total price and how optional delivery charges should be shown. Useful evidence to refer to when complaining to a seller.",
+      "phone": "",
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-competition-and-markets-authority",
+      "title": "Competition and Markets Authority",
+      "type": "Free official help",
+      "blurb": "Free service to report businesses that may be breaking consumer law, including by using drip pricing. The CMA cannot step in or advise on individual complaints.",
+      "phone": "",
+      "url": "https://www.gov.uk/guidance/tell-the-cma-about-a-competition-or-market-problem",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-advicenow",
+      "title": "Advicenow",
+      "type": "Free official help",
+      "blurb": "Online self help legal information and tools for dealing with legal problems, with guidance on finding free or affordable advice. GOV.UK lists Advicenow as a source of help for court claims for money.",
+      "phone": "",
+      "url": "https://www.advicenow.org.uk/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-make-a-court-claim-for-money",
+      "title": "GOV.UK Make a court claim for money",
+      "type": "Free official help",
+      "blurb": "Official guide to claiming money from a person or business in the county court, online or by post. Court fees may apply.",
+      "phone": "",
+      "url": "https://www.gov.uk/make-court-claim-for-money",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-cma-price-transparency-guidance",
+      "title": "CMA price transparency guidance",
+      "kind": "free",
+      "blurb": "Free official summary explaining which charges traders must include in the total price and how optional delivery charges should be shown. Useful evidence to refer to when complaining to a seller.",
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-competition-and-markets-authority",
+      "title": "Competition and Markets Authority",
+      "kind": "free",
+      "blurb": "Free service to report businesses that may be breaking consumer law, including by using drip pricing. The CMA cannot step in or advise on individual complaints.",
+      "url": "https://www.gov.uk/guidance/tell-the-cma-about-a-competition-or-market-problem",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-advicenow",
+      "title": "Advicenow",
+      "kind": "free",
+      "blurb": "Online self help legal information and tools for dealing with legal problems, with guidance on finding free or affordable advice. GOV.UK lists Advicenow as a source of help for court claims for money.",
+      "url": "https://www.advicenow.org.uk/",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-make-a-court-claim-for-money",
+      "title": "GOV.UK Make a court claim for money",
+      "kind": "free",
+      "blurb": "Official guide to claiming money from a person or business in the county court, online or by post. Court fees may apply.",
+      "url": "https://www.gov.uk/make-court-claim-for-money",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 29 Dec 2026",
+  "generatedAt": "2026-12-29T12:13:51.033Z"
+}

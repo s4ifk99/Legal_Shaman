@@ -260,6 +260,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Driving and Parking/Parking and PCNs/I got a yellow box junction penalty charge notice: how do I challenge it in England and Wales",
   "Areas/Courts and Disputes/Starting a Claim/Caught drug driving: what happens in England and Wales",
   "Areas/Work and Employment/Your Rights at Work/Can my partner and I share time off work after our baby is born in England and Wales",
+  "Areas/Family and Relationships/Children/My ex is not following our child arrangements order: how do I enforce it in England and Wales",
+  "Areas/Family and Relationships/Divorce and Separation/Who keeps the engagement ring after separation in England and Wales",
+  "Areas/Family and Relationships/Divorce and Separation/Am I responsible for my partner's debts after separation in England and Wales",
+  "Areas/Money, Benefits and Debt/Tax and Bills/What are the penalties for missing the Self Assessment deadline in England and Wales",
+  "Areas/Work and Employment/Redundancy and Dismissal/Can I get time off to look for a new job during my redundancy notice in England and Wales",
+  "Areas/Home and Housing/Renting/How much rent in advance can a landlord ask for in England and Wales",
+  "Areas/Consumer Rights/Faulty Goods and Services/Can an online shop add hidden fees at checkout in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {
