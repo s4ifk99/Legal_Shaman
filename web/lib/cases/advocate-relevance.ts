@@ -1,11 +1,11 @@
 /**
  * Relevance filter for advocate-turn sources.
  *
- * Wiki search scores on any shared word, so a long message with company names
- * ("Qatar Airways") can pull in unrelated pages (flight refunds, house sales).
- * We keep a page only when it matches the legal issue: decent score relative to
- * the best hit, distinctive ISSUE anchors in title/summary/category, and (when
- * known) the matter area.
+ * Wiki search scores on any shared word, so a long message with company or
+ * person names can pull in unrelated pages. We keep a page only when it matches
+ * the legal issue: decent score relative to the best hit, distinctive ISSUE
+ * anchors in title/summary/category, and (when known) the matter area — not
+ * keyword overlap on brands or place names.
  */
 
 export type RelevanceHit = {
@@ -29,13 +29,11 @@ const GENERIC_TERMS = new Set([
   "general", "firm", "firms", "plus", "quote", "quoted", "resolve", "resolved", "resolution",
   "final", "original", "financial", "purchase", "purchased", "completed", "complete", "difference", "apology", "different",
   "thanks", "thank", "wells", "tunbri",
-  // Entity / filler stems that commonly pollute retrieval (airline brands, places, months).
-  "qatar", "airway", "airways", "boeing", "maroc", "august", "royal", "agency", "based", "signed",
-  "taking", "other", "cited", "sent", "unable", "meanwh", "tempor", "flying", "leavin", "starte",
-  "type", "rated", "office", "approv", "requir", "grante", "accord", "procee", "necess", "forbid",
+  // Common non-issue fillers (not a place-name or brand exclusion list).
+  "august", "based", "signed", "taking", "other", "cited", "sent", "unable", "meanwh", "tempor",
+  "starte", "type", "rated", "office", "approv", "requir", "grante", "accord", "procee", "necess",
+  "forbid", "bringi", "planni", "bought", "recycled",
 ]);
-
-// Also treat place-name style stems as non-issue when building anchors (handled via GENERIC above).
 
 /** Legal-issue vocabulary: these stems are preferred anchors for retrieval. */
 const ISSUE_STEMS = new Set([
@@ -44,26 +42,29 @@ const ISSUE_STEMS = new Set([
   "possessi", "disrep", "homeles", "divorc", "custod", "probate", "execut", "benefi", "debt",
   "bailif", "refund", "faulty", "trader", "immigr", "asylum", "visa", "benefit", "sanction",
   "mediat", "solic", "ombuds", "policy", "confli", "intere", "sectio", "termin", "withdr",
-  "compla", "overch", "disbur", "convey",
+  "compla", "overch", "disbur", "convey", "mould", "damp", "repair", "motori", "parkin",
+  "pcn", "injur", "accide", "neglig", "ehcp", "exclus", "school", "nurse", "pilots",
+  "neighb", "bounda", "noise", "asbest", "finance", "warranty",
 ]);
 
 const MATTER_TITLE_RE: Record<string, RegExp> = {
   // Avoid bare "contract" / "offer": those match Wills and consumer pages.
   employment:
-    /\b(employ(?:ment|er|ee)?s?|job\s+offer|offer\s+(?:letter|withdrawn)|tribunal|dismiss|redundan|acas|workplace|recruit|grievance|wages?|payslip|start\s+date|unfair\s+dismiss)\b/i,
+    /\b(employ(?:ment|er|ee)?s?|job\s+offer|offer\s+(?:letter|withdrawn)|tribunal|dismiss|redundan|acas|workplace|recruit|grievance|wages?|payslip|start\s+date|unfair\s+dismiss|nurse|pilot)\b/i,
   housing:
-    /\b(tenant|landlord|housing|deposit|evict|possession|disrepair|rent|homeless|section\s*21)\b/i,
-  family: /\b(family|divorce|child|custody|contact|mediation|separation)\b/i,
+    /\b(tenant|landlord|housing|deposit|evict|possession|disrepair|rent|homeless|section\s*21|mould|damp|repairs?)\b/i,
+  family: /\b(family|divorce|child|custody|contact|mediation|separation|prenup|cohabit)\b/i,
+  divorce: /\b(family|divorce|child|custody|contact|mediation|separation)\b/i,
   debt: /\b(debt|bailiff|creditor|bankrupt|iva|arrears)\b/i,
-  consumer: /\b(consumer|refund|trader|faulty|goods|ombudsman|chargeback)\b/i,
+  consumer:
+    /\b(consumer|refund|trader|faulty|goods|ombudsman|chargeback|car\s+finance|warranty|motoring|parking|pcn)\b/i,
   "wills-probate": /\b(will|probate|executor|estate|inheritance|intestacy|caveat)\b/i,
   immigration: /\b(immigration|visa|asylum|refugee|home\s+office)\b/i,
   benefits: /\b(benefit|universal\s+credit|dwp|pip|sanction)\b/i,
+  neighbour: /\b(neighbour|neighbor|boundary|fence|noise|nuisance|party\s+wall)\b/i,
+  education: /\b(school|ehcp|exclusion|education|sen(?:d)?|ofsted)\b/i,
+  crime: /\b(arrest|police|criminal|custody|charged|bail|offence)\b/i,
 };
-
-/** Titles that are almost always wrong for employment / job-offer matters. */
-const EMPLOYMENT_OFFTOPIC_TITLE_RE =
-  /\b(cancelled\s+flight|flight\s+refund|during\s+covid|selling\s+your\s+home|lease\s+options?|probate|intestacy|will\s+and\s+estate|bereavement|learning\s+disabilit|repudiatory\s+breach)\b/i;
 
 /** 6-char stem so "complaints" (compla) does not collide with "completed" (comple). */
 function stem(term: string): string {
@@ -143,14 +144,45 @@ export type FilterRelevanceOptions = {
   matterType?: string | null;
 };
 
-function matterAllowsHit(hit: RelevanceHit, matterType?: string | null): boolean {
+function normalizeMatterKey(matterType: string): string {
+  return matterType.toLowerCase().replace(/[\s_/]+/g, "-");
+}
+
+/**
+ * When matter is known, keep pages that match that matter's issue vocabulary.
+ * Cross-domain pages (another matter's pattern, conflicting category) are dropped.
+ * This is issue gating, not a brand or place-name exclusion list.
+ */
+export function matterAllowsHit(hit: RelevanceHit, matterType?: string | null): boolean {
   if (!matterType) return true;
-  const key = matterType.toLowerCase().replace(/[\s_/]+/g, "-");
-  const re = MATTER_TITLE_RE[key];
+  const key = normalizeMatterKey(matterType);
+  if (key === "general" || key === "other") return true;
   const hay = `${hit.title} ${hit.summary || ""} ${hit.category || ""}`;
-  if (key === "employment" && EMPLOYMENT_OFFTOPIC_TITLE_RE.test(hit.title)) return false;
-  if (!re) return true;
-  return re.test(hay);
+  const own = MATTER_TITLE_RE[key];
+
+  if (own) {
+    if (own.test(hay)) return true;
+    return false;
+  }
+
+  // Unknown matter key: reject when category clearly belongs to another domain.
+  const cat = (hit.category || "").toLowerCase();
+  if (!cat) return true;
+  const foreignCats: Array<{ cat: string; matters: string[] }> = [
+    { cat: "wills", matters: ["wills", "probate"] },
+    { cat: "housing", matters: ["housing", "tenancy"] },
+    { cat: "immigration", matters: ["immigration"] },
+    { cat: "consumer", matters: ["consumer"] },
+    { cat: "family", matters: ["family", "divorce"] },
+    { cat: "employment", matters: ["employment"] },
+    { cat: "crime", matters: ["crime", "criminal"] },
+  ];
+  for (const row of foreignCats) {
+    if (!cat.includes(row.cat)) continue;
+    if (row.matters.some((m) => key.includes(m))) return true;
+    return false;
+  }
+  return true;
 }
 
 /** Keep only hits that are clearly about this case. Returns [] rather than off-topic pages. */
@@ -180,7 +212,13 @@ export function issueFocusedSearchQuery(
   extra: Array<string | undefined | null> = [],
 ): string {
   const stems = caseAnchorStems([userMessage, matterType, ...extra]);
-  const issueBits = stems.filter((s) => ISSUE_STEMS.has(s) || (matterType && stem(matterType).startsWith(s.slice(0, 4))));
+  const matterStem = matterType ? stem(matterType.replace(/[\s_/]+/g, "")) : "";
+  const issueBits = stems.filter(
+    (s) =>
+      ISSUE_STEMS.has(s) ||
+      isIssueStem(s) ||
+      (matterStem && (s.startsWith(matterStem.slice(0, 4)) || matterStem.startsWith(s.slice(0, 4)))),
+  );
   const head = [matterType, ...issueBits.slice(0, 8)].filter(Boolean).join(" ");
   // Keep a short slice of the user message for specificity, but put issue terms first.
   const slice = userMessage.replace(/\s+/g, " ").trim().slice(0, 120);

@@ -160,7 +160,7 @@ export function detectDisputeKind(story: string): DisputeKind {
     return "housing";
   }
   if (
-    /\b(employer|dismiss|fired|redundan|workplace|wages?|payslip|tribunal|acas|employment|job\s+offer|offer\s+letter|recruitment|first\s+officer|contract\s+of\s+employment|unable\s+to\s+proceed\s+with\s+(?:your\s+)?recruitment|had\s+not\s+started|before\s+(?:i|he|she|they)\s+started)\b/.test(
+    /\b(employer|dismiss(?:ed|al)?|fired|redundan(?:t|cy)?|workplace|wages?|payslip|tribunal|acas|employment|job\s+offer|offer\s+letter|recruitment|first\s+officer|contract\s+of\s+employment|unable\s+to\s+proceed\s+with\s+(?:your\s+)?recruitment|had\s+not\s+started|before\s+(?:i|he|she|they)\s+started)\b/.test(
       t,
     )
   ) {
