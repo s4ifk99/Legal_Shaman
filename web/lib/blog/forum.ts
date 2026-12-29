@@ -16,14 +16,12 @@ export type BlogFeedItem = {
   href: string;
 };
 
-const FLAIR_PALETTE = [
-  "bg-primary/15 text-primary border-primary/30",
-  "bg-secondary/15 text-secondary border-secondary/30",
-  "bg-gold/20 text-foreground border-gold/40",
-  "bg-teal/15 text-teal border-teal/30",
-  "bg-coral/15 text-coral border-coral/30",
-  "bg-muted text-foreground border-border",
-] as const;
+/** Bulk index buckets that swamp situation guides in section lists. */
+const META_CATEGORIES = new Set(["directory", "reference"]);
+
+export function isMetaCategory(category: string): boolean {
+  return META_CATEGORIES.has(category.trim().toLowerCase());
+}
 
 export function stripMarkdownNoise(text: string): string {
   return text.replace(/\*\*/g, "").replace(/\[\[|\]\]/g, "").trim();
@@ -47,14 +45,6 @@ export function estimateReadingMinutes(page: {
     .split(/\s+/)
     .filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
-}
-
-export function categoryFlairClass(category: string): string {
-  let hash = 0;
-  for (let i = 0; i < category.length; i += 1) {
-    hash = (hash * 31 + category.charCodeAt(i)) >>> 0;
-  }
-  return FLAIR_PALETTE[hash % FLAIR_PALETTE.length]!;
 }
 
 export function formatCategoryLabel(category: string): string {
@@ -105,6 +95,7 @@ function qualityScore(page: WikiPageIndex): number {
 /**
  * Build the default blog feed from existing wiki index data only.
  * sort=new prefers publish dates; sort=top prefers sitemap priority then quality.
+ * Directory / Reference pages are excluded unless that category is explicitly selected.
  */
 export function buildBlogFeed(opts: {
   pages: WikiPageIndex[];
@@ -120,6 +111,8 @@ export function buildBlogFeed(opts: {
   let rows = opts.pages.filter((p) => !isIndexPage(p));
   if (category) {
     rows = rows.filter((p) => p.category.toLowerCase() === category);
+  } else {
+    rows = rows.filter((p) => !isMetaCategory(p.category));
   }
 
   rows = [...rows].sort((a, b) => {
@@ -133,7 +126,6 @@ export function buildBlogFeed(opts: {
     const at = dates[a.id]?.publishedAt ? Date.parse(dates[a.id]!.publishedAt) : 0;
     const bt = dates[b.id]?.publishedAt ? Date.parse(dates[b.id]!.publishedAt) : 0;
     if (bt !== at) return bt - at;
-    // Prefer richer situation guides when dates are missing or tied.
     return qualityScore(b) - qualityScore(a);
   });
 
@@ -143,10 +135,17 @@ export function buildBlogFeed(opts: {
         ...page,
         publishedAt: dates[page.id]?.publishedAt ?? dates[page.id]?.updatedAt ?? null,
       },
-      // href filled by caller with wikiPagePublicPath to keep URL helper in one place
       "",
     ),
   );
+}
+
+/** Section list for the sidebar: real topic categories only (no Directory/Reference). */
+export function listBlogSections(
+  categories: Array<{ category: string; count: number }>,
+  limit = 24,
+): Array<{ category: string; count: number }> {
+  return categories.filter((row) => !isMetaCategory(row.category)).slice(0, limit);
 }
 
 export function attachHrefs(

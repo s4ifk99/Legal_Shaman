@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { formatCategoryLabel } from "@/lib/blog/forum";
-import { categoryFlairClass } from "@/lib/blog/forum";
 
 type CategoryRow = { category: string; count: number };
 
@@ -20,25 +19,26 @@ export function CommunitySidebar({
   sort,
 }: CommunitySidebarProps) {
   const sortParam = sort && sort !== "new" ? `&sort=${encodeURIComponent(sort)}` : "";
+  const sections = categories.slice(0, 24);
 
   return (
-    <aside className="space-y-4" aria-label="Community">
-      <section className="rounded-lg border border-border/70 bg-card p-4">
-        <h2 className="font-serif text-lg font-semibold text-foreground">About this community</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Legal Shaman blog is a feed of UK situation guides: who helps, what to do next, and official
+    <aside aria-label="Community">
+      <section className="bp-sidebar-block">
+        <h2 className="bp-section-label">About this edition</h2>
+        <p className="bp-deck mt-2">
+          Legal Shaman blog collects UK situation guides: who helps, what to do next, and official
           routes. Signposting only. Not legal advice.
         </p>
-        <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
-          <div className="rounded-md bg-muted/50 px-2.5 py-2">
-            <dt className="text-muted-foreground">Guides indexed</dt>
-            <dd className="mt-0.5 text-sm font-semibold tabular-nums text-foreground">
+        <dl className="bp-stats mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+          <div>
+            <dt>Guides indexed</dt>
+            <dd className="bp-stats-value font-semibold tabular-nums">
               {pageCount.toLocaleString("en-GB")}
             </dd>
           </div>
-          <div className="rounded-md bg-muted/50 px-2.5 py-2">
-            <dt className="text-muted-foreground">Last index</dt>
-            <dd className="mt-0.5 text-sm font-semibold text-foreground">
+          <div>
+            <dt>Last index</dt>
+            <dd className="bp-stats-value font-semibold">
               {indexedAt
                 ? new Date(indexedAt).toLocaleDateString("en-GB", {
                     day: "numeric",
@@ -49,35 +49,24 @@ export function CommunitySidebar({
             </dd>
           </div>
         </dl>
-        <Link
-          href="/ask-the-shaman"
-          className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
-        >
+        <Link href="/ask-the-shaman" className="bp-cta">
           Ask the Shaman
         </Link>
       </section>
 
-      <section className="rounded-lg border border-border/70 bg-card p-4">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          Flairs
-        </h2>
-        <ul className="mt-3 max-h-72 space-y-1.5 overflow-y-auto pr-1">
-          {categories.slice(0, 24).map(({ category, count }) => {
+      <section className="bp-sidebar-block">
+        <h2 className="bp-section-label">Sections</h2>
+        <ul className="mt-3 max-h-80 space-y-2 overflow-y-auto pr-1">
+          {sections.map(({ category, count }) => {
             const active = activeCategory?.toLowerCase() === category.toLowerCase();
             return (
               <li key={category}>
                 <Link
                   href={`/blog?category=${encodeURIComponent(category)}${sortParam}`}
-                  className={`flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm transition-colors ${
-                    active ? "bg-primary/10 text-primary" : "hover:bg-muted"
-                  }`}
+                  className={`bp-section-link flex items-baseline justify-between gap-2 text-sm no-underline${active ? " is-active" : ""}`}
                 >
-                  <span
-                    className={`inline-flex max-w-[70%] truncate rounded-full border px-2 py-0.5 text-[11px] font-semibold capitalize ${categoryFlairClass(category)}`}
-                  >
-                    {formatCategoryLabel(category)}
-                  </span>
-                  <span className="tabular-nums text-xs text-muted-foreground">{count}</span>
+                  <span className="bp-kicker">{formatCategoryLabel(category)}</span>
+                  <span className="bp-section-count tabular-nums text-xs">{count}</span>
                 </Link>
               </li>
             );
@@ -85,14 +74,15 @@ export function CommunitySidebar({
         </ul>
       </section>
 
-      <section className="rounded-lg border border-border/70 bg-card p-4">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          Community rules
-        </h2>
-        <ol className="mt-3 list-decimal space-y-2 pl-4 text-sm leading-relaxed text-muted-foreground">
+      <section className="bp-sidebar-block">
+        <h2 className="bp-section-label">House rules</h2>
+        <ol className="bp-rules mt-3 list-decimal space-y-2 pl-4 text-sm leading-relaxed">
           <li>Guides are general legal information for England and Wales unless a page says otherwise.</li>
           <li>This is not legal advice and does not create a solicitor client relationship.</li>
-          <li>Use official links and free help doors named in each guide. Escalate to a solicitor when deadlines or discrimination risk apply.</li>
+          <li>
+            Use official links and free help doors named in each guide. Escalate to a solicitor when
+            deadlines or discrimination risk apply.
+          </li>
           <li>
             Canonical articles stay at{" "}
             <code className="text-[11px]">/ask-the-shaman/wiki/…</code>

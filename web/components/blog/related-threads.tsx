@@ -13,17 +13,12 @@ export function RelatedThreads({
   if (!items.length) return null;
 
   return (
-    <section className="mt-10" aria-labelledby="related-discussions-heading">
-      <h2
-        id="related-discussions-heading"
-        className="font-serif text-xl font-semibold text-foreground"
-      >
+    <section className="bp-related" aria-labelledby="related-discussions-heading">
+      <h2 id="related-discussions-heading" className="bp-section-label">
         {title}
       </h2>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Further reading from the same area of law.
-      </p>
-      <ul className="mt-4 space-y-2">
+      <p className="bp-deck">Further reading from the same area of law.</p>
+      <ul className="mt-2">
         {items.map((item) => (
           <li key={item.id}>
             <ForumPostRow item={item} compact />
