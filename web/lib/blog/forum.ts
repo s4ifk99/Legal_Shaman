@@ -1,6 +1,11 @@
 import { getWikiPublishMap } from "@/lib/wiki/published";
 import { SITEMAP_PRIORITY_WIKI_IDS } from "@/lib/wiki/sitemap-priority";
 import type { WikiPageIndex } from "@/lib/wiki/types";
+import {
+  formatCategoryLabel,
+  isMetaCategory,
+  stripMarkdownNoise,
+} from "@/lib/blog/shared";
 
 export type BlogSort = "new" | "top";
 
@@ -16,16 +21,7 @@ export type BlogFeedItem = {
   href: string;
 };
 
-/** Bulk index buckets that swamp situation guides in section lists. */
-const META_CATEGORIES = new Set(["directory", "reference"]);
-
-export function isMetaCategory(category: string): boolean {
-  return META_CATEGORIES.has(category.trim().toLowerCase());
-}
-
-export function stripMarkdownNoise(text: string): string {
-  return text.replace(/\*\*/g, "").replace(/\[\[|\]\]/g, "").trim();
-}
+export { formatCategoryLabel, isMetaCategory, stripMarkdownNoise };
 
 export function estimateReadingMinutes(page: {
   summary?: string;
@@ -45,10 +41,6 @@ export function estimateReadingMinutes(page: {
     .split(/\s+/)
     .filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
-}
-
-export function formatCategoryLabel(category: string): string {
-  return category.replace(/_/g, " ");
 }
 
 export function formatPostedDate(iso: string | null): string {

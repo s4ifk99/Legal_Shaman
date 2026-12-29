@@ -101,7 +101,7 @@ export default async function BlogHubPage({ searchParams }: PageProps) {
       <Header />
       <PaperShell>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-8">
-          <BlogMasthead />
+          <BlogMasthead active="feed" />
 
           <p className="bp-deck mx-auto mt-4 max-w-3xl text-center">
             Indexed wiki guidance the Ask the Shaman agent cites: situation explainers, who helps,

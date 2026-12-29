@@ -440,3 +440,106 @@
   border-top: 1px solid var(--rule-soft);
   border-bottom: 1px solid var(--rule-soft);
 }
+
+.blog-paper .bp-edition-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.blog-paper .bp-edition-nav a {
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+
+.blog-paper .bp-edition-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.blog-paper .bp-letter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.15rem;
+  padding: 0.45rem 0;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.blog-paper .bp-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45rem;
+  padding: 0.2rem 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.blog-paper .bp-letter.is-active {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.blog-paper .bp-letter.is-empty {
+  color: color-mix(in srgb, var(--ink-muted) 55%, var(--paper));
+  cursor: default;
+  font-weight: 500;
+}
+
+.blog-paper .bp-index-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.blog-paper .bp-index-entry {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.blog-paper .bp-index-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.blog-paper .bp-index-term {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.blog-paper .bp-index-posts {
+  list-style: none;
+  padding: 0.35rem 0 0;
+  margin: 0;
+}
+
+.blog-paper .bp-index-posts li {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.blog-paper .bp-index-posts .bp-kicker {
+  margin-right: 0.35rem;
+}

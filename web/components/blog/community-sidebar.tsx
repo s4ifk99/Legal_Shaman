@@ -29,6 +29,9 @@ export function CommunitySidebar({
           Legal Shaman blog collects UK situation guides: who helps, what to do next, and official
           routes. Signposting only. Not legal advice.
         </p>
+        <p className="bp-meta mt-2">
+          <Link href="/blog/index">A–Z keyword index</Link>
+        </p>
         <dl className="bp-stats mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
           <div>
             <dt>Guides indexed</dt>

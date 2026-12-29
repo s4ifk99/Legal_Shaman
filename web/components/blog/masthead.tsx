@@ -1,8 +1,16 @@
+import Link from "next/link";
+
 type MastheadProps = {
   editionLabel?: string;
+  subtitle?: string;
+  active?: "feed" | "index";
 };
 
-export function BlogMasthead({ editionLabel = "England & Wales edition" }: MastheadProps) {
+export function BlogMasthead({
+  editionLabel = "England & Wales edition",
+  subtitle = "Blog",
+  active = "feed",
+}: MastheadProps) {
   const dateline = new Date().toLocaleDateString("en-GB", {
     weekday: "long",
     day: "numeric",
@@ -14,13 +22,25 @@ export function BlogMasthead({ editionLabel = "England & Wales edition" }: Masth
   return (
     <header className="bp-masthead">
       <div className="bp-rule-double">
-        <h1 className="bp-nameplate">Legal Shaman</h1>
-        <p className="bp-nameplate-sub">Blog</p>
+        <h1 className="bp-nameplate">
+          <Link href="/blog" className="no-underline">
+            Legal Shaman
+          </Link>
+        </h1>
+        <p className="bp-nameplate-sub">{subtitle}</p>
       </div>
       <div className="bp-dateline">
         <span>{editionLabel}</span>
         <span>{dateline}</span>
       </div>
+      <nav className="bp-edition-nav" aria-label="Blog edition">
+        <Link href="/blog" aria-current={active === "feed" ? "page" : undefined}>
+          Feed
+        </Link>
+        <Link href="/blog/index" aria-current={active === "index" ? "page" : undefined}>
+          Index
+        </Link>
+      </nav>
     </header>
   );
 }
