@@ -8,6 +8,11 @@ import {
   stableSortWikiHits,
 } from "@/lib/wiki/rerank-hits";
 import type { WikiPageIndex } from "@/lib/wiki/types";
+import {
+  gateWikiSearchHits,
+  issueFocusedSearchQuery,
+  matterTypeFromLabel,
+} from "@/lib/cases/advocate-relevance";
 
 import { hybridLegalRetrieval } from "./retrieval";
 import type { LegalSearchIntent } from "./search-intent";
@@ -53,8 +58,18 @@ function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T
   });
 }
 
-function wikiHitsForRoute(routeQuery: string, userQuery: string) {
-  let hits = searchWikiPages(routeQuery, 12).filter((hit) => {
+function wikiHitsForRoute(
+  routeQuery: string,
+  userQuery: string,
+  intent?: LegalSearchIntent,
+) {
+  const matter =
+    matterTypeFromLabel(routeQuery) ||
+    matterTypeFromLabel(intent?.taxonomySlug) ||
+    matterTypeFromLabel(intent?.canonicalName) ||
+    null;
+  const focused = issueFocusedSearchQuery(userQuery || routeQuery, matter, [routeQuery]);
+  let hits = searchWikiPages(focused || routeQuery, 12).filter((hit) => {
     const page = getWikiPageById(hit.id);
     return page ? !isQuarantinedPage(page) : true;
   });
@@ -65,6 +80,10 @@ function wikiHitsForRoute(routeQuery: string, userQuery: string) {
     hits = rerankWikiHitsForQuery(routeQuery, hits);
   }
 
+  hits = gateWikiSearchHits(hits, userQuery || routeQuery, {
+    matterType: matter,
+    extraContext: [intent?.taxonomySlug, intent?.canonicalName, routeQuery],
+  });
   return stableSortWikiHits(hits).slice(0, 8);
 }
 
@@ -102,7 +121,7 @@ async function retrieveOneRoute(
   intent: LegalSearchIntent,
 ): Promise<RouteHitSet> {
   const t0 = Date.now();
-  const wikiHits = wikiHitsForRoute(route.query, userQuery);
+  const wikiHits = wikiHitsForRoute(route.query, userQuery, intent);
   const chunks = await lexicalChunksForRoute(route, intent);
   const topScore = Math.max(
     wikiHits[0]?.score ?? 0,

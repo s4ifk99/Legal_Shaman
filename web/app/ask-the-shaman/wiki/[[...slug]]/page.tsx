@@ -17,6 +17,10 @@ import { getWikiHub, wikiBreadcrumbs, WIKI_HUB_ROOT } from "@/lib/wiki/hubs";
 import { WikiBreadcrumbs } from "@/components/wiki/wiki-breadcrumbs";
 import { WikiHubView } from "@/components/wiki/wiki-hub-view";
 import { GuideSearchAb } from "@/components/wiki/guide-search-ab";
+import {
+  filterRelatedWikiPages,
+  matterTypeFromLabel,
+} from "@/lib/cases/advocate-relevance";
 
 function ExtraSection({ title, section }: { title: string; section: WikiExtraSection | null }) {
   if (!section) return null;
@@ -103,15 +107,42 @@ export default async function WikiArticlePage({ params }: PageProps) {
   redirectEncodedSlashForm(slug, id, Boolean(page || hub));
   if (hub) return <WikiHubView hub={hub} />;
   if (!page) notFound();
-  const related = page.relatedConcepts.slice(0, 12).map((concept) => ({
+  const pageMatter =
+    matterTypeFromLabel(page.category) ||
+    matterTypeFromLabel(page.title) ||
+    matterTypeFromLabel(page.id);
+  const pageContext = [page.title, page.category, page.summary, page.id];
+  const relatedRaw = page.relatedConcepts.slice(0, 12).map((concept) => ({
     concept,
     label: concept.replace(/^\[\[|\]\]$/g, ""),
     match: resolveWikiConcept(concept),
   }));
+  // Prefer fewer related topics over cross-domain links (e.g. Wills on an employment guide).
+  const relatedMatched = relatedRaw.filter((item) => item.match && item.match.id !== page.id);
+  const relatedAllowed = new Set(
+    filterRelatedWikiPages(
+      relatedMatched.map((item) => ({
+        title: item.match!.title,
+        summary: item.match!.summary,
+        category: item.match!.category,
+        id: item.match!.id,
+      })),
+      pageContext,
+      { matterType: pageMatter },
+    ).map((p) => p.id),
+  );
+  const related = relatedRaw.filter((item) => {
+    if (!item.match || item.match.id === page.id) return true; // keep unresolved labels
+    return relatedAllowed.has(item.match.id);
+  });
   const linkedIds = new Set(
     related.flatMap((item) => (item.match && item.match.id !== page.id ? [item.match.id] : [])),
   );
-  const siblings = listSiblingWikiPages(page.id, 8).filter((item) => !linkedIds.has(item.id)).slice(0, 5);
+  const siblings = filterRelatedWikiPages(
+    listSiblingWikiPages(page.id, 8).filter((item) => !linkedIds.has(item.id)),
+    pageContext,
+    { matterType: pageMatter },
+  ).slice(0, 5);
   const extra = extractWikiExtraSections(page.content);
   const mid = extractWikiMidSections(page.content);
   const hasHowWeHelp = Boolean(extra.howWeHelp) || mid.some((row) => row.title === WIKI_EXTRA_HEADINGS.howWeHelp);

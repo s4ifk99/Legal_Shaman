@@ -30,6 +30,11 @@ import {
   stableSortWikiHits,
   wikiAnchorsForQuery,
 } from "./rerank-hits";
+import {
+  gateWikiSearchHits,
+  issueFocusedSearchQuery,
+  matterTypeFromLabel,
+} from "@/lib/cases/advocate-relevance";
 import { applyDworkinBoostToWikiHits } from "./dworkin-tags";
 import { runMeasuredSignpostLoop } from "./signpost-loop/run";
 import type { WikiPageIndex } from "./types";
@@ -143,12 +148,22 @@ export function retrieveWikiHitsForQuery(query: string, limit = RETRIEVAL_LIMIT)
 }
 
 function filterHits(query: string, limit: number) {
-  const searchQ = condenseWikiRetrievalQuery(query);
+  const resolution = resolveLegalIssueFromQuery(query);
+  const matter =
+    matterTypeFromLabel(resolution?.taxonomySlug) ||
+    matterTypeFromLabel(resolution?.canonicalName) ||
+    null;
+  const searchQ = issueFocusedSearchQuery(query, matter, [
+    resolution?.taxonomySlug,
+    ...(resolution?.searchBoostTerms?.slice(0, 4) || []),
+  ]);
   const cancelish = /\b(cancel|cancelled|cancellation|owe|booking fee)\b/i.test(query);
-  let hits = searchWikiPages(searchQ, limit * 2).filter((hit) => {
-    const page = getWikiPageById(hit.id);
-    return page ? !isQuarantinedPage(page) : true;
-  });
+  let hits = searchWikiPages(searchQ || condenseWikiRetrievalQuery(query), limit * 2).filter(
+    (hit) => {
+      const page = getWikiPageById(hit.id);
+      return page ? !isQuarantinedPage(page) : true;
+    },
+  );
 
   hits = mergeSupplementalWikiHits(query, hits);
   hits = filterOffTopicVehicleHits(query, hits);
@@ -172,6 +187,11 @@ function filterHits(query: string, limit: number) {
 
   // Taxonomy (and detectors) have already aimed the list — Dworkin is a second sort.
   hits = applyDworkinBoostToWikiHits(stableSortWikiHits(hits));
+  // Issue-focused gate: prefer fewer or no sources over cross-domain noise.
+  hits = gateWikiSearchHits(hits, query, {
+    matterType: matter,
+    extraContext: [resolution?.taxonomySlug, resolution?.canonicalName],
+  });
   return orderHitsWithPrimary(hits.slice(0, limit), query);
 }
 

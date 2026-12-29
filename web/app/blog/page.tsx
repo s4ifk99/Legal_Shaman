@@ -10,6 +10,12 @@ import {
 } from "@/lib/wiki/search";
 import { listGuidesNewestFirst } from "@/lib/wiki/published";
 import { wikiPagePublicPath } from "@/lib/wiki/public-url";
+import {
+  gateWikiSearchHits,
+  issueFocusedSearchQuery,
+  matterTypeFromLabel,
+} from "@/lib/cases/advocate-relevance";
+import { resolveLegalIssueFromQuery } from "@/lib/legal/taxonomy";
 
 export const metadata: Metadata = {
   title: "Blog: legal guidance and who helps guides",
@@ -32,7 +38,19 @@ export default async function BlogHubPage({ searchParams }: PageProps) {
   const featured = listFeaturedWikiPages(8);
   const whoHelps = listGuidesNewestFirst().slice(0, 12);
 
-  let results = q ? searchWikiPages(q, 40) : [];
+  let results = [];
+  if (q) {
+    const resolution = resolveLegalIssueFromQuery(q);
+    const matter =
+      matterTypeFromLabel(resolution?.taxonomySlug) ||
+      matterTypeFromLabel(resolution?.canonicalName) ||
+      null;
+    const focused = issueFocusedSearchQuery(q, matter, [resolution?.taxonomySlug]);
+    results = gateWikiSearchHits(searchWikiPages(focused || q, 40), q, {
+      matterType: matter,
+      extraContext: [resolution?.taxonomySlug, resolution?.canonicalName],
+    });
+  }
   if (!q && categoryFilter) {
     results = index.pages
       .filter(

@@ -4,6 +4,11 @@ import { wikiPagePublicUrl } from "@/lib/wiki/public-url";
 import { getWikiPageById, searchWikiPages } from "@/lib/wiki/search";
 import { housingRepairAnchors, isHousingRepairQuery, rerankWikiHitsForQuery, shouldRerankWikiHits, stableSortWikiHits, wikiAnchorsForQuery } from "@/lib/wiki/rerank-hits";
 import type { WikiPageIndex } from "@/lib/wiki/types";
+import {
+  gateWikiSearchHits,
+  issueFocusedSearchQuery,
+  matterTypeFromLabel,
+} from "@/lib/cases/advocate-relevance";
 
 import { buildSnippet, estimateTokens } from "./chunker";
 import type { LegalSearchIntent } from "./search-intent";
@@ -113,7 +118,17 @@ export function retrieveWikiAsChunks(
   options?: { limit?: number; intent?: LegalSearchIntent; searchQuery?: string },
 ): RetrievedChunk[] {
   const limit = options?.limit ?? 8;
-  const searchQ = options?.searchQuery?.trim() || wikiSearchQueryForIntent(query, options?.intent);
+  const matter =
+    matterTypeFromLabel(options?.intent?.taxonomySlug) ||
+    matterTypeFromLabel(options?.intent?.canonicalName) ||
+    null;
+  const focused = issueFocusedSearchQuery(query, matter, [
+    options?.intent?.taxonomySlug,
+    options?.intent?.specificIssue,
+    ...(options?.intent?.searchBoostTerms?.slice(0, 4) || []),
+  ]);
+  const searchQ =
+    options?.searchQuery?.trim() || focused || wikiSearchQueryForIntent(query, options?.intent);
   let hits = searchWikiPages(searchQ, limit * 3)
     .filter((hit) => hit.score >= MIN_WIKI_SCORE)
     .filter((hit) => {
@@ -146,6 +161,10 @@ export function retrieveWikiAsChunks(
     });
   }
 
+  hits = gateWikiSearchHits(hits, query, {
+    matterType: matter,
+    extraContext: [options?.intent?.taxonomySlug, options?.intent?.canonicalName],
+  });
   hits = hits.slice(0, limit);
   hits = stableSortWikiHits(hits);
 

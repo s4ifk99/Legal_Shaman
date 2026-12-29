@@ -148,6 +148,38 @@ function normalizeMatterKey(matterType: string): string {
   return matterType.toLowerCase().replace(/[\s_/]+/g, "-");
 }
 
+const MATTER_ALIASES: Record<string, string[]> = {
+  family: ["divorce"],
+  divorce: ["family"],
+  "wills-probate": ["wills"],
+  wills: ["wills-probate"],
+  crime: ["criminal", "prison"],
+  criminal: ["crime", "prison"],
+};
+
+function mattersCompatible(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (a.includes(b) || b.includes(a)) return true;
+  return (MATTER_ALIASES[a] || []).includes(b) || (MATTER_ALIASES[b] || []).includes(a);
+}
+
+function categoryMatterHint(category: string | undefined): string | null {
+  const cat = (category || "").toLowerCase();
+  if (!cat) return null;
+  if (/employ|workplace/.test(cat)) return "employment";
+  if (/hous|tenant|landlord/.test(cat)) return "housing";
+  if (/family|divorce|child|relationship/.test(cat)) return "family";
+  if (/debt|money advice|insolv/.test(cat)) return "debt";
+  if (/consumer|goods|trader|travel|holiday|flight/.test(cat)) return "consumer";
+  if (/will|probate|estate|bereave/.test(cat)) return "wills-probate";
+  if (/immig|visa|asylum|refugee/.test(cat)) return "immigration";
+  if (/benefit|universal credit|welfare/.test(cat)) return "benefits";
+  if (/neighbour|neighbor/.test(cat)) return "neighbour";
+  if (/educat|school|sen/.test(cat)) return "education";
+  if (/crime|criminal|police|prison/.test(cat)) return "crime";
+  return null;
+}
+
 /**
  * When matter is known, keep pages that match that matter's issue vocabulary.
  * Cross-domain pages (another matter's pattern, conflicting category) are dropped.
@@ -158,31 +190,20 @@ export function matterAllowsHit(hit: RelevanceHit, matterType?: string | null): 
   const key = normalizeMatterKey(matterType);
   if (key === "general" || key === "other") return true;
   const hay = `${hit.title} ${hit.summary || ""} ${hit.category || ""}`;
-  const own = MATTER_TITLE_RE[key];
 
+  // Category hard gate: "Home Office housing" must not pass a housing matter gate.
+  const catMatter = categoryMatterHint(hit.category);
+  if (catMatter && !mattersCompatible(key, catMatter)) return false;
+
+  const own = MATTER_TITLE_RE[key];
   if (own) {
     if (own.test(hay)) return true;
     return false;
   }
 
   // Unknown matter key: reject when category clearly belongs to another domain.
-  const cat = (hit.category || "").toLowerCase();
-  if (!cat) return true;
-  const foreignCats: Array<{ cat: string; matters: string[] }> = [
-    { cat: "wills", matters: ["wills", "probate"] },
-    { cat: "housing", matters: ["housing", "tenancy"] },
-    { cat: "immigration", matters: ["immigration"] },
-    { cat: "consumer", matters: ["consumer"] },
-    { cat: "family", matters: ["family", "divorce"] },
-    { cat: "employment", matters: ["employment"] },
-    { cat: "crime", matters: ["crime", "criminal"] },
-  ];
-  for (const row of foreignCats) {
-    if (!cat.includes(row.cat)) continue;
-    if (row.matters.some((m) => key.includes(m))) return true;
-    return false;
-  }
-  return true;
+  if (!hit.category) return true;
+  return catMatter ? mattersCompatible(key, catMatter) : true;
 }
 
 /** Keep only hits that are clearly about this case. Returns [] rather than off-topic pages. */
@@ -223,4 +244,88 @@ export function issueFocusedSearchQuery(
   // Keep a short slice of the user message for specificity, but put issue terms first.
   const slice = userMessage.replace(/\s+/g, " ").trim().slice(0, 120);
   return `${head} ${slice}`.replace(/\s+/g, " ").trim().slice(0, 300);
+}
+
+/**
+ * Map taxonomy / category / dispute labels onto the coarse matter keys used by
+ * matterAllowsHit. Prefer empty/null over inventing a new taxonomy.
+ */
+export function matterTypeFromLabel(label: string | null | undefined): string | null {
+  if (!label) return null;
+  const t = label.toLowerCase().replace(/[\s_/]+/g, "-");
+  if (!t || t === "general" || t === "other" || t === "unknown") return null;
+  if (/employ|workplace|tribunal|acas|dismiss|redundan|job-offer/.test(t)) return "employment";
+  if (/hous|tenant|landlord|deposit|evict|disrepair|homeless|rent/.test(t)) return "housing";
+  if (/family|divorce|child|custody|contact|separat|prenup|cohabit/.test(t)) return "family";
+  if (/debt|bailiff|insolv|bankrupt|iva/.test(t)) return "debt";
+  if (/consumer|refund|trader|faulty|goods|ombuds|parking|pcn|motoring|finance/.test(t)) {
+    return "consumer";
+  }
+  if (/will|probate|executor|intestacy|inheritance/.test(t)) return "wills-probate";
+  if (/immig|visa|asylum|refugee/.test(t)) return "immigration";
+  if (/benefit|universal-credit|dwp|pip|sanction/.test(t)) return "benefits";
+  if (/neighbour|neighbor|boundary|noise|nuisance/.test(t)) return "neighbour";
+  if (/educat|school|ehcp|exclusion|sen/.test(t)) return "education";
+  if (/crime|criminal|arrest|police|prison|parole/.test(t)) return "crime";
+  // Pass through known MATTER_TITLE_RE keys unchanged.
+  if (MATTER_TITLE_RE[t]) return t;
+  return null;
+}
+
+/**
+ * Filter editorial related/sibling wiki pages (no search scores).
+ * Prefer fewer or none over cross-domain noise. Reuses matter + anchor gating
+ * without adding per-topic stem lists.
+ */
+export function filterRelatedWikiPages<T extends { title: string; summary?: string; category?: string }>(
+  pages: T[],
+  contextParts: Array<string | undefined | null>,
+  opts: FilterRelevanceOptions = {},
+): T[] {
+  if (!pages.length) return [];
+  const matter = opts.matterType || matterTypeFromLabel(contextParts.filter(Boolean).join(" "));
+  const anchors = caseAnchorStems(contextParts);
+  return pages.filter((page) => {
+    const hit: RelevanceHit = {
+      title: page.title,
+      summary: page.summary || "",
+      category: page.category || "",
+      score: 100,
+    };
+    if (!matterAllowsHit(hit, matter)) return false;
+    // When we have issue anchors from the source page, require at least one in title/summary.
+    if (anchors.length >= 2 && anchorOverlap(hit, anchors) < 1) return false;
+    return true;
+  });
+}
+
+/**
+ * Apply issue-focused gating to scored wiki search hits.
+ * Falls back to [] rather than returning off-topic pages.
+ */
+export function gateWikiSearchHits<T extends RelevanceHit>(
+  hits: T[],
+  query: string,
+  opts: FilterRelevanceOptions & { extraContext?: Array<string | undefined | null> } = {},
+): T[] {
+  if (!hits.length) return [];
+  const matter =
+    opts.matterType ||
+    matterTypeFromLabel(opts.extraContext?.find(Boolean) || null) ||
+    matterTypeFromLabel(query);
+  const gated = filterRelevantHits(hits, [query, matter, ...(opts.extraContext || [])], {
+    matterType: matter,
+  });
+  // If the strict gate emptied a non-empty list but the top hit still passes matter,
+  // keep only matter-matching hits with a title anchor (still prefer fewer).
+  if (gated.length || !hits.length) return gated;
+  const anchors = caseAnchorStems([query, matter, ...(opts.extraContext || [])]);
+  if (!anchors.length) return [];
+  const top = Math.max(...hits.map((h) => h.score));
+  return hits.filter(
+    (h) =>
+      matterAllowsHit(h, matter) &&
+      h.score >= top * MIN_SCORE_RATIO &&
+      titleHasAnchor(h, anchors),
+  );
 }
