@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { Card, CardContent } from "@/components/ui/card";
+import { PaperShell } from "@/components/blog/paper-shell";
+import { ThreadHeader } from "@/components/blog/thread-header";
+import { RelatedThreads } from "@/components/blog/related-threads";
+import { NewsletterSignup } from "@/components/blog/newsletter-signup";
 import { getWikiPageById, listSiblingWikiPages, resolveWikiConcept } from "@/lib/wiki/search";
 import { renderWikiInline } from "@/lib/wiki/render-inline";
 import { wikiPagePublicPath } from "@/lib/wiki/public-url";
@@ -21,19 +23,20 @@ import {
   filterRelatedWikiPages,
   matterTypeFromLabel,
 } from "@/lib/cases/advocate-relevance";
+import { estimateReadingMinutes, toFeedItem } from "@/lib/blog/forum";
+import { getWikiPublishMap } from "@/lib/wiki/published";
+import type { WikiPageIndex } from "@/lib/wiki/types";
 
 function ExtraSection({ title, section }: { title: string; section: WikiExtraSection | null }) {
   if (!section) return null;
   return (
     <section>
-      <h2 className="font-serif text-lg font-semibold">{title}</h2>
+      <h2>{title}</h2>
       {section.intro.map((para) => (
-        <p key={para} className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          {renderWikiInline(para)}
-        </p>
+        <p key={para}>{renderWikiInline(para)}</p>
       ))}
       {section.bullets.length ? (
-        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-foreground marker:text-gold">
+        <ul>
           {section.bullets.map((item) => (
             <li key={item}>{renderWikiInline(item)}</li>
           ))}
@@ -153,155 +156,163 @@ export default async function WikiArticlePage({ params }: PageProps) {
     hasHowWeHelp,
     hasNextStep,
   };
+  const publishMap = getWikiPublishMap();
+  const publishedAt =
+    publishMap[page.id]?.publishedAt ?? publishMap[page.id]?.updatedAt ?? null;
+  const readingMinutes = estimateReadingMinutes(page);
+  const shareUrl = wikiPagePublicPath(page.id);
+
+  const relatedPages: WikiPageIndex[] = [];
+  const seenRelated = new Set<string>([page.id]);
+  for (const item of related) {
+    if (!item.match || seenRelated.has(item.match.id)) continue;
+    seenRelated.add(item.match.id);
+    relatedPages.push(item.match);
+  }
+  for (const sibling of siblings) {
+    if (seenRelated.has(sibling.id)) continue;
+    seenRelated.add(sibling.id);
+    relatedPages.push(sibling);
+  }
+  const relatedThreads = relatedPages.slice(0, 8).map((relatedPage) =>
+    toFeedItem(
+      {
+        ...relatedPage,
+        publishedAt:
+          publishMap[relatedPage.id]?.publishedAt ??
+          publishMap[relatedPage.id]?.updatedAt ??
+          null,
+      },
+      wikiPagePublicPath(relatedPage.id),
+    ),
+  );
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-        <Link
-          href="/ask-the-shaman"
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Ask the Shaman
-        </Link>
-
-        <div className="mt-4">
-          <WikiBreadcrumbs
-            crumbs={wikiBreadcrumbs(page.id)}
-            current={page.title}
-            currentHref={wikiPagePublicPath(page.id)}
+      <PaperShell>
+        <main className="bp-article mx-auto w-full max-w-3xl flex-1 px-4 py-6 md:px-8 md:py-10">
+          <ThreadHeader
+            title={page.title}
+            category={page.category}
+            publishedAt={publishedAt}
+            readingMinutes={readingMinutes}
+            shareUrl={shareUrl}
           />
-        </div>
 
-        <header className="mt-6">
-          <p className="text-xs font-medium uppercase tracking-wide text-gold">{page.category}</p>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-foreground">{page.title}</h1>
-        </header>
+          <div className="mt-3">
+            <WikiBreadcrumbs
+              crumbs={wikiBreadcrumbs(page.id)}
+              current={page.title}
+              currentHref={wikiPagePublicPath(page.id)}
+            />
+          </div>
 
-        <div className="mt-8 space-y-6">
-          {page.summary ? (
-            <section>
-              <h2 className="font-serif text-lg font-semibold">Summary</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {renderWikiInline(page.summary)}
-              </p>
-            </section>
-          ) : null}
+          <p className="bp-meta mt-3">
+            Also in{" "}
+            <Link href="/ask-the-shaman">Ask the Shaman</Link>
+          </p>
 
-          {/*
-            A/B search prompts mount client-side only (Suspense for useSearchParams).
-            SSR HTML stays identical for control and crawlers: no cloaking of guide body.
-          */}
-          <Suspense fallback={null}>
-            <GuideSearchAb {...guideAbProps} slot="top" />
-          </Suspense>
+          <article className="bp-prose mt-6">
+            {page.summary ? (
+              <section>
+                <h2>Summary</h2>
+                <p className="bp-dropcap">{renderWikiInline(page.summary)}</p>
+              </section>
+            ) : null}
 
-          {page.keyInformation.length ? (
-            <section>
-              <h2 className="font-serif text-lg font-semibold">Key information</h2>
-              <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-foreground marker:text-gold">
-                {page.keyInformation.map((item) => (
-                  <li key={item}>{renderWikiInline(item)}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+            {/*
+              A/B search prompts mount client-side only (Suspense for useSearchParams).
+              SSR HTML stays identical for control and crawlers: no cloaking of guide body.
+            */}
+            <Suspense fallback={null}>
+              <GuideSearchAb {...guideAbProps} slot="top" />
+            </Suspense>
 
-          {mid.map(({ title, section }) => (
-            <ExtraSection key={title} title={title} section={section} />
-          ))}
+            {page.keyInformation.length ? (
+              <section>
+                <h2>Key information</h2>
+                <ul>
+                  {page.keyInformation.map((item) => (
+                    <li key={item}>{renderWikiInline(item)}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
 
-          {page.practicalGuidance.length ? (
-            <section>
-              <h2 className="font-serif text-lg font-semibold">Practical guidance</h2>
-              <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-foreground marker:text-gold">
-                {page.practicalGuidance.map((item) => (
-                  <li key={item}>{renderWikiInline(item)}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+            {mid.map(({ title, section }) => (
+              <ExtraSection key={title} title={title} section={section} />
+            ))}
 
-          {related.length ? (
-            <section>
-              <h2 className="font-serif text-lg font-semibold">Related topics</h2>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {related.map(({ concept, label, match }) => {
-                  const className =
-                    "rounded-full border border-border bg-muted px-3 py-1 text-xs text-foreground hover:border-gold/40";
-                  if (!match || match.id === page.id) {
+            {page.practicalGuidance.length ? (
+              <section>
+                <h2>Practical guidance</h2>
+                <ul>
+                  {page.practicalGuidance.map((item) => (
+                    <li key={item}>{renderWikiInline(item)}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
+            {related.length ? (
+              <section>
+                <h2>Related topics</h2>
+                <ul>
+                  {related.map(({ concept, label, match }) => {
+                    if (!match || match.id === page.id) {
+                      return <li key={concept}>{label}</li>;
+                    }
                     return (
-                      <span key={concept} className={className}>
-                        {label}
-                      </span>
+                      <li key={concept}>
+                        <Link href={wikiPagePublicPath(match.id)}>{label}</Link>
+                      </li>
                     );
-                  }
-                  return (
-                    <Link key={concept} href={wikiPagePublicPath(match.id)} className={className}>
-                      {label}
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          ) : null}
+                  })}
+                </ul>
+              </section>
+            ) : null}
 
-          {siblings.length ? (
-            <section>
-              <h2 className="font-serif text-lg font-semibold">More in this area</h2>
-              <ul className="mt-2 space-y-2 text-sm">
-                {siblings.map((sibling) => (
-                  <li key={sibling.id}>
-                    <Link
-                      href={wikiPagePublicPath(sibling.id)}
-                      className="text-foreground underline-offset-2 hover:text-primary hover:underline"
-                    >
-                      {sibling.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          {extra.nextStep ? (
-            <Card className="border-gold/40">
-              <CardContent className="p-5">
+            {extra.nextStep ? (
+              <div className="bp-panel">
                 <ExtraSection title={WIKI_EXTRA_HEADINGS.nextStep} section={extra.nextStep} />
-              </CardContent>
-            </Card>
-          ) : null}
+              </div>
+            ) : null}
 
-          <Suspense fallback={null}>
-            <GuideSearchAb {...guideAbProps} slot="bottom" />
-          </Suspense>
+            <Suspense fallback={null}>
+              <GuideSearchAb {...guideAbProps} slot="bottom" />
+            </Suspense>
 
-          {page.sources.length ? (
-            <Card className="border-gold/20">
-              <CardContent className="p-5">
-                <h2 className="font-serif text-lg font-semibold">Sources</h2>
-                <ul className="mt-2 list-disc space-y-2 pl-5 text-xs text-muted-foreground marker:text-gold">
+            {page.sources.length ? (
+              <section className="bp-panel">
+                <h2>Sources</h2>
+                <ul>
                   {page.sources.slice(0, 10).map((source) => (
                     <li key={source}>{renderWikiInline(stripRawSourcePath(source))}</li>
                   ))}
                 </ul>
-              </CardContent>
-            </Card>
-          ) : null}
-        </div>
+              </section>
+            ) : null}
+          </article>
 
-        <p className="mt-10 text-xs leading-relaxed text-muted-foreground">
-          {extra.disclaimer ? (
-            renderWikiInline(extra.disclaimer)
-          ) : (
-            <>
-              This is signposting information from the Legal Shaman wiki, not legal advice. Always consult
-              a qualified solicitor for your situation.
-            </>
-          )}
-        </p>
-      </main>
+          <RelatedThreads items={relatedThreads} />
+
+          <div className="mt-8">
+            <NewsletterSignup variant="footer" />
+          </div>
+
+          <p className="bp-meta mt-10 leading-relaxed">
+            {extra.disclaimer ? (
+              renderWikiInline(extra.disclaimer)
+            ) : (
+              <>
+                This is signposting information from the Legal Shaman wiki, not legal advice. Always consult
+                a qualified solicitor for your situation.
+              </>
+            )}
+          </p>
+        </main>
+      </PaperShell>
       <Footer />
     </div>
   );

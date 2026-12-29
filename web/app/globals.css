@@ -85,6 +85,8 @@
 @theme inline {
   --font-sans: 'Libre Baskerville', 'Georgia', serif;
   --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-nameplate: 'Chomsky', 'Times New Roman', Times, serif;
+  --font-headline: 'Libre Caslon Text', 'Times New Roman', Times, serif;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);

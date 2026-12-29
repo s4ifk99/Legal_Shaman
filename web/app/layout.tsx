@@ -1,6 +1,7 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Libre_Baskerville, Playfair_Display } from 'next/font/google'
+import localFont from 'next/font/local'
+import { Libre_Baskerville, Libre_Caslon_Text, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { AppProviders } from '@/components/app-providers'
 import { AhrefsAnalytics } from '@/components/analytics/ahrefs-analytics'
@@ -19,6 +20,23 @@ const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-serif"
+});
+/** NYT-style blackletter nameplate (OFL; see fonts/chomsky/OFL.txt). */
+const chomsky = localFont({
+  src: [
+    { path: "../fonts/chomsky/Chomsky.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/chomsky/Chomsky.otf", weight: "400", style: "normal" },
+  ],
+  variable: "--font-nameplate",
+  display: "swap",
+  fallback: ["Times New Roman", "Times", "serif"],
+});
+/** Editorial Cheltenham-feel serif for broadsheet story headlines. */
+const libreCaslon = Libre_Caslon_Text({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-headline",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -129,7 +147,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${libreBaskerville.variable} ${playfairDisplay.variable} font-sans antialiased`}>
+      <body className={`${libreBaskerville.variable} ${playfairDisplay.variable} ${chomsky.variable} ${libreCaslon.variable} font-sans antialiased`}>
         <AppProviders>
           {children}
         </AppProviders>

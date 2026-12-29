@@ -82,6 +82,7 @@ function staticEntries(): SitemapEntry[] {
     ["/ask-the-shaman/who-helps", latest],
     ["/direct-access-barristers", "2026-12-23T12:00:00Z"],
     ["/blog", latest],
+    ["/blog/index", latest],
     ["/financing", STATIC_LASTMOD],
     ["/signposting", STATIC_LASTMOD],
     ["/for-firms", STATIC_LASTMOD],
