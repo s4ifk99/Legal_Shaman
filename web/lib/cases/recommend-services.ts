@@ -22,6 +22,7 @@ import {
   type NationNotice,
 } from "@/lib/cases/nation";
 import { matchFreeServices } from "@/lib/coherence/matchFreeServices";
+import { matchesDispute } from "@/lib/coherence/matchingRelevance";
 import type { MatterType, SessionState } from "@/lib/coherence/types";
 import { exaPenumbraConfigured, searchExaForPenumbra, type ExaSearchHit } from "@/lib/penumbra/exaSearch";
 import {
@@ -274,9 +275,27 @@ export async function recommendServicesForMatter(input: {
     .filter((x): x is FreeServiceLead => Boolean(x));
 
   const exaLeads = filterByNation(fromExaLayer, nation, { strict: untaggedFeedsAreStrict(nation) });
+  const matterType =
+    kind === "employment"
+      ? "employment"
+      : kind === "housing"
+        ? "housing"
+        : kind === "divorce"
+          ? "family"
+          : kind === "debt"
+            ? "debt"
+            : kind === "consumer"
+              ? "consumer"
+              : "other";
+  const relevanceFiltered = [...indexed, ...exaLeads].filter((s) =>
+    matchesDispute(
+      { title: s.name, blurb: s.blurb, url: s.url },
+      { matterType, text: story },
+    ),
+  );
   const services = filterOffTopicProbateServices(
     orderForNation(
-      filterByNation(mergeFreeServiceLeads(curated, [...indexed, ...exaLeads], FREE_SERVICES_LIMIT), nation),
+      filterByNation(mergeFreeServiceLeads(curated, relevanceFiltered, FREE_SERVICES_LIMIT), nation),
       nation,
     ),
     story,

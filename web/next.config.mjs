@@ -41,6 +41,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/asktheshaman", destination: "/ask-the-shaman", permanent: true },
+      { source: "/asktheshaman/:path*", destination: "/ask-the-shaman/:path*", permanent: true },
       { source: "/find-a-lawyer", destination: "/ask-the-shaman", permanent: true },
       { source: "/oslaw", destination: "/ask-the-shaman", permanent: false },
       { source: "/oslr", destination: "/ask-the-shaman", permanent: true },

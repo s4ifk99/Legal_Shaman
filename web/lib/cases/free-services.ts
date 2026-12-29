@@ -152,6 +152,22 @@ const EMPLOYMENT: FreeServiceLead[] = [
     nations: GREAT_BRITAIN,
   },
   {
+    id: "union-or-professional-body",
+    name: "Trade union or professional body",
+    blurb:
+      "Many unions and sector bodies give members free legal help on work and contract problems. Check whether you are a member (or can join) and what cover they offer for your role.",
+    url: "https://www.gov.uk/join-trade-union",
+    nations: GREAT_BRITAIN,
+  },
+  {
+    id: "legal-expenses-insurance",
+    name: "Legal expenses insurance (home or car policy)",
+    blurb:
+      "Before-the-event legal expenses on home, car, or travel insurance may pay for advice or representation. Check the policy wording and call the insurer helpline before paying privately.",
+    url: "https://www.gov.uk/legal-aid/legal-expenses-insurance",
+    nations: ALL_NATIONS,
+  },
+  {
     id: "law-centres-work",
     name: "Law Centres Network",
     blurb: "Some law centres and clinics help with employment problems.",

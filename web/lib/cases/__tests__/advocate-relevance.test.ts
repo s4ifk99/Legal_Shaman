@@ -70,4 +70,21 @@ describe("advocate source relevance", () => {
     const stems = caseAnchorStems(["I want my money back, refund please"]);
     assert.deepStrictEqual(stems, []);
   });
+
+  test("employment matter drops Qatar flight-refund and house-sale pages", () => {
+    const ctx = [
+      "Pilot signed Qatar Airways offer letter then temporary flying; airline withdrew recruitment citing section 13",
+      "employment",
+    ];
+    const hits = [
+      hit("Get a cancelled flight refund from Qatar Airways during Covid", "flight refund", 90, "Consumer"),
+      hit("Problems with selling your home - delayed completion", "house sale", 70, "Housing"),
+      hit("Job offer withdrawn before start date", "employment offer withdrawn", 80, "Employment"),
+    ];
+    const out = filterRelevantHits(hits, ctx, { matterType: "employment" });
+    assert.deepStrictEqual(
+      out.map((h) => h.title),
+      ["Job offer withdrawn before start date"],
+    );
+  });
 });

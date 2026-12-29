@@ -227,7 +227,14 @@ export function topicKeysForSession(session: SessionState): string[] {
     if (session.matterType === 'housing' || HOUSING_STORY_RE.test(text)) {
       keys.add('area-housing-landlord-tenant')
     }
-    if (/flight|holiday|airline|atol/.test(text)) keys.add('area-travel-flights-holidays')
+    // Airline / flight wording in a job-offer or workplace story is not a travel claim.
+    if (
+      /flight|holiday|airline|atol/.test(text) &&
+      session.matterType !== 'employment' &&
+      !/\b(job\s+offer|offer\s+letter|recruitment|employer|dismiss|workplace|first\s+officer)\b/i.test(text)
+    ) {
+      keys.add('area-travel-flights-holidays')
+    }
     if (/energy|broadband|ofgem|ofcom/.test(text)) keys.add('area-energy-broadband-complaints')
     if (/neighbour|boundary|fence|tree/.test(text)) keys.add('area-neighbour-boundary-trees')
     // Family + damaged belongings / sue → also surface consumer / small-claims free help

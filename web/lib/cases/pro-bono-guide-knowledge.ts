@@ -537,7 +537,7 @@ const TOPIC_PATTERNS: Array<[GuideTopic, RegExp]> = [
   ["data_protection", /\b(data protection|gdpr|subject access|personal data)\b/i],
   ["solicitor_complaint", /\b(complain(t)? about (my|a|the) (solicitor|lawyer)|solicitor (overcharged|ignored|negligen))\b/i],
   ["courts", /\b(court hearing|small claims|litigant in person|represent myself|tribunal hearing|county court)\b/i],
-  ["employment", /\b(employer|dismiss|sacked|redundan|tribunal|wages|grievance|zero[- ]hours)\b/i],
+  ["employment", /\b(employer|dismiss|sacked|redundan|tribunal|wages|grievance|zero[- ]hours|employment|job\s+offer|offer\s+letter|recruitment|first\s+officer)\b/i],
   ["housing", /\b(landlord|evict|tenan|homeless|rent|deposit|repairs|mould|section 21|council housing)\b/i],
   ["benefits", /\b(universal credit|benefit|pip\b|esa\b|dwp|sanction|mandatory reconsideration)\b/i],
   ["debt", /\b(debt|bailiff|enforcement agent|arrears|ccj|bankrupt|iva\b|creditor|loan)\b/i],
@@ -577,7 +577,9 @@ export function guideServicesFor(
       if (kindHit) score += 5;
       score += Math.min(storyHits, 2) * 4;
       if (!kindHit && storyHits === 0) {
-        // Off-topic: only generic front doors may fill the list.
+        // Known claim type: do not pad with unrelated "general" charities
+        // (immigration-only, insolvency, bereavement) that lack this topic.
+        if (topic !== "general") return { s, score: 0 };
         if (!s.topics.includes("general")) return { s, score: 0 };
         score += 1;
       } else {

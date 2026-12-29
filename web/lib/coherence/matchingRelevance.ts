@@ -59,7 +59,14 @@ export function parkedOffMatchingHelp(title: string, extra = ""): boolean {
 }
 
 export function isCitizensAdviceLead(title: string, url = ""): boolean {
-  return /citizens advice/i.test(title) || /citizensadvice\.org\.uk|cas\.org\.uk/i.test(url);
+  if (/citizens advice/i.test(title)) return true;
+  // Host match only: bare `cas.org.uk` must not match `acas.org.uk` (ACAS).
+  try {
+    const host = new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+    return host === "citizensadvice.org.uk" || host.endsWith(".citizensadvice.org.uk") || host === "cas.org.uk" || host.endsWith(".cas.org.uk");
+  } catch {
+    return /(?:^|\/\/)(?:www\.)?(?:citizensadvice\.org\.uk|cas\.org\.uk)(?:\/|$)/i.test(url);
+  }
 }
 
 function hayOf(title: string, extra = ""): string {
@@ -91,7 +98,12 @@ function fitsLens(hay: string, lens: DisputeLens, text: string): boolean {
   }
   if (lens === "immigration") return /immig|asylum|visa|refugee|home office|oisc|settled|ilr/.test(hay);
   if (lens === "family") return /family|divorce|child|custody|parent|contact|mediation/.test(hay);
-  if (lens === "employment") return /employ|work|tribunal|acas|dismissal|wages/.test(hay);
+  // Word boundaries: bare "work" used to match "working pro bono" on bereavement charities.
+  if (lens === "employment") {
+    return /\b(employ(?:ment|er|ee)?s?|workplace|tribunal|acas|dismissal|redundan(?:cy|t)|wages?|unfair\s+dismiss|job\s+offer|offer\s+letter|grievance)\b/.test(
+      hay,
+    );
+  }
   if (lens === "debt") return /debt|money advice|insolvency|bankrupt|bailiff/.test(hay);
   if (lens === "consumer") return /consumer|refund|trader|ombudsman|faulty|goods|small claim/.test(hay);
   return !/\b(asylum|refugee)\b/.test(hay);
