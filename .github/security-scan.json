@@ -1,0 +1,34 @@
+{
+  "targetUrl": "https://www.legalshaman.com",
+  "targetUrlSources": [
+    "web/middleware.ts CANONICAL_ORIGIN",
+    "web/.env.example NEXT_PUBLIC_SITE_URL",
+    "web/docs/ops/partner-hosted-setup.md domains"
+  ],
+  "defaultBranchFallback": "main",
+  "artifactRetentionDays": 14,
+  "failOnSeverities": ["critical", "high"],
+  "zapSpiderMinutes": 1,
+  "zapMaxMinutes": 8,
+  "scanners": {
+    "gitleaks": {
+      "version": "8.30.1",
+      "linuxAmd64Sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    },
+    "osvScanner": {
+      "version": "2.8.1",
+      "linuxAmd64Sha256": "57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f"
+    },
+    "semgrep": {
+      "version": "1.190.0",
+      "linuxAmd64Wheel": "semgrep-1.190.0-cp310.cp311.cp312.cp313.cp314.cp315.py310.py311.py312.py313.py314.py315-none-manylinux_2_34_x86_64.whl",
+      "linuxAmd64Sha256": "6a93bd55b979c9bbb9297bc30d6df287e38ddb77fc4102ea03247075d751cadb"
+    },
+    "zap": {
+      "version": "2.17.1",
+      "image": "ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+      "linuxTarball": "https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2.17.1_Linux.tar.gz",
+      "linuxTarballSha256": "422ef5424c291a6ed7154894e83df3f4e6fbad511465c0ceaf0fc47b0eb24a58"
+    }
+  }
+}
