@@ -1,0 +1,158 @@
+{
+  "title": "Carers Signpost",
+  "description": "Free help for unpaid carers. No paid Case Manager, firm lead, partner or Stripe upsells.",
+  "sections": [
+    {
+      "title": "Start here",
+      "resources": [
+        {
+          "name": "Carers UK",
+          "phone": "0808 808 7777",
+          "description": "National helpline for unpaid carers: benefits, assessments, work rights and planning ahead.",
+          "url": "https://www.carersuk.org/help-and-advice/"
+        },
+        {
+          "name": "Citizens Advice",
+          "description": "Free advice on benefits, employment, housing and care charging.",
+          "url": "https://www.citizensadvice.org.uk/"
+        },
+        {
+          "name": "Age UK",
+          "description": "Advice for older carers and the person you care for.",
+          "url": "https://www.ageuk.org.uk/"
+        },
+        {
+          "name": "Carers Trust",
+          "description": "Find local carer services and young carer support.",
+          "url": "https://carers.org/"
+        }
+      ]
+    },
+    {
+      "title": "Benefits for carers",
+      "resources": [
+        {
+          "name": "GOV.UK Carer's Allowance",
+          "phone": "0800 731 0297",
+          "description": "Official claim and eligibility. 2026/27 rate £86.45 a week; earnings limit £204.",
+          "url": "https://www.gov.uk/carers-allowance"
+        },
+        {
+          "name": "GOV.UK Carer's Credit",
+          "description": "National Insurance credits if you care 20+ hours and cannot get Carer's Allowance.",
+          "url": "https://www.gov.uk/carers-credit"
+        },
+        {
+          "name": "GOV.UK mandatory reconsideration",
+          "description": "Challenge a benefits decision before a tribunal appeal.",
+          "url": "https://www.gov.uk/mandatory-reconsideration"
+        }
+      ]
+    },
+    {
+      "title": "Care Act assessments and funding",
+      "resources": [
+        {
+          "name": "NHS social care and support guide",
+          "description": "Overview of assessments, care homes and NHS Continuing Healthcare.",
+          "url": "https://www.nhs.uk/conditions/social-care-and-support-guide/"
+        },
+        {
+          "name": "NHS Continuing Healthcare",
+          "description": "NHS funded care for significant ongoing health needs (not means tested if awarded).",
+          "url": "https://www.nhs.uk/conditions/social-care-and-support-guide/care-services-equipment-and-care-homes/nhs-continuing-healthcare/"
+        },
+        {
+          "name": "Local Government and Social Care Ombudsman",
+          "description": "Free complaints about adult social care after the council process.",
+          "url": "https://www.lgo.org.uk/"
+        }
+      ]
+    },
+    {
+      "title": "Work and carers' rights",
+      "resources": [
+        {
+          "name": "GOV.UK unpaid carer's leave",
+          "description": "One week unpaid leave per year; day one right.",
+          "url": "https://www.gov.uk/carers-leave"
+        },
+        {
+          "name": "GOV.UK flexible working",
+          "description": "Day one right to request flexible working.",
+          "url": "https://www.gov.uk/flexible-working"
+        },
+        {
+          "name": "Acas",
+          "phone": "0300 123 1100",
+          "description": "Free employment advice and early conciliation.",
+          "url": "https://www.acas.org.uk/"
+        }
+      ]
+    },
+    {
+      "title": "Planning ahead (LPA and wills)",
+      "resources": [
+        {
+          "name": "GOV.UK lasting power of attorney",
+          "description": "Property and financial, or health and welfare. Registration fee £92 unless remitted.",
+          "url": "https://www.gov.uk/power-of-attorney"
+        },
+        {
+          "name": "Office of the Public Guardian",
+          "phone": "0300 456 0300",
+          "description": "Register LPAs and raise concerns about attorneys or deputies.",
+          "url": "https://www.gov.uk/government/organisations/office-of-the-public-guardian"
+        }
+      ]
+    },
+    {
+      "title": "Young carers",
+      "resources": [
+        {
+          "name": "Carers Trust young carers",
+          "description": "Find local young carer services and support.",
+          "url": "https://carers.org/"
+        },
+        {
+          "name": "GOV.UK Carer's Allowance eligibility",
+          "description": "Minimum age 16; education rules can block payment.",
+          "url": "https://www.gov.uk/carers-allowance/eligibility"
+        }
+      ]
+    }
+  ],
+  "dorset": {
+    "title": "Dorset Council area",
+    "intro": "If the person you care for lives in the Dorset Council area, contact Help and Care's Dorset Carer Service first.",
+    "resources": [
+      {
+        "name": "Dorset Carer Service (Help and Care)",
+        "phone": "0303 303 0153",
+        "description": "All age unpaid carer support funded by Dorset Council. Email carers@helpandcare.org.uk. Monday to Friday, 9:30am to 4:30pm.",
+        "url": "https://www.helpandcare.org.uk/dorset-carer-service/"
+      },
+      {
+        "name": "Dorset Council adult social care",
+        "description": "Carer's assessments and care and support for adults.",
+        "url": "https://www.dorsetcouncil.gov.uk/adult-social-care/carers"
+      },
+      {
+        "name": "Citizens Advice Dorset",
+        "description": "Local free advice for Dorset residents.",
+        "url": "https://citizensadvicedorset.org.uk/"
+      }
+    ]
+  },
+  "bcp": {
+    "title": "Bournemouth, Christchurch and Poole",
+    "intro": "If the person you care for lives in the BCP council area, use BCP carer support rather than the Dorset Council Help and Care service.",
+    "resources": [
+      {
+        "name": "BCP Carer Support",
+        "description": "Local carer support for the Bournemouth, Christchurch and Poole area.",
+        "url": "https://www.bcpcouncil.gov.uk/Adult-social-care/Carers/Carers.aspx"
+      }
+    ]
+  }
+}

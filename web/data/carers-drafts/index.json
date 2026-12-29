@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-29",
+  "status": "Ready for review",
+  "note": "Dorset Council unpaid carers tender demo drafts. Stored outside the nightly blog-drafts queue so promote does not touch wiki-published.json or the global wiki index until deliberately approved.",
+  "publishHint": "To publish into the live wiki later: copy an Approved draft into web/data/blog-drafts/YYYY-MM-DD/, set decisions.json to Approved, run npm run blog:match-free -- --date YYYY-MM-DD --seed, then npm run wiki:promote-local-approved -- --date YYYY-MM-DD. Do not hand-edit wiki-published.json or wiki-index.json in this PR.",
+  "drafts": [
+    {
+      "file": "01-carers-allowance-and-benefits.md",
+      "slug": "carers-allowance-and-benefits",
+      "title": "Carer's Allowance and other carer benefits: who helps in England and Wales?",
+      "summary": "2026/27 rates for Carer's Allowance, the Universal Credit carer element, Carer's Credit and the Carer Premium, plus mandatory reconsideration and tribunal routes.",
+      "matter": "benefits",
+      "primaryQuery": "carer's allowance rates earnings limit mandatory reconsideration",
+      "order": 1
+    },
+    {
+      "file": "02-lasting-power-of-attorney-and-deputyship.md",
+      "slug": "lasting-power-of-attorney-and-deputyship",
+      "title": "Lasting power of attorney and Court of Protection deputyship: who helps?",
+      "summary": "Property and financial LPA, health and welfare LPA, registration with the OPG, and when deputyship is needed instead.",
+      "matter": "family",
+      "primaryQuery": "lasting power of attorney deputyship Court of Protection",
+      "order": 2
+    },
+    {
+      "file": "03-carers-assessments-care-act-and-funding.md",
+      "slug": "carers-assessments-care-act-and-funding",
+      "title": "Carer's assessments, Care Act funding and NHS Continuing Healthcare: who helps?",
+      "summary": "Care Act 2014 carer's assessments, needs assessments, financial assessment for care funding, complaints, the Local Government and Social Care Ombudsman, and NHS Continuing Healthcare.",
+      "matter": "social_care",
+      "primaryQuery": "carer's assessment Care Act 2014 NHS Continuing Healthcare",
+      "order": 3
+    },
+    {
+      "file": "04-carers-employment-rights.md",
+      "slug": "carers-employment-rights",
+      "title": "Carer's leave, flexible working and carers' employment rights: who helps?",
+      "summary": "Carer's Leave Act 2023, day one flexible working requests, time off for dependants, and discrimination by association under the Equality Act 2010.",
+      "matter": "employment",
+      "primaryQuery": "carer's leave act flexible working discrimination by association",
+      "order": 4
+    },
+    {
+      "file": "05-housing-and-inheritance-for-carers.md",
+      "slug": "housing-and-inheritance-for-carers",
+      "title": "Housing, care home fees and inheritance for carers: who helps?",
+      "summary": "Succession to a tenancy, staying in the home after the person dies, care home fees and the home, and Inheritance (Provision for Family and Dependants) Act 1975 claims.",
+      "matter": "housing",
+      "primaryQuery": "carer succession tenancy inheritance provision care home fees",
+      "order": 5
+    },
+    {
+      "file": "06-young-carers.md",
+      "slug": "young-carers",
+      "title": "Young carers: assessments, school support and benefits age rules: who helps?",
+      "summary": "Young carer's needs assessments, Carer's Allowance age rules, school support, and free doors for young carers in England and Wales.",
+      "matter": "family",
+      "primaryQuery": "young carer needs assessment carer's allowance age",
+      "order": 6
+    }
+  ]
+}
