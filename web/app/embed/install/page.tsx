@@ -16,7 +16,8 @@ export default function EmbedInstallPage() {
 
       <h1 className="mt-4 font-serif text-3xl font-bold text-foreground">Install Signpost widget</h1>
       <p className="mt-2 text-muted-foreground">
-        Paste this iframe on your website to show Legal Shaman Signpost categories.
+        Paste an iframe on your website for the general Signpost categories, or the carers variant
+        (Dorset Council routing, free help only).
       </p>
 
       <div className="mt-8 rounded-2xl border border-gold/30 bg-card p-6">
