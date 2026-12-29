@@ -1,6 +1,6 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Libre_Baskerville, Playfair_Display } from 'next/font/google'
+import { Libre_Baskerville, Libre_Franklin, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { AppProviders } from '@/components/app-providers'
 import { AhrefsAnalytics } from '@/components/analytics/ahrefs-analytics'
@@ -19,6 +19,13 @@ const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-serif"
+});
+/** Editorial sans for broadsheet nameplate / headlines (NYT-style Franklin feel). */
+const libreFranklin = Libre_Franklin({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-headline",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -129,7 +136,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${libreBaskerville.variable} ${playfairDisplay.variable} font-sans antialiased`}>
+      <body className={`${libreBaskerville.variable} ${playfairDisplay.variable} ${libreFranklin.variable} font-sans antialiased`}>
         <AppProviders>
           {children}
         </AppProviders>

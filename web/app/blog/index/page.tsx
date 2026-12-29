@@ -10,7 +10,6 @@ import { listWikiCategories } from "@/lib/wiki/search";
 import { listBlogSections } from "@/lib/blog/forum";
 import {
   filterKeywords,
-  firstLetterWithEntries,
   getKeywordIndex,
   parseIndexLetter,
   type IndexLetter,
@@ -55,9 +54,10 @@ export default async function BlogKeywordIndexPage({ searchParams }: PageProps) 
   const snapshot = getKeywordIndex();
 
   const crossLetterSearch = Boolean(q) && !requested;
+  // Default to letter A unless ?letter= or a cross-letter ?q= search is given.
   const letter: IndexLetter | "ALL" = crossLetterSearch
     ? "ALL"
-    : (requested ?? firstLetterWithEntries(snapshot));
+    : (requested ?? "A");
 
   const baseEntries =
     letter === "ALL" ? allEntries(snapshot) : (snapshot.entriesByLetter[letter] ?? []);

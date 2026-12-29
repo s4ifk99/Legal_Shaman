@@ -5,12 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   INDEX_LETTERS,
-  KEYWORD_POSTS_PREVIEW,
   KEYWORDS_PAGE_CAP,
-  formatCategoryLabel,
   type IndexLetter,
   type KeywordEntry,
 } from "@/lib/blog/shared";
+import { KeywordPosts } from "@/components/blog/keyword-posts";
 
 type LetterOrAll = IndexLetter | "ALL";
 
@@ -211,21 +210,7 @@ export function KeywordIndexView({
                     {entry.count === 1 ? "guide" : "guides"}
                   </span>
                 </div>
-                <ul className="bp-index-posts">
-                  {entry.posts.slice(0, KEYWORD_POSTS_PREVIEW).map((post) => (
-                    <li key={post.id}>
-                      <span className="bp-kicker">
-                        {formatCategoryLabel(post.category)}
-                      </span>{" "}
-                      <Link href={post.href}>{post.title}</Link>
-                    </li>
-                  ))}
-                </ul>
-                {entry.posts.length > KEYWORD_POSTS_PREVIEW ? (
-                  <p className="bp-meta mt-1">
-                    +{entry.posts.length - KEYWORD_POSTS_PREVIEW} more guides
-                  </p>
-                ) : null}
+                <KeywordPosts posts={entry.posts} />
               </li>
             ))}
           </ul>

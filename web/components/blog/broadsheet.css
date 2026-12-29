@@ -47,20 +47,39 @@
 }
 
 .blog-paper .bp-nameplate {
-  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1.05;
-  color: var(--ink);
   margin: 0;
+  color: var(--ink);
+}
+
+.blog-paper .bp-nameplate-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  color: inherit;
+}
+
+.blog-paper .bp-nameplate-mark {
+  width: clamp(2.4rem, 5vw, 3.6rem);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.blog-paper .bp-nameplate-word {
+  font-family: var(--font-headline), "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: none;
 }
 
 .blog-paper .bp-nameplate-sub {
-  margin: 0.35rem 0 0;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 0.95rem;
-  letter-spacing: 0.28em;
+  margin: 0.45rem 0 0;
+  font-family: var(--font-headline), "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -179,18 +198,20 @@
 
 .blog-paper .bp-score-value {
   display: block;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-headline), "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink);
   line-height: 1.1;
 }
 
 .blog-paper .bp-headline {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-headline), "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  line-height: 1.2;
+  line-height: 1.15;
   margin: 0.2rem 0 0;
 }
 
@@ -521,9 +542,10 @@
 
 .blog-paper .bp-index-term {
   margin: 0;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-headline), "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 

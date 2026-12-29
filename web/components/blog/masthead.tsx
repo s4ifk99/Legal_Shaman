@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LegalShamanLogo } from "@/components/legal-shaman-logo";
 
 type MastheadProps = {
   editionLabel?: string;
@@ -23,8 +24,14 @@ export function BlogMasthead({
     <header className="bp-masthead">
       <div className="bp-rule-double">
         <h1 className="bp-nameplate">
-          <Link href="/blog" className="no-underline">
-            Legal Shaman
+          <Link href="/blog" className="bp-nameplate-lockup no-underline">
+            <LegalShamanLogo
+              variant="mark"
+              className="bp-nameplate-mark"
+              alt=""
+              priority
+            />
+            <span className="bp-nameplate-word">Legal Shaman</span>
           </Link>
         </h1>
         <p className="bp-nameplate-sub">{subtitle}</p>
