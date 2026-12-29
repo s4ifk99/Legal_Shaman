@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer";
 import { PaperShell } from "@/components/blog/paper-shell";
 import { ThreadHeader } from "@/components/blog/thread-header";
 import { RelatedThreads } from "@/components/blog/related-threads";
+import { NewsletterSignup } from "@/components/blog/newsletter-signup";
 import { getWikiPageById, listSiblingWikiPages, resolveWikiConcept } from "@/lib/wiki/search";
 import { renderWikiInline } from "@/lib/wiki/render-inline";
 import { wikiPagePublicPath } from "@/lib/wiki/public-url";
@@ -295,6 +296,10 @@ export default async function WikiArticlePage({ params }: PageProps) {
           </article>
 
           <RelatedThreads items={relatedThreads} />
+
+          <div className="mt-8">
+            <NewsletterSignup variant="footer" />
+          </div>
 
           <p className="bp-meta mt-10 leading-relaxed">
             {extra.disclaimer ? (

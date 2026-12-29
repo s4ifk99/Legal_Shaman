@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { formatCategoryLabel } from "@/lib/blog/forum";
+import { NewsletterSignup } from "@/components/blog/newsletter-signup";
 
 type CategoryRow = { category: string; count: number };
 
@@ -56,6 +57,10 @@ export function CommunitySidebar({
         <Link href="/ask-the-shaman" className="bp-cta">
           Ask the Shaman
         </Link>
+      </section>
+
+      <section className="bp-sidebar-block">
+        <NewsletterSignup variant="sidebar" />
       </section>
 
       <section className="bp-sidebar-block">
