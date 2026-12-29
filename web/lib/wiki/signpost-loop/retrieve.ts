@@ -14,6 +14,11 @@ import {
   isSharedWordCollisionOnly,
 } from "./admit-gates";
 import type { AdmitCandidate, SignpostClassification, SignpostFacet } from "./types";
+import {
+  gateWikiSearchHits,
+  issueFocusedSearchQuery,
+  matterTypeFromLabel,
+} from "@/lib/cases/advocate-relevance";
 
 const WIKI_LIMIT = 6;
 const EXA_NUM = 5;
@@ -43,8 +48,11 @@ export function searchWikiCandidatesForFacets(
 ): AdmitCandidate[] {
   const out: AdmitCandidate[] = [];
   for (const facet of facets) {
-    const hits = searchWikiPages(facet.query, WIKI_LIMIT);
-    for (const hit of hits) {
+    const matter = matterTypeFromLabel(facet.query) || matterTypeFromLabel(facet.id);
+    const focused = issueFocusedSearchQuery(facet.query, matter);
+    const rawHits = searchWikiPages(focused || facet.query, WIKI_LIMIT * 2);
+    const hits = gateWikiSearchHits(rawHits, facet.query, { matterType: matter });
+    for (const hit of hits.slice(0, WIKI_LIMIT)) {
       const excerpt = wikiExcerpt(hit);
       if (isSharedWordCollisionOnly(facet, { title: hit.title, excerpt })) continue;
       out.push({

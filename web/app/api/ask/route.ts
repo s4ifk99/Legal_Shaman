@@ -3,6 +3,12 @@ import { NextResponse } from "next/server";
 import { requireSearchAuthResponse } from "@/lib/auth/require-search-auth";
 import { getWikiIndex } from "@/lib/wiki/load-index";
 import { getWikiPageById, searchWikiPages } from "@/lib/wiki/search";
+import {
+  gateWikiSearchHits,
+  issueFocusedSearchQuery,
+  matterTypeFromLabel,
+} from "@/lib/cases/advocate-relevance";
+import { resolveLegalIssueFromQuery } from "@/lib/legal/taxonomy";
 
 export const runtime = "nodejs";
 
@@ -34,7 +40,16 @@ export async function GET(req: Request) {
   const authBlock = await requireSearchAuthResponse();
   if (authBlock) return authBlock;
 
-  const results = searchWikiPages(q, limit);
+  const resolution = resolveLegalIssueFromQuery(q);
+  const matter =
+    matterTypeFromLabel(resolution?.taxonomySlug) ||
+    matterTypeFromLabel(resolution?.canonicalName) ||
+    null;
+  const focused = issueFocusedSearchQuery(q, matter, [resolution?.taxonomySlug]);
+  const results = gateWikiSearchHits(searchWikiPages(focused || q, limit * 2), q, {
+    matterType: matter,
+    extraContext: [resolution?.taxonomySlug, resolution?.canonicalName],
+  }).slice(0, limit);
   return NextResponse.json({
     query: q,
     results,
