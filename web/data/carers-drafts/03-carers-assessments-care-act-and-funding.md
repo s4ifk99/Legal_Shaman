@@ -1,5 +1,5 @@
 > **Status:** Ready for review. Draft for Dorset carers hub demo. Signposting only.
-> **Reviewer note:** Fact checked on 29 December 2026 against Care Act 2014 framework on legislation.gov.uk, NHS Continuing Healthcare overview, LGSCO complaints guidance, and Carers UK / GOV.UK carers rights materials. Local charging rules vary by council.
+> **Reviewer note:** See **Checked on** for the primary sources verified on 29 December 2026. Signposting only.
 
 ## SEO
 
@@ -53,8 +53,8 @@ This section explains the general law. It is not advice on your situation.
 - **Citizens Advice**: Help with complaints letters and benefits linked to care costs. [Open](https://www.citizensadvice.org.uk/)
 - **Age UK**: Advice on care charging and older people's social care. [Open](https://www.ageuk.org.uk/)
 - **Local Government and Social Care Ombudsman**: Free independent complaints about adult social care. Does not award damages like a court. [Open](https://www.lgo.org.uk/)
-- **NHS Continuing Healthcare guidance**: Official NHS overview of CHC. [Open](https://www.nhs.uk/conditions/social-care-and-support-guide/care-services-equipment-and-care-homes/nhs-continuing-healthcare/)
-- **Dorset Carer Service (Help and Care)**: For unpaid carers where the cared for person lives in the Dorset Council area. Information, guidance and wellbeing support. Tel 0303 303 0153. Email carers@helpandcare.org.uk. [Open](https://www.helpandcare.org.uk/dorset-carer-service/)
+- **NHS Continuing Healthcare guidance**: Official NHS overview of CHC. [Open](https://www.nhs.uk/social-care-and-support/money-work-and-benefits/nhs-continuing-healthcare/)
+- **Dorset Carer Service (Help & Care)**: For unpaid carers where the cared for person lives in the Dorset Council area. Information, guidance and wellbeing support. Tel 0303 303 0153. Email carers@helpandcare.org.uk. [Open](https://www.helpandcare.org.uk/dorset-carer-service/)
 - When to speak to a solicitor: unlawful refusal to assess, serious funding disputes after LGSCO, or judicial review. Always pair with free advice first.
 
 ## Services
@@ -62,7 +62,7 @@ This section explains the general law. It is not advice on your situation.
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
 | **Council adult social care** | Carer's assessments, needs assessments, care planning, charging. | Does not provide NHS CHC decisions (that is NHS / ICB). | Your council website / Dorset Council adult social care |
-| **Dorset Carer Service (Help and Care)** | Local carer information and support in the Dorset Council area. | Does not decide Care Act eligibility. | [Open](https://www.helpandcare.org.uk/dorset-carer-service/) · 0303 303 0153 |
+| **Dorset Carer Service (Help & Care)** | Local carer information and support in the Dorset Council area. | Does not decide Care Act eligibility. | [Open](https://www.helpandcare.org.uk/dorset-carer-service/) · 0303 303 0153 |
 | **Carers UK / Citizens Advice / Age UK** | Free explanation and letter help. | Do not replace statutory assessments. | National helplines and websites |
 | **LGSCO** | Investigates adult social care complaints after local process. | Does not give emergency care or rewrite the Care Act. | [Open](https://www.lgo.org.uk/) |
 | **NHS / ICB CHC team** | Checklist and full CHC assessments. | Does not run council financial assessments. | Via NHS / GP / hospital discharge teams |
@@ -81,18 +81,31 @@ No. If awarded, CHC is NHS funded. Eligibility is about health needs, not income
 
 After you finish (or the council fails to finish) the local complaints process. Check LGSCO time limits.
 
+## Checked on
+
+Checked on **29 December 2026** against:
+
+- [Care Act 2014](https://www.legislation.gov.uk/ukpga/2014/23/contents)
+- [Social Services and Well-being (Wales) Act 2014](https://www.legislation.gov.uk/anaw/2014/4/contents)
+- [NHS Continuing Healthcare](https://www.nhs.uk/social-care-and-support/money-work-and-benefits/nhs-continuing-healthcare/) (current NHS.uk URL; older /conditions/social-care-and-support-guide/... path returns 404)
+- [NHS England NHS Continuing Healthcare](https://www.england.nhs.uk/healthcare/)
+- [Local Government and Social Care Ombudsman](https://www.lgo.org.uk/)
+- [Help & Care Dorset Carer Service](https://www.helpandcare.org.uk/dorset-carer-service/)
+
+Council charging figures are not quoted as fixed national cash thresholds on this page because they change by year and setting; confirm locally.
+
 ## Sources
 
 - [Care Act 2014](https://www.legislation.gov.uk/ukpga/2014/23/contents)
-- [NHS Continuing Healthcare](https://www.nhs.uk/conditions/social-care-and-support-guide/care-services-equipment-and-care-homes/nhs-continuing-healthcare/)
+- [NHS Continuing Healthcare](https://www.nhs.uk/social-care-and-support/money-work-and-benefits/nhs-continuing-healthcare/)
 - [Local Government and Social Care Ombudsman](https://www.lgo.org.uk/)
 - [Carers UK help and advice](https://www.carersuk.org/help-and-advice/)
-- [Help and Care Dorset Carer Service](https://www.helpandcare.org.uk/dorset-carer-service/)
+- [Help & Care Dorset Carer Service](https://www.helpandcare.org.uk/dorset-carer-service/)
 - [Social Services and Well-being (Wales) Act 2014](https://www.legislation.gov.uk/anaw/2014/4/contents)
 
 ## Next step
 
-Not sure which free service fits your facts? **[Ask the Shaman](https://www.legalshaman.com/ask-the-shaman?utm_source=carers&utm_medium=guide&utm_campaign=carers-assessments-care-act-and-funding)** on Legal Shaman. You can write in any language. This guide provides general legal information and is not legal advice.
+Not sure which free service fits your facts? **[Ask the Shaman](https://www.legalshaman.com/ask-the-shaman?utm_source=carers&utm_medium=guide&utm_campaign=carers-assessments-care-act-and-funding)** on Legal Shaman. This guide provides general legal information and is not legal advice.
 
 ## Disclaimer
 

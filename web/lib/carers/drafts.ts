@@ -25,6 +25,7 @@ export type CarersDraftPage = CarersDraftMeta & {
   keyInformation: string[];
   practicalGuidance: string[];
   lawSection: { title: string; bullets: string[] } | null;
+  checkedOn: string[];
   faq: Array<{ q: string; a: string }>;
   sources: Array<{ label: string; url: string }>;
   sections: Map<string, string>;
@@ -133,10 +134,28 @@ export function getCarersDraftBySlug(slug: string): CarersDraftPage | null {
     keyInformation,
     practicalGuidance,
     lawSection,
+    checkedOn: parseCheckedOn(sectionBody(sections, "Checked on")),
     faq: parseFaq(sectionBody(sections, "FAQ")),
     sources: parseSources(sectionBody(sections, "Sources")),
     sections,
   };
+}
+
+function parseCheckedOn(body: string): string[] {
+  if (!body.trim()) return [];
+  const out: string[] = [];
+  for (const raw of body.split(/\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith("- ")) {
+      out.push(line.replace(/^-\s+/, "").trim());
+      continue;
+    }
+    if (/^(Checked on|Rates are|Council charging|Scotland|Northern Ireland|Young carer|Succession|Fee remissions)\b/i.test(line)) {
+      out.push(line);
+    }
+  }
+  return out;
 }
 
 /** Dev helper: ensure every index entry has a file on disk. */

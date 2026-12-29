@@ -1,5 +1,5 @@
 > **Status:** Ready for review. Draft for Dorset carers hub demo. Signposting only.
-> **Reviewer note:** Fact checked on 29 December 2026 against GOV.UK after a death materials, Inheritance (Provision for Family and Dependants) Act 1975 on legislation.gov.uk, Shelter / Citizens Advice tenancy succession themes, and Care Act charging context for the home. Exact succession rules depend on tenancy type and landlord.
+> **Reviewer note:** See **Checked on** for the primary sources verified on 29 December 2026. Signposting only.
 
 ## SEO
 
@@ -78,6 +78,17 @@ Not always. Disregards can apply, for example if a partner still lives there. Co
 
 Often **6 months from the grant** of probate. Seek advice immediately if you are near that date.
 
+## Checked on
+
+Checked on **29 December 2026** against:
+
+- [Inheritance (Provision for Family and Dependants) Act 1975](https://www.legislation.gov.uk/ukpga/1975/63/contents)
+- [GOV.UK when someone dies](https://www.gov.uk/when-someone-dies)
+- [Shelter England](https://england.shelter.org.uk/)
+- [Care Act 2014](https://www.legislation.gov.uk/ukpga/2014/23/contents) (charging framework context; property disregards are technical)
+
+Succession rights depend on tenancy type. This page does not state a single national succession rule for every carer.
+
 ## Sources
 
 - [Inheritance (Provision for Family and Dependants) Act 1975](https://www.legislation.gov.uk/ukpga/1975/63/contents)
@@ -89,7 +100,7 @@ Often **6 months from the grant** of probate. Seek advice immediately if you are
 
 ## Next step
 
-Not sure which free service fits your facts? **[Ask the Shaman](https://www.legalshaman.com/ask-the-shaman?utm_source=carers&utm_medium=guide&utm_campaign=housing-and-inheritance-for-carers)** on Legal Shaman. You can write in any language. This guide provides general legal information for England and Wales only and is not legal advice.
+Not sure which free service fits your facts? **[Ask the Shaman](https://www.legalshaman.com/ask-the-shaman?utm_source=carers&utm_medium=guide&utm_campaign=housing-and-inheritance-for-carers)** on Legal Shaman. This guide provides general legal information for England and Wales only and is not legal advice.
 
 ## Disclaimer
 

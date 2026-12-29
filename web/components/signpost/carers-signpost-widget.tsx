@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { carersEmbedFooterLinks } from "@/lib/carers/embed-public-links";
 import {
   buildCarersCategories,
   detectCarersRegion,
@@ -10,12 +11,15 @@ import {
 } from "@/lib/signpost/carers-categories";
 import type { SignpostCategory } from "@/lib/signpost/signpost-categories";
 import { SignpostCategoryCard } from "./signpost-category-card";
+import { CarersAskBox } from "./carers-ask-box";
 
 type CarersSignpostWidgetProps = {
   /** From ?region=dorset|bcp */
   initialRegion?: string | null;
   /** From ?location= or partner supplied town/postcode */
   initialLocation?: string | null;
+  /** From CARERS_HUB_PUBLIC (server). When false, never link draft /carers hub. */
+  hubPublic?: boolean;
 };
 
 function filterCategories(categories: SignpostCategory[], query: string): SignpostCategory[] {
@@ -51,10 +55,13 @@ function filterCategories(categories: SignpostCategory[], query: string): Signpo
 
 function regionBanner(region: CarersRegion): string | null {
   if (region === "dorset") {
-    return "Dorset Council area: Help and Care's Dorset Carer Service is listed first (0303 303 0153). Free help only in this embed.";
+    return "Dorset Council area: Help & Care's Dorset Carer Service is listed first (0303 303 0153). Free help only in this embed.";
   }
   if (region === "bcp") {
-    return "BCP area detected: local BCP carer support is listed first. Free help only in this embed.";
+    return "BCP area detected: local BCP Carer Support is listed first. Free help only in this embed.";
+  }
+  if (region === "ambiguous") {
+    return "This postcode district covers more than one council. Both Dorset Council (Help & Care) and BCP Carer Support are listed. Confirm which council covers the cared for person.";
   }
   return null;
 }
@@ -62,6 +69,7 @@ function regionBanner(region: CarersRegion): string | null {
 export function CarersSignpostWidget({
   initialRegion = null,
   initialLocation = null,
+  hubPublic = false,
 }: CarersSignpostWidgetProps) {
   const [query, setQuery] = useState("");
   const [location, setLocation] = useState(initialLocation?.trim() || "");
@@ -74,6 +82,7 @@ export function CarersSignpostWidget({
     () => filterCategories(categories, query),
     [categories, query],
   );
+  const footerLinks = useMemo(() => carersEmbedFooterLinks({ hubPublic }), [hubPublic]);
   const isSearching = query.trim().length > 0;
   const banner = regionBanner(region);
 
@@ -87,10 +96,6 @@ export function CarersSignpostWidget({
           <p className="mt-1 text-sm text-muted-foreground">
             Free help for unpaid carers. No paid Case Manager, firm leads or partner upsells.
           </p>
-          <p className="mt-2 text-xs text-muted-foreground">
-            You can write to Ask the Shaman in any language. Service names and phone numbers stay as
-            listed.
-          </p>
         </header>
 
         {banner ? (
@@ -98,6 +103,8 @@ export function CarersSignpostWidget({
             {banner}
           </div>
         ) : null}
+
+        <CarersAskBox location={location} regionHint={initialRegion} />
 
         <div className="space-y-3 border-b border-gold/20 px-4 py-3 md:px-5">
           <div className="relative">
@@ -120,13 +127,13 @@ export function CarersSignpostWidget({
               type="text"
               value={location}
               onChange={(event) => setLocation(event.target.value)}
-              placeholder="Town or postcode (e.g. Dorchester or DT1)"
+              placeholder="Town or postcode (e.g. Dorchester, Wareham, BH20, DT1)"
               className="h-10 border-gold/30 bg-background"
               aria-label="Town or postcode for local carer routing"
             />
             <p className="mt-1 text-xs text-muted-foreground">
-              Optional. Dorset Council (DT / Dorset) surfaces Help and Care first. BCP place names
-              surface BCP carer support.
+              Optional. Dorset Council districts (including BH19/BH20) surface Help & Care first. BCP
+              districts surface BCP Carer Support. Ambiguous districts show both.
             </p>
           </div>
           {isSearching ? (
@@ -147,30 +154,31 @@ export function CarersSignpostWidget({
               <SignpostCategoryCard
                 key={category.slug}
                 category={category}
-                forceOpen={isSearching || category.slug === "dorset-council-area"}
+                forceOpen={
+                  isSearching ||
+                  category.slug === "dorset-council-area" ||
+                  category.slug === "bcp-area" ||
+                  category.slug === "local-authority-check"
+                }
               />
             ))
           )}
         </div>
 
         <footer className="border-t border-gold/20 px-4 py-3 text-center text-sm text-muted-foreground">
-          <a
-            href="https://www.legalshaman.com/carers?preview=1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-primary hover:underline"
-          >
-            Carers hub drafts
-          </a>
-          {" · "}
-          <a
-            href="https://www.legalshaman.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-primary hover:underline"
-          >
-            Powered by Legal Shaman
-          </a>
+          {footerLinks.map((link, index) => (
+            <span key={`${link.href}-${link.label}`}>
+              {index > 0 ? " · " : null}
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary hover:underline"
+              >
+                {link.label}
+              </a>
+            </span>
+          ))}
         </footer>
       </div>
     </div>

@@ -50,6 +50,9 @@ const MATTER_TO_DIR: Record<string, string> = {
   housing: "Areas/Home and Housing/Renting",
   neighbours: "Areas/Neighbours and Property/Boundaries and Rights",
   crime: "Areas/Crime and Police/Victim Support",
+  social_care: "Areas/Health and Injury/Social Care and Carers",
+  benefits: "Areas/Money, Benefits and Debt/Benefits and Universal Credit",
+  family: "Areas/Family and Relationships/Children",
   other: "Areas/Courts and Disputes/Starting a Claim",
 };
 
@@ -157,6 +160,28 @@ export function wikiDirForMatter(matter: string, title = ""): string {
   const t = title.toLowerCase();
   // Filing check: specific topics first so they do not fall through to
   // "Courts and Disputes/Starting a Claim" (the catch all for "other").
+  // Unpaid carers / Care Act guides must not land in the catch-all.
+  if (
+    /carer'?s?\s+assessment|care\s+act|nhs\s+continuing\s+healthcare|\bchc\b|young\s+carer|unpaid\s+carer|carer'?s?\s+leave|carer'?s?\s+allowance|carer\s+premium|carer\s+element|help\s*(and|&)\s*care/.test(
+      t,
+    ) ||
+    (/\bcarer/.test(t) &&
+      /assessment|benefit|funding|employment|housing|inheritance|young|allowance|leave|flexible/.test(t))
+  ) {
+    if (/allowance|benefit|universal credit|carer'?s?\s+credit|carer\s+premium|carer\s+element/.test(t)) {
+      return "Areas/Money, Benefits and Debt/Benefits and Universal Credit";
+    }
+    if (/leave|flexible working|employment|discrimination by association|work right/.test(t)) {
+      return "Areas/Work and Employment/Your Rights at Work";
+    }
+    if (/housing|tenancy|succession|inheritance|care home fee/.test(t)) {
+      return "Areas/Home and Housing/Renting";
+    }
+    if (/power of attorney|\blpa\b|deputyship|court of protection/.test(t)) {
+      return "Areas/Wills and Planning Ahead/Powers of Attorney";
+    }
+    return "Areas/Health and Injury/Social Care and Carers";
+  }
   if (/power of attorney|\blpa\b|court of protection|deputyship/.test(t)) {
     return "Areas/Wills and Planning Ahead/Powers of Attorney";
   }

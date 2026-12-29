@@ -19,7 +19,7 @@ type PageProps = {
 
 const FREE_HELP = [
   {
-    name: "Dorset Carer Service (Help and Care)",
+    name: "Dorset Carer Service (Help & Care)",
     detail: "Dorset Council area. Tel 0303 303 0153. Email carers@helpandcare.org.uk.",
     url: "https://www.helpandcare.org.uk/dorset-carer-service/",
   },
@@ -68,21 +68,19 @@ export default async function CarersHubPage({ searchParams }: PageProps) {
             often use different schemes; each guide notes material differences.
           </p>
           <p className="text-sm text-muted-foreground">
-            You can{" "}
-            <Link
-              href="/ask-the-shaman"
-              className="font-medium text-primary hover:underline"
-            >
-              Ask the Shaman
-            </Link>{" "}
-            in any language. Service names and phone numbers stay unchanged. Embed for councils:{" "}
+            Free multilingual carers Q&A (no account) is on the{" "}
             <Link
               href="/embed/signpost/carers?region=dorset"
               className="font-medium text-primary hover:underline"
             >
-              /embed/signpost/carers?region=dorset
+              carers embed
             </Link>
-            .
+            .{" "}
+            <Link href="/ask-the-shaman" className="font-medium text-primary hover:underline">
+              Ask the Shaman
+            </Link>{" "}
+            also replies in your message language after you sign in. Service names and phone numbers
+            stay unchanged.
           </p>
         </header>
 

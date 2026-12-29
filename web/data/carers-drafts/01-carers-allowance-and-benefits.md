@@ -1,5 +1,5 @@
 > **Status:** Ready for review. Draft for Dorset carers hub demo. Signposting only.
-> **Reviewer note:** Fact checked on 29 December 2026 against GOV.UK Carer's Allowance, DWP Benefit and pension rates 2026 to 2027 (confirmed 16 February 2026), ADM carer element guidance, and Carers UK rate summaries. Rates are for tax year 2026/27 from 6 April 2026.
+> **Reviewer note:** See **Checked on** for the primary sources verified on 29 December 2026. Signposting only.
 
 ## SEO
 
@@ -69,7 +69,7 @@ This section explains the general law. It is not advice on your situation.
 | **Citizens Advice** | Benefits advice, letter templates, mandatory reconsideration and tribunal signposting. | Does not guarantee representation at every tribunal. | [Open](https://www.citizensadvice.org.uk/) |
 | **Age UK** | Advice for older carers and Pension Credit carer addition. | Does not replace DWP decision making. | [Open](https://www.ageuk.org.uk/) |
 | **GOV.UK Carer's Allowance** | Official eligibility, claim, and rates information. | Does not give personalised advice on your household. | [Open](https://www.gov.uk/carers-allowance) · 0800 731 0297 |
-| **Local carer service** | Local information, peer support, and help navigating benefits (for example Help and Care in the Dorset Council area). | Does not decide DWP awards. | Ask your council or see the carers hub Dorset contacts |
+| **Local carer service** | Local information, peer support, and help navigating benefits (for example Help & Care in the Dorset Council area). | Does not decide DWP awards. | Ask your council or see the carers hub Dorset contacts |
 
 ## FAQ
 
@@ -89,6 +89,18 @@ GOV.UK says you should apply for **Carer Support Payment** instead.
 
 Ask for **mandatory reconsideration**, then a tribunal appeal if you still disagree. Get free advice from Carers UK or Citizens Advice first.
 
+## Checked on
+
+Checked on **29 December 2026** against:
+
+- [GOV.UK Carer's Allowance](https://www.gov.uk/carers-allowance) (rate £86.45)
+- [GOV.UK Carer's Allowance eligibility](https://www.gov.uk/carers-allowance/eligibility) (earnings limit £204; age 16+; 35 hours; education rules)
+- [GOV.UK Benefit and pension rates 2026 to 2027](https://www.gov.uk/government/publications/benefit-and-pension-rates-2026-to-2027/proposed-benefit-and-pension-rates-2026-to-2027) (CA £86.45; earnings rule £204; UC carer amount £209.34; carer premium £48.15)
+- [GOV.UK Carer's Credit](https://www.gov.uk/carers-credit)
+- [GOV.UK mandatory reconsideration](https://www.gov.uk/mandatory-reconsideration)
+
+Rates are for tax year 2026/27 from 6 April 2026. Confirm on GOV.UK if you read this later.
+
 ## Sources
 
 - [GOV.UK Carer's Allowance](https://www.gov.uk/carers-allowance)
@@ -101,7 +113,7 @@ Ask for **mandatory reconsideration**, then a tribunal appeal if you still disag
 
 ## Next step
 
-Not sure which free service fits your facts? **[Ask the Shaman](https://www.legalshaman.com/ask-the-shaman?utm_source=carers&utm_medium=guide&utm_campaign=carers-allowance-and-benefits)** on Legal Shaman. You can write in any language. Service names and phone numbers stay in English. This guide provides general legal information for England and Wales only and is not legal advice.
+Not sure which free service fits your facts? **[Ask the Shaman](https://www.legalshaman.com/ask-the-shaman?utm_source=carers&utm_medium=guide&utm_campaign=carers-allowance-and-benefits)** on Legal Shaman. This guide provides general legal information for England and Wales only and is not legal advice.
 
 ## Disclaimer
 

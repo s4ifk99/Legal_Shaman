@@ -17,4 +17,6 @@ Drafts are `robots: noindex` while gated.
 3. Run `npm run blog:match-free -- --date YYYY-MM-DD --seed`.
 4. Run `npm run wiki:promote-local-approved -- --date YYYY-MM-DD`.
 
+`wikiDirForMatter` now routes carer / Care Act / CHC titles (and `matter: social_care`) under `Areas/Health and Injury/Social Care and Carers` (or Benefits / Work / Housing / LPA where the title clearly fits). They should not fall through to `Courts and Disputes/Starting a Claim`.
+
 Do **not** hand edit `wiki-published.json` or the global `wiki-index.json` from this carers folder. Production may hold live only guide files that are not in git.

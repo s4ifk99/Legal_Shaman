@@ -73,6 +73,13 @@ export function CarersGuideView({
         </section>
       ) : null}
 
+      {page.checkedOn ? (
+        <section>
+          <h2 className="font-serif text-xl font-semibold text-foreground">Checked on</h2>
+          <Bullets items={page.checkedOn} />
+        </section>
+      ) : null}
+
       {page.sources.length ? (
         <section>
           <h2 className="font-serif text-xl font-semibold text-foreground">Sources</h2>
@@ -94,9 +101,9 @@ export function CarersGuideView({
       ) : null}
 
       <section className="rounded-lg border border-gold/30 bg-card px-4 py-4 text-sm text-muted-foreground">
-        You can write to Ask the Shaman in any language. Service names and phone numbers stay as
-        published. This page is a draft preview for the carers hub demo and is not yet in the public
-        wiki index.
+        This page is a draft preview for the carers hub demo and is not yet in the public wiki index.
+        For a free multilingual carers question (no account), use the carers embed Q&A box. Ask the
+        Shaman also mirrors your message language after you sign in.
       </section>
     </article>
   );

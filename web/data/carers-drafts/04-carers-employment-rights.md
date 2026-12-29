@@ -1,5 +1,5 @@
 > **Status:** Ready for review. Draft for Dorset carers hub demo. Signposting only.
-> **Reviewer note:** Fact checked on 29 December 2026 against GOV.UK unpaid carer's leave, GOV.UK flexible working, Acas materials, and Equality Act 2010 association discrimination principles. Northern Ireland flexible working rules differ.
+> **Reviewer note:** See **Checked on** for the primary sources verified on 29 December 2026. Signposting only.
 
 ## SEO
 
@@ -20,7 +20,7 @@ Employees in Great Britain can take **unpaid carer's leave** of up to **one week
 - **Carer's leave**: up to **one week unpaid** per rolling **12 months**. Day one right. Can be taken as a week, individual days, or half days.
 - Dependant for carer's leave: someone who needs care because of illness or injury expected to last more than 3 months, a disability under the Equality Act, or old age. They do not have to be a relative.
 - Notice: at least **3 days** for one day or half a day; for longer leave, notice at least twice the length of leave requested. Need not be in writing. Evidence of care needs is not required.
-- Employer cannot refuse carer's leave outright, but can postpone it if absence would seriously disrupt the organisation, with written reasons and a new date within one month of the original request.
+- Employer cannot refuse carer's leave outright, but can postpone it if absence would seriously disrupt the organisation. If they postpone, they must give written reasons and a new date within one month of the requested leave, and put that in writing within 7 days of the original request (and before the leave was due to start).
 - **Flexible working**: day one right to request changes to hours, times, days or place of work. Employer must handle requests reasonably and may refuse for listed business reasons.
 - **Time off for dependants**: reasonable unpaid time off for unexpected incidents involving a dependant (for example illness or care breakdown). Different from planned carer's leave.
 - **Discrimination by association**: Equality Act protection can apply where you are treated unfavourably because of a disabled person you are associated with.
@@ -79,6 +79,17 @@ Up to **one week** every **12 months**, based on your usual working pattern.
 
 They must deal with a statutory request reasonably. They can refuse for recognised business reasons. Get Acas advice if you think the process was unfair.
 
+## Checked on
+
+Checked on **29 December 2026** against:
+
+- [GOV.UK unpaid carer's leave](https://www.gov.uk/carers-leave) (one week unpaid; day one; notice rules; postpone with written reasons within 7 days and new date within one month)
+- [GOV.UK flexible working](https://www.gov.uk/flexible-working)
+- [Acas](https://www.acas.org.uk/)
+- [Equality Act 2010](https://www.legislation.gov.uk/ukpga/2010/15/contents)
+
+Northern Ireland employment rules differ on some points. Confirm Acas / GOV.UK for your nation.
+
 ## Sources
 
 - [GOV.UK unpaid carer's leave](https://www.gov.uk/carers-leave)
@@ -89,7 +100,7 @@ They must deal with a statutory request reasonably. They can refuse for recognis
 
 ## Next step
 
-Not sure which free service fits your facts? **[Ask the Shaman](https://www.legalshaman.com/ask-the-shaman?utm_source=carers&utm_medium=guide&utm_campaign=carers-employment-rights)** on Legal Shaman. You can write in any language. This guide provides general legal information and is not legal advice.
+Not sure which free service fits your facts? **[Ask the Shaman](https://www.legalshaman.com/ask-the-shaman?utm_source=carers&utm_medium=guide&utm_campaign=carers-employment-rights)** on Legal Shaman. This guide provides general legal information and is not legal advice.
 
 ## Disclaimer
 
