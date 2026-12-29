@@ -132,12 +132,20 @@ export function buildBlogFeed(opts: {
   );
 }
 
-/** Section list for the sidebar: real topic categories only (no Directory/Reference). */
+function isUsableBlogSection(category: string): boolean {
+  const value = category.trim();
+  if (!value || isMetaCategory(value)) return false;
+  // Drop accidental wiki filenames that leaked into category counts.
+  if (value.startsWith("_") || /\.md$/i.test(value)) return false;
+  return true;
+}
+
+/** Section list for the masthead bar: real topic categories only (no Directory/Reference). */
 export function listBlogSections(
   categories: Array<{ category: string; count: number }>,
   limit = 24,
 ): Array<{ category: string; count: number }> {
-  return categories.filter((row) => !isMetaCategory(row.category)).slice(0, limit);
+  return categories.filter((row) => isUsableBlogSection(row.category)).slice(0, limit);
 }
 
 export function attachHrefs(

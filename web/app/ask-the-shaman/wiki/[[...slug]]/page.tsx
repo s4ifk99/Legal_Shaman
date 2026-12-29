@@ -5,10 +5,11 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PaperShell } from "@/components/blog/paper-shell";
+import { BlogMasthead } from "@/components/blog/masthead";
 import { ThreadHeader } from "@/components/blog/thread-header";
 import { RelatedThreads } from "@/components/blog/related-threads";
 import { NewsletterSignup } from "@/components/blog/newsletter-signup";
-import { getWikiPageById, listSiblingWikiPages, resolveWikiConcept } from "@/lib/wiki/search";
+import { getWikiPageById, listSiblingWikiPages, listWikiCategories, resolveWikiConcept } from "@/lib/wiki/search";
 import { renderWikiInline } from "@/lib/wiki/render-inline";
 import { wikiPagePublicPath } from "@/lib/wiki/public-url";
 import { stripRawSourcePath } from "@/lib/wiki/source-line";
@@ -23,7 +24,7 @@ import {
   filterRelatedWikiPages,
   matterTypeFromLabel,
 } from "@/lib/cases/advocate-relevance";
-import { estimateReadingMinutes, toFeedItem } from "@/lib/blog/forum";
+import { estimateReadingMinutes, listBlogSections, toFeedItem } from "@/lib/blog/forum";
 import { getWikiPublishMap } from "@/lib/wiki/published";
 import type { WikiPageIndex } from "@/lib/wiki/types";
 
@@ -161,6 +162,7 @@ export default async function WikiArticlePage({ params }: PageProps) {
     publishMap[page.id]?.publishedAt ?? publishMap[page.id]?.updatedAt ?? null;
   const readingMinutes = estimateReadingMinutes(page);
   const shareUrl = wikiPagePublicPath(page.id);
+  const sections = listBlogSections(listWikiCategories(), 48);
 
   const relatedPages: WikiPageIndex[] = [];
   const seenRelated = new Set<string>([page.id]);
@@ -191,6 +193,12 @@ export default async function WikiArticlePage({ params }: PageProps) {
     <div className="flex min-h-screen flex-col">
       <Header />
       <PaperShell>
+        <div className="mx-auto w-full max-w-6xl px-4 pt-4 md:px-6 md:pt-6">
+          <BlogMasthead
+            sections={sections}
+            activeCategory={page.category || undefined}
+          />
+        </div>
         <main className="bp-article mx-auto w-full max-w-3xl flex-1 px-4 py-6 md:px-8 md:py-10">
           <ThreadHeader
             title={page.title}
