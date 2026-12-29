@@ -22,12 +22,13 @@ export function CommunitySidebar({
   const sections = categories.slice(0, 24);
 
   return (
-    <aside aria-label="Community">
+    <div>
       <section className="bp-sidebar-block">
         <h2 className="bp-section-label">About this edition</h2>
         <p className="bp-deck mt-2">
-          Legal Shaman blog collects UK situation guides: who helps, what to do next, and official
-          routes. Signposting only. Not legal advice.
+          Indexed wiki guidance the Ask the Shaman agent cites: situation explainers, who helps, and
+          next steps. Your uploaded letters and photos stay private on Your case. Signposting only;
+          not legal advice.
         </p>
         <p className="bp-meta mt-2">
           <Link href="/blog/index">A–Z keyword index</Link>
@@ -92,6 +93,6 @@ export function CommunitySidebar({
           </li>
         </ol>
       </section>
-    </aside>
+    </div>
   );
 }

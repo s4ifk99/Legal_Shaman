@@ -37,13 +37,13 @@
 
 .blog-paper .bp-masthead {
   text-align: center;
-  padding: 0.25rem 0 0.75rem;
+  padding: 0.1rem 0 0.35rem;
 }
 
 .blog-paper .bp-rule-double {
   border-top: 3px double var(--rule);
   border-bottom: 3px double var(--rule);
-  padding: 0.85rem 0.5rem 0.95rem;
+  padding: 0.65rem 0.5rem 0.7rem;
 }
 
 .blog-paper .bp-nameplate {
@@ -89,9 +89,9 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin-top: 0.55rem;
-  padding: 0.35rem 0.15rem 0;
+  gap: 0.35rem 1rem;
+  margin-top: 0.35rem;
+  padding: 0.25rem 0.15rem 0;
   border-top: 1px solid var(--rule);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
@@ -278,8 +278,12 @@
 }
 
 .blog-paper .bp-sidebar-block {
-  padding: 0.85rem 0;
+  padding: 0.55rem 0 0.75rem;
   border-bottom: 1px solid var(--rule-soft);
+}
+
+.blog-paper .bp-hub-side .bp-sidebar-block:first-child {
+  padding-top: 0;
 }
 
 .blog-paper .bp-sidebar-block:last-child {
@@ -316,16 +320,87 @@
   color: var(--ink-muted);
 }
 
-.blog-paper .bp-sort {
+/* Hub layout: mobile = search → feed → sidebar; desktop = feed | search+sidebar */
+.blog-paper .bp-hub {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.blog-paper .bp-hub > .bp-search {
+  order: 1;
+}
+
+.blog-paper .bp-hub-main {
+  order: 2;
+}
+
+.blog-paper .bp-hub-side {
+  order: 3;
+}
+
+@media (min-width: 1024px) {
+  .blog-paper .bp-hub {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17.5rem;
+    grid-template-rows: auto 1fr;
+    column-gap: 1.25rem;
+    row-gap: 0.65rem;
+    grid-template-areas:
+      "main search"
+      "main side";
+  }
+
+  .blog-paper .bp-hub > .bp-search {
+    grid-area: search;
+    order: unset;
+    align-self: start;
+  }
+
+  .blog-paper .bp-hub-main {
+    grid-area: main;
+    order: unset;
+  }
+
+  .blog-paper .bp-hub-side {
+    grid-area: side;
+    order: unset;
+  }
+}
+
+.blog-paper .bp-feed-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
-  padding: 0.55rem 0;
-  border-top: 1px solid var(--rule);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.35rem 0 0.45rem;
   border-bottom: 1px solid var(--rule);
-  font-size: 0.78rem;
+  margin-bottom: 0.15rem;
+}
+
+.blog-paper .bp-feed-toolbar .bp-sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem 1rem;
+  padding: 0;
+  border: none;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.blog-paper .bp-feed-toolbar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin-left: auto;
+}
+
+.blog-paper .bp-feed-toolbar-meta .bp-section-label {
+  margin: 0;
 }
 
 .blog-paper .bp-sort a {
@@ -340,34 +415,61 @@
   text-underline-offset: 0.2em;
 }
 
-.blog-paper .bp-search {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--rule-soft);
+.blog-paper .bp-sort-clear {
+  letter-spacing: 0.06em;
 }
 
-.blog-paper .bp-search input {
-  width: 100%;
-  margin-top: 0.35rem;
+.blog-paper .bp-search {
+  padding: 0;
+}
+
+.blog-paper .bp-search-compact .bp-search-field {
+  display: flex;
+  align-items: stretch;
   border: 1px solid var(--rule);
-  border-radius: 0;
   background: var(--paper);
+}
+
+.blog-paper .bp-search-compact input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   color: var(--ink);
-  padding: 0.55rem 0.65rem;
-  font-size: 0.95rem;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.85rem;
   box-shadow: none;
 }
 
-.blog-paper .bp-search button {
-  margin-top: 0.55rem;
-  border: 1px solid var(--rule);
+.blog-paper .bp-search-compact input:focus {
+  outline: none;
+}
+
+.blog-paper .bp-search-compact .bp-search-field:focus-within {
+  outline: 1px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.blog-paper .bp-search-compact button {
+  margin: 0;
+  flex: 0 0 auto;
+  border: none;
+  border-left: 1px solid var(--rule);
   border-radius: 0;
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
-  padding: 0.4rem 0.85rem;
-  font-size: 0.78rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+.blog-paper .bp-search-compact button:hover,
+.blog-paper .bp-search-compact button:focus-visible {
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
 }
 
 .blog-paper .bp-cta {
@@ -467,7 +569,7 @@
   display: flex;
   justify-content: center;
   gap: 1.25rem;
-  margin-top: 0.55rem;
+  margin-top: 0.35rem;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;

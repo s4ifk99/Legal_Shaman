@@ -4,6 +4,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PaperShell } from "@/components/blog/paper-shell";
 import { BlogMasthead } from "@/components/blog/masthead";
+import { BlogSearch } from "@/components/blog/blog-search";
 import { ForumPostRow } from "@/components/blog/forum-post-row";
 import { ForumSortTabs } from "@/components/blog/forum-sort-tabs";
 import { CommunitySidebar } from "@/components/blog/community-sidebar";
@@ -100,44 +101,25 @@ export default async function BlogHubPage({ searchParams }: PageProps) {
     <div className="flex min-h-screen flex-col">
       <Header />
       <PaperShell>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-8">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-4 md:px-6 md:py-6">
           <BlogMasthead active="feed" />
 
-          <p className="bp-deck mx-auto mt-4 max-w-3xl text-center">
-            Indexed wiki guidance the Ask the Shaman agent cites: situation explainers, who helps,
-            and next steps. Your uploaded letters and photos stay private on Your case; they are
-            never published here.
-          </p>
+          <div className="bp-hub mt-3">
+            <BlogSearch
+              q={q}
+              sort={sort}
+              category={categoryFilter || undefined}
+            />
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_17.5rem]">
-            <div className="min-w-0">
-              <form action="/blog" method="get" className="bp-search">
-                {sort !== "new" ? <input type="hidden" name="sort" value={sort} /> : null}
-                {categoryFilter ? (
-                  <input type="hidden" name="category" value={categoryFilter} />
-                ) : null}
-                <label className="bp-section-label">
-                  Search discussions
-                  <input
-                    name="q"
-                    defaultValue={q}
-                    placeholder="e.g. parking fine, deposit, eviction…"
-                  />
-                </label>
-                <button type="submit">Search</button>
-              </form>
-
-              <ForumSortTabs sort={sort} category={categoryFilter || undefined} q={q || undefined} />
-
-              <section aria-labelledby="feed-heading" className="mt-4">
-                <div className="mb-2 flex items-end justify-between gap-3 border-b border-[var(--rule)] pb-2">
-                  <h2 id="feed-heading" className="bp-section-label capitalize">
-                    {feedTitle}
-                  </h2>
-                  <p className="bp-meta text-xs">
-                    {feedItems.length.toLocaleString("en-GB")} threads
-                  </p>
-                </div>
+            <div className="bp-hub-main min-w-0">
+              <section aria-labelledby="feed-heading">
+                <ForumSortTabs
+                  sort={sort}
+                  category={categoryFilter || undefined}
+                  q={q || undefined}
+                  feedTitle={feedTitle}
+                  threadCount={feedItems.length}
+                />
 
                 {feedItems.length ? (
                   <ul className="bp-feed">
@@ -161,7 +143,10 @@ export default async function BlogHubPage({ searchParams }: PageProps) {
               </section>
             </div>
 
-            <div className="border-t border-[var(--rule-soft)] pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 lg:sticky lg:top-20 lg:self-start">
+            <aside
+              className="bp-hub-side border-t border-[var(--rule-soft)] pt-3 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 lg:sticky lg:top-20 lg:self-start"
+              aria-label="Community"
+            >
               <CommunitySidebar
                 categories={categories}
                 pageCount={index.meta.pageCount}
@@ -169,7 +154,7 @@ export default async function BlogHubPage({ searchParams }: PageProps) {
                 activeCategory={categoryFilter || undefined}
                 sort={sort}
               />
-            </div>
+            </aside>
           </div>
         </main>
       </PaperShell>
