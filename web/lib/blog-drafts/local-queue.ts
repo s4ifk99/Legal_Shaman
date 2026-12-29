@@ -157,6 +157,15 @@ export function wikiDirForMatter(matter: string, title = ""): string {
   const t = title.toLowerCase();
   // Filing check: specific topics first so they do not fall through to
   // "Courts and Disputes/Starting a Claim" (the catch all for "other").
+  // Unpaid carers / Care Act topics: keep out of the Courts catch-all.
+  if (
+    matter === "social_care" ||
+    /carer'?s? assessment|care act|continuing healthcare|\bchc\b|young carer|unpaid carer|adult social care/.test(
+      t,
+    )
+  ) {
+    return "Areas/Health and Injury/Adult Social Care and Carers";
+  }
   if (/power of attorney|\blpa\b|court of protection|deputyship/.test(t)) {
     return "Areas/Wills and Planning Ahead/Powers of Attorney";
   }

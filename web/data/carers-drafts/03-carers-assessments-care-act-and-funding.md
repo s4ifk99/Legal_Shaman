@@ -1,5 +1,5 @@
 > **Status:** Ready for review. Draft for Dorset carers hub demo. Signposting only.
-> **Reviewer note:** Fact checked on 29 December 2026 against Care Act 2014 framework on legislation.gov.uk, NHS Continuing Healthcare overview, LGSCO complaints guidance, and Carers UK / GOV.UK carers rights materials. Local charging rules vary by council.
+> **Checked on:** 29 December 2026 against primary sources listed under Sources (and the circular linked there). Claims re-verified in this follow-up: Care Act 2014 s.10 carer's assessment duty ([legislation.gov.uk](https://www.legislation.gov.uk/ukpga/2014/23/section/10)); needs assessment s.9; England capital limits 2026/27 lower **£14,250** / upper **£23,250** ([DHSC charging circular](https://www.gov.uk/government/publications/social-care-charging-for-local-authorities-2026-to-2027/social-care-charging-for-care-and-support-2026-to-2027-local-authority-circular)); property disregard for partner / relative 60+ or incapacitated / child under 18 ([Charging Regulations Sch. 2 para. 4](https://www.legislation.gov.uk/uksi/2014/2672/schedule/2/paragraph/4)); NHS CHC is NHS funded care for a primary health need ([NHS CHC page](https://www.nhs.uk/social-care-and-support/money-work-and-benefits/nhs-continuing-healthcare/), loads 200); LGSCO for adult social care complaints after the council process. Local charging practice still varies by council.
 
 ## SEO
 
@@ -20,8 +20,9 @@ In England, the **Care Act 2014** gives unpaid carers a right to a **carer's ass
 - **Carer's assessment**: your needs as a carer (work, health, breaks, education). You can request one even if the cared for person refuses a needs assessment.
 - **Needs assessment**: the cared for person's eligible care and support needs under the Care Act eligibility regulations.
 - Support after assessment might include information, replacement care, equipment, or a direct payment. It is not automatic cash.
-- **Financial assessment**: looks at income, savings and sometimes property when charging for care. Rules differ for home care and care home fees. Personal expenses allowances and capital thresholds change; always check your council and GOV.UK for the current year.
-- **NHS Continuing Healthcare (CHC)**: a package of care arranged and funded by the NHS for adults with significant ongoing health needs. It is not means tested if you qualify. Start with a checklist referral via the ICB / NHS route.
+- **Financial assessment**: looks at income, savings and sometimes property when charging for care. Rules differ for home care and care home fees. For **2026/27 in England** the capital limits stay at **£14,250** (lower) and **£23,250** (upper). Above the upper limit in a care home, the person usually pays the full cost. Between the limits, a tariff income applies. Always confirm the year's figures with your council and GOV.UK.
+- **Property and care home fees**: the value of the main home is often disregarded while a **partner**, a **qualifying relative aged 60 or over** (or incapacitated), or a **child under 18** occupies it as their main home. There is also a common **12 week** disregard when someone first moves permanently into a care home. Ask the council which disregards they applied in writing.
+- **NHS Continuing Healthcare (CHC)**: a package of care arranged and funded solely by the NHS for adults with a primary health need (nature, intensity, complexity, unpredictability of needs). It is not means tested if awarded. Start with a checklist referral via the ICB / NHS route. Beacon offers free independent CHC advice (0345 548 0300).
 - Challenge path: local complaint → **LGSCO** (free). Judicial review is a last resort after specialist advice; it is about lawfulness of process, not a fresh merits re-hearing.
 - Advocacy: you or the cared for person may have a right to independent advocacy in some Care Act situations.
 
@@ -29,7 +30,7 @@ In England, the **Care Act 2014** gives unpaid carers a right to a **carer's ass
 
 This section explains the general law. It is not advice on your situation.
 
-- In England, sections of the **Care Act 2014** require local authorities to assess carers and adults who appear to need care and support, and to meet eligible needs subject to charging rules.
+- In England, the **Care Act 2014** requires local authorities to assess adults who appear to need care and support (**section 9**) and carers who may need support (**section 10**), and to meet eligible needs subject to charging rules.
 - Wales has parallel duties under the **Social Services and Well-being (Wales) Act 2014**.
 - NHS Continuing Healthcare follows the National Framework. Eligibility is about the nature, intensity, complexity and unpredictability of health needs, not diagnosis alone.
 - The **LGSCO** investigates complaints about adult social care after the council's process finishes. It cannot change the law, but it can recommend remedies.
@@ -53,8 +54,8 @@ This section explains the general law. It is not advice on your situation.
 - **Citizens Advice**: Help with complaints letters and benefits linked to care costs. [Open](https://www.citizensadvice.org.uk/)
 - **Age UK**: Advice on care charging and older people's social care. [Open](https://www.ageuk.org.uk/)
 - **Local Government and Social Care Ombudsman**: Free independent complaints about adult social care. Does not award damages like a court. [Open](https://www.lgo.org.uk/)
-- **NHS Continuing Healthcare guidance**: Official NHS overview of CHC. [Open](https://www.nhs.uk/conditions/social-care-and-support-guide/care-services-equipment-and-care-homes/nhs-continuing-healthcare/)
-- **Dorset Carer Service (Help and Care)**: For unpaid carers where the cared for person lives in the Dorset Council area. Information, guidance and wellbeing support. Tel 0303 303 0153. Email carers@helpandcare.org.uk. [Open](https://www.helpandcare.org.uk/dorset-carer-service/)
+- **NHS Continuing Healthcare guidance**: Official NHS overview of CHC. [Open](https://www.nhs.uk/social-care-and-support/money-work-and-benefits/nhs-continuing-healthcare/)
+- **Dorset Carer Service (Help & Care)**: For unpaid carers where the cared for person lives in the Dorset Council area. Information, guidance and wellbeing support. Tel 0303 303 0153. Email carers@helpandcare.org.uk. [Open](https://www.helpandcare.org.uk/dorset-carer-service/)
 - When to speak to a solicitor: unlawful refusal to assess, serious funding disputes after LGSCO, or judicial review. Always pair with free advice first.
 
 ## Services
@@ -62,7 +63,7 @@ This section explains the general law. It is not advice on your situation.
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
 | **Council adult social care** | Carer's assessments, needs assessments, care planning, charging. | Does not provide NHS CHC decisions (that is NHS / ICB). | Your council website / Dorset Council adult social care |
-| **Dorset Carer Service (Help and Care)** | Local carer information and support in the Dorset Council area. | Does not decide Care Act eligibility. | [Open](https://www.helpandcare.org.uk/dorset-carer-service/) · 0303 303 0153 |
+| **Dorset Carer Service (Help & Care)** | Local carer information and support in the Dorset Council area. | Does not decide Care Act eligibility. | [Open](https://www.helpandcare.org.uk/dorset-carer-service/) · 0303 303 0153 |
 | **Carers UK / Citizens Advice / Age UK** | Free explanation and letter help. | Do not replace statutory assessments. | National helplines and websites |
 | **LGSCO** | Investigates adult social care complaints after local process. | Does not give emergency care or rewrite the Care Act. | [Open](https://www.lgo.org.uk/) |
 | **NHS / ICB CHC team** | Checklist and full CHC assessments. | Does not run council financial assessments. | Via NHS / GP / hospital discharge teams |
@@ -83,11 +84,15 @@ After you finish (or the council fails to finish) the local complaints process. 
 
 ## Sources
 
-- [Care Act 2014](https://www.legislation.gov.uk/ukpga/2014/23/contents)
-- [NHS Continuing Healthcare](https://www.nhs.uk/conditions/social-care-and-support-guide/care-services-equipment-and-care-homes/nhs-continuing-healthcare/)
+- [Care Act 2014 s.10 (carer's assessment)](https://www.legislation.gov.uk/ukpga/2014/23/section/10)
+- [Care Act 2014 (full Act)](https://www.legislation.gov.uk/ukpga/2014/23/contents)
+- [Care and support statutory guidance (GOV.UK)](https://www.gov.uk/government/publications/care-act-statutory-guidance/care-and-support-statutory-guidance)
+- [Social care charging circular 2026 to 2027 (capital limits)](https://www.gov.uk/government/publications/social-care-charging-for-local-authorities-2026-to-2027/social-care-charging-for-care-and-support-2026-to-2027-local-authority-circular)
+- [Charging Regulations Sch. 2 para. 4 (property disregard)](https://www.legislation.gov.uk/uksi/2014/2672/schedule/2/paragraph/4)
+- [NHS Continuing Healthcare](https://www.nhs.uk/social-care-and-support/money-work-and-benefits/nhs-continuing-healthcare/)
 - [Local Government and Social Care Ombudsman](https://www.lgo.org.uk/)
 - [Carers UK help and advice](https://www.carersuk.org/help-and-advice/)
-- [Help and Care Dorset Carer Service](https://www.helpandcare.org.uk/dorset-carer-service/)
+- [Help & Care Dorset Carer Service](https://www.helpandcare.org.uk/dorset-carer-service/)
 - [Social Services and Well-being (Wales) Act 2014](https://www.legislation.gov.uk/anaw/2014/4/contents)
 
 ## Next step

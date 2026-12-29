@@ -1,5 +1,5 @@
 > **Status:** Ready for review. Draft for Dorset carers hub demo. Signposting only.
-> **Reviewer note:** Fact checked on 29 December 2026 against GOV.UK Carer's Allowance, DWP Benefit and pension rates 2026 to 2027 (confirmed 16 February 2026), ADM carer element guidance, and Carers UK rate summaries. Rates are for tax year 2026/27 from 6 April 2026.
+> **Checked on:** 29 December 2026. Re-verified against [GOV.UK Carer's Allowance](https://www.gov.uk/carers-allowance) (**£86.45** a week; earnings **£204** or less; age 16+; 35 hours; Scotland → Carer Support Payment), [GOV.UK eligibility](https://www.gov.uk/carers-allowance/eligibility), [DWP Benefit and pension rates 2026 to 2027](https://www.gov.uk/government/publications/benefit-and-pension-rates-2026-to-2027/proposed-benefit-and-pension-rates-2026-to-2027) (updated 16 February 2026: CA 86.45; earnings rule 204; UC carer amount **209.34**; carer premium **48.15**), [ADM Chapter F6](https://assets.publishing.service.gov.uk/media/6a8efb1ef5b35599aec18e21/adm-ch-f6.pdf), and [Carers UK carer premium page](https://www.carersuk.org/help-and-advice/financial-support/benefits-for-carers-who-are-working-age/what-is-the-carer-premium/). Rates are for tax year 2026/27 from 6 April 2026.
 
 ## SEO
 
@@ -69,7 +69,7 @@ This section explains the general law. It is not advice on your situation.
 | **Citizens Advice** | Benefits advice, letter templates, mandatory reconsideration and tribunal signposting. | Does not guarantee representation at every tribunal. | [Open](https://www.citizensadvice.org.uk/) |
 | **Age UK** | Advice for older carers and Pension Credit carer addition. | Does not replace DWP decision making. | [Open](https://www.ageuk.org.uk/) |
 | **GOV.UK Carer's Allowance** | Official eligibility, claim, and rates information. | Does not give personalised advice on your household. | [Open](https://www.gov.uk/carers-allowance) · 0800 731 0297 |
-| **Local carer service** | Local information, peer support, and help navigating benefits (for example Help and Care in the Dorset Council area). | Does not decide DWP awards. | Ask your council or see the carers hub Dorset contacts |
+| **Local carer service** | Local information, peer support, and help navigating benefits (for example Help & Care in the Dorset Council area). | Does not decide DWP awards. | Ask your council or see the carers hub Dorset contacts |
 
 ## FAQ
 

@@ -1,5 +1,5 @@
 > **Status:** Ready for review. Draft for Dorset carers hub demo. Signposting only.
-> **Reviewer note:** Fact checked on 29 December 2026 against GOV.UK unpaid carer's leave, GOV.UK flexible working, Acas materials, and Equality Act 2010 association discrimination principles. Northern Ireland flexible working rules differ.
+> **Checked on:** 29 December 2026. Re-verified: unpaid carer's leave up to **one week** every **12 months**, day one right, notice rules, employer may postpone (not refuse) if serious disruption ([GOV.UK carers leave](https://www.gov.uk/carers-leave)); day one flexible working request ([GOV.UK flexible working](https://www.gov.uk/flexible-working)); Acas as free employment door; Equality Act **discrimination by association** stated at principle level only (case law detail not litigated in this draft). Northern Ireland employment rules differ.
 
 ## SEO
 

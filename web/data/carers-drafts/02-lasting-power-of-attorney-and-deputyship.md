@@ -1,5 +1,5 @@
 > **Status:** Ready for review. Draft for Dorset carers hub demo. Signposting only.
-> **Reviewer note:** Fact checked on 29 December 2026 against GOV.UK lasting power of attorney guidance (registration fee £92), Office of the Public Guardian contact details, and legislation.gov.uk Mental Capacity Act materials. Scotland and Northern Ireland use different attorney schemes.
+> **Checked on:** 29 December 2026. Re-verified: LPA registration fee **£92** per LPA; typical **8 to 10 weeks** if no mistakes ([GOV.UK register an LPA](https://www.gov.uk/power-of-attorney/register)); OPG organisation page and helpline **0300 456 0300** ([OPG on GOV.UK](https://www.gov.uk/government/organisations/office-of-the-public-guardian)); Mental Capacity Act framework for LPAs in England and Wales. Scotland and Northern Ireland use different attorney schemes (not covered in detail here).
 
 ## SEO
 
@@ -54,7 +54,7 @@ This section explains the general law. It is not advice on your situation.
 - **Carers UK**: Explains planning ahead options for carers and points to official forms. Does not register your LPA for you. [Open](https://www.carersuk.org/help-and-advice/) · 0808 808 7777.
 - **Age UK**: Guidance on LPAs for older people and local face to face help in some areas. [Open](https://www.ageuk.org.uk/)
 - **Citizens Advice**: Explains the difference between LPA and deputyship and where to get forms. Does not usually draft complex LPAs. [Open](https://www.citizensadvice.org.uk/)
-- **Local advocacy / carer service**: Independent advocacy can help the cared for person be heard. In the Dorset Council area, Help and Care's Dorset Carer Service can signpost. [Open](https://www.helpandcare.org.uk/dorset-carer-service/)
+- **Local advocacy / carer service**: Independent advocacy can help the cared for person be heard. In the Dorset Council area, Help & Care's Dorset Carer Service can signpost. [Open](https://www.helpandcare.org.uk/dorset-carer-service/)
 - When to speak to a solicitor: contested capacity, suspected financial abuse, complex property, or a disputed deputyship application. Use free advice first where you can, then a solicitor for drafting or court work.
 
 ## Services
