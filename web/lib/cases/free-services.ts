@@ -15,6 +15,7 @@ import {
   guideServicesFor,
   type UkGuideNation,
 } from "@/lib/cases/pro-bono-guide-knowledge";
+import { withMembershipCoverDoors } from "@/lib/cases/membership-cover";
 
 export type FreeServiceLead = {
   id: string;
@@ -537,7 +538,14 @@ export function freeServicesForKind(
   if (story && isSolicitorComplaintStory(story)) {
     const base = filterByNation(SOLICITOR_COMPLAINT_SERVICES, known);
     const local = known ? overlayFor(known, "solicitor_complaint") : [];
-    return orderForNation(mergeFreeServiceLeads(local, base, FREE_SERVICES_LIMIT), known);
+    return orderForNation(
+      withMembershipCoverDoors(
+        mergeFreeServiceLeads(local, base, FREE_SERVICES_LIMIT),
+        { kind: kind || "general", story },
+        FREE_SERVICES_LIMIT,
+      ),
+      known,
+    );
   }
 
   if (isWillsProbateStory(story)) {
@@ -551,7 +559,14 @@ export function freeServicesForKind(
       known && known !== "england"
         ? mergeFreeServiceLeads(overlay, mergeFreeServiceLeads(base, fromGuides, FREE_SERVICES_LIMIT), FREE_SERVICES_LIMIT)
         : mergeFreeServiceLeads(base, fromGuides, FREE_SERVICES_LIMIT);
-    return orderForNation(filterOffTopicProbateServices(merged, story), known);
+    return orderForNation(
+      withMembershipCoverDoors(
+        filterOffTopicProbateServices(merged, story),
+        { kind: kind || "general", story },
+        FREE_SERVICES_LIMIT,
+      ),
+      known,
+    );
   }
 
   const curated = filterByNation(curatedForKind(kind), known);
@@ -560,20 +575,25 @@ export function freeServicesForKind(
   // specialist ones (e.g. immigration, domestic abuse) on top of the claim type.
   const fromGuides = guideServicesFor(kind, nation, FREE_SERVICES_GUIDE_LIMIT, story);
   const overlay = known ? overlayFor(known, kind || "general") : [];
+  const coverInput = { kind, story };
 
   if (known && known !== "england") {
     // Wales / Scotland / NI: their own doors first, then whatever else covers them.
     const local = mergeFreeServiceLeads(overlay, fromGuides, FREE_SERVICES_LIMIT);
-    return orderForNation(mergeFreeServiceLeads(local, curated, FREE_SERVICES_LIMIT), known);
+    return orderForNation(
+      withMembershipCoverDoors(mergeFreeServiceLeads(local, curated, FREE_SERVICES_LIMIT), coverInput, FREE_SERVICES_LIMIT),
+      known,
+    );
   }
   // England / unknown: curated claim-type doors first, but always leave room for
   // the best guide matches so specialist charities can surface.
   const curatedHead = curated.slice(0, FREE_SERVICES_LIMIT - FREE_SERVICES_GUIDE_RESERVED);
-  return mergeFreeServiceLeads(
+  const merged = mergeFreeServiceLeads(
     mergeFreeServiceLeads(curatedHead, fromGuides, FREE_SERVICES_LIMIT),
     curated.slice(curatedHead.length),
     FREE_SERVICES_LIMIT,
   );
+  return withMembershipCoverDoors(merged, coverInput, FREE_SERVICES_LIMIT);
 }
 
 /** Max free-advice doors per matter (was 8 before the full guide import). */

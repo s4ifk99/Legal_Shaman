@@ -79,7 +79,7 @@ export function classifyCaseArea(story: string, modelArea?: CaseArea | null): Ca
     return "family";
   }
   if (
-    /\b(employer|dismiss\w*|fired|redundan\w*|workplace|wages?|payslip|tribunal|acas|grievance|unfair\s+dismissal|zero\s+hours)\b/.test(
+    /\b(employer|dismiss\w*|fired|redundan\w*|workplace|wages?|payslip|tribunal|acas|grievance|unfair\s+dismissal|zero\s+hours|employment|job\s+offer|offer\s+letter|recruitment|first\s+officer|contract\s+of\s+employment|unable\s+to\s+proceed\s+with\s+(?:your\s+)?recruitment|had\s+not\s+started|before\s+(?:i|he|she|they)\s+started|conflict\s+of\s+interest\s+policy)\b/.test(
       t,
     )
   ) {
@@ -159,6 +159,9 @@ export function inferSubtype(area: CaseArea, story: string): string | undefined 
     return "family dispute";
   }
   if (area === "employment") {
+    if (/\b(job\s+offer|offer\s+letter|recruitment|had\s+not\s+started|before\s+(?:i|he|she|they)\s+started|unable\s+to\s+proceed)\b/.test(t)) {
+      return "job offer withdrawn";
+    }
     if (/\b(dismiss|fired|redundan)\b/.test(t)) return "dismissal or redundancy";
     if (/\b(wages?|pay|holiday\s+pay)\b/.test(t)) return "unpaid wages";
     return "workplace dispute";
@@ -555,7 +558,11 @@ function extractDocsUserSaysMissing(story: string): string[] {
   let match: RegExpExecArray | null;
   while ((match = re.exec(story)) !== null) {
     const candidate = match[1]?.trim();
-    if (candidate && DOC_WORD_RE.test(candidate) && !/\b(sure|idea|notification)\b/i.test(candidate)) {
+    if (
+      candidate &&
+      DOC_WORD_RE.test(candidate) &&
+      !/\b(sure|idea|notification|completing|leaving|serving|working|taking)\b/i.test(candidate)
+    ) {
       found.push(candidate.charAt(0).toUpperCase() + candidate.slice(1));
     }
   }
@@ -791,23 +798,88 @@ function dedupeFacts(facts: string[], max: number): string[] {
   return out.slice(0, max);
 }
 
+const DOC_CONFIRM_NOUN_RE =
+  /\b(certificate|will|letter|notice|contract|tenancy|agreement|statement|receipt|invoice|email|photo|report|record|medical|bank|mortgage|deed|order|payslip|p45|p60|offer\s+letter|refusal|policy|approvals?)\b/i;
+
 function extractDocsUserConfirmedHaving(story: string): string[] {
   const found: string[] = [];
   const re =
-    /\b(?:i\s+(?:have|got|'ve\s+got|do\s+have|already\s+have)|we\s+have)\s+(?:a\s+|the\s+|his\s+|her\s+|my\s+|copies?\s+of\s+(?:the\s+)?)?([a-z][a-z\s]{3,40}?)(?=[.,;!?]|\s+(?:and|but|though|although|not|however)\b|$)/gi;
+    /\b(?:i\s+(?:have|got|'ve\s+got|do\s+have|already\s+have)|we\s+have|he\s+has|she\s+has|they\s+have|he\s+received|she\s+received|they\s+received|received|got|sent)\s+(?:a\s+|the\s+|his\s+|her\s+|my\s+|their\s+|copies?\s+of\s+(?:the\s+)?)?([a-z][a-z\s]{3,50}?)(?=[.,;!?]|\s+(?:and|but|though|although|not|however)\b|$)/gi;
   let match: RegExpExecArray | null;
   while ((match = re.exec(story)) !== null) {
     const candidate = match[1]?.trim();
-    if (
-      candidate &&
-      /\b(certificate|will|letter|notice|contract|tenancy|agreement|statement|receipt|invoice|email|photo|report|record|medical|bank|mortgage|deed|order|payslip|p45|p60)\b/i.test(
-        candidate,
-      )
-    ) {
+    if (candidate && DOC_CONFIRM_NOUN_RE.test(candidate)) {
       found.push(candidate.charAt(0).toUpperCase() + candidate.slice(1));
     }
   }
+  // Affirmative answers that quote a refusal / formal notice email.
+  if (
+    /\b(yes|yeah|yep|he\s+has|she\s+has|they\s+have|he\s+did|received)\b/i.test(story) &&
+    /\b(formal\s+(?:email|notice|letter)|refusal\s+email|unable\s+to\s+proceed|approvals?\s+required|section\s*\d+)\b/i.test(
+      story,
+    )
+  ) {
+    found.push("Formal refusal email");
+    found.push("Formal notice");
+  }
+  if (/\boffer\s+letter\b/i.test(story)) found.push("Offer letter");
+  if (/\b(hr\s+pol|conflict\s+of\s+interest\s+policy)\b/i.test(story)) {
+    found.push("Conflict of interest policy");
+  }
   return found;
+}
+
+/**
+ * When the assistant asked about a document and the user affirms, treat that
+ * document as held and drop it from unknowns / missing.
+ */
+export function docsConfirmedByAffirmativeAnswer(
+  latestMessage: string,
+  priorAssistantTexts: string[],
+  priorUnknowns: string[] = [],
+  priorMissing: string[] = [],
+): string[] {
+  const latest = (latestMessage || "").trim();
+  if (!latest) return [];
+  const affirmative =
+    /^(yes|yeah|yep|correct|that's right|that is right|he has|she has|they have|he did|she did|received|got it)\b/i.test(
+      latest,
+    ) ||
+    /\b(yes[,.]?\s+.{0,40}\b(email|letter|notice|contract|certificate|will)\b)/i.test(latest);
+  if (!affirmative && !/\b(formal\s+(?:email|notice|letter)|refusal\s+email)\b/i.test(latest)) {
+    return [];
+  }
+
+  const candidates = [...priorUnknowns, ...priorMissing];
+  const lastAsk = [...priorAssistantTexts].reverse().find((t) => /\?/.test(t)) || "";
+  const askDocs: string[] = [];
+  for (const chunk of splitSentences(lastAsk)) {
+    if (!chunk.endsWith("?")) continue;
+    if (
+      /\b(formal\s+(?:notice|letter|email)|termination\s+notice|death\s+certificate|offer\s+letter|copy\s+of\s+the\s+will|contract|refusal)\b/i.test(
+        chunk,
+      )
+    ) {
+      const m = chunk.match(
+        /\b((?:formal\s+)?(?:termination\s+)?(?:notice|letter|email)|death\s+certificate|offer\s+letter|copy\s+of\s+the\s+will|contract|refusal(?:\s+email)?)\b/i,
+      );
+      if (m?.[1]) askDocs.push(m[1].charAt(0).toUpperCase() + m[1].slice(1));
+    }
+  }
+
+  const confirmed: string[] = [];
+  for (const doc of [...askDocs, ...candidates]) {
+    if (!doc) continue;
+    const matchesAsk = askDocs.some((a) => docMatches(doc, a));
+    const matchesPrior = candidates.some((c) => docMatches(doc, c));
+    if (matchesAsk || (affirmative && matchesPrior && DOC_CONFIRM_NOUN_RE.test(doc))) {
+      confirmed.push(doc);
+    }
+  }
+  if (affirmative && /\b(formal|refusal|notice|email)\b/i.test(latest + " " + lastAsk)) {
+    confirmed.push("Formal notice");
+  }
+  return cleanDocList(confirmed);
 }
 
 export function buildNeutralCaseSummary(input: {
@@ -818,6 +890,9 @@ export function buildNeutralCaseSummary(input: {
   story: string;
   routing: HelpRouting;
   priorSummary?: CaseSummary | null;
+  /** Recent assistant turns (for yes/no answers that confirm a document they asked about). */
+  priorAssistantTexts?: string[];
+  latestMessage?: string;
 }): CaseSummary {
   const prior = input.priorSummary || null;
   const model = input.modelSummary || null;
@@ -940,6 +1015,12 @@ export function buildNeutralCaseSummary(input: {
 
   // Documents: move items to `have` whenever confirmed, and remove them from `missing`
   const storyConfirmedHave = extractDocsUserConfirmedHaving(input.story);
+  const qaConfirmedHave = docsConfirmedByAffirmativeAnswer(
+    input.latestMessage || "",
+    input.priorAssistantTexts || [],
+    basePrior?.unknowns || [],
+    basePrior?.documents?.missing || [],
+  );
   const haveCandidates = cleanDocList(
     mergeUniqueStrings(
       [
@@ -947,6 +1028,7 @@ export function buildNeutralCaseSummary(input: {
         model?.documents?.have,
         input.facts.documentsHeld,
         storyConfirmedHave,
+        qaConfirmedHave,
       ],
       20,
     ),

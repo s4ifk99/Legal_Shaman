@@ -469,7 +469,9 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
   const flowRef = useRef(flow);
   const caseIdRef = useRef(caseId);
   const submittingRef = useRef(false);
+  const inFlightPromptRef = useRef<string | null>(null);
   const pendingPromptRef = useRef<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const isNearBottomRef = useRef(true);
   const lastTrackedPhase = useRef<string | null>(null);
@@ -792,7 +794,9 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
 
   const restartChat = useCallback(() => {
     submittingRef.current = false;
+    inFlightPromptRef.current = null;
     pendingPromptRef.current = null;
+    setSubmitting(false);
     captureProductEvent(JOURNEY_EVENTS.shamanRestart, {
       from_phase: flowRef.current.phase,
       dispute_kind:
@@ -846,6 +850,14 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
         return;
       }
       if (submittingRef.current) {
+        // Do not re-queue the same in-flight prompt (avoids duplicate answers on resent).
+        if (
+          trimmed === inFlightPromptRef.current ||
+          trimmed === pendingPromptRef.current
+        ) {
+          setStatus("Still working on that…");
+          return;
+        }
         pendingPromptRef.current = trimmed;
         setStatus("Got it — will take that next…");
         return;
@@ -853,6 +865,21 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
       setRothkoPulse((n) => n + 1);
 
       submittingRef.current = true;
+      inFlightPromptRef.current = trimmed;
+      setSubmitting(true);
+      // Optimistic user bubble so a slow turn never looks like the message vanished.
+      const optimisticId = `m-you-${Date.now()}`;
+      const withYou: FlowState = {
+        ...flowRef.current,
+        messages: [
+          ...flowRef.current.messages,
+          { id: optimisticId, role: "you", text: trimmed },
+        ],
+      };
+      // If advocate/legacy advance will add the same user line, strip this optimistic
+      // copy when applying the result (matched by trailing you-text).
+      flowRef.current = withYou;
+      setFlow(withYou);
       isNearBottomRef.current = true;
       setCustomPlaceholder(null);
       setStatus(null);
@@ -884,7 +911,21 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
       void (async () => {
         const result = await resultPromise;
         try {
-          let revealed = await revealBurst(result.state, result.shamanBurst);
+          // advance* already appends the user message; drop the optimistic duplicate if present.
+          let baseState = result.state;
+          const msgs = baseState.messages;
+          if (
+            msgs.length >= 2 &&
+            msgs[msgs.length - 2]?.role === "you" &&
+            msgs[msgs.length - 2]?.text === trimmed &&
+            msgs.some((m, idx) => idx < msgs.length - 2 && m.id === optimisticId)
+          ) {
+            baseState = {
+              ...baseState,
+              messages: msgs.filter((m) => m.id !== optimisticId),
+            };
+          }
+          let revealed = await revealBurst(baseState, result.shamanBurst);
           let id = caseIdRef.current;
 
           if (result.needsExplain) {
@@ -942,9 +983,11 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
           saveFlowResume(flowRef.current, caseIdRef.current);
         } finally {
           submittingRef.current = false;
+          inFlightPromptRef.current = null;
+          setSubmitting(false);
           const pending = pendingPromptRef.current;
           pendingPromptRef.current = null;
-          if (pending) onSubmit(pending);
+          if (pending && pending !== trimmed) onSubmit(pending);
         }
       })();
     },
@@ -969,6 +1012,8 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
         });
       } finally {
         submittingRef.current = false;
+        inFlightPromptRef.current = null;
+        setSubmitting(false);
         const pending = pendingPromptRef.current;
         pendingPromptRef.current = null;
         if (pending) onSubmit(pending);
@@ -1347,6 +1392,7 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
             <ThirdEyeInput
               onSubmit={onSubmit}
               useAdvocateMode={advocateMode}
+              disabled={submitting}
               placeholder={customPlaceholder || shamanPromptForPhase(flow)}
               initialValue={prefillQuery}
               focusSignal={focusSignal}
