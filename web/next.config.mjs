@@ -49,6 +49,26 @@ const nextConfig = {
       { source: "/oslr/:path*", destination: "/oslaw/:path*", permanent: true },
     ];
   },
+  // Allow the official Substack newsletter embed on blog surfaces.
+  // frame-src only: no default-src, so other resources stay unrestricted.
+  async headers() {
+    const frameSrc =
+      "frame-src 'self' https://legalshaman.substack.com https://*.substack.com https://substack.com";
+    return [
+      {
+        source: "/blog",
+        headers: [{ key: "Content-Security-Policy", value: frameSrc }],
+      },
+      {
+        source: "/blog/:path*",
+        headers: [{ key: "Content-Security-Policy", value: frameSrc }],
+      },
+      {
+        source: "/ask-the-shaman/wiki/:path*",
+        headers: [{ key: "Content-Security-Policy", value: frameSrc }],
+      },
+    ];
+  },
   // When the repo root has another lockfile (e.g. pnpm), Turbopack must treat `web/` as the app root.
   turbopack: {
     root: __dirname,
