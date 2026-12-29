@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Card, CardContent } from "@/components/ui/card";
+import { ThreadHeader } from "@/components/blog/thread-header";
+import { RelatedThreads } from "@/components/blog/related-threads";
 import { getWikiPageById, listSiblingWikiPages, resolveWikiConcept } from "@/lib/wiki/search";
 import { renderWikiInline } from "@/lib/wiki/render-inline";
 import { wikiPagePublicPath } from "@/lib/wiki/public-url";
@@ -21,6 +22,9 @@ import {
   filterRelatedWikiPages,
   matterTypeFromLabel,
 } from "@/lib/cases/advocate-relevance";
+import { estimateReadingMinutes, toFeedItem } from "@/lib/blog/forum";
+import { getWikiPublishMap } from "@/lib/wiki/published";
+import type { WikiPageIndex } from "@/lib/wiki/types";
 
 function ExtraSection({ title, section }: { title: string; section: WikiExtraSection | null }) {
   if (!section) return null;
@@ -153,18 +157,48 @@ export default async function WikiArticlePage({ params }: PageProps) {
     hasHowWeHelp,
     hasNextStep,
   };
+  const publishMap = getWikiPublishMap();
+  const publishedAt =
+    publishMap[page.id]?.publishedAt ?? publishMap[page.id]?.updatedAt ?? null;
+  const readingMinutes = estimateReadingMinutes(page);
+  const shareUrl = wikiPagePublicPath(page.id);
+
+  const relatedPages: WikiPageIndex[] = [];
+  const seenRelated = new Set<string>([page.id]);
+  for (const item of related) {
+    if (!item.match || seenRelated.has(item.match.id)) continue;
+    seenRelated.add(item.match.id);
+    relatedPages.push(item.match);
+  }
+  for (const sibling of siblings) {
+    if (seenRelated.has(sibling.id)) continue;
+    seenRelated.add(sibling.id);
+    relatedPages.push(sibling);
+  }
+  const relatedThreads = relatedPages.slice(0, 8).map((relatedPage) =>
+    toFeedItem(
+      {
+        ...relatedPage,
+        publishedAt:
+          publishMap[relatedPage.id]?.publishedAt ??
+          publishMap[relatedPage.id]?.updatedAt ??
+          null,
+      },
+      wikiPagePublicPath(relatedPage.id),
+    ),
+  );
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-        <Link
-          href="/ask-the-shaman"
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Ask the Shaman
-        </Link>
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 md:py-8">
+        <ThreadHeader
+          title={page.title}
+          category={page.category}
+          publishedAt={publishedAt}
+          readingMinutes={readingMinutes}
+          shareUrl={shareUrl}
+        />
 
         <div className="mt-4">
           <WikiBreadcrumbs
@@ -174,12 +208,14 @@ export default async function WikiArticlePage({ params }: PageProps) {
           />
         </div>
 
-        <header className="mt-6">
-          <p className="text-xs font-medium uppercase tracking-wide text-gold">{page.category}</p>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-foreground">{page.title}</h1>
-        </header>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Also in{" "}
+          <Link href="/ask-the-shaman" className="font-medium text-primary hover:underline">
+            Ask the Shaman
+          </Link>
+        </p>
 
-        <div className="mt-8 space-y-6">
+        <div className="mt-6 space-y-6 rounded-lg border border-border/70 bg-card px-4 py-5 sm:px-5">
           {page.summary ? (
             <section>
               <h2 className="font-serif text-lg font-semibold">Summary</h2>
@@ -247,24 +283,6 @@ export default async function WikiArticlePage({ params }: PageProps) {
             </section>
           ) : null}
 
-          {siblings.length ? (
-            <section>
-              <h2 className="font-serif text-lg font-semibold">More in this area</h2>
-              <ul className="mt-2 space-y-2 text-sm">
-                {siblings.map((sibling) => (
-                  <li key={sibling.id}>
-                    <Link
-                      href={wikiPagePublicPath(sibling.id)}
-                      className="text-foreground underline-offset-2 hover:text-primary hover:underline"
-                    >
-                      {sibling.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
           {extra.nextStep ? (
             <Card className="border-gold/40">
               <CardContent className="p-5">
@@ -290,6 +308,8 @@ export default async function WikiArticlePage({ params }: PageProps) {
             </Card>
           ) : null}
         </div>
+
+        <RelatedThreads items={relatedThreads} />
 
         <p className="mt-10 text-xs leading-relaxed text-muted-foreground">
           {extra.disclaimer ? (
