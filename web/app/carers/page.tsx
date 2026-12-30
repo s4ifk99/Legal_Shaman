@@ -41,7 +41,7 @@ const FREE_HELP = [
   {
     name: "Local Government and Social Care Ombudsman",
     detail: "Complaints about adult social care after the council process.",
-    url: "https://www.lgo.org.uk/",
+    url: "https://www.lgsco.org.uk/",
   },
 ];
 

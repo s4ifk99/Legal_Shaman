@@ -35,27 +35,41 @@ function collectCarersUrls(): Map<string, string[]> {
   return map;
 }
 
+async function probeOnce(
+  url: string,
+  method: "HEAD" | "GET",
+  signal: AbortSignal,
+): Promise<{ status: number | null; error: string | null }> {
+  try {
+    const res = await fetch(url, {
+      method,
+      redirect: "follow",
+      signal,
+      headers: {
+        "User-Agent": UA,
+        Accept: method === "GET" ? "text/html,*/*" : "*/*",
+      },
+    });
+    return { status: res.status, error: null };
+  } catch (err) {
+    return { status: null, error: err instanceof Error ? err.message : "fetch_failed" };
+  }
+}
+
 async function probe(url: string): Promise<{ status: number | null; error: string | null }> {
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), TIMEOUT_MS);
   try {
-    let res = await fetch(url, {
-      method: "HEAD",
-      redirect: "follow",
-      signal: ac.signal,
-      headers: { "User-Agent": UA, Accept: "*/*" },
-    });
-    if (res.status === 405 || res.status === 403 || res.status === 400) {
-      res = await fetch(url, {
-        method: "GET",
-        redirect: "follow",
-        signal: ac.signal,
-        headers: { "User-Agent": UA, Accept: "text/html,*/*" },
-      });
+    let result = await probeOnce(url, "HEAD", ac.signal);
+    const shouldRetryGet =
+      result.error != null ||
+      result.status === 405 ||
+      result.status === 403 ||
+      result.status === 400;
+    if (shouldRetryGet) {
+      result = await probeOnce(url, "GET", ac.signal);
     }
-    return { status: res.status, error: null };
-  } catch (err) {
-    return { status: null, error: err instanceof Error ? err.message : "fetch_failed" };
+    return result;
   } finally {
     clearTimeout(timer);
   }
