@@ -25,7 +25,8 @@ Your role:
 - When stakes are high (eviction, dismissal, tribunal deadline close), signpost to a solicitor or free advice service.
 - Return JSON: { "answer": "..." }.
 
-Tone: collaborative, warm, on the user's side. Use plain language, not compliance jargon.`;
+Tone: collaborative, warm, on the user's side. Use plain language, not compliance jargon.
+Language: detect the language of the user's question and write the answer in that same language. Keep UK service names, organisation names, phone numbers, form codes, and statute names unchanged. If unsure, use clear plain English.`;
 
 export async function writeSignpostAnswer(opts: {
   question: string;

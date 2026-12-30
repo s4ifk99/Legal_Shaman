@@ -1,5 +1,12 @@
 import carersResources from "@/data/signposting-carers.json";
 import type { SignpostCategory, SignpostLink } from "@/lib/signpost/signpost-categories";
+import {
+  detectCarersRegion,
+  type CarersRegion,
+} from "@/lib/signpost/dorset-postcodes";
+
+export type { CarersRegion };
+export { detectCarersRegion };
 
 type RawResource = {
   name: string;
@@ -12,8 +19,6 @@ type RawSection = {
   title: string;
   resources: RawResource[];
 };
-
-export type CarersRegion = "national" | "dorset" | "bcp";
 
 function slugify(title: string): string {
   return title
@@ -48,6 +53,29 @@ const SECTION_DESCRIPTIONS: Record<string, string> = {
   "Young carers": "Young carer services and age rules for benefits.",
 };
 
+function localCategories(region: CarersRegion): SignpostCategory[] {
+  const out: SignpostCategory[] = [];
+  if (region === "dorset" || region === "both") {
+    const dorset = carersResources.dorset;
+    out.push({
+      slug: "dorset-council-area",
+      title: dorset.title,
+      description: dorset.intro,
+      links: buildLinks(dorset.resources as RawResource[]),
+    });
+  }
+  if (region === "bcp" || region === "both") {
+    const bcp = carersResources.bcp;
+    out.push({
+      slug: "bcp-area",
+      title: bcp.title,
+      description: bcp.intro,
+      links: buildLinks(bcp.resources as RawResource[]),
+    });
+  }
+  return out;
+}
+
 export function buildCarersCategories(region: CarersRegion = "national"): SignpostCategory[] {
   const sections = carersResources.sections as RawSection[];
   const base = sections.map((section) => ({
@@ -59,56 +87,5 @@ export function buildCarersCategories(region: CarersRegion = "national"): Signpo
     links: buildLinks(section.resources),
   }));
 
-  if (region === "dorset") {
-    const dorset = carersResources.dorset;
-    return [
-      {
-        slug: "dorset-council-area",
-        title: dorset.title,
-        description: dorset.intro,
-        links: buildLinks(dorset.resources as RawResource[]),
-      },
-      ...base,
-    ];
-  }
-
-  if (region === "bcp") {
-    const bcp = carersResources.bcp;
-    return [
-      {
-        slug: "bcp-area",
-        title: bcp.title,
-        description: bcp.intro,
-        links: buildLinks(bcp.resources as RawResource[]),
-      },
-      ...base,
-    ];
-  }
-
-  return base;
-}
-
-/**
- * Detect Dorset Council vs BCP vs national from a region query or free text location.
- * BH postcodes often serve BCP; DT is typically Dorset Council. Place names override.
- */
-export function detectCarersRegion(input: {
-  region?: string | null;
-  location?: string | null;
-}): CarersRegion {
-  const region = (input.region || "").trim().toLowerCase();
-  if (region === "dorset") return "dorset";
-  if (region === "bcp" || region === "bournemouth" || region === "poole") return "bcp";
-
-  const location = (input.location || "").trim().toLowerCase();
-  if (!location) return "national";
-
-  if (/\b(bcp|bournemouth|christchurch|poole)\b/.test(location)) return "bcp";
-  if (/\bdorset\b/.test(location)) return "dorset";
-
-  const outward = location.match(/\b([a-z]{1,2}\d{1,2}[a-z]?)\b/i)?.[1]?.toUpperCase() ?? "";
-  if (outward.startsWith("DT")) return "dorset";
-  if (outward.startsWith("BH")) return "bcp";
-
-  return "national";
+  return [...localCategories(region), ...base];
 }

@@ -441,13 +441,20 @@ export function groundChecklist(input: {
       continue;
     }
 
-    // 2. Grounding check: require >=2 overlapping meaningful tokens (or >=50% overlap on very short 1-2 token items)
+    // 2. Grounding check: require >=2 overlapping meaningful tokens (or >=50% overlap on very short 1-2 token items).
+    // Skip the filter for non-English checklist lines. meaningfulTokens() strips non-ASCII,
+    // which would otherwise drop valid translated steps (Polish, Arabic, Welsh, etc.).
     if (checkGrounding) {
-      const toks = Array.from(new Set(meaningfulTokens(item)));
-      if (toks.length > 0) {
-        const hits = toks.filter((tok) => corpusTokens.has(tok) || corpus.includes(tok)).length;
-        const required = toks.length >= 3 ? 2 : Math.max(1, Math.ceil(toks.length * 0.5));
-        if (hits < required) continue;
+      const nonEnglish =
+        /[^\x00-\x7F]/.test(item) ||
+        (meaningfulTokens(item).length === 0 && /[A-Za-z\u00C0-\u024F]/.test(item) === false);
+      if (!nonEnglish) {
+        const toks = Array.from(new Set(meaningfulTokens(item)));
+        if (toks.length > 0) {
+          const hits = toks.filter((tok) => corpusTokens.has(tok) || corpus.includes(tok)).length;
+          const required = toks.length >= 3 ? 2 : Math.max(1, Math.ceil(toks.length * 0.5));
+          if (hits < required) continue;
+        }
       }
     }
 

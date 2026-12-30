@@ -1,5 +1,5 @@
 > **Status:** Ready for review. Draft for Dorset carers hub demo. Signposting only.
-> **Reviewer note:** Fact checked on 29 December 2026 against GOV.UK Carer's Allowance age/eligibility rules, Care Act / Children Act young carer assessment themes, Carers Trust / Carers UK young carer materials, and Help and Care Dorset Carer Service (all age from 5+).
+> **Checked on:** 29 December 2026. Re-verified: Carer's Allowance minimum age **16** and education rules ([GOV.UK eligibility](https://www.gov.uk/carers-allowance/eligibility)); Care Act young carer's assessment pathway referenced in statutory guidance (assessment duties across children's and adults' services); Help & Care Dorset Carer Service is all age from **5+**, phone **0303 303 0153**, email carers@helpandcare.org.uk ([Help & Care](https://www.helpandcare.org.uk/dorset-carer-service/)); Carers Trust network finder ([carers.org](https://carers.org/)). School pastoral duties stay high level (no claim of a single statutory "young carers lead" post in every school).
 
 ## SEO
 
@@ -13,7 +13,7 @@
 
 ## Summary
 
-A **young carer** is a child or young person under 18 who helps look after someone with an illness, disability, mental health need or addiction. In England, local authorities must take reasonable steps to identify young carers and can carry out a **young carer's needs assessment** (Children and Families Act / Care Act frameworks working together). **Carer's Allowance** is only for people aged **16 or over**, and full time education rules can block payment. Schools should know about caring responsibilities and can put pastoral or attendance support in place. Free doors include local young carer services, Carers Trust network partners, Carers UK, and (in the Dorset Council area) Help and Care with MYTIME Young Carers.
+A **young carer** is a child or young person under 18 who helps look after someone with an illness, disability, mental health need or addiction. In England, local authorities must take reasonable steps to identify young carers and can carry out a **young carer's needs assessment** (Children and Families Act / Care Act frameworks working together). **Carer's Allowance** is only for people aged **16 or over**, and full time education rules can block payment. Schools should know about caring responsibilities and can put pastoral or attendance support in place. Free doors include local young carer services, Carers Trust network partners, Carers UK, and (in the Dorset Council area) Help & Care with MYTIME Young Carers.
 
 ## Key Information
 
@@ -22,7 +22,7 @@ A **young carer** is a child or young person under 18 who helps look after someo
 - **Carer's Allowance** minimum age: **16**. Other eligibility rules still apply (35 hours, qualifying benefit, earnings, education limits).
 - Full time education (or studying 21 hours or more a week) usually prevents Carer's Allowance.
 - Schools: tell the pastoral team. Ask about a young carers lead, flexible deadlines, and exam access arrangements where appropriate.
-- Dorset Council area: **Dorset Carer Service** (Help and Care with MYTIME Young Carers) supports young carers from age **5+**. Tel 0303 303 0153. Email carers@helpandcare.org.uk.
+- Dorset Council area: **Dorset Carer Service** (Help & Care with MYTIME Young Carers) supports young carers from age **5+**. Tel 0303 303 0153. Email carers@helpandcare.org.uk.
 - Child protection: if a child is at risk of significant harm because of caring or home conditions, contact children's social care or the police in an emergency.
 - Scotland and Northern Ireland have separate young carer strategies and benefits brands (for example Carer Support Payment in Scotland for eligible adults).
 
@@ -47,7 +47,7 @@ This section explains the general law. It is not advice on your situation.
 - Contact the local young carers service early for groups, breaks and advocacy.
 - **Carers Trust**: Network of local young carer services across the UK. [Open](https://carers.org/)
 - **Carers UK**: Advice for families and transition to adult carer benefits. [Open](https://www.carersuk.org/help-and-advice/) · 0808 808 7777.
-- **Dorset Carer Service (Help and Care / MYTIME)**: All age carer support including young carers from 5+. [Open](https://www.helpandcare.org.uk/dorset-carer-service/) · 0303 303 0153 · carers@helpandcare.org.uk.
+- **Dorset Carer Service (Help & Care / MYTIME)**: All age carer support including young carers from 5+. [Open](https://www.helpandcare.org.uk/dorset-carer-service/) · 0303 303 0153 · carers@helpandcare.org.uk.
 - **Citizens Advice**: Benefits and education rights signposting for families. [Open](https://www.citizensadvice.org.uk/)
 - **GOV.UK Carer's Allowance eligibility**: Age and education rules. [Open](https://www.gov.uk/carers-allowance/eligibility)
 - When to speak to a solicitor: school exclusion linked to caring, discrimination claims, or serious failures to assess after complaints. Use free advocacy and complaints first.
@@ -74,15 +74,17 @@ A council assessment of the young carer's needs and the support that would help 
 
 **Who helps in Dorset?**
 
-**Help and Care's Dorset Carer Service** (with MYTIME Young Carers) on 0303 303 0153 or carers@helpandcare.org.uk, for the Dorset Council area.
+**Help & Care's Dorset Carer Service** (with MYTIME Young Carers) on 0303 303 0153 or carers@helpandcare.org.uk, for the Dorset Council area.
 
 ## Sources
 
 - [GOV.UK Carer's Allowance eligibility](https://www.gov.uk/carers-allowance/eligibility)
+- [Care and support statutory guidance (young carer / advocacy assessment duties)](https://www.gov.uk/government/publications/care-act-statutory-guidance/care-and-support-statutory-guidance)
+- [Care Act 2014](https://www.legislation.gov.uk/ukpga/2014/23/contents)
 - [Carers Trust](https://carers.org/)
 - [Carers UK help and advice](https://www.carersuk.org/help-and-advice/)
-- [Help and Care Dorset Carer Service](https://www.helpandcare.org.uk/dorset-carer-service/)
-- [Care Act 2014](https://www.legislation.gov.uk/ukpga/2014/23/contents)
+- [Help & Care Dorset Carer Service](https://www.helpandcare.org.uk/dorset-carer-service/)
+- [BCP Carer Support contact](https://www.bcpcarersupport.org/contact-us)
 
 ## Next step
 
