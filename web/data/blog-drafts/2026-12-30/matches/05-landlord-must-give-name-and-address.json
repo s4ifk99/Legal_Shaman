@@ -1,0 +1,71 @@
+{
+  "query": "Does my landlord or letting agent have to tell me my landlord's name and address in England and Wales?. England. Who helps?",
+  "title": "Does my landlord or letting agent have to tell me my landlord's name and address in England and Wales",
+  "matter": "housing",
+  "matterType": "housing",
+  "freeHelp": [
+    {
+      "id": "curated-shelter-england-private-renting",
+      "title": "Shelter England private renting",
+      "type": "Free official help",
+      "blurb": "Free online housing information for private renters in England on tenancy rights and dealing with landlords and letting agents.",
+      "phone": "",
+      "url": "https://england.shelter.org.uk/housing_advice/private_renting",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-wales-standard-occupation-contracts",
+      "title": "GOV.WALES Standard occupation contracts",
+      "type": "Free official help",
+      "blurb": "Official Welsh Government guidance on standard occupation contracts in Wales, including the information a landlord must give a contract holder.",
+      "phone": "",
+      "url": "https://www.gov.wales/standard-occupation-contracts-guidance-html",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-find-your-local-council",
+      "title": "GOV.UK Find your local council",
+      "type": "Free official help",
+      "blurb": "Free finder for your local council, which you can contact about a private landlord or letting agent that has not provided required information.",
+      "phone": "",
+      "url": "https://www.gov.uk/find-local-council",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-shelter-england-private-renting",
+      "title": "Shelter England private renting",
+      "kind": "free",
+      "blurb": "Free online housing information for private renters in England on tenancy rights and dealing with landlords and letting agents.",
+      "url": "https://england.shelter.org.uk/housing_advice/private_renting",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-wales-standard-occupation-contracts",
+      "title": "GOV.WALES Standard occupation contracts",
+      "kind": "free",
+      "blurb": "Official Welsh Government guidance on standard occupation contracts in Wales, including the information a landlord must give a contract holder.",
+      "url": "https://www.gov.wales/standard-occupation-contracts-guidance-html",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-find-your-local-council",
+      "title": "GOV.UK Find your local council",
+      "kind": "free",
+      "blurb": "Free finder for your local council, which you can contact about a private landlord or letting agent that has not provided required information.",
+      "url": "https://www.gov.uk/find-local-council",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 30 Dec 2026",
+  "generatedAt": "2026-12-30T12:14:07.304Z"
+}

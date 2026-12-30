@@ -1,0 +1,34 @@
+{
+  "queryKeys": [
+    "Until what age does a child need a car seat in England and Wales",
+    "Until what age does a child need a car seat in England and Wales?",
+    "Until what age does a child need a car seat in England and Wales?. England. Who helps?"
+  ],
+  "title": "Until what age does a child need a car seat in England and Wales",
+  "wikiId": "Areas/Driving and Parking/Parking and PCNs/Until what age does a child need a car seat in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/Until%20what%20age%20does%20a%20child%20need%20a%20car%20seat%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-child-car-seats",
+      "title": "GOV.UK Child car seats",
+      "type": "Free official help",
+      "blurb": "Official guidance on which child car seats children need, approved seat labels, fitting rules and the limited exceptions for taxis and unexpected journeys.",
+      "phone": "",
+      "url": "https://www.gov.uk/child-car-seats-the-rules",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-seat-belts",
+      "title": "GOV.UK Seat belts",
+      "type": "Free official help",
+      "blurb": "Official guidance on who must wear a seat belt, the driver's responsibility for child passengers, fines and medical exemption certificates.",
+      "phone": "",
+      "url": "https://www.gov.uk/seat-belts-law",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-30T12:14:31.335Z",
+  "stage": "published"
+}

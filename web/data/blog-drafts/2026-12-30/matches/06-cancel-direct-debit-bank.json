@@ -1,0 +1,71 @@
+{
+  "query": "Can I cancel a Direct Debit through my bank without the company's agreement in England and Wales?. England. Who helps?",
+  "title": "Can I cancel a Direct Debit through my bank without the company's agreement in England and Wales",
+  "matter": "debt",
+  "matterType": "debt",
+  "freeHelp": [
+    {
+      "id": "curated-direct-debit",
+      "title": "Direct Debit",
+      "type": "Free official help",
+      "blurb": "Official information from the Direct Debit scheme on how to cancel a Direct Debit, the Direct Debit Guarantee and how to claim when a payment has been collected in error.",
+      "phone": "",
+      "url": "https://www.directdebit.co.uk/help/cancelling-a-direct-debit",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Free official help",
+      "blurb": "Free independent service for complaints about banks and other financial businesses, including a bank refusing a Direct Debit refund. Complain to the business first; you usually have 6 months from its final response to bring the complaint.",
+      "phone": "0800 023 4567",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-national-debtline",
+      "title": "National Debtline",
+      "type": "Free official help",
+      "blurb": "Free, confidential debt advice for anyone struggling with bills or debts, including what to do before stopping payments you cannot afford.",
+      "phone": "0808 808 4000",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-direct-debit",
+      "title": "Direct Debit",
+      "kind": "free",
+      "blurb": "Official information from the Direct Debit scheme on how to cancel a Direct Debit, the Direct Debit Guarantee and how to claim when a payment has been collected in error.",
+      "url": "https://www.directdebit.co.uk/help/cancelling-a-direct-debit",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "kind": "free",
+      "blurb": "Free independent service for complaints about banks and other financial businesses, including a bank refusing a Direct Debit refund. Complain to the business first; you usually have 6 months from its final response to bring the complaint.",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "phone": "0800 023 4567",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-national-debtline",
+      "title": "National Debtline",
+      "kind": "free",
+      "blurb": "Free, confidential debt advice for anyone struggling with bills or debts, including what to do before stopping payments you cannot afford.",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "phone": "0808 808 4000",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 30 Dec 2026",
+  "generatedAt": "2026-12-30T12:14:07.312Z"
+}

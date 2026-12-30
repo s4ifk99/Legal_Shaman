@@ -1,0 +1,52 @@
+{
+  "query": "Until what age does a child need a car seat in England and Wales?. England. Who helps?",
+  "title": "Until what age does a child need a car seat in England and Wales",
+  "matter": "parking",
+  "matterType": "parking",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-child-car-seats",
+      "title": "GOV.UK Child car seats",
+      "type": "Free official help",
+      "blurb": "Official guidance on which child car seats children need, approved seat labels, fitting rules and the limited exceptions for taxis and unexpected journeys.",
+      "phone": "",
+      "url": "https://www.gov.uk/child-car-seats-the-rules",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-seat-belts",
+      "title": "GOV.UK Seat belts",
+      "type": "Free official help",
+      "blurb": "Official guidance on who must wear a seat belt, the driver's responsibility for child passengers, fines and medical exemption certificates.",
+      "phone": "",
+      "url": "https://www.gov.uk/seat-belts-law",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-uk-child-car-seats",
+      "title": "GOV.UK Child car seats",
+      "kind": "free",
+      "blurb": "Official guidance on which child car seats children need, approved seat labels, fitting rules and the limited exceptions for taxis and unexpected journeys.",
+      "url": "https://www.gov.uk/child-car-seats-the-rules",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-seat-belts",
+      "title": "GOV.UK Seat belts",
+      "kind": "free",
+      "blurb": "Official guidance on who must wear a seat belt, the driver's responsibility for child passengers, fines and medical exemption certificates.",
+      "url": "https://www.gov.uk/seat-belts-law",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 30 Dec 2026",
+  "generatedAt": "2026-12-30T12:14:07.275Z"
+}

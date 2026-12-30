@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "Can I take unpaid parental leave from work to look after my child in England and Wales?",
+    "Can I take unpaid parental leave from work to look after my child in England and Wales?. England. Who helps?",
+    "Can I take unpaid parental leave from work to look after my child in England and Wales"
+  ],
+  "title": "Can I take unpaid parental leave from work to look after my child in England and Wales",
+  "wikiId": "Areas/Family and Relationships/Children/Can I take unpaid parental leave from work to look after my child in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Family%20and%20Relationships/Children/Can%20I%20take%20unpaid%20parental%20leave%20from%20work%20to%20look%20after%20my%20child%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "type": "Free official help",
+      "blurb": "Free impartial advice on employment rights, including parental leave, and early conciliation before most tribunal claims. Notifying Acas within your time limit pauses the limit until early conciliation ends.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-unpaid-parental-leave",
+      "title": "GOV.UK Unpaid parental leave",
+      "type": "Free official help",
+      "blurb": "Official guidance on who qualifies for unpaid parental leave, how much leave you can take, notice periods and when an employer can delay leave.",
+      "phone": "",
+      "url": "https://www.gov.uk/parental-leave",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-time-off-for-family-and-dependants",
+      "title": "GOV.UK Time off for family and dependants",
+      "type": "Free official help",
+      "blurb": "Official guidance for employees on taking a reasonable amount of time off to deal with an unexpected emergency involving a child or another dependant.",
+      "phone": "",
+      "url": "https://www.gov.uk/time-off-for-dependants",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-30T12:14:26.712Z",
+  "stage": "published"
+}

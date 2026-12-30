@@ -1,0 +1,71 @@
+{
+  "query": "How long do you have to register a death in England and Wales?. England. Who helps?",
+  "title": "How long do you have to register a death in England and Wales",
+  "matter": "family",
+  "matterType": "family",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-find-a-register-office",
+      "title": "GOV.UK Find a register office",
+      "type": "Free official help",
+      "blurb": "Official finder for register offices in England and Wales, where deaths are registered and certificates can be ordered. Ask the office about any charges for certificates.",
+      "phone": "",
+      "url": "https://www.gov.uk/register-offices",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-tell-us-once",
+      "title": "GOV.UK Tell Us Once",
+      "type": "Free official help",
+      "blurb": "Free government service that lets you report a death to most government organisations in one go after the death is registered. The registrar gives you the reference number you need.",
+      "phone": "",
+      "url": "https://www.gov.uk/after-a-death/organisations-you-need-to-contact-and-tell-us-once",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-coroners-courts-support-service",
+      "title": "Coroners' Courts Support Service",
+      "type": "Free official help",
+      "blurb": "Free independent practical and emotional support for families and witnesses when a coroner is involved in a death in England and Wales.",
+      "phone": "0300 111 2141",
+      "url": "https://coronerscourtssupportservice.org.uk/helpline/",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-uk-find-a-register-office",
+      "title": "GOV.UK Find a register office",
+      "kind": "free",
+      "blurb": "Official finder for register offices in England and Wales, where deaths are registered and certificates can be ordered. Ask the office about any charges for certificates.",
+      "url": "https://www.gov.uk/register-offices",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-tell-us-once",
+      "title": "GOV.UK Tell Us Once",
+      "kind": "free",
+      "blurb": "Free government service that lets you report a death to most government organisations in one go after the death is registered. The registrar gives you the reference number you need.",
+      "url": "https://www.gov.uk/after-a-death/organisations-you-need-to-contact-and-tell-us-once",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-coroners-courts-support-service",
+      "title": "Coroners' Courts Support Service",
+      "kind": "free",
+      "blurb": "Free independent practical and emotional support for families and witnesses when a coroner is involved in a death in England and Wales.",
+      "url": "https://coronerscourtssupportservice.org.uk/helpline/",
+      "phone": "0300 111 2141",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 30 Dec 2026",
+  "generatedAt": "2026-12-30T12:14:07.282Z"
+}

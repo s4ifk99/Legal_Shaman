@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-30",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 30 Dec 2026 (unpaid parental leave, child car seats, registering a death, tax on selling items online, landlord contact details, cancelling a Direct Debit, and changing address with DVLA). Fact checked against official sources on 30 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand with verified free and relevant doors. No Citizens Advice mentions, no auto generated What ... would actually do here sections, and full service descriptions included directly in Practical Guidance.",
+  "drafts": [
+    {
+      "file": "01-unpaid-parental-leave.md",
+      "title": "Can I take unpaid parental leave from work to look after my child in England and Wales?",
+      "demandRef": "unpaid-parental-leave",
+      "matter": "employment",
+      "why": "Common employment question on unpaid parental leave, which became a right from the first day of employment on 6 April 2026.",
+      "matchFile": "matches/01-unpaid-parental-leave.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-child-car-seat-law.md",
+      "title": "Until what age does a child need a car seat in England and Wales?",
+      "demandRef": "child-car-seat-law",
+      "matter": "parking",
+      "why": "Common driving question from parents and other drivers about when children can stop using a car seat and the exceptions.",
+      "matchFile": "matches/02-child-car-seat-law.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-register-a-death-deadline.md",
+      "title": "How long do you have to register a death in England and Wales?",
+      "demandRef": "register-a-death-deadline",
+      "matter": "family",
+      "why": "Common question after a bereavement about the deadline to register a death, who can do it and the documents received.",
+      "matchFile": "matches/03-register-a-death-deadline.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-tax-selling-items-online-vinted-ebay.md",
+      "title": "Do I have to pay tax when I sell my things on Vinted or eBay in England and Wales?",
+      "demandRef": "tax-selling-items-online-vinted-ebay",
+      "matter": "other",
+      "why": "Common tax question about selling unwanted items online, HMRC reporting by platforms and the trading allowance.",
+      "matchFile": "matches/04-tax-selling-items-online-vinted-ebay.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-landlord-must-give-name-and-address.md",
+      "title": "Does my landlord or letting agent have to tell me my landlord's name and address in England and Wales?",
+      "demandRef": "landlord-must-give-name-and-address",
+      "matter": "housing",
+      "why": "Common renting question from tenants who only deal with a letting agent and want to know who their landlord is.",
+      "matchFile": "matches/05-landlord-must-give-name-and-address.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-cancel-direct-debit-bank.md",
+      "title": "Can I cancel a Direct Debit through my bank without the company's agreement in England and Wales?",
+      "demandRef": "cancel-direct-debit-bank",
+      "matter": "debt",
+      "why": "Common money question about stopping Direct Debits, ending contracts and getting refunds for incorrect payments.",
+      "matchFile": "matches/06-cancel-direct-debit-bank.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-change-address-dvla-driving-licence-v5c.md",
+      "title": "Do I need to tell the DVLA when I change address in England and Wales?",
+      "demandRef": "change-address-dvla-driving-licence-v5c",
+      "matter": "parking",
+      "why": "Common question after moving house about updating a driving licence and vehicle log book with DVLA.",
+      "matchFile": "matches/07-change-address-dvla-driving-licence-v5c.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

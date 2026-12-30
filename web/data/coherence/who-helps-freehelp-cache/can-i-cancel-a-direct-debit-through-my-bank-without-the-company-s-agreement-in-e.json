@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "Can I cancel a Direct Debit through my bank without the company's agreement in England and Wales?",
+    "Can I cancel a Direct Debit through my bank without the company's agreement in England and Wales?. England. Who helps?",
+    "Can I cancel a Direct Debit through my bank without the company's agreement in England and Wales"
+  ],
+  "title": "Can I cancel a Direct Debit through my bank without the company's agreement in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/Can I cancel a Direct Debit through my bank without the company's agreement in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/Can%20I%20cancel%20a%20Direct%20Debit%20through%20my%20bank%20without%20the%20company%27s%20agreement%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-direct-debit",
+      "title": "Direct Debit",
+      "type": "Free official help",
+      "blurb": "Official information from the Direct Debit scheme on how to cancel a Direct Debit, the Direct Debit Guarantee and how to claim when a payment has been collected in error.",
+      "phone": "",
+      "url": "https://www.directdebit.co.uk/help/cancelling-a-direct-debit",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-financial-ombudsman-service",
+      "title": "Financial Ombudsman Service",
+      "type": "Free official help",
+      "blurb": "Free independent service for complaints about banks and other financial businesses, including a bank refusing a Direct Debit refund. Complain to the business first; you usually have 6 months from its final response to bring the complaint.",
+      "phone": "0800 023 4567",
+      "url": "https://www.financial-ombudsman.org.uk/contact-us",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-national-debtline",
+      "title": "National Debtline",
+      "type": "Free official help",
+      "blurb": "Free, confidential debt advice for anyone struggling with bills or debts, including what to do before stopping payments you cannot afford.",
+      "phone": "0808 808 4000",
+      "url": "https://nationaldebtline.org/contact-us/",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-30T12:14:50.392Z",
+  "stage": "published"
+}

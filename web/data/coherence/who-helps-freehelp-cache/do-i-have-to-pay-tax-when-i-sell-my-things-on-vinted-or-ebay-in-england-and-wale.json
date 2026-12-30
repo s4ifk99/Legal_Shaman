@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "Do I have to pay tax when I sell my things on Vinted or eBay in England and Wales?",
+    "Do I have to pay tax when I sell my things on Vinted or eBay in England and Wales?. England. Who helps?",
+    "Do I have to pay tax when I sell my things on Vinted or eBay in England and Wales"
+  ],
+  "title": "Do I have to pay tax when I sell my things on Vinted or eBay in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/Do I have to pay tax when I sell my things on Vinted or eBay in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/Do%20I%20have%20to%20pay%20tax%20when%20I%20sell%20my%20things%20on%20Vinted%20or%20eBay%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-online-income-checker",
+      "title": "GOV.UK Online income checker",
+      "type": "Free official help",
+      "blurb": "Free official HMRC tool that helps you check whether you need to tell HMRC about income from online marketplaces and social media, and how to report it.",
+      "phone": "",
+      "url": "https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-hmrc-self-assessment",
+      "title": "HMRC Self Assessment",
+      "type": "Free official help",
+      "blurb": "Official HMRC help with Self Assessment returns, payments and registration, for people who need to report taxable income. You can also use its online help.",
+      "phone": "0300 200 3310",
+      "url": "https://www.gov.uk/find-hmrc-contacts/self-assessment-general-enquiries",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-taxaid",
+      "title": "TaxAid",
+      "type": "Free official help",
+      "blurb": "Charity providing practical help with tax problems, including Self Assessment, for people who cannot afford to pay for tax advice.",
+      "phone": "",
+      "url": "https://www.taxaid.org.uk/",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-30T12:14:40.748Z",
+  "stage": "published"
+}

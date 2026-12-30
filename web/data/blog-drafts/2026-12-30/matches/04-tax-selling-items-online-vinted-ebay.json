@@ -1,0 +1,71 @@
+{
+  "query": "Do I have to pay tax when I sell my things on Vinted or eBay in England and Wales?. England. Who helps?",
+  "title": "Do I have to pay tax when I sell my things on Vinted or eBay in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-online-income-checker",
+      "title": "GOV.UK Online income checker",
+      "type": "Free official help",
+      "blurb": "Free official HMRC tool that helps you check whether you need to tell HMRC about income from online marketplaces and social media, and how to report it.",
+      "phone": "",
+      "url": "https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-hmrc-self-assessment",
+      "title": "HMRC Self Assessment",
+      "type": "Free official help",
+      "blurb": "Official HMRC help with Self Assessment returns, payments and registration, for people who need to report taxable income. You can also use its online help.",
+      "phone": "0300 200 3310",
+      "url": "https://www.gov.uk/find-hmrc-contacts/self-assessment-general-enquiries",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-taxaid",
+      "title": "TaxAid",
+      "type": "Free official help",
+      "blurb": "Charity providing practical help with tax problems, including Self Assessment, for people who cannot afford to pay for tax advice.",
+      "phone": "",
+      "url": "https://www.taxaid.org.uk/",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-uk-online-income-checker",
+      "title": "GOV.UK Online income checker",
+      "kind": "free",
+      "blurb": "Free official HMRC tool that helps you check whether you need to tell HMRC about income from online marketplaces and social media, and how to report it.",
+      "url": "https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-hmrc-self-assessment",
+      "title": "HMRC Self Assessment",
+      "kind": "free",
+      "blurb": "Official HMRC help with Self Assessment returns, payments and registration, for people who need to report taxable income. You can also use its online help.",
+      "url": "https://www.gov.uk/find-hmrc-contacts/self-assessment-general-enquiries",
+      "phone": "0300 200 3310",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-taxaid",
+      "title": "TaxAid",
+      "kind": "free",
+      "blurb": "Charity providing practical help with tax problems, including Self Assessment, for people who cannot afford to pay for tax advice.",
+      "url": "https://www.taxaid.org.uk/",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 30 Dec 2026",
+  "generatedAt": "2026-12-30T12:14:07.292Z"
+}

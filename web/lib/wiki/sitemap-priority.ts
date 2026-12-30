@@ -267,6 +267,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Work and Employment/Redundancy and Dismissal/Can I get time off to look for a new job during my redundancy notice in England and Wales",
   "Areas/Home and Housing/Renting/How much rent in advance can a landlord ask for in England and Wales",
   "Areas/Consumer Rights/Faulty Goods and Services/Can an online shop add hidden fees at checkout in England and Wales",
+  "Areas/Family and Relationships/Children/Can I take unpaid parental leave from work to look after my child in England and Wales",
+  "Areas/Driving and Parking/Parking and PCNs/Until what age does a child need a car seat in England and Wales",
+  "Areas/Family and Relationships/Children/How long do you have to register a death in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Do I have to pay tax when I sell my things on Vinted or eBay in England and Wales",
+  "Areas/Home and Housing/Renting/Does my landlord or letting agent have to tell me my landlord's name and address in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Can I cancel a Direct Debit through my bank without the company's agreement in England and Wales",
+  "Areas/Driving and Parking/Parking and PCNs/Do I need to tell the DVLA when I change address in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {
