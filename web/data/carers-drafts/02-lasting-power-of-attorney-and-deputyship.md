@@ -1,5 +1,5 @@
 > **Status:** Ready for review. Draft for Dorset carers hub demo. Signposting only.
-> **Reviewer note:** Fact checked on 29 December 2026 against GOV.UK lasting power of attorney guidance (registration fee £92), Office of the Public Guardian contact details, and legislation.gov.uk Mental Capacity Act materials. Scotland and Northern Ireland use different attorney schemes.
+> **Reviewer note:** See **Checked on** for the primary sources verified on 29 December 2026. Signposting only.
 
 ## SEO
 
@@ -54,7 +54,7 @@ This section explains the general law. It is not advice on your situation.
 - **Carers UK**: Explains planning ahead options for carers and points to official forms. Does not register your LPA for you. [Open](https://www.carersuk.org/help-and-advice/) · 0808 808 7777.
 - **Age UK**: Guidance on LPAs for older people and local face to face help in some areas. [Open](https://www.ageuk.org.uk/)
 - **Citizens Advice**: Explains the difference between LPA and deputyship and where to get forms. Does not usually draft complex LPAs. [Open](https://www.citizensadvice.org.uk/)
-- **Local advocacy / carer service**: Independent advocacy can help the cared for person be heard. In the Dorset Council area, Help and Care's Dorset Carer Service can signpost. [Open](https://www.helpandcare.org.uk/dorset-carer-service/)
+- **Local advocacy / carer service**: Independent advocacy can help the cared for person be heard. In the Dorset Council area, Help & Care's Dorset Carer Service can signpost. [Open](https://www.helpandcare.org.uk/dorset-carer-service/)
 - When to speak to a solicitor: contested capacity, suspected financial abuse, complex property, or a disputed deputyship application. Use free advice first where you can, then a solicitor for drafting or court work.
 
 ## Services
@@ -81,6 +81,17 @@ No. A health and welfare LPA is only for when they cannot make the relevant deci
 
 You may need **Court of Protection deputyship**. Get free advice before you apply.
 
+## Checked on
+
+Checked on **29 December 2026** against:
+
+- [GOV.UK lasting power of attorney](https://www.gov.uk/power-of-attorney) (fee £92; registration commonly 8 to 10 weeks; two LPA types)
+- [Office of the Public Guardian](https://www.gov.uk/government/organisations/office-of-the-public-guardian) (0300 456 0300)
+- [Mental Capacity Act 2005](https://www.legislation.gov.uk/ukpga/2005/9/contents)
+- [GOV.UK Court of Protection](https://www.gov.uk/courts-tribunals/court-of-protection)
+
+Scotland and Northern Ireland use different attorney schemes. Fee remissions can change; confirm on GOV.UK.
+
 ## Sources
 
 - [GOV.UK lasting power of attorney](https://www.gov.uk/power-of-attorney)
@@ -91,7 +102,7 @@ You may need **Court of Protection deputyship**. Get free advice before you appl
 
 ## Next step
 
-Not sure which free service fits your facts? **[Ask the Shaman](https://www.legalshaman.com/ask-the-shaman?utm_source=carers&utm_medium=guide&utm_campaign=lasting-power-of-attorney-and-deputyship)** on Legal Shaman. You can write in any language. This guide provides general legal information for England and Wales only and is not legal advice.
+Not sure which free service fits your facts? **[Ask the Shaman](https://www.legalshaman.com/ask-the-shaman?utm_source=carers&utm_medium=guide&utm_campaign=lasting-power-of-attorney-and-deputyship)** on Legal Shaman. This guide provides general legal information for England and Wales only and is not legal advice.
 
 ## Disclaimer
 

@@ -400,6 +400,29 @@ function meaningfulTokens(text: string): string[] {
     .filter((w) => w.length >= 4 && !STOPWORDS.has(w));
 }
 
+/** True when text has substantial non-Latin letters (e.g. Welsh, Polish, Arabic script). */
+export function hasNonLatinScript(text: string): boolean {
+  const letters = text.replace(/[^\p{L}]/gu, "");
+  if (letters.length < 4) return false;
+  const nonLatin = letters.replace(/[A-Za-z]/g, "");
+  return nonLatin.length / letters.length >= 0.35;
+}
+
+/**
+ * Heuristic for Latin-script languages other than English (Polish, Spanish, French, Welsh, etc.).
+ * Used so groundChecklist does not empty multilingual checklists against an English corpus.
+ */
+export function looksNonEnglishLatin(text: string): boolean {
+  if (hasNonLatinScript(text)) return true;
+  const lower = text.toLowerCase();
+  // Diacritics common in European languages.
+  if (/[àáâãäåæçèéêëìíîïñòóôõöùúûüýÿąćęłńśźżŵŷ]/i.test(lower)) return true;
+  // High-signal non-English function words (avoid matching short English fragments).
+  return /\b(por favor|siguiente|contacto|skontaktuj|skontaktować|skontaktuj się|proszę|veuillez|contacter|cysylltwch|gyda|ayuda|ajuda|hilfe|contatta|contattare|prämiert|beneficios|prestazioni)\b/i.test(
+    lower,
+  );
+}
+
 function overlaps(a: string, b: string, threshold = 0.5): boolean {
   const ta = meaningfulTokens(a);
   const tb = new Set(meaningfulTokens(b));
@@ -441,8 +464,10 @@ export function groundChecklist(input: {
       continue;
     }
 
-    // 2. Grounding check: require >=2 overlapping meaningful tokens (or >=50% overlap on very short 1-2 token items)
-    if (checkGrounding) {
+    // 2. Grounding check: require >=2 overlapping meaningful tokens (or >=50% overlap on very short 1-2 token items).
+    // Skip English-token grounding when the step is clearly in another language (Latin or not):
+    // otherwise non-English checklist items are dropped against an English corpus.
+    if (checkGrounding && !hasNonLatinScript(item) && !looksNonEnglishLatin(item)) {
       const toks = Array.from(new Set(meaningfulTokens(item)));
       if (toks.length > 0) {
         const hits = toks.filter((tok) => corpusTokens.has(tok) || corpus.includes(tok)).length;

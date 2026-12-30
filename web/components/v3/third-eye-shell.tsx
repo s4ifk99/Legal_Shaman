@@ -1413,10 +1413,17 @@ export function ThirdEyeShell({ initialQuery = "" }: { initialQuery?: string } =
                 )}
               </p>
             ) : null}
-            <p className="mt-1.5 hidden text-center text-[11px] text-foreground/65 md:block">
-              Signposting and access to justice tool, not a solicitor or legal advice. You can write
-              in any language; service names and phone numbers stay as listed.
-            </p>
+            {composerGate === null ? (
+              <p className="mt-1.5 hidden text-center text-[11px] text-foreground/65 md:block">
+                Signposting and access to justice tool, not a solicitor or legal advice. You can
+                write in any language; service names and phone numbers stay as listed.
+              </p>
+            ) : (
+              <p className="mt-1.5 hidden text-center text-[11px] text-foreground/65 md:block">
+                Signposting and access to justice tool, not a solicitor or legal advice. After you
+                sign in, replies mirror your message language.
+              </p>
+            )}
           </div>
         </div>
       </div>

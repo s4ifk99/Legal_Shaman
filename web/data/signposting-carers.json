@@ -60,12 +60,12 @@
         {
           "name": "NHS Continuing Healthcare",
           "description": "NHS funded care for significant ongoing health needs (not means tested if awarded).",
-          "url": "https://www.nhs.uk/conditions/social-care-and-support-guide/care-services-equipment-and-care-homes/nhs-continuing-healthcare/"
+          "url": "https://www.nhs.uk/social-care-and-support/money-work-and-benefits/nhs-continuing-healthcare/"
         },
         {
           "name": "Local Government and Social Care Ombudsman",
           "description": "Free complaints about adult social care after the council process.",
-          "url": "https://www.lgo.org.uk/"
+          "url": "https://www.lgsco.org.uk/"
         }
       ]
     },
