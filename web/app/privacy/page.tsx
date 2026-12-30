@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "How Legal Shaman collects, uses, and protects your personal information, including our commitment never to share your details without your consent.",
 };
 
-const lastUpdated = "12 December 2026";
+const lastUpdated = "23 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -162,21 +162,39 @@ export default function PrivacyPage() {
                 </p>
               </PrivacySection>
 
-              <PrivacySection number="4" title="Affiliate Revenue and Referral Fees">
+              <PrivacySection number="4" title="Affiliate Revenue, Referral Fees and Founding Partners">
                 <p>
-                  Legal Shaman may receive affiliate revenue and a referral fee
-                  if we successfully match you with a lawyer or legal service
-                  provider. We believe in being completely transparent about
-                  this.
+                  Legal Shaman may receive affiliate revenue, referral fees or
+                  listing fees from some lawyers and legal service providers. We
+                  believe in being completely transparent about this.
                 </p>
                 <p className="mt-4">
-                  <strong className="text-foreground">
-                    Receiving a referral fee does not mean we rank some
-                    solicitors higher than others.
-                  </strong>{" "}
-                  Our recommendations are not influenced by commercial
-                  arrangements, and our affiliate relationships never affect the
-                  privacy commitments set out in this policy.
+                  Some companies shown on Legal Shaman are founding partners.
+                  They support our mission and help keep search free. We do not
+                  receive a referral fee for any cases our founding partners take
+                  on. We only show a founding partner when their services match
+                  your query.
+                </p>
+                <p className="mt-4">
+                  Free services are always shown first. When your search relates
+                  to an area a founding partner covers, we may show that partner
+                  directly below the free services and above other solicitors.
+                  Founding partners are always clearly labelled as founding
+                  partners, so you can see who they are and why they appear.
+                </p>
+                <p className="mt-4">
+                  Apart from these labelled founding-partner placements, our
+                  recommendations are not influenced by commercial arrangements,
+                  and we do not rank other solicitors higher because of referral
+                  fees. A founding-partner placement is not a recommendation that
+                  the partner is the best or only option for you. We encourage
+                  you to consider the free services and other options shown
+                  alongside it.
+                </p>
+                <p className="mt-4">
+                  We only share your details with a partner if you ask us to and
+                  agree. Our commercial arrangements never affect the privacy
+                  commitments set out in this policy.
                 </p>
               </PrivacySection>
 
