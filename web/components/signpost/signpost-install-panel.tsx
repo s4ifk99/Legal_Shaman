@@ -83,7 +83,7 @@ export function SignpostInstallPanel() {
       <section className="space-y-4">
         <h2 className="font-serif text-lg font-semibold text-foreground">Carers Signpost (Dorset)</h2>
         <p className="text-sm text-muted-foreground">
-          Free help only. Use <code className="text-xs">?region=dorset</code> for Help and Care
+          Free help only. Use <code className="text-xs">?region=dorset</code> for Help & Care
           first, or omit region and let the town/postcode field detect Dorset (DT) or BCP.
         </p>
         <pre className="overflow-x-auto rounded-xl border border-gold/30 bg-muted/40 p-4 text-sm text-foreground">

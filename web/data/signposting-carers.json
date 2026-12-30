@@ -124,10 +124,10 @@
   ],
   "dorset": {
     "title": "Dorset Council area",
-    "intro": "If the person you care for lives in the Dorset Council area, contact Help and Care's Dorset Carer Service first.",
+    "intro": "If the person you care for lives in the Dorset Council area, contact Help & Care's Dorset Carer Service first.",
     "resources": [
       {
-        "name": "Dorset Carer Service (Help and Care)",
+        "name": "Dorset Carer Service (Help & Care)",
         "phone": "0303 303 0153",
         "description": "All age unpaid carer support funded by Dorset Council. Email carers@helpandcare.org.uk. Monday to Friday, 9:30am to 4:30pm.",
         "url": "https://www.helpandcare.org.uk/dorset-carer-service/"
@@ -146,12 +146,18 @@
   },
   "bcp": {
     "title": "Bournemouth, Christchurch and Poole",
-    "intro": "If the person you care for lives in the BCP council area, use BCP carer support rather than the Dorset Council Help and Care service.",
+    "intro": "If the person you care for lives in the BCP council area, use BCP Carer Support rather than the Dorset Council Help & Care service.",
     "resources": [
       {
         "name": "BCP Carer Support",
-        "description": "Local carer support for the Bournemouth, Christchurch and Poole area.",
-        "url": "https://www.bcpcouncil.gov.uk/Adult-social-care/Carers/Carers.aspx"
+        "phone": "01202 128 787",
+        "description": "Information and practical support for unpaid adult carers where the cared for person lives in Bournemouth, Christchurch or Poole. Email carersupport@bcpcouncil.gov.uk.",
+        "url": "https://www.bcpcarersupport.org/"
+      },
+      {
+        "name": "BCP Council support for carers",
+        "description": "Council page on carer's assessments and local carer support.",
+        "url": "https://www.bcpcouncil.gov.uk/adult-social-care-and-health/what-to-expect-from-adult-social-care/support-for-carers"
       }
     ]
   }

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { carersEmbedFooterLinks } from "@/lib/carers/embed-public-links";
 import {
   buildCarersCategories,
   detectCarersRegion,
@@ -16,6 +17,8 @@ type CarersSignpostWidgetProps = {
   initialRegion?: string | null;
   /** From ?location= or partner supplied town/postcode */
   initialLocation?: string | null;
+  /** From CARERS_HUB_PUBLIC (server). When false, never link draft /carers hub. */
+  hubPublic?: boolean;
 };
 
 function filterCategories(categories: SignpostCategory[], query: string): SignpostCategory[] {
@@ -51,10 +54,10 @@ function filterCategories(categories: SignpostCategory[], query: string): Signpo
 
 function regionBanner(region: CarersRegion): string | null {
   if (region === "dorset") {
-    return "Dorset Council area: Help and Care's Dorset Carer Service is listed first (0303 303 0153). Free help only in this embed.";
+    return "Dorset Council area: Help & Care's Dorset Carer Service is listed first (0303 303 0153). Free help only in this embed.";
   }
   if (region === "bcp") {
-    return "BCP area detected: local BCP carer support is listed first. Free help only in this embed.";
+    return "BCP area detected: local BCP Carer Support is listed first. Free help only in this embed.";
   }
   return null;
 }
@@ -62,6 +65,7 @@ function regionBanner(region: CarersRegion): string | null {
 export function CarersSignpostWidget({
   initialRegion = null,
   initialLocation = null,
+  hubPublic = false,
 }: CarersSignpostWidgetProps) {
   const [query, setQuery] = useState("");
   const [location, setLocation] = useState(initialLocation?.trim() || "");
@@ -74,6 +78,7 @@ export function CarersSignpostWidget({
     () => filterCategories(categories, query),
     [categories, query],
   );
+  const footerLinks = useMemo(() => carersEmbedFooterLinks({ hubPublic }), [hubPublic]);
   const isSearching = query.trim().length > 0;
   const banner = regionBanner(region);
 
@@ -125,8 +130,8 @@ export function CarersSignpostWidget({
               aria-label="Town or postcode for local carer routing"
             />
             <p className="mt-1 text-xs text-muted-foreground">
-              Optional. Dorset Council (DT / Dorset) surfaces Help and Care first. BCP place names
-              surface BCP carer support.
+              Optional. Dorset Council (DT / Dorset) surfaces Help & Care first. BCP place names
+              surface BCP Carer Support.
             </p>
           </div>
           {isSearching ? (
@@ -154,23 +159,19 @@ export function CarersSignpostWidget({
         </div>
 
         <footer className="border-t border-gold/20 px-4 py-3 text-center text-sm text-muted-foreground">
-          <a
-            href="https://www.legalshaman.com/carers?preview=1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-primary hover:underline"
-          >
-            Carers hub drafts
-          </a>
-          {" · "}
-          <a
-            href="https://www.legalshaman.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-primary hover:underline"
-          >
-            Powered by Legal Shaman
-          </a>
+          {footerLinks.map((link, index) => (
+            <span key={`${link.href}-${link.label}`}>
+              {index > 0 ? " · " : null}
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary hover:underline"
+              >
+                {link.label}
+              </a>
+            </span>
+          ))}
         </footer>
       </div>
     </div>

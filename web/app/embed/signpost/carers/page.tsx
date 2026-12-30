@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CarersSignpostWidget } from "@/components/signpost/carers-signpost-widget";
+import { carersHubPublic } from "@/lib/carers/visibility";
 
 export const metadata: Metadata = {
   title: "Legal Shaman Carers Signpost Embed",
@@ -17,6 +18,7 @@ export default async function EmbedCarersSignpostPage({ searchParams }: PageProp
     <CarersSignpostWidget
       initialRegion={params.region ?? null}
       initialLocation={params.location ?? null}
+      hubPublic={carersHubPublic()}
     />
   );
 }

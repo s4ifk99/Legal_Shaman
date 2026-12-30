@@ -19,7 +19,7 @@ type PageProps = {
 
 const FREE_HELP = [
   {
-    name: "Dorset Carer Service (Help and Care)",
+    name: "Dorset Carer Service (Help & Care)",
     detail: "Dorset Council area. Tel 0303 303 0153. Email carers@helpandcare.org.uk.",
     url: "https://www.helpandcare.org.uk/dorset-carer-service/",
   },
