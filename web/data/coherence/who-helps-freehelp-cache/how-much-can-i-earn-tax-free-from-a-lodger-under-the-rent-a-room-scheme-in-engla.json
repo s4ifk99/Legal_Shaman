@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "How much can I earn tax free from a lodger under the Rent a Room Scheme in England and Wales",
+    "How much can I earn tax free from a lodger under the Rent a Room Scheme in England and Wales?",
+    "How much can I earn tax free from a lodger under the Rent a Room Scheme in England and Wales?. England. Who helps?"
+  ],
+  "title": "How much can I earn tax free from a lodger under the Rent a Room Scheme in England and Wales",
+  "wikiId": "Areas/Money, Benefits and Debt/Tax and Bills/How much can I earn tax free from a lodger under the Rent a Room Scheme in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Money%2C%20Benefits%20and%20Debt/Tax%20and%20Bills/How%20much%20can%20I%20earn%20tax%20free%20from%20a%20lodger%20under%20the%20Rent%20a%20Room%20Scheme%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-hmrc-self-assessment-general-enquiries",
+      "title": "HMRC Self Assessment general enquiries",
+      "type": "Free official help",
+      "blurb": "HMRC answers questions about registering for Self Assessment, filing tax returns and paying tax, including when lodger income is above the Rent a Room limit.",
+      "phone": "0300 200 3310",
+      "url": "https://www.gov.uk/find-hmrc-contacts/self-assessment-general-enquiries",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-rent-a-room-scheme",
+      "title": "GOV.UK Rent a Room Scheme",
+      "type": "Free official help",
+      "blurb": "Official guidance on who can use the Rent a Room Scheme, the tax free limits and when a tax return is needed.",
+      "phone": "",
+      "url": "https://www.gov.uk/rent-room-in-your-home/the-rent-a-room-scheme",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-taxaid",
+      "title": "TaxAid",
+      "type": "Free official help",
+      "blurb": "Charity giving practical help with tax problems, including Self Assessment, to people who cannot afford to pay for tax advice.",
+      "phone": "",
+      "url": "https://www.taxaid.org.uk/",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-31T12:16:19.787Z",
+  "stage": "published"
+}

@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "What do I legally have to do after a car accident in England and Wales",
+    "What do I legally have to do after a car accident in England and Wales?",
+    "What do I legally have to do after a car accident in England and Wales?. England. Who helps?"
+  ],
+  "title": "What do I legally have to do after a car accident in England and Wales",
+  "wikiId": "Areas/Driving and Parking/Parking and PCNs/What do I legally have to do after a car accident in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Driving%20and%20Parking/Parking%20and%20PCNs/What%20do%20I%20legally%20have%20to%20do%20after%20a%20car%20accident%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-contact-the-police-gov-uk",
+      "title": "Contact the police (GOV.UK)",
+      "type": "Free official help",
+      "blurb": "Call 999 in an emergency or if someone is in immediate danger. Call 101 or report online for non emergencies, such as asking the police how to report a collision.",
+      "phone": "101",
+      "url": "https://www.gov.uk/contact-police",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-motor-insurers-bureau-mib",
+      "title": "Motor Insurers' Bureau (MIB)",
+      "type": "Free official help",
+      "blurb": "Handles compensation claims from drivers, passengers, pedestrians and others affected by an uninsured or untraced driver, or a foreign registered vehicle, if the claim meets its criteria.",
+      "phone": "",
+      "url": "https://www.mib.org.uk/make-a-claim/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-penalty-points",
+      "title": "GOV.UK Penalty points",
+      "type": "Free official help",
+      "blurb": "Official list of the penalty points for driving offences, including failing to stop after an accident, and how long they stay on a driving record.",
+      "phone": "",
+      "url": "https://www.gov.uk/penalty-points-endorsements",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2026-12-31T12:16:32.855Z",
+  "stage": "published"
+}

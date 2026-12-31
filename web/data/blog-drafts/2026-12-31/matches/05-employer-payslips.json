@@ -1,0 +1,71 @@
+{
+  "query": "Does my employer have to give me a payslip and what must it show in England and Wales?. England. Who helps?",
+  "title": "Does my employer have to give me a payslip and what must it show in England and Wales",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "type": "Free official help",
+      "blurb": "Free, confidential and impartial advice on employment rights, pay and payslips, and early conciliation before most tribunal claims.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-payslips",
+      "title": "GOV.UK Payslips",
+      "type": "Free official help",
+      "blurb": "Official guidance on who is entitled to a payslip, when employers must provide one and what information it must contain.",
+      "phone": "",
+      "url": "https://www.gov.uk/payslips",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-acas-employment-tribunal-time-limits",
+      "title": "Acas employment tribunal time limits",
+      "type": "Free official help",
+      "blurb": "Free guidance explaining how to calculate employment tribunal time limits and how notifying Acas in time pauses the limit during early conciliation.",
+      "phone": "",
+      "url": "https://www.acas.org.uk/employment-tribunal-time-limits",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "kind": "free",
+      "blurb": "Free, confidential and impartial advice on employment rights, pay and payslips, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-payslips",
+      "title": "GOV.UK Payslips",
+      "kind": "free",
+      "blurb": "Official guidance on who is entitled to a payslip, when employers must provide one and what information it must contain.",
+      "url": "https://www.gov.uk/payslips",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-acas-employment-tribunal-time-limits",
+      "title": "Acas employment tribunal time limits",
+      "kind": "free",
+      "blurb": "Free guidance explaining how to calculate employment tribunal time limits and how notifying Acas in time pauses the limit during early conciliation.",
+      "url": "https://www.acas.org.uk/employment-tribunal-time-limits",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 31 Dec 2026",
+  "generatedAt": "2026-12-31T12:14:52.974Z"
+}

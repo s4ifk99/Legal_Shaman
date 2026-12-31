@@ -1,0 +1,71 @@
+{
+  "query": "What do I legally have to do after a car accident in England and Wales?. England. Who helps?",
+  "title": "What do I legally have to do after a car accident in England and Wales",
+  "matter": "parking",
+  "matterType": "consumer",
+  "freeHelp": [
+    {
+      "id": "curated-contact-the-police-gov-uk",
+      "title": "Contact the police (GOV.UK)",
+      "type": "Free official help",
+      "blurb": "Call 999 in an emergency or if someone is in immediate danger. Call 101 or report online for non emergencies, such as asking the police how to report a collision.",
+      "phone": "101",
+      "url": "https://www.gov.uk/contact-police",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-motor-insurers-bureau-mib",
+      "title": "Motor Insurers' Bureau (MIB)",
+      "type": "Free official help",
+      "blurb": "Handles compensation claims from drivers, passengers, pedestrians and others affected by an uninsured or untraced driver, or a foreign registered vehicle, if the claim meets its criteria.",
+      "phone": "",
+      "url": "https://www.mib.org.uk/make-a-claim/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-penalty-points",
+      "title": "GOV.UK Penalty points",
+      "type": "Free official help",
+      "blurb": "Official list of the penalty points for driving offences, including failing to stop after an accident, and how long they stay on a driving record.",
+      "phone": "",
+      "url": "https://www.gov.uk/penalty-points-endorsements",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-contact-the-police-gov-uk",
+      "title": "Contact the police (GOV.UK)",
+      "kind": "free",
+      "blurb": "Call 999 in an emergency or if someone is in immediate danger. Call 101 or report online for non emergencies, such as asking the police how to report a collision.",
+      "url": "https://www.gov.uk/contact-police",
+      "phone": "101",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-motor-insurers-bureau-mib",
+      "title": "Motor Insurers' Bureau (MIB)",
+      "kind": "free",
+      "blurb": "Handles compensation claims from drivers, passengers, pedestrians and others affected by an uninsured or untraced driver, or a foreign registered vehicle, if the claim meets its criteria.",
+      "url": "https://www.mib.org.uk/make-a-claim/",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-penalty-points",
+      "title": "GOV.UK Penalty points",
+      "kind": "free",
+      "blurb": "Official list of the penalty points for driving offences, including failing to stop after an accident, and how long they stay on a driving record.",
+      "url": "https://www.gov.uk/penalty-points-endorsements",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 31 Dec 2026",
+  "generatedAt": "2026-12-31T12:14:52.987Z"
+}

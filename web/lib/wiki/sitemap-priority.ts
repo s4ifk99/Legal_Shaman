@@ -274,6 +274,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Home and Housing/Renting/Does my landlord or letting agent have to tell me my landlord's name and address in England and Wales",
   "Areas/Courts and Disputes/Starting a Claim/Can I cancel a Direct Debit through my bank without the company's agreement in England and Wales",
   "Areas/Driving and Parking/Parking and PCNs/Do I need to tell the DVLA when I change address in England and Wales",
+  "Areas/Money, Benefits and Debt/Tax and Bills/How does Marriage Allowance work and who can claim it in England and Wales",
+  "Areas/Family and Relationships/Children/How long do you have to register a birth in England and Wales",
+  "Areas/Neighbours and Property/Boundaries and Rights/Is it compulsory to microchip dogs and cats in England and Wales",
+  "Areas/Money, Benefits and Debt/Tax and Bills/How much can I earn tax free from a lodger under the Rent a Room Scheme in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/Does my employer have to give me a payslip and what must it show in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Do I have to do jury service if I receive a summons in England and Wales",
+  "Areas/Driving and Parking/Parking and PCNs/What do I legally have to do after a car accident in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

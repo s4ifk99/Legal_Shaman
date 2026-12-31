@@ -1,0 +1,71 @@
+{
+  "query": "How does Marriage Allowance work and who can claim it in England and Wales?. England. Who helps?",
+  "title": "How does Marriage Allowance work and who can claim it in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-hmrc-marriage-allowance-enquiries",
+      "title": "HMRC Marriage Allowance enquiries",
+      "type": "Free official help",
+      "blurb": "HMRC answers questions about Marriage Allowance and can help you cancel a claim if your income or relationship changes.",
+      "phone": "0300 200 3300",
+      "url": "https://www.gov.uk/marriage-allowance/if-your-circumstances-change",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-apply-for-marriage-allowance",
+      "title": "GOV.UK Apply for Marriage Allowance",
+      "type": "Free official help",
+      "blurb": "The official free online service for applying for Marriage Allowance. You need both your own and your partner's National Insurance number to use it.",
+      "phone": "",
+      "url": "https://www.gov.uk/apply-marriage-allowance",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-taxaid",
+      "title": "TaxAid",
+      "type": "Free official help",
+      "blurb": "Charity giving practical help with tax problems, including Self Assessment, to people who cannot afford to pay for tax advice.",
+      "phone": "",
+      "url": "https://www.taxaid.org.uk/",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-hmrc-marriage-allowance-enquiries",
+      "title": "HMRC Marriage Allowance enquiries",
+      "kind": "free",
+      "blurb": "HMRC answers questions about Marriage Allowance and can help you cancel a claim if your income or relationship changes.",
+      "url": "https://www.gov.uk/marriage-allowance/if-your-circumstances-change",
+      "phone": "0300 200 3300",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-apply-for-marriage-allowance",
+      "title": "GOV.UK Apply for Marriage Allowance",
+      "kind": "free",
+      "blurb": "The official free online service for applying for Marriage Allowance. You need both your own and your partner's National Insurance number to use it.",
+      "url": "https://www.gov.uk/apply-marriage-allowance",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-taxaid",
+      "title": "TaxAid",
+      "kind": "free",
+      "blurb": "Charity giving practical help with tax problems, including Self Assessment, to people who cannot afford to pay for tax advice.",
+      "url": "https://www.taxaid.org.uk/",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 31 Dec 2026",
+  "generatedAt": "2026-12-31T12:14:52.931Z"
+}

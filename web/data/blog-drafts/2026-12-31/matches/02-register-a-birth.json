@@ -1,0 +1,71 @@
+{
+  "query": "How long do you have to register a birth in England and Wales?. England. Who helps?",
+  "title": "How long do you have to register a birth in England and Wales",
+  "matter": "family",
+  "matterType": "unknown",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-find-a-register-office",
+      "title": "GOV.UK Find a register office",
+      "type": "Free official help",
+      "blurb": "Free official finder for local register offices, where parents register a birth and can buy a birth certificate.",
+      "phone": "",
+      "url": "https://www.gov.uk/register-offices",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-general-register-office",
+      "title": "General Register Office",
+      "type": "Free official help",
+      "blurb": "Holds records of births, deaths, marriages, civil partnerships and adoptions in England and Wales and answers general enquiries about those records.",
+      "phone": "0300 123 1837",
+      "url": "https://www.gov.uk/general-register-office",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-adding-a-father-s-name",
+      "title": "GOV.UK Adding a father's name",
+      "type": "Free official help",
+      "blurb": "Official guidance on registering a birth again to add the father's details, including when one parent cannot attend.",
+      "phone": "",
+      "url": "https://www.gov.uk/adding-fathers-name-birth-certificate",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-uk-find-a-register-office",
+      "title": "GOV.UK Find a register office",
+      "kind": "free",
+      "blurb": "Free official finder for local register offices, where parents register a birth and can buy a birth certificate.",
+      "url": "https://www.gov.uk/register-offices",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-general-register-office",
+      "title": "General Register Office",
+      "kind": "free",
+      "blurb": "Holds records of births, deaths, marriages, civil partnerships and adoptions in England and Wales and answers general enquiries about those records.",
+      "url": "https://www.gov.uk/general-register-office",
+      "phone": "0300 123 1837",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-adding-a-father-s-name",
+      "title": "GOV.UK Adding a father's name",
+      "kind": "free",
+      "blurb": "Official guidance on registering a birth again to add the father's details, including when one parent cannot attend.",
+      "url": "https://www.gov.uk/adding-fathers-name-birth-certificate",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 31 Dec 2026",
+  "generatedAt": "2026-12-31T12:14:52.951Z"
+}

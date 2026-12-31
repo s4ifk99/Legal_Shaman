@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-31",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 31 Dec 2026 (Marriage Allowance, registering a birth, pet microchipping, Rent a Room Scheme, payslips, jury service, and duties after a car accident). Fact checked against official sources on 31 December 2026.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand with verified free and relevant doors. No Citizens Advice mentions, no auto generated What ... would actually do here sections, and full service descriptions included directly in Practical Guidance.",
+  "drafts": [
+    {
+      "file": "01-marriage-allowance.md",
+      "title": "How does Marriage Allowance work and who can claim it in England and Wales?",
+      "demandRef": "marriage-allowance",
+      "matter": "other",
+      "why": "Common tax question about transferring part of a Personal Allowance between spouses or civil partners and claiming for earlier years.",
+      "matchFile": "matches/01-marriage-allowance.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-register-a-birth.md",
+      "title": "How long do you have to register a birth in England and Wales?",
+      "demandRef": "register-a-birth",
+      "matter": "family",
+      "why": "Common question for new parents about the deadline to register a baby's birth, who can register and what a birth certificate costs.",
+      "matchFile": "matches/02-register-a-birth.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-dog-cat-microchipping.md",
+      "title": "Is it compulsory to microchip dogs and cats in England and Wales?",
+      "demandRef": "dog-cat-microchipping",
+      "matter": "other",
+      "why": "Common question from pet owners about the age for microchipping dogs and cats, differences between England and Wales, and fines.",
+      "matchFile": "matches/03-dog-cat-microchipping.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-rent-a-room-scheme.md",
+      "title": "How much can I earn tax free from a lodger under the Rent a Room Scheme in England and Wales?",
+      "demandRef": "rent-a-room-scheme",
+      "matter": "housing",
+      "why": "Common tax question from people letting a spare room about how much lodger income is tax free and when to complete a tax return.",
+      "matchFile": "matches/04-rent-a-room-scheme.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-employer-payslips.md",
+      "title": "Does my employer have to give me a payslip and what must it show in England and Wales?",
+      "demandRef": "employer-payslips",
+      "matter": "employment",
+      "why": "Common employment question about the right to a payslip, the information it must contain and what to do if an employer does not provide one.",
+      "matchFile": "matches/05-employer-payslips.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-jury-service-summons.md",
+      "title": "Do I have to do jury service if I receive a summons in England and Wales?",
+      "demandRef": "jury-service-summons",
+      "matter": "other",
+      "why": "Common question from people who receive a jury summons about eligibility, responding, and asking to change the date or be excused.",
+      "matchFile": "matches/06-jury-service-summons.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-what-to-do-after-car-accident.md",
+      "title": "What do I legally have to do after a car accident in England and Wales?",
+      "demandRef": "what-to-do-after-car-accident",
+      "matter": "parking",
+      "why": "Common driving question about stopping after a collision, exchanging details and when to report an accident to the police.",
+      "matchFile": "matches/07-what-to-do-after-car-accident.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}
