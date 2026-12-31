@@ -70,6 +70,7 @@ describe("admin usage view", () => {
 
   it("is 401 signed out, 403 for non-admins, allowed for admins", async () => {
     process.env.ADMIN_EMAILS = "saif@example.com";
+    delete process.env.ADMIN_SECRET;
     const req = new Request("http://localhost/api/admin/usage");
     const mk = (email: string) => async () => ({ id: "u1", email, name: "x", privacyConsentAt: new Date(), autoDeleteWeekly: false });
     const signedOut = await requireUsageAdmin(req, async () => null);
@@ -77,9 +78,36 @@ describe("admin usage view", () => {
     const nonAdmin = await requireUsageAdmin(req, mk("user@example.com"));
     assert.ok("response" in nonAdmin && nonAdmin.response.status === 403);
     const admin = await requireUsageAdmin(req, mk("saif@example.com"));
-    assert.ok("user" in admin);
+    assert.ok("ok" in admin && admin.ok === true && admin.user?.email === "saif@example.com");
     const route = await import("@/app/api/admin/usage/route");
     assert.equal((await route.GET(req)).status, 401);
+  });
+
+  it("allows x-admin-secret when ADMIN_SECRET matches, rejects when unset or wrong", async () => {
+    process.env.ADMIN_EMAILS = "saif@example.com";
+    const noUser = async () => null;
+
+    delete process.env.ADMIN_SECRET;
+    const withHeaderNoSecret = new Request("http://localhost/api/admin/usage", {
+      headers: { "x-admin-secret": "anything" },
+    });
+    const closed = await requireUsageAdmin(withHeaderNoSecret, noUser);
+    assert.ok("response" in closed && closed.response.status === 401);
+
+    process.env.ADMIN_SECRET = "usage-eval-secret";
+    const wrong = await requireUsageAdmin(
+      new Request("http://localhost/api/admin/usage", { headers: { "x-admin-secret": "wrong" } }),
+      noUser,
+    );
+    assert.ok("response" in wrong && wrong.response.status === 401);
+
+    const ok = await requireUsageAdmin(
+      new Request("http://localhost/api/admin/usage", { headers: { "x-admin-secret": "usage-eval-secret" } }),
+      noUser,
+    );
+    assert.ok("ok" in ok && ok.ok === true && ok.user === undefined);
+
+    delete process.env.ADMIN_SECRET;
   });
 });
 
