@@ -1,0 +1,95 @@
+rules:
+  - id: legal-shaman-dangerous-html
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Dangerous HTML injection sink. Confirm the value is sanitised and never includes unsanitised user input.
+    metadata:
+      category: xss
+      cwe: "CWE-79"
+    pattern-either:
+      - pattern-regex: dangerouslySetInnerHTML
+      - pattern: "$EL.innerHTML = $X"
+      - pattern: "$EL.outerHTML = $X"
+      - pattern: "document.write($X)"
+
+  - id: legal-shaman-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Dynamic code execution via eval or Function. Avoid evaluating untrusted strings.
+    metadata:
+      category: injection
+      cwe: "CWE-95"
+    pattern-either:
+      - pattern: "eval($X)"
+      - pattern: "new Function(...)"
+      - pattern: "new Function($X)"
+
+  - id: legal-shaman-child-process-exec
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Shell execution with a constructed command can lead to command injection.
+    metadata:
+      category: injection
+      cwe: "CWE-78"
+    pattern-either:
+      - pattern: "exec($CMD, ...)"
+      - pattern: "execSync($CMD, ...)"
+      - pattern: "child_process.exec($CMD, ...)"
+      - pattern: "child_process.execSync($CMD, ...)"
+
+  - id: legal-shaman-raw-sql-interpolate
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Raw SQL helper called with an interpolated template. Use bound parameters.
+    metadata:
+      category: injection
+      cwe: "CWE-89"
+    pattern-either:
+      - pattern: "$DB.$queryRawUnsafe(`...${$X}...`)"
+      - pattern: "$DB.$executeRawUnsafe(`...${$X}...`)"
+      - pattern: "$DB.$queryRawUnsafe(\"...\" + $X)"
+      - pattern: "$DB.$executeRawUnsafe(\"...\" + $X)"
+
+  - id: legal-shaman-tls-verify-disabled
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: TLS certificate verification is disabled.
+    metadata:
+      category: insecure-configuration
+      cwe: "CWE-295"
+    pattern-either:
+      - pattern: "rejectUnauthorized: false"
+      - pattern: "NODE_TLS_REJECT_UNAUTHORIZED = \"0\""
+      - pattern: "NODE_TLS_REJECT_UNAUTHORIZED = '0'"
+
+  - id: legal-shaman-wildcard-cors
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Wildcard CORS origin. Restrict origins for credentialed or sensitive APIs.
+    metadata:
+      category: insecure-configuration
+      cwe: "CWE-942"
+    pattern-either:
+      - pattern-regex: Access-Control-Allow-Origin['\"]?\s*[:=]\s*['\"]\*['\"]
+      - pattern: "origin: \"*\""
+
+  - id: legal-shaman-hardcoded-secret-assign
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Possible hardcoded secret assigned in source.
+    metadata:
+      category: secrets
+      cwe: "CWE-798"
+    patterns:
+      - pattern-either:
+          - pattern: "$X = \"$Y\""
+          - pattern: "$X: \"$Y\""
+      - metavariable-regex:
+          metavariable: $X
+          regex: (?i).*(secret|password|api[_-]?key|token|private[_-]?key).*
+      - metavariable-regex:
+          metavariable: $Y
+          regex: .{16,}
+      - metavariable-regex:
+          metavariable: $Y
+          regex: (?!.*(process\.env|example|placeholder|changeme|your[_-]|xxx|\.\.\.)).*
