@@ -51,7 +51,7 @@ This section explains the general law. It is not advice on your situation.
 - If it is spreading from a neighbour's land, tell them in writing, keep dated photos and keep copies of letters.
 - If a neighbour persistently fails to deal with it, you can ask your local council whether it will take action.
 - **GOV.UK How to stop Japanese knotweed from spreading**: Official guidance on your legal duties, treatment, burial and disposal rules for Japanese knotweed. [Open](https://www.gov.uk/guidance/prevent-japanese-knotweed-from-spreading)
-- **GOV.UK Find your local council**: Find the council to contact about a neighbour's knotweed. Councils can decide whether to issue a written warning and community protection notice; they will not remove knotweed for you. [Open](https://www.gov.uk/find-local-council)
+- **GOV.UK Find your local council**: Find the council to contact about a neighbour's knotweed. Councils can decide whether to give a written warning and then a community protection notice, which can require the owner to control the knotweed. [Open](https://www.gov.uk/find-local-council)
 - **Environment Agency (England)**: Official body to contact in England about knotweed waste, burial notification, disposal licences and waste carriers who break the rules. It does not treat knotweed on private land. [Open](https://www.gov.uk/guidance/prevent-japanese-knotweed-from-spreading) · 03708 506 506
 
 ## Services
@@ -59,7 +59,7 @@ This section explains the general law. It is not advice on your situation.
 | Who helps | What they actually do | What they do not do | How to reach |
 | --- | --- | --- | --- |
 | **GOV.UK How to stop Japanese knotweed from spreading** | Official guidance on your legal duties, treatment, burial and disposal rules for Japanese knotweed. | Does not act as your legal representative. | [Open](https://www.gov.uk/guidance/prevent-japanese-knotweed-from-spreading) |
-| **GOV.UK Find your local council** | Find the council to contact about a neighbour's knotweed. Councils can decide whether to issue a written warning and community protection notice; they will not remove knotweed for you. | Does not act as your legal representative. | [Open](https://www.gov.uk/find-local-council) |
+| **GOV.UK Find your local council** | Find the council to contact about a neighbour's knotweed. Councils can decide whether to give a written warning and then a community protection notice, which can require the owner to control the knotweed. | Does not act as your legal representative. | [Open](https://www.gov.uk/find-local-council) |
 | **Environment Agency (England)** | Official body to contact in England about knotweed waste, burial notification, disposal licences and waste carriers who break the rules. It does not treat knotweed on private land. | Does not act as your legal representative. | [Open](https://www.gov.uk/guidance/prevent-japanese-knotweed-from-spreading) · 03708 506 506 |
 
 ## Related Organisations
