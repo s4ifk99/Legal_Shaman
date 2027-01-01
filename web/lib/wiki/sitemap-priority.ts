@@ -281,6 +281,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Work and Employment/Your Rights at Work/Does my employer have to give me a payslip and what must it show in England and Wales",
   "Areas/Courts and Disputes/Starting a Claim/Do I have to do jury service if I receive a summons in England and Wales",
   "Areas/Driving and Parking/Parking and PCNs/What do I legally have to do after a car accident in England and Wales",
+  "Areas/Wills and Planning Ahead/Powers of Attorney/How much does it cost to make a lasting power of attorney in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/Does my employer have to put me in a workplace pension in England and Wales",
+  "Areas/Neighbours and Property/Boundaries and Rights/Does my neighbour have to give me a party wall notice in England and Wales",
+  "Areas/Neighbours and Property/Boundaries and Rights/Is it illegal to have Japanese knotweed in your garden in England and Wales",
+  "Areas/Wills and Planning Ahead/Probate and Inheritance/How much does probate cost and do you always need it in England and Wales",
+  "Areas/Family and Relationships/Children/What age can you leave school in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/How do I complain about a solicitor in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

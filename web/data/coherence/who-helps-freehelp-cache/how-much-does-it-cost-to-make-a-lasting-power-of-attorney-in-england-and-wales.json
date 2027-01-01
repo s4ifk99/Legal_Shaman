@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "How much does it cost to make a lasting power of attorney in England and Wales?",
+    "How much does it cost to make a lasting power of attorney in England and Wales?. England. Who helps?",
+    "How much does it cost to make a lasting power of attorney in England and Wales"
+  ],
+  "title": "How much does it cost to make a lasting power of attorney in England and Wales",
+  "wikiId": "Areas/Wills and Planning Ahead/Powers of Attorney/How much does it cost to make a lasting power of attorney in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Wills%20and%20Planning%20Ahead/Powers%20of%20Attorney/How%20much%20does%20it%20cost%20to%20make%20a%20lasting%20power%20of%20attorney%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-office-of-the-public-guardian",
+      "title": "Office of the Public Guardian",
+      "type": "Free official help",
+      "blurb": "Free official helpline for help making and registering an LPA, including if you do not have a computer or need help using the online service.",
+      "phone": "0300 456 0300",
+      "url": "https://www.gov.uk/power-of-attorney/make-lasting-power",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-make-a-lasting-power-of-attorney",
+      "title": "GOV.UK Make a lasting power of attorney",
+      "type": "Free official help",
+      "blurb": "Official online service and paper forms to make and register an LPA yourself. Using the service is free; the £92 registration fee still applies.",
+      "phone": "",
+      "url": "https://www.gov.uk/power-of-attorney",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-lpa-fee-reduction-form-lpa120",
+      "title": "GOV.UK LPA fee reduction form (LPA120)",
+      "type": "Free official help",
+      "blurb": "Official form and guidance to apply for a 50% fee reduction if the donor earns under £12,000 a year, or an exemption if they receive certain means tested benefits.",
+      "phone": "",
+      "url": "https://www.gov.uk/government/publications/power-of-attorney-fees",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2027-01-01T12:11:10.611Z",
+  "stage": "published"
+}

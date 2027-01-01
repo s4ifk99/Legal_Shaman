@@ -1,0 +1,78 @@
+{
+  "date": "2027-01-01",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 1 Jan 2027 (lasting power of attorney fees, workplace pension auto enrolment, party wall notices, Japanese knotweed, probate fees, school leaving age, and complaining about a solicitor). Fact checked against official sources on 1 January 2027.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand with verified free and relevant doors. No Citizens Advice mentions, no auto generated What ... would actually do here sections, and full service descriptions included directly in Practical Guidance.",
+  "drafts": [
+    {
+      "file": "01-lasting-power-of-attorney-cost.md",
+      "title": "How much does it cost to make a lasting power of attorney in England and Wales?",
+      "demandRef": "lasting-power-of-attorney-cost",
+      "matter": "other",
+      "why": "Common planning ahead question about the fee to register a lasting power of attorney, fee reductions and exemptions, and whether you need a solicitor.",
+      "matchFile": "matches/01-lasting-power-of-attorney-cost.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-workplace-pension-auto-enrolment.md",
+      "title": "Does my employer have to put me in a workplace pension in England and Wales?",
+      "demandRef": "workplace-pension-auto-enrolment",
+      "matter": "employment",
+      "why": "Common employment question about automatic enrolment into a workplace pension, who qualifies, minimum contributions and what to do if an employer does not comply.",
+      "matchFile": "matches/02-workplace-pension-auto-enrolment.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-party-wall-notice-neighbour.md",
+      "title": "Does my neighbour have to give me a party wall notice in England and Wales?",
+      "demandRef": "party-wall-notice-neighbour",
+      "matter": "neighbours",
+      "why": "Common neighbour question about party wall notices before extensions, loft conversions and excavation, notice periods and how to respond.",
+      "matchFile": "matches/03-party-wall-notice-neighbour.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-japanese-knotweed-law.md",
+      "title": "Is it illegal to have Japanese knotweed in your garden in England and Wales?",
+      "demandRef": "japanese-knotweed-law",
+      "matter": "neighbours",
+      "why": "Common property and neighbour question about whether Japanese knotweed must be removed, the offence of letting it spread into the wild, and claims against neighbours.",
+      "matchFile": "matches/04-japanese-knotweed-law.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-probate-cost-and-when-needed.md",
+      "title": "How much does probate cost and do you always need it in England and Wales?",
+      "demandRef": "probate-cost-and-when-needed",
+      "matter": "other",
+      "why": "Common question after a death about the probate application fee, whether probate is needed and how long a grant takes.",
+      "matchFile": "matches/05-probate-cost-and-when-needed.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-school-leaving-age.md",
+      "title": "What age can you leave school in England and Wales?",
+      "demandRef": "school-leaving-age",
+      "matter": "family",
+      "why": "Very common question from teenagers and parents about the school leaving date and the duty in England to stay in education or training until 18.",
+      "matchFile": "matches/06-school-leaving-age.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-complain-about-a-solicitor.md",
+      "title": "How do I complain about a solicitor in England and Wales?",
+      "demandRef": "complain-about-a-solicitor",
+      "matter": "other",
+      "why": "Common question about poor service from a solicitor or law firm, the firm's complaints process, Legal Ombudsman time limits and reporting misconduct.",
+      "matchFile": "matches/07-complain-about-a-solicitor.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

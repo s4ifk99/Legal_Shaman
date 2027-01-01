@@ -1,0 +1,52 @@
+{
+  "query": "How do I complain about a solicitor in England and Wales?. England. Who helps?",
+  "title": "How do I complain about a solicitor in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-legal-ombudsman",
+      "title": "Legal Ombudsman",
+      "type": "Free official help",
+      "blurb": "Free, independent service for complaints about poor service from solicitors and other lawyers, after you have complained to the firm. Time limits apply.",
+      "phone": "0300 555 0333",
+      "url": "https://www.legalombudsman.org.uk/how-to-complain/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-solicitors-regulation-authority-report-a-concern",
+      "title": "Solicitors Regulation Authority report a concern",
+      "type": "Free official help",
+      "blurb": "The regulator for solicitors in England and Wales. Report serious conduct concerns such as dishonesty, fraud or misuse of client money. It cannot make a solicitor apologise or pay you compensation.",
+      "phone": "0370 606 2555",
+      "url": "https://www.sra.org.uk/consumers/problems/report-solicitor/",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-legal-ombudsman",
+      "title": "Legal Ombudsman",
+      "kind": "free",
+      "blurb": "Free, independent service for complaints about poor service from solicitors and other lawyers, after you have complained to the firm. Time limits apply.",
+      "url": "https://www.legalombudsman.org.uk/how-to-complain/",
+      "phone": "0300 555 0333",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-solicitors-regulation-authority-report-a-concern",
+      "title": "Solicitors Regulation Authority report a concern",
+      "kind": "free",
+      "blurb": "The regulator for solicitors in England and Wales. Report serious conduct concerns such as dishonesty, fraud or misuse of client money. It cannot make a solicitor apologise or pay you compensation.",
+      "url": "https://www.sra.org.uk/consumers/problems/report-solicitor/",
+      "phone": "0370 606 2555",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 1 Jan 2027",
+  "generatedAt": "2027-01-01T12:10:50.462Z"
+}

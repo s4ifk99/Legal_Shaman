@@ -1,0 +1,90 @@
+{
+  "query": "Does my employer have to put me in a workplace pension in England and Wales?. England. Who helps?",
+  "title": "Does my employer have to put me in a workplace pension in England and Wales",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "curated-moneyhelper-pensions-guidance",
+      "title": "MoneyHelper pensions guidance",
+      "type": "Free official help",
+      "blurb": "Free, impartial government backed guidance on workplace pensions, automatic enrolment and contribution problems. It does not take up complaints for you.",
+      "phone": "0800 011 3797",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us/pensions-guidance",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-the-pensions-regulator-report-a-concern",
+      "title": "The Pensions Regulator report a concern",
+      "type": "Free official help",
+      "blurb": "The official regulator for automatic enrolment. You can report an employer that has not enrolled you or is not paying contributions (email report@tpr.gov.uk). It cannot deal with your individual pension benefits.",
+      "phone": "0345 600 0707",
+      "url": "https://www.thepensionsregulator.gov.uk/en/contact-us",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-the-pensions-ombudsman",
+      "title": "The Pensions Ombudsman",
+      "type": "Free official help",
+      "blurb": "Free independent service for complaints about how a pension scheme has been run, after you have used the scheme's own complaints process. Phone lines open 10am to 2pm, Monday to Friday.",
+      "phone": "0800 917 4487",
+      "url": "https://www.pensions-ombudsman.org.uk/contact-us/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "type": "Free official help",
+      "blurb": "Free, impartial advice on employment rights, including dismissal or unfair treatment linked to pensions, and early conciliation before most tribunal claims.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-moneyhelper-pensions-guidance",
+      "title": "MoneyHelper pensions guidance",
+      "kind": "free",
+      "blurb": "Free, impartial government backed guidance on workplace pensions, automatic enrolment and contribution problems. It does not take up complaints for you.",
+      "url": "https://www.moneyhelper.org.uk/en/contact-us/pensions-guidance",
+      "phone": "0800 011 3797",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-the-pensions-regulator-report-a-concern",
+      "title": "The Pensions Regulator report a concern",
+      "kind": "free",
+      "blurb": "The official regulator for automatic enrolment. You can report an employer that has not enrolled you or is not paying contributions (email report@tpr.gov.uk). It cannot deal with your individual pension benefits.",
+      "url": "https://www.thepensionsregulator.gov.uk/en/contact-us",
+      "phone": "0345 600 0707",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-the-pensions-ombudsman",
+      "title": "The Pensions Ombudsman",
+      "kind": "free",
+      "blurb": "Free independent service for complaints about how a pension scheme has been run, after you have used the scheme's own complaints process. Phone lines open 10am to 2pm, Monday to Friday.",
+      "url": "https://www.pensions-ombudsman.org.uk/contact-us/",
+      "phone": "0800 917 4487",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "kind": "free",
+      "blurb": "Free, impartial advice on employment rights, including dismissal or unfair treatment linked to pensions, and early conciliation before most tribunal claims.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 1 Jan 2027",
+  "generatedAt": "2027-01-01T12:10:50.462Z"
+}

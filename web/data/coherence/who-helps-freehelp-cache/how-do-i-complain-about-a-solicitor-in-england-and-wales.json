@@ -1,0 +1,34 @@
+{
+  "queryKeys": [
+    "How do I complain about a solicitor in England and Wales?",
+    "How do I complain about a solicitor in England and Wales?. England. Who helps?",
+    "How do I complain about a solicitor in England and Wales"
+  ],
+  "title": "How do I complain about a solicitor in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/How do I complain about a solicitor in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/How%20do%20I%20complain%20about%20a%20solicitor%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-legal-ombudsman",
+      "title": "Legal Ombudsman",
+      "type": "Free official help",
+      "blurb": "Free, independent service for complaints about poor service from solicitors and other lawyers, after you have complained to the firm. Time limits apply.",
+      "phone": "0300 555 0333",
+      "url": "https://www.legalombudsman.org.uk/how-to-complain/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-solicitors-regulation-authority-report-a-concern",
+      "title": "Solicitors Regulation Authority report a concern",
+      "type": "Free official help",
+      "blurb": "The regulator for solicitors in England and Wales. Report serious conduct concerns such as dishonesty, fraud or misuse of client money. It cannot make a solicitor apologise or pay you compensation.",
+      "phone": "0370 606 2555",
+      "url": "https://www.sra.org.uk/consumers/problems/report-solicitor/",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2027-01-01T12:11:36.002Z",
+  "stage": "published"
+}

@@ -1,0 +1,54 @@
+{
+  "queryKeys": [
+    "What age can you leave school in England and Wales?",
+    "What age can you leave school in England and Wales?. England. Who helps?",
+    "What age can you leave school in England and Wales"
+  ],
+  "title": "What age can you leave school in England and Wales",
+  "wikiId": "Areas/Family and Relationships/Children/What age can you leave school in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Family%20and%20Relationships/Children/What%20age%20can%20you%20leave%20school%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-school-leaving-age",
+      "title": "GOV.UK School leaving age",
+      "type": "Free official help",
+      "blurb": "Official summary of the school leaving date in England and Wales and what you must do until 18 in England.",
+      "phone": "",
+      "url": "https://www.gov.uk/know-when-you-can-leave-school",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-careers-wales",
+      "title": "Careers Wales",
+      "type": "Free official help",
+      "blurb": "Free careers advice for young people and adults in Wales, including options after leaving school. For people in Wales only.",
+      "phone": "0800 028 4844",
+      "url": "https://careerswales.gov.wales/contact-us",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-find-an-apprenticeship",
+      "title": "GOV.UK Find an apprenticeship",
+      "type": "Free official help",
+      "blurb": "Official service to search and apply for apprenticeships in England, which count as education or training until 18.",
+      "phone": "",
+      "url": "https://www.gov.uk/apply-apprenticeship",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-16-to-19-bursary-fund",
+      "title": "GOV.UK 16 to 19 Bursary Fund",
+      "type": "Free official help",
+      "blurb": "Official information on financial help for eligible 16 to 19 year olds in education or training in England, applied for through your school, college or training provider.",
+      "phone": "",
+      "url": "https://www.gov.uk/1619-bursary-fund",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2027-01-01T12:11:31.835Z",
+  "stage": "published"
+}

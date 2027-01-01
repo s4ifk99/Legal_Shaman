@@ -1,0 +1,44 @@
+{
+  "queryKeys": [
+    "Is it illegal to have Japanese knotweed in your garden in England and Wales?",
+    "Is it illegal to have Japanese knotweed in your garden in England and Wales?. England. Who helps?",
+    "Is it illegal to have Japanese knotweed in your garden in England and Wales"
+  ],
+  "title": "Is it illegal to have Japanese knotweed in your garden in England and Wales",
+  "wikiId": "Areas/Neighbours and Property/Boundaries and Rights/Is it illegal to have Japanese knotweed in your garden in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Neighbours%20and%20Property/Boundaries%20and%20Rights/Is%20it%20illegal%20to%20have%20Japanese%20knotweed%20in%20your%20garden%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-how-to-stop-japanese-knotweed-from-spreading",
+      "title": "GOV.UK How to stop Japanese knotweed from spreading",
+      "type": "Free official help",
+      "blurb": "Official guidance on your legal duties, treatment, burial and disposal rules for Japanese knotweed.",
+      "phone": "",
+      "url": "https://www.gov.uk/guidance/prevent-japanese-knotweed-from-spreading",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-find-your-local-council",
+      "title": "GOV.UK Find your local council",
+      "type": "Free official help",
+      "blurb": "Find the council to contact about a neighbour's knotweed. Councils can decide whether to issue a written warning and community protection notice; they will not remove knotweed for you.",
+      "phone": "",
+      "url": "https://www.gov.uk/find-local-council",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-environment-agency-england",
+      "title": "Environment Agency (England)",
+      "type": "Free official help",
+      "blurb": "Official body to contact in England about knotweed waste, burial notification, disposal licences and waste carriers who break the rules. It does not treat knotweed on private land.",
+      "phone": "03708 506 506",
+      "url": "https://www.gov.uk/guidance/prevent-japanese-knotweed-from-spreading",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2027-01-01T12:11:23.290Z",
+  "stage": "published"
+}

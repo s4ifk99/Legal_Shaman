@@ -1,0 +1,90 @@
+{
+  "query": "What age can you leave school in England and Wales?. England. Who helps?",
+  "title": "What age can you leave school in England and Wales",
+  "matter": "family",
+  "matterType": "family",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-school-leaving-age",
+      "title": "GOV.UK School leaving age",
+      "type": "Free official help",
+      "blurb": "Official summary of the school leaving date in England and Wales and what you must do until 18 in England.",
+      "phone": "",
+      "url": "https://www.gov.uk/know-when-you-can-leave-school",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-careers-wales",
+      "title": "Careers Wales",
+      "type": "Free official help",
+      "blurb": "Free careers advice for young people and adults in Wales, including options after leaving school. For people in Wales only.",
+      "phone": "0800 028 4844",
+      "url": "https://careerswales.gov.wales/contact-us",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-find-an-apprenticeship",
+      "title": "GOV.UK Find an apprenticeship",
+      "type": "Free official help",
+      "blurb": "Official service to search and apply for apprenticeships in England, which count as education or training until 18.",
+      "phone": "",
+      "url": "https://www.gov.uk/apply-apprenticeship",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-16-to-19-bursary-fund",
+      "title": "GOV.UK 16 to 19 Bursary Fund",
+      "type": "Free official help",
+      "blurb": "Official information on financial help for eligible 16 to 19 year olds in education or training in England, applied for through your school, college or training provider.",
+      "phone": "",
+      "url": "https://www.gov.uk/1619-bursary-fund",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-gov-uk-school-leaving-age",
+      "title": "GOV.UK School leaving age",
+      "kind": "free",
+      "blurb": "Official summary of the school leaving date in England and Wales and what you must do until 18 in England.",
+      "url": "https://www.gov.uk/know-when-you-can-leave-school",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-careers-wales",
+      "title": "Careers Wales",
+      "kind": "free",
+      "blurb": "Free careers advice for young people and adults in Wales, including options after leaving school. For people in Wales only.",
+      "url": "https://careerswales.gov.wales/contact-us",
+      "phone": "0800 028 4844",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-find-an-apprenticeship",
+      "title": "GOV.UK Find an apprenticeship",
+      "kind": "free",
+      "blurb": "Official service to search and apply for apprenticeships in England, which count as education or training until 18.",
+      "url": "https://www.gov.uk/apply-apprenticeship",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-16-to-19-bursary-fund",
+      "title": "GOV.UK 16 to 19 Bursary Fund",
+      "kind": "free",
+      "blurb": "Official information on financial help for eligible 16 to 19 year olds in education or training in England, applied for through your school, college or training provider.",
+      "url": "https://www.gov.uk/1619-bursary-fund",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 1 Jan 2027",
+  "generatedAt": "2027-01-01T12:10:50.462Z"
+}

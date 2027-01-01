@@ -1,0 +1,71 @@
+{
+  "query": "How much does it cost to make a lasting power of attorney in England and Wales?. England. Who helps?",
+  "title": "How much does it cost to make a lasting power of attorney in England and Wales",
+  "matter": "other",
+  "matterType": "other",
+  "freeHelp": [
+    {
+      "id": "curated-office-of-the-public-guardian",
+      "title": "Office of the Public Guardian",
+      "type": "Free official help",
+      "blurb": "Free official helpline for help making and registering an LPA, including if you do not have a computer or need help using the online service.",
+      "phone": "0300 456 0300",
+      "url": "https://www.gov.uk/power-of-attorney/make-lasting-power",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-make-a-lasting-power-of-attorney",
+      "title": "GOV.UK Make a lasting power of attorney",
+      "type": "Free official help",
+      "blurb": "Official online service and paper forms to make and register an LPA yourself. Using the service is free; the £92 registration fee still applies.",
+      "phone": "",
+      "url": "https://www.gov.uk/power-of-attorney",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-lpa-fee-reduction-form-lpa120",
+      "title": "GOV.UK LPA fee reduction form (LPA120)",
+      "type": "Free official help",
+      "blurb": "Official form and guidance to apply for a 50% fee reduction if the donor earns under £12,000 a year, or an exemption if they receive certain means tested benefits.",
+      "phone": "",
+      "url": "https://www.gov.uk/government/publications/power-of-attorney-fees",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-office-of-the-public-guardian",
+      "title": "Office of the Public Guardian",
+      "kind": "free",
+      "blurb": "Free official helpline for help making and registering an LPA, including if you do not have a computer or need help using the online service.",
+      "url": "https://www.gov.uk/power-of-attorney/make-lasting-power",
+      "phone": "0300 456 0300",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-make-a-lasting-power-of-attorney",
+      "title": "GOV.UK Make a lasting power of attorney",
+      "kind": "free",
+      "blurb": "Official online service and paper forms to make and register an LPA yourself. Using the service is free; the £92 registration fee still applies.",
+      "url": "https://www.gov.uk/power-of-attorney",
+      "phone": "",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-lpa-fee-reduction-form-lpa120",
+      "title": "GOV.UK LPA fee reduction form (LPA120)",
+      "kind": "free",
+      "blurb": "Official form and guidance to apply for a 50% fee reduction if the donor earns under £12,000 a year, or an exemption if they receive certain means tested benefits.",
+      "url": "https://www.gov.uk/government/publications/power-of-attorney-fees",
+      "phone": "",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 1 Jan 2027",
+  "generatedAt": "2027-01-01T12:10:50.462Z"
+}
