@@ -1,0 +1,78 @@
+{
+  "date": "2027-01-02",
+  "status": "Ready for review",
+  "source": "Seven England and Wales questions for 2 Jan 2027 (Attendance Allowance, renewing a driving licence at 70, fishing licences, registering to vote, neonatal care leave and pay, challenging a Council Tax band, and garden bonfires). Fact checked against official sources on 2 January 2027.",
+  "note": "Free doors from match_free_help after blog:match-free --seed, curated by hand with verified free and relevant doors. No Citizens Advice mentions, no auto generated What ... would actually do here sections, and full service descriptions included directly in Practical Guidance.",
+  "drafts": [
+    {
+      "file": "01-attendance-allowance-eligibility.md",
+      "title": "Who can get Attendance Allowance in England and Wales?",
+      "demandRef": "attendance-allowance-eligibility",
+      "matter": "benefits",
+      "why": "Common benefits question about who qualifies for Attendance Allowance, how much it pays, how to claim and how to challenge a decision.",
+      "matchFile": "matches/01-attendance-allowance-eligibility.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "02-renew-driving-licence-at-70.md",
+      "title": "How do I renew my driving licence at 70 in England and Wales?",
+      "demandRef": "renew-driving-licence-at-70",
+      "matter": "parking",
+      "why": "Common driving question about renewing a licence at 70, the cost, the forms to use and whether you can drive while DVLA processes the renewal.",
+      "matchFile": "matches/02-renew-driving-licence-at-70.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "03-fishing-licence-rules.md",
+      "title": "Do I need a fishing licence in England and Wales?",
+      "demandRef": "fishing-licence-rules",
+      "matter": "other",
+      "why": "Common question about when a rod fishing licence is required, how much it costs, exemptions for children and the penalty for fishing without a licence.",
+      "matchFile": "matches/03-fishing-licence-rules.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "04-register-to-vote-rules.md",
+      "title": "How do I register to vote in England and Wales?",
+      "demandRef": "register-to-vote-rules",
+      "matter": "other",
+      "why": "Common question about registering to vote, eligibility differences between England and Wales, deadlines and keeping details off the open register.",
+      "matchFile": "matches/04-register-to-vote-rules.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "05-neonatal-care-leave-and-pay.md",
+      "title": "What leave and pay can I get if my baby needs neonatal care in England and Wales?",
+      "demandRef": "neonatal-care-leave-and-pay",
+      "matter": "employment",
+      "why": "Common employment question from parents of premature or sick newborn babies about extra leave, statutory pay and notice requirements.",
+      "matchFile": "matches/05-neonatal-care-leave-and-pay.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "06-challenge-council-tax-band.md",
+      "title": "How do I challenge my Council Tax band in England and Wales?",
+      "demandRef": "challenge-council-tax-band",
+      "matter": "housing",
+      "why": "Common housing and local tax question about challenging a Council Tax band, deadlines, evidence and appeals in England and Wales.",
+      "matchFile": "matches/06-challenge-council-tax-band.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    },
+    {
+      "file": "07-garden-bonfire-rules.md",
+      "title": "Are garden bonfires legal in England and Wales?",
+      "demandRef": "garden-bonfire-rules",
+      "matter": "neighbours",
+      "why": "Common neighbour question about whether garden bonfires are allowed and what to do about smoke from a neighbour's bonfire.",
+      "matchFile": "matches/07-garden-bonfire-rules.json",
+      "matchOk": true,
+      "matchQa": "ok"
+    }
+  ]
+}

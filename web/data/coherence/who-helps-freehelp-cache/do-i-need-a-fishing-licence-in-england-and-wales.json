@@ -1,0 +1,43 @@
+{
+  "queryKeys": [
+    "Do I need a fishing licence in England and Wales?",
+    "Do I need a fishing licence in England and Wales?. England. Who helps?",
+    "Do I need a fishing licence in England and Wales"
+  ],
+  "title": "Do I need a fishing licence in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/Do I need a fishing licence in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/Do%20I%20need%20a%20fishing%20licence%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-environment-agency-fishing-licence-service",
+      "title": "Environment Agency fishing licence service",
+      "type": "Free official help",
+      "blurb": "Official service where you can get an adult or junior fishing licence by phone. Junior licences for ages 13 to 16 are free; most other licences have a fee. Calls may cost extra depending on your phone provider.",
+      "phone": "0344 800 5386",
+      "url": "https://www.gov.uk/fishing-licences/buy-a-fishing-licence",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-buy-a-rod-fishing-licence",
+      "title": "GOV.UK Buy a rod fishing licence",
+      "type": "Free official help",
+      "blurb": "Official online information and service for buying 1 day, 8 day and 12 month licences for yourself or someone else.",
+      "url": "https://www.gov.uk/fishing-licences",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-environment-agency-licence-updates",
+      "title": "Environment Agency licence updates",
+      "type": "Free official help",
+      "blurb": "Official contact for replacing a lost fishing licence or updating your name or address on an existing licence.",
+      "phone": "03708 506 506",
+      "url": "https://www.gov.uk/fishing-licences/replace-update-or-extend-a-rod-fishing-licence",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2027-01-02T12:12:19.871Z",
+  "stage": "published"
+}

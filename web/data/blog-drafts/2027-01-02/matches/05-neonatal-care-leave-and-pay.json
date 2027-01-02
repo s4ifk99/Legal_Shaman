@@ -1,0 +1,69 @@
+{
+  "query": "What leave and pay can I get if my baby needs neonatal care in England and Wales?. England. Who helps?",
+  "title": "What leave and pay can I get if my baby needs neonatal care in England and Wales",
+  "matter": "employment",
+  "matterType": "employment",
+  "freeHelp": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "type": "Free official help",
+      "blurb": "Free impartial advice on employment rights, parental leave and pay, and early conciliation before most tribunal claims. Open Monday to Friday, 8am to 6pm.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-hmrc-statutory-payment-dispute-team",
+      "title": "HMRC Statutory Payment Dispute Team",
+      "type": "Free official help",
+      "blurb": "HMRC service for employees who think their employer paid the wrong statutory pay or wrongly refused it. Contact HMRC within 6 months of the decision, only after trying to resolve the issue with your employer.",
+      "phone": "0300 322 9422",
+      "url": "https://www.gov.uk/find-hmrc-contacts/statutory-payment-dispute-team",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-neonatal-care-pay-and-leave",
+      "title": "GOV.UK Neonatal Care Pay and Leave",
+      "type": "Free official help",
+      "blurb": "Official guidance on eligibility and how to claim neonatal care leave and pay through your employer.",
+      "url": "https://www.gov.uk/neonatal-care-pay-leave",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "doors": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "kind": "free",
+      "blurb": "Free impartial advice on employment rights, parental leave and pay, and early conciliation before most tribunal claims. Open Monday to Friday, 8am to 6pm.",
+      "url": "https://www.acas.org.uk/contact",
+      "phone": "0300 123 1100",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-hmrc-statutory-payment-dispute-team",
+      "title": "HMRC Statutory Payment Dispute Team",
+      "kind": "free",
+      "blurb": "HMRC service for employees who think their employer paid the wrong statutory pay or wrongly refused it. Contact HMRC within 6 months of the decision, only after trying to resolve the issue with your employer.",
+      "url": "https://www.gov.uk/find-hmrc-contacts/statutory-payment-dispute-team",
+      "phone": "0300 322 9422",
+      "tool": "hand_curated"
+    },
+    {
+      "id": "curated-gov-uk-neonatal-care-pay-and-leave",
+      "title": "GOV.UK Neonatal Care Pay and Leave",
+      "kind": "free",
+      "blurb": "Official guidance on eligibility and how to claim neonatal care leave and pay through your employer.",
+      "url": "https://www.gov.uk/neonatal-care-pay-leave",
+      "tool": "hand_curated"
+    }
+  ],
+  "matchOk": true,
+  "qa": "ok",
+  "qaDetail": "hand curated 2 Jan 2027",
+  "generatedAt": "2027-01-02T12:11:45.208Z"
+}

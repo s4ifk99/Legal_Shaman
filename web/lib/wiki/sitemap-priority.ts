@@ -288,6 +288,13 @@ export const SITEMAP_PRIORITY_WIKI_IDS = [
   "Areas/Wills and Planning Ahead/Probate and Inheritance/How much does probate cost and do you always need it in England and Wales",
   "Areas/Family and Relationships/Children/What age can you leave school in England and Wales",
   "Areas/Courts and Disputes/Starting a Claim/How do I complain about a solicitor in England and Wales",
+  "Areas/Money, Benefits and Debt/Benefits and Universal Credit/Who can get Attendance Allowance in England and Wales",
+  "Areas/Driving and Parking/Parking and PCNs/How do I renew my driving licence at 70 in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/Do I need a fishing licence in England and Wales",
+  "Areas/Courts and Disputes/Starting a Claim/How do I register to vote in England and Wales",
+  "Areas/Work and Employment/Your Rights at Work/What leave and pay can I get if my baby needs neonatal care in England and Wales",
+  "Areas/Home and Housing/Renting/How do I challenge my Council Tax band in England and Wales",
+  "Areas/Neighbours and Property/Boundaries and Rights/Are garden bonfires legal in England and Wales",
 ] as const;
 
 export function outsideEnglandAndWales(id: string): boolean {

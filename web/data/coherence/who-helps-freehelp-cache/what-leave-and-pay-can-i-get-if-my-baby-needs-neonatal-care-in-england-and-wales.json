@@ -1,0 +1,43 @@
+{
+  "queryKeys": [
+    "What leave and pay can I get if my baby needs neonatal care in England and Wales?",
+    "What leave and pay can I get if my baby needs neonatal care in England and Wales?. England. Who helps?",
+    "What leave and pay can I get if my baby needs neonatal care in England and Wales"
+  ],
+  "title": "What leave and pay can I get if my baby needs neonatal care in England and Wales",
+  "wikiId": "Areas/Work and Employment/Your Rights at Work/What leave and pay can I get if my baby needs neonatal care in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Work%20and%20Employment/Your%20Rights%20at%20Work/What%20leave%20and%20pay%20can%20I%20get%20if%20my%20baby%20needs%20neonatal%20care%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-acas-helpline",
+      "title": "Acas helpline",
+      "type": "Free official help",
+      "blurb": "Free impartial advice on employment rights, parental leave and pay, and early conciliation before most tribunal claims. Open Monday to Friday, 8am to 6pm.",
+      "phone": "0300 123 1100",
+      "url": "https://www.acas.org.uk/contact",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-hmrc-statutory-payment-dispute-team",
+      "title": "HMRC Statutory Payment Dispute Team",
+      "type": "Free official help",
+      "blurb": "HMRC service for employees who think their employer paid the wrong statutory pay or wrongly refused it. Contact HMRC within 6 months of the decision, only after trying to resolve the issue with your employer.",
+      "phone": "0300 322 9422",
+      "url": "https://www.gov.uk/find-hmrc-contacts/statutory-payment-dispute-team",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-neonatal-care-pay-and-leave",
+      "title": "GOV.UK Neonatal Care Pay and Leave",
+      "type": "Free official help",
+      "blurb": "Official guidance on eligibility and how to claim neonatal care leave and pay through your employer.",
+      "url": "https://www.gov.uk/neonatal-care-pay-leave",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2027-01-02T12:12:28.209Z",
+  "stage": "published"
+}

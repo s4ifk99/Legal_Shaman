@@ -1,0 +1,41 @@
+{
+  "queryKeys": [
+    "How do I register to vote in England and Wales?",
+    "How do I register to vote in England and Wales?. England. Who helps?",
+    "How do I register to vote in England and Wales"
+  ],
+  "title": "How do I register to vote in England and Wales",
+  "wikiId": "Areas/Courts and Disputes/Starting a Claim/How do I register to vote in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Courts%20and%20Disputes/Starting%20a%20Claim/How%20do%20I%20register%20to%20vote%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-register-to-vote",
+      "title": "GOV.UK Register to vote",
+      "type": "Free official help",
+      "blurb": "Official free online service to register to vote, update your details or opt out of the open register.",
+      "url": "https://www.gov.uk/register-to-vote",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-contact-your-electoral-registration-office",
+      "title": "GOV.UK Contact your electoral registration office",
+      "type": "Free official help",
+      "blurb": "Find the local office that deals with your registration. It can check whether you are registered, help you register and tell you where your polling station is.",
+      "url": "https://www.gov.uk/contact-electoral-registration-office",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-register-to-vote-anonymously",
+      "title": "GOV.UK Register to vote anonymously",
+      "type": "Free official help",
+      "blurb": "Official information on the separate registration process for people concerned about their own safety or the safety of someone in their household.",
+      "url": "https://www.gov.uk/government/publications/register-to-vote-anonymously-paper-form",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2027-01-02T12:12:24.025Z",
+  "stage": "published"
+}

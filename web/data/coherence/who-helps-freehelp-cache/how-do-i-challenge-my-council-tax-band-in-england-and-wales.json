@@ -1,0 +1,59 @@
+{
+  "queryKeys": [
+    "How do I challenge my Council Tax band in England and Wales?",
+    "How do I challenge my Council Tax band in England and Wales?. England. Who helps?",
+    "How do I challenge my Council Tax band in England and Wales"
+  ],
+  "title": "How do I challenge my Council Tax band in England and Wales",
+  "wikiId": "Areas/Home and Housing/Renting/How do I challenge my Council Tax band in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Home%20and%20Housing/Renting/How%20do%20I%20challenge%20my%20Council%20Tax%20band%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-challenge-your-council-tax-band",
+      "title": "GOV.UK Challenge your Council Tax band",
+      "type": "Free official help",
+      "blurb": "Official route to challenge your band with the Valuation Office, either through a formal proposal or a band review. You do not need to use an agent.",
+      "url": "https://www.gov.uk/challenge-council-tax-band",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-council-tax-band-challenge-form",
+      "title": "GOV.UK Council Tax band challenge form",
+      "type": "Free official help",
+      "blurb": "Official proposal forms for properties in England, Wales and houses in multiple occupation, to send by email or post.",
+      "url": "https://www.gov.uk/guidance/council-tax-band-challenge-form",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-extra-support-from-the-valuation-office",
+      "title": "GOV.UK Extra support from the Valuation Office",
+      "type": "Free official help",
+      "blurb": "Official information on support from the Valuation Office if you need extra help because of a health condition, disability or personal circumstances, including help using online services or filling in forms.",
+      "url": "https://www.gov.uk/guidance/get-extra-support-from-the-voa",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-valuation-tribunal-england",
+      "title": "Valuation Tribunal England",
+      "type": "Free official help",
+      "blurb": "Independent tribunal that hears appeals in England if you disagree with a decision on a formal proposal. Appealing is free, but you pay your own costs such as travel.",
+      "url": "https://valuationtribunal.gov.uk/council-tax-appeals/council-tax-banding-appeal/",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-valuation-tribunal-for-wales",
+      "title": "Valuation Tribunal for Wales",
+      "type": "Free official help",
+      "blurb": "Independent tribunal that hears appeals in Wales if you disagree with a decision on a formal proposal. Appealing is free, but you pay your own costs such as travel.",
+      "url": "https://www.valuationtribunal.wales/guidance.html",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2027-01-02T12:12:32.565Z",
+  "stage": "published"
+}

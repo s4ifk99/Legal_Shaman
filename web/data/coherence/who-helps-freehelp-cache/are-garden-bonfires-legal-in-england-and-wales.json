@@ -1,0 +1,41 @@
+{
+  "queryKeys": [
+    "Are garden bonfires legal in England and Wales?",
+    "Are garden bonfires legal in England and Wales?. England. Who helps?",
+    "Are garden bonfires legal in England and Wales"
+  ],
+  "title": "Are garden bonfires legal in England and Wales",
+  "wikiId": "Areas/Neighbours and Property/Boundaries and Rights/Are garden bonfires legal in England and Wales",
+  "liveUrl": "https://www.legalshaman.com/ask-the-shaman/wiki/Areas/Neighbours%20and%20Property/Boundaries%20and%20Rights/Are%20garden%20bonfires%20legal%20in%20England%20and%20Wales",
+  "freeHelp": [
+    {
+      "id": "curated-gov-uk-find-your-local-council",
+      "title": "GOV.UK Find your local council",
+      "type": "Free official help",
+      "blurb": "Find your local council to report smoke or fumes from a neighbour's bonfire free of charge. Councils must investigate possible statutory nuisances and can serve an abatement notice.",
+      "url": "https://www.gov.uk/find-local-council",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-garden-bonfires-rules",
+      "title": "GOV.UK Garden bonfires rules",
+      "type": "Free official help",
+      "blurb": "Official guidance on burning domestic waste, smoke drifting across roads and complaining about a neighbour's bonfire.",
+      "url": "https://www.gov.uk/garden-bonfires-rules",
+      "score": 100,
+      "topicKeys": []
+    },
+    {
+      "id": "curated-gov-uk-dispose-of-garden-waste",
+      "title": "GOV.UK Dispose of garden waste",
+      "type": "Free official help",
+      "blurb": "Official information on alternatives to burning garden waste, such as composting and local collections.",
+      "url": "https://www.gov.uk/garden-waste-disposal",
+      "score": 100,
+      "topicKeys": []
+    }
+  ],
+  "publishedAt": "2027-01-02T12:12:36.773Z",
+  "stage": "published"
+}
